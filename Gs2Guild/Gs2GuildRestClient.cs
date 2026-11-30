@@ -268,6 +268,16 @@ namespace Gs2.Gs2Guild
                     jsonWriter.WritePropertyName("deleteGuildScript");
                     request.DeleteGuildScript.WriteJson(jsonWriter);
                 }
+                if (request.EnableCollaborateChat != null)
+                {
+                    jsonWriter.WritePropertyName("enableCollaborateChat");
+                    jsonWriter.Write(request.EnableCollaborateChat);
+                }
+                if (request.CollaborateChatNamespaceId != null)
+                {
+                    jsonWriter.WritePropertyName("collaborateChatNamespaceId");
+                    jsonWriter.Write(request.CollaborateChatNamespaceId);
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -631,6 +641,16 @@ namespace Gs2.Gs2Guild
                 {
                     jsonWriter.WritePropertyName("deleteGuildScript");
                     request.DeleteGuildScript.WriteJson(jsonWriter);
+                }
+                if (request.EnableCollaborateChat != null)
+                {
+                    jsonWriter.WritePropertyName("enableCollaborateChat");
+                    jsonWriter.Write(request.EnableCollaborateChat);
+                }
+                if (request.CollaborateChatNamespaceId != null)
+                {
+                    jsonWriter.WritePropertyName("collaborateChatNamespaceId");
+                    jsonWriter.Write(request.CollaborateChatNamespaceId);
                 }
                 if (request.LogSetting != null)
                 {

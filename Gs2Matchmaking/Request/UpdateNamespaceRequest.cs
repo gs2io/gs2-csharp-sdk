@@ -53,6 +53,8 @@ namespace Gs2.Gs2Matchmaking.Request
          public string EnableCollaborateSeasonRating { set; get; } = null!;
          public string CollaborateSeasonRatingNamespaceId { set; get; } = null!;
          public int? CollaborateSeasonRatingTtl { set; get; } = null!;
+         public string EnableCollaborateChat { set; get; } = null!;
+         public string CollaborateChatNamespaceId { set; get; } = null!;
          public Gs2.Gs2Matchmaking.Model.ScriptSetting ChangeRatingScript { set; get; } = null!;
          public Gs2.Gs2Matchmaking.Model.NotificationSetting JoinNotification { set; get; } = null!;
          public Gs2.Gs2Matchmaking.Model.NotificationSetting LeaveNotification { set; get; } = null!;
@@ -124,6 +126,14 @@ namespace Gs2.Gs2Matchmaking.Request
             this.CollaborateSeasonRatingTtl = collaborateSeasonRatingTtl;
             return this;
         }
+        public UpdateNamespaceRequest WithEnableCollaborateChat(string enableCollaborateChat) {
+            this.EnableCollaborateChat = enableCollaborateChat;
+            return this;
+        }
+        public UpdateNamespaceRequest WithCollaborateChatNamespaceId(string collaborateChatNamespaceId) {
+            this.CollaborateChatNamespaceId = collaborateChatNamespaceId;
+            return this;
+        }
         public UpdateNamespaceRequest WithChangeRatingScript(Gs2.Gs2Matchmaking.Model.ScriptSetting changeRatingScript) {
             this.ChangeRatingScript = changeRatingScript;
             return this;
@@ -173,6 +183,8 @@ namespace Gs2.Gs2Matchmaking.Request
                 .WithEnableCollaborateSeasonRating(!data.Keys.Contains("enableCollaborateSeasonRating") || data["enableCollaborateSeasonRating"] == null ? null : data["enableCollaborateSeasonRating"].ToString())
                 .WithCollaborateSeasonRatingNamespaceId(!data.Keys.Contains("collaborateSeasonRatingNamespaceId") || data["collaborateSeasonRatingNamespaceId"] == null ? null : data["collaborateSeasonRatingNamespaceId"].ToString())
                 .WithCollaborateSeasonRatingTtl(!data.Keys.Contains("collaborateSeasonRatingTtl") || data["collaborateSeasonRatingTtl"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["collaborateSeasonRatingTtl"].ToString()))
+                .WithEnableCollaborateChat(!data.Keys.Contains("enableCollaborateChat") || data["enableCollaborateChat"] == null ? null : data["enableCollaborateChat"].ToString())
+                .WithCollaborateChatNamespaceId(!data.Keys.Contains("collaborateChatNamespaceId") || data["collaborateChatNamespaceId"] == null ? null : data["collaborateChatNamespaceId"].ToString())
                 .WithChangeRatingScript(!data.Keys.Contains("changeRatingScript") || data["changeRatingScript"] == null ? null : Gs2.Gs2Matchmaking.Model.ScriptSetting.FromJson(data["changeRatingScript"]))
                 .WithJoinNotification(!data.Keys.Contains("joinNotification") || data["joinNotification"] == null ? null : Gs2.Gs2Matchmaking.Model.NotificationSetting.FromJson(data["joinNotification"]))
                 .WithLeaveNotification(!data.Keys.Contains("leaveNotification") || data["leaveNotification"] == null ? null : Gs2.Gs2Matchmaking.Model.NotificationSetting.FromJson(data["leaveNotification"]))
@@ -199,6 +211,8 @@ namespace Gs2.Gs2Matchmaking.Request
                 ["enableCollaborateSeasonRating"] = EnableCollaborateSeasonRating,
                 ["collaborateSeasonRatingNamespaceId"] = CollaborateSeasonRatingNamespaceId,
                 ["collaborateSeasonRatingTtl"] = CollaborateSeasonRatingTtl,
+                ["enableCollaborateChat"] = EnableCollaborateChat,
+                ["collaborateChatNamespaceId"] = CollaborateChatNamespaceId,
                 ["changeRatingScript"] = ChangeRatingScript?.ToJson(),
                 ["joinNotification"] = JoinNotification?.ToJson(),
                 ["leaveNotification"] = LeaveNotification?.ToJson(),
@@ -273,6 +287,14 @@ namespace Gs2.Gs2Matchmaking.Request
                 writer.WritePropertyName("collaborateSeasonRatingTtl");
                 writer.Write((CollaborateSeasonRatingTtl.ToString().Contains(".") ? (int)double.Parse(CollaborateSeasonRatingTtl.ToString()) : int.Parse(CollaborateSeasonRatingTtl.ToString())));
             }
+            if (EnableCollaborateChat != null) {
+                writer.WritePropertyName("enableCollaborateChat");
+                writer.Write(EnableCollaborateChat.ToString());
+            }
+            if (CollaborateChatNamespaceId != null) {
+                writer.WritePropertyName("collaborateChatNamespaceId");
+                writer.Write(CollaborateChatNamespaceId.ToString());
+            }
             if (ChangeRatingScript != null) {
                 ChangeRatingScript.WriteJson(writer);
             }
@@ -311,6 +333,8 @@ namespace Gs2.Gs2Matchmaking.Request
             key += EnableCollaborateSeasonRating + ":";
             key += CollaborateSeasonRatingNamespaceId + ":";
             key += CollaborateSeasonRatingTtl + ":";
+            key += EnableCollaborateChat + ":";
+            key += CollaborateChatNamespaceId + ":";
             key += ChangeRatingScript + ":";
             key += JoinNotification + ":";
             key += LeaveNotification + ":";

@@ -40,6 +40,7 @@ namespace Gs2.Gs2Chat.Model
         public string Metadata { set; get; }
         public string Password { set; get; }
         public string[] WhiteListUserIds { set; get; }
+        public Gs2.Core.Model.VerifyAction[] VerifyActions { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
         public long? Revision { set; get; }
@@ -65,6 +66,10 @@ namespace Gs2.Gs2Chat.Model
         }
         public Room WithWhiteListUserIds(string[] whiteListUserIds) {
             this.WhiteListUserIds = whiteListUserIds;
+            return this;
+        }
+        public Room WithVerifyActions(Gs2.Core.Model.VerifyAction[] verifyActions) {
+            this.VerifyActions = verifyActions;
             return this;
         }
         public Room WithCreatedAt(long? createdAt) {
@@ -168,6 +173,9 @@ namespace Gs2.Gs2Chat.Model
                 .WithWhiteListUserIds(!data.Keys.Contains("whiteListUserIds") || data["whiteListUserIds"] == null || !data["whiteListUserIds"].IsArray ? null : data["whiteListUserIds"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
+                .WithVerifyActions(!data.Keys.Contains("verifyActions") || data["verifyActions"] == null || !data["verifyActions"].IsArray ? null : data["verifyActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.VerifyAction.FromJson(v);
+                }).ToArray())
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
                 .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
@@ -184,6 +192,15 @@ namespace Gs2.Gs2Chat.Model
                     whiteListUserIdsJsonData.Add(whiteListUserId);
                 }
             }
+            JsonData verifyActionsJsonData = null;
+            if (VerifyActions != null && VerifyActions.Length > 0)
+            {
+                verifyActionsJsonData = new JsonData();
+                foreach (var verifyAction in VerifyActions)
+                {
+                    verifyActionsJsonData.Add(verifyAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["roomId"] = RoomId,
                 ["name"] = Name,
@@ -191,6 +208,7 @@ namespace Gs2.Gs2Chat.Model
                 ["metadata"] = Metadata,
                 ["password"] = Password,
                 ["whiteListUserIds"] = whiteListUserIdsJsonData,
+                ["verifyActions"] = verifyActionsJsonData,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
                 ["revision"] = Revision,
@@ -227,6 +245,17 @@ namespace Gs2.Gs2Chat.Model
                 {
                     if (whiteListUserId != null) {
                         writer.Write(whiteListUserId.ToString());
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (VerifyActions != null) {
+                writer.WritePropertyName("verifyActions");
+                writer.WriteArrayStart();
+                foreach (var verifyAction in VerifyActions)
+                {
+                    if (verifyAction != null) {
+                        verifyAction.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();
@@ -284,6 +313,11 @@ namespace Gs2.Gs2Chat.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(WhiteListUserIds, other.WhiteListUserIds);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.CompareArray(VerifyActions, other.VerifyActions);
             if (diff != 0)
             {
                 return diff;
@@ -350,6 +384,13 @@ namespace Gs2.Gs2Chat.Model
                 }
             }
             {
+                if (VerifyActions.Length > 10) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("room", "chat.room.verifyActions.error.tooMany"),
+                    });
+                }
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("room", "chat.room.createdAt.error.invalid"),
@@ -395,6 +436,7 @@ namespace Gs2.Gs2Chat.Model
                 Metadata = Metadata,
                 Password = Password,
                 WhiteListUserIds = WhiteListUserIds?.Clone() as string[],
+                VerifyActions = VerifyActions?.Clone() as Gs2.Core.Model.VerifyAction[],
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
                 Revision = Revision,

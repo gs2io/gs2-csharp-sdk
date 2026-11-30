@@ -258,6 +258,16 @@ namespace Gs2.Gs2Matchmaking
                     jsonWriter.WritePropertyName("collaborateSeasonRatingTtl");
                     jsonWriter.Write(request.CollaborateSeasonRatingTtl.ToString());
                 }
+                if (request.EnableCollaborateChat != null)
+                {
+                    jsonWriter.WritePropertyName("enableCollaborateChat");
+                    jsonWriter.Write(request.EnableCollaborateChat);
+                }
+                if (request.CollaborateChatNamespaceId != null)
+                {
+                    jsonWriter.WritePropertyName("collaborateChatNamespaceId");
+                    jsonWriter.Write(request.CollaborateChatNamespaceId);
+                }
                 if (request.ChangeRatingScript != null)
                 {
                     jsonWriter.WritePropertyName("changeRatingScript");
@@ -636,6 +646,16 @@ namespace Gs2.Gs2Matchmaking
                 {
                     jsonWriter.WritePropertyName("collaborateSeasonRatingTtl");
                     jsonWriter.Write(request.CollaborateSeasonRatingTtl.ToString());
+                }
+                if (request.EnableCollaborateChat != null)
+                {
+                    jsonWriter.WritePropertyName("enableCollaborateChat");
+                    jsonWriter.Write(request.EnableCollaborateChat);
+                }
+                if (request.CollaborateChatNamespaceId != null)
+                {
+                    jsonWriter.WritePropertyName("collaborateChatNamespaceId");
+                    jsonWriter.Write(request.CollaborateChatNamespaceId);
                 }
                 if (request.ChangeRatingScript != null)
                 {

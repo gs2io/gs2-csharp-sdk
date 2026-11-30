@@ -42,6 +42,7 @@ namespace Gs2.Gs2Chat.Request
          public string Password { set; get; } = null!;
          public string[] WhiteListUserIds { set; get; } = null!;
          public string UserId { set; get; } = null!;
+         public Gs2.Core.Model.VerifyAction[] VerifyActions { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public UpdateRoomFromBackendRequest WithNamespaceName(string namespaceName) {
@@ -66,6 +67,10 @@ namespace Gs2.Gs2Chat.Request
         }
         public UpdateRoomFromBackendRequest WithUserId(string userId) {
             this.UserId = userId;
+            return this;
+        }
+        public UpdateRoomFromBackendRequest WithVerifyActions(Gs2.Core.Model.VerifyAction[] verifyActions) {
+            this.VerifyActions = verifyActions;
             return this;
         }
         public UpdateRoomFromBackendRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -95,6 +100,9 @@ namespace Gs2.Gs2Chat.Request
                     return v.ToString();
                 }).ToArray())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
+                .WithVerifyActions(!data.Keys.Contains("verifyActions") || data["verifyActions"] == null || !data["verifyActions"].IsArray ? null : data["verifyActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.VerifyAction.FromJson(v);
+                }).ToArray())
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -109,6 +117,15 @@ namespace Gs2.Gs2Chat.Request
                     whiteListUserIdsJsonData.Add(whiteListUserId);
                 }
             }
+            JsonData verifyActionsJsonData = null;
+            if (VerifyActions != null && VerifyActions.Length > 0)
+            {
+                verifyActionsJsonData = new JsonData();
+                foreach (var verifyAction in VerifyActions)
+                {
+                    verifyActionsJsonData.Add(verifyAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["roomName"] = RoomName,
@@ -116,6 +133,7 @@ namespace Gs2.Gs2Chat.Request
                 ["password"] = Password,
                 ["whiteListUserIds"] = whiteListUserIdsJsonData,
                 ["userId"] = UserId,
+                ["verifyActions"] = verifyActionsJsonData,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -152,6 +170,17 @@ namespace Gs2.Gs2Chat.Request
                 writer.WritePropertyName("userId");
                 writer.Write(UserId.ToString());
             }
+            if (VerifyActions != null) {
+                writer.WritePropertyName("verifyActions");
+                writer.WriteArrayStart();
+                foreach (var verifyAction in VerifyActions)
+                {
+                    if (verifyAction != null) {
+                        verifyAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -167,6 +196,7 @@ namespace Gs2.Gs2Chat.Request
             key += Password + ":";
             key += WhiteListUserIds + ":";
             key += UserId + ":";
+            key += VerifyActions + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

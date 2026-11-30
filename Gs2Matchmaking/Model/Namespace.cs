@@ -52,6 +52,8 @@ namespace Gs2.Gs2Matchmaking.Model
         public string EnableCollaborateSeasonRating { set; get; }
         public string CollaborateSeasonRatingNamespaceId { set; get; }
         public int? CollaborateSeasonRatingTtl { set; get; }
+        public string EnableCollaborateChat { set; get; }
+        public string CollaborateChatNamespaceId { set; get; }
         public Gs2.Gs2Matchmaking.Model.ScriptSetting ChangeRatingScript { set; get; }
         public Gs2.Gs2Matchmaking.Model.NotificationSetting JoinNotification { set; get; }
         public Gs2.Gs2Matchmaking.Model.NotificationSetting LeaveNotification { set; get; }
@@ -128,6 +130,14 @@ namespace Gs2.Gs2Matchmaking.Model
         }
         public Namespace WithCollaborateSeasonRatingTtl(int? collaborateSeasonRatingTtl) {
             this.CollaborateSeasonRatingTtl = collaborateSeasonRatingTtl;
+            return this;
+        }
+        public Namespace WithEnableCollaborateChat(string enableCollaborateChat) {
+            this.EnableCollaborateChat = enableCollaborateChat;
+            return this;
+        }
+        public Namespace WithCollaborateChatNamespaceId(string collaborateChatNamespaceId) {
+            this.CollaborateChatNamespaceId = collaborateChatNamespaceId;
             return this;
         }
         public Namespace WithChangeRatingScript(Gs2.Gs2Matchmaking.Model.ScriptSetting changeRatingScript) {
@@ -247,6 +257,8 @@ namespace Gs2.Gs2Matchmaking.Model
                 .WithEnableCollaborateSeasonRating(!data.Keys.Contains("enableCollaborateSeasonRating") || data["enableCollaborateSeasonRating"] == null ? null : data["enableCollaborateSeasonRating"].ToString())
                 .WithCollaborateSeasonRatingNamespaceId(!data.Keys.Contains("collaborateSeasonRatingNamespaceId") || data["collaborateSeasonRatingNamespaceId"] == null ? null : data["collaborateSeasonRatingNamespaceId"].ToString())
                 .WithCollaborateSeasonRatingTtl(!data.Keys.Contains("collaborateSeasonRatingTtl") || data["collaborateSeasonRatingTtl"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["collaborateSeasonRatingTtl"].ToString()))
+                .WithEnableCollaborateChat(!data.Keys.Contains("enableCollaborateChat") || data["enableCollaborateChat"] == null ? null : data["enableCollaborateChat"].ToString())
+                .WithCollaborateChatNamespaceId(!data.Keys.Contains("collaborateChatNamespaceId") || data["collaborateChatNamespaceId"] == null ? null : data["collaborateChatNamespaceId"].ToString())
                 .WithChangeRatingScript(!data.Keys.Contains("changeRatingScript") || data["changeRatingScript"] == null ? null : Gs2.Gs2Matchmaking.Model.ScriptSetting.FromJson(data["changeRatingScript"]))
                 .WithJoinNotification(!data.Keys.Contains("joinNotification") || data["joinNotification"] == null ? null : Gs2.Gs2Matchmaking.Model.NotificationSetting.FromJson(data["joinNotification"]))
                 .WithLeaveNotification(!data.Keys.Contains("leaveNotification") || data["leaveNotification"] == null ? null : Gs2.Gs2Matchmaking.Model.NotificationSetting.FromJson(data["leaveNotification"]))
@@ -277,6 +289,8 @@ namespace Gs2.Gs2Matchmaking.Model
                 ["enableCollaborateSeasonRating"] = EnableCollaborateSeasonRating,
                 ["collaborateSeasonRatingNamespaceId"] = CollaborateSeasonRatingNamespaceId,
                 ["collaborateSeasonRatingTtl"] = CollaborateSeasonRatingTtl,
+                ["enableCollaborateChat"] = EnableCollaborateChat,
+                ["collaborateChatNamespaceId"] = CollaborateChatNamespaceId,
                 ["changeRatingScript"] = ChangeRatingScript?.ToJson(),
                 ["joinNotification"] = JoinNotification?.ToJson(),
                 ["leaveNotification"] = LeaveNotification?.ToJson(),
@@ -359,6 +373,14 @@ namespace Gs2.Gs2Matchmaking.Model
             if (CollaborateSeasonRatingTtl != null) {
                 writer.WritePropertyName("collaborateSeasonRatingTtl");
                 writer.Write((CollaborateSeasonRatingTtl.ToString().Contains(".") ? (int)double.Parse(CollaborateSeasonRatingTtl.ToString()) : int.Parse(CollaborateSeasonRatingTtl.ToString())));
+            }
+            if (EnableCollaborateChat != null) {
+                writer.WritePropertyName("enableCollaborateChat");
+                writer.Write(EnableCollaborateChat.ToString());
+            }
+            if (CollaborateChatNamespaceId != null) {
+                writer.WritePropertyName("collaborateChatNamespaceId");
+                writer.Write(CollaborateChatNamespaceId.ToString());
             }
             if (ChangeRatingScript != null) {
                 writer.WritePropertyName("changeRatingScript");
@@ -492,6 +514,16 @@ namespace Gs2.Gs2Matchmaking.Model
                 return diff;
             }
             diff = ModelComparer.Compare(CollaborateSeasonRatingTtl, other.CollaborateSeasonRatingTtl);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(EnableCollaborateChat, other.EnableCollaborateChat);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(CollaborateChatNamespaceId, other.CollaborateChatNamespaceId);
             if (diff != 0)
             {
                 return diff;
@@ -676,6 +708,24 @@ namespace Gs2.Gs2Matchmaking.Model
                 }
             }
             {
+                switch (EnableCollaborateChat) {
+                    case "enable":
+                    case "disable":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("namespace", "matchmaking.namespace.enableCollaborateChat.error.invalid"),
+                        });
+                }
+            }
+            if (EnableCollaborateChat == "enable") {
+                if (CollaborateChatNamespaceId.Length > 1024) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("namespace", "matchmaking.namespace.collaborateChatNamespaceId.error.tooLong"),
+                    });
+                }
+            }
+            {
             }
             {
             }
@@ -744,6 +794,8 @@ namespace Gs2.Gs2Matchmaking.Model
                 EnableCollaborateSeasonRating = EnableCollaborateSeasonRating,
                 CollaborateSeasonRatingNamespaceId = CollaborateSeasonRatingNamespaceId,
                 CollaborateSeasonRatingTtl = CollaborateSeasonRatingTtl,
+                EnableCollaborateChat = EnableCollaborateChat,
+                CollaborateChatNamespaceId = CollaborateChatNamespaceId,
                 ChangeRatingScript = ChangeRatingScript?.Clone() as Gs2.Gs2Matchmaking.Model.ScriptSetting,
                 JoinNotification = JoinNotification?.Clone() as Gs2.Gs2Matchmaking.Model.NotificationSetting,
                 LeaveNotification = LeaveNotification?.Clone() as Gs2.Gs2Matchmaking.Model.NotificationSetting,

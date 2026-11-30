@@ -55,6 +55,8 @@ namespace Gs2.Gs2Guild.Request
          public Gs2.Gs2Guild.Model.ScriptSetting LeaveGuildScript { set; get; } = null!;
          public Gs2.Gs2Guild.Model.ScriptSetting ChangeRoleScript { set; get; } = null!;
          public Gs2.Gs2Guild.Model.ScriptSetting DeleteGuildScript { set; get; } = null!;
+         public string EnableCollaborateChat { set; get; } = null!;
+         public string CollaborateChatNamespaceId { set; get; } = null!;
          public Gs2.Gs2Guild.Model.LogSetting LogSetting { set; get; } = null!;
         public CreateNamespaceRequest WithName(string name) {
             this.Name = name;
@@ -129,6 +131,14 @@ namespace Gs2.Gs2Guild.Request
             this.DeleteGuildScript = deleteGuildScript;
             return this;
         }
+        public CreateNamespaceRequest WithEnableCollaborateChat(string enableCollaborateChat) {
+            this.EnableCollaborateChat = enableCollaborateChat;
+            return this;
+        }
+        public CreateNamespaceRequest WithCollaborateChatNamespaceId(string collaborateChatNamespaceId) {
+            this.CollaborateChatNamespaceId = collaborateChatNamespaceId;
+            return this;
+        }
         public CreateNamespaceRequest WithLogSetting(Gs2.Gs2Guild.Model.LogSetting logSetting) {
             this.LogSetting = logSetting;
             return this;
@@ -160,6 +170,8 @@ namespace Gs2.Gs2Guild.Request
                 .WithLeaveGuildScript(!data.Keys.Contains("leaveGuildScript") || data["leaveGuildScript"] == null ? null : Gs2.Gs2Guild.Model.ScriptSetting.FromJson(data["leaveGuildScript"]))
                 .WithChangeRoleScript(!data.Keys.Contains("changeRoleScript") || data["changeRoleScript"] == null ? null : Gs2.Gs2Guild.Model.ScriptSetting.FromJson(data["changeRoleScript"]))
                 .WithDeleteGuildScript(!data.Keys.Contains("deleteGuildScript") || data["deleteGuildScript"] == null ? null : Gs2.Gs2Guild.Model.ScriptSetting.FromJson(data["deleteGuildScript"]))
+                .WithEnableCollaborateChat(!data.Keys.Contains("enableCollaborateChat") || data["enableCollaborateChat"] == null ? null : data["enableCollaborateChat"].ToString())
+                .WithCollaborateChatNamespaceId(!data.Keys.Contains("collaborateChatNamespaceId") || data["collaborateChatNamespaceId"] == null ? null : data["collaborateChatNamespaceId"].ToString())
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Guild.Model.LogSetting.FromJson(data["logSetting"]));
         }
 
@@ -183,6 +195,8 @@ namespace Gs2.Gs2Guild.Request
                 ["leaveGuildScript"] = LeaveGuildScript?.ToJson(),
                 ["changeRoleScript"] = ChangeRoleScript?.ToJson(),
                 ["deleteGuildScript"] = DeleteGuildScript?.ToJson(),
+                ["enableCollaborateChat"] = EnableCollaborateChat,
+                ["collaborateChatNamespaceId"] = CollaborateChatNamespaceId,
                 ["logSetting"] = LogSetting?.ToJson(),
             };
         }
@@ -247,6 +261,14 @@ namespace Gs2.Gs2Guild.Request
             if (DeleteGuildScript != null) {
                 DeleteGuildScript.WriteJson(writer);
             }
+            if (EnableCollaborateChat != null) {
+                writer.WritePropertyName("enableCollaborateChat");
+                writer.Write(EnableCollaborateChat.ToString());
+            }
+            if (CollaborateChatNamespaceId != null) {
+                writer.WritePropertyName("collaborateChatNamespaceId");
+                writer.Write(CollaborateChatNamespaceId.ToString());
+            }
             if (LogSetting != null) {
                 LogSetting.WriteJson(writer);
             }
@@ -272,6 +294,8 @@ namespace Gs2.Gs2Guild.Request
             key += LeaveGuildScript + ":";
             key += ChangeRoleScript + ":";
             key += DeleteGuildScript + ":";
+            key += EnableCollaborateChat + ":";
+            key += CollaborateChatNamespaceId + ":";
             key += LogSetting + ":";
             return key;
         }

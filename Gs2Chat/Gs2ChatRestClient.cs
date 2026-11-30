@@ -1808,6 +1808,16 @@ namespace Gs2.Gs2Chat
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.VerifyActions != null)
+                {
+                    jsonWriter.WritePropertyName("verifyActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.VerifyActions)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -2163,6 +2173,16 @@ namespace Gs2.Gs2Chat
                 {
                     jsonWriter.WritePropertyName("userId");
                     jsonWriter.Write(request.UserId);
+                }
+                if (request.VerifyActions != null)
+                {
+                    jsonWriter.WritePropertyName("verifyActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.VerifyActions)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
                 }
                 if (request.ContextStack != null)
                 {

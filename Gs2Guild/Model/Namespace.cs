@@ -54,6 +54,8 @@ namespace Gs2.Gs2Guild.Model
         public Gs2.Gs2Guild.Model.ScriptSetting LeaveGuildScript { set; get; }
         public Gs2.Gs2Guild.Model.ScriptSetting ChangeRoleScript { set; get; }
         public Gs2.Gs2Guild.Model.ScriptSetting DeleteGuildScript { set; get; }
+        public string EnableCollaborateChat { set; get; }
+        public string CollaborateChatNamespaceId { set; get; }
         public Gs2.Gs2Guild.Model.LogSetting LogSetting { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
@@ -133,6 +135,14 @@ namespace Gs2.Gs2Guild.Model
         }
         public Namespace WithDeleteGuildScript(Gs2.Gs2Guild.Model.ScriptSetting deleteGuildScript) {
             this.DeleteGuildScript = deleteGuildScript;
+            return this;
+        }
+        public Namespace WithEnableCollaborateChat(string enableCollaborateChat) {
+            this.EnableCollaborateChat = enableCollaborateChat;
+            return this;
+        }
+        public Namespace WithCollaborateChatNamespaceId(string collaborateChatNamespaceId) {
+            this.CollaborateChatNamespaceId = collaborateChatNamespaceId;
             return this;
         }
         public Namespace WithLogSetting(Gs2.Gs2Guild.Model.LogSetting logSetting) {
@@ -234,6 +244,8 @@ namespace Gs2.Gs2Guild.Model
                 .WithLeaveGuildScript(!data.Keys.Contains("leaveGuildScript") || data["leaveGuildScript"] == null ? null : Gs2.Gs2Guild.Model.ScriptSetting.FromJson(data["leaveGuildScript"]))
                 .WithChangeRoleScript(!data.Keys.Contains("changeRoleScript") || data["changeRoleScript"] == null ? null : Gs2.Gs2Guild.Model.ScriptSetting.FromJson(data["changeRoleScript"]))
                 .WithDeleteGuildScript(!data.Keys.Contains("deleteGuildScript") || data["deleteGuildScript"] == null ? null : Gs2.Gs2Guild.Model.ScriptSetting.FromJson(data["deleteGuildScript"]))
+                .WithEnableCollaborateChat(!data.Keys.Contains("enableCollaborateChat") || data["enableCollaborateChat"] == null ? null : data["enableCollaborateChat"].ToString())
+                .WithCollaborateChatNamespaceId(!data.Keys.Contains("collaborateChatNamespaceId") || data["collaborateChatNamespaceId"] == null ? null : data["collaborateChatNamespaceId"].ToString())
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Guild.Model.LogSetting.FromJson(data["logSetting"]))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
@@ -261,6 +273,8 @@ namespace Gs2.Gs2Guild.Model
                 ["leaveGuildScript"] = LeaveGuildScript?.ToJson(),
                 ["changeRoleScript"] = ChangeRoleScript?.ToJson(),
                 ["deleteGuildScript"] = DeleteGuildScript?.ToJson(),
+                ["enableCollaborateChat"] = EnableCollaborateChat,
+                ["collaborateChatNamespaceId"] = CollaborateChatNamespaceId,
                 ["logSetting"] = LogSetting?.ToJson(),
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
@@ -346,6 +360,14 @@ namespace Gs2.Gs2Guild.Model
             if (DeleteGuildScript != null) {
                 writer.WritePropertyName("deleteGuildScript");
                 DeleteGuildScript.WriteJson(writer);
+            }
+            if (EnableCollaborateChat != null) {
+                writer.WritePropertyName("enableCollaborateChat");
+                writer.Write(EnableCollaborateChat.ToString());
+            }
+            if (CollaborateChatNamespaceId != null) {
+                writer.WritePropertyName("collaborateChatNamespaceId");
+                writer.Write(CollaborateChatNamespaceId.ToString());
             }
             if (LogSetting != null) {
                 writer.WritePropertyName("logSetting");
@@ -473,6 +495,16 @@ namespace Gs2.Gs2Guild.Model
             {
                 return diff;
             }
+            diff = ModelComparer.Compare(EnableCollaborateChat, other.EnableCollaborateChat);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(CollaborateChatNamespaceId, other.CollaborateChatNamespaceId);
+            if (diff != 0)
+            {
+                return diff;
+            }
             diff = ModelComparer.Compare(LogSetting, other.LogSetting);
             if (diff != 0)
             {
@@ -549,6 +581,24 @@ namespace Gs2.Gs2Guild.Model
             {
             }
             {
+                switch (EnableCollaborateChat) {
+                    case "enable":
+                    case "disable":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("namespace", "guild.namespace.enableCollaborateChat.error.invalid"),
+                        });
+                }
+            }
+            if (EnableCollaborateChat == "enable") {
+                if (CollaborateChatNamespaceId.Length > 1024) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("namespace", "guild.namespace.collaborateChatNamespaceId.error.tooLong"),
+                    });
+                }
+            }
+            {
             }
             {
                 if (CreatedAt < 0) {
@@ -609,6 +659,8 @@ namespace Gs2.Gs2Guild.Model
                 LeaveGuildScript = LeaveGuildScript?.Clone() as Gs2.Gs2Guild.Model.ScriptSetting,
                 ChangeRoleScript = ChangeRoleScript?.Clone() as Gs2.Gs2Guild.Model.ScriptSetting,
                 DeleteGuildScript = DeleteGuildScript?.Clone() as Gs2.Gs2Guild.Model.ScriptSetting,
+                EnableCollaborateChat = EnableCollaborateChat,
+                CollaborateChatNamespaceId = CollaborateChatNamespaceId,
                 LogSetting = LogSetting?.Clone() as Gs2.Gs2Guild.Model.LogSetting,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
