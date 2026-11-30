@@ -6374,6 +6374,131 @@ namespace Gs2.Gs2Formation
 #endif
 
 
+        public class SetFormWithVerifyTask : Gs2RestSessionTask<SetFormWithVerifyRequest, SetFormWithVerifyResult>
+        {
+            public SetFormWithVerifyTask(IGs2Session session, RestSessionRequestFactory factory, SetFormWithVerifyRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SetFormWithVerifyRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "formation")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/mold/{moldModelName}/form/{index}/verify";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Slots != null)
+                {
+                    jsonWriter.WritePropertyName("slots");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Slots)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2FormationErrorResolver.Resolve("SetFormWithVerify", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SetFormWithVerify(
+                Request.SetFormWithVerifyRequest request,
+                UnityAction<AsyncResult<Result.SetFormWithVerifyResult>> callback
+        ) =>
+            new SetFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SetFormWithVerifyResult> SetFormWithVerifyFuture(
+                Request.SetFormWithVerifyRequest request
+        ) =>
+            new SetFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SetFormWithVerifyResult> SetFormWithVerifyAsync(
+                Request.SetFormWithVerifyRequest request
+        ) =>
+            new SetFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SetFormWithVerifyResult>();
+    #else
+		public SetFormWithVerifyTask SetFormWithVerifyAsync(
+                Request.SetFormWithVerifyRequest request
+        )
+		{
+			return new SetFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SetFormWithVerifyResult> SetFormWithVerifyAsync(
+                Request.SetFormWithVerifyRequest request
+        ) =>
+            new SetFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class AcquireActionsToFormPropertiesTask : Gs2RestSessionTask<AcquireActionsToFormPropertiesRequest, AcquireActionsToFormPropertiesResult>
         {
             public AcquireActionsToFormPropertiesTask(IGs2Session session, RestSessionRequestFactory factory, AcquireActionsToFormPropertiesRequest request) : base(session, factory, request)
@@ -8233,6 +8358,131 @@ namespace Gs2.Gs2Formation
                 Request.SetPropertyFormWithSignatureRequest request
         ) =>
             new SetPropertyFormWithSignatureTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SetPropertyFormWithVerifyTask : Gs2RestSessionTask<SetPropertyFormWithVerifyRequest, SetPropertyFormWithVerifyResult>
+        {
+            public SetPropertyFormWithVerifyTask(IGs2Session session, RestSessionRequestFactory factory, SetPropertyFormWithVerifyRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SetPropertyFormWithVerifyRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "formation")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/property/{propertyFormModelName}/form/{propertyId}/verify";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{propertyFormModelName}", !string.IsNullOrEmpty(request.PropertyFormModelName) ? request.PropertyFormModelName.ToString() : "null");
+                url = url.Replace("{propertyId}", !string.IsNullOrEmpty(request.PropertyId) ? request.PropertyId.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Slots != null)
+                {
+                    jsonWriter.WritePropertyName("slots");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Slots)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2FormationErrorResolver.Resolve("SetPropertyFormWithVerify", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SetPropertyFormWithVerify(
+                Request.SetPropertyFormWithVerifyRequest request,
+                UnityAction<AsyncResult<Result.SetPropertyFormWithVerifyResult>> callback
+        ) =>
+            new SetPropertyFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SetPropertyFormWithVerifyResult> SetPropertyFormWithVerifyFuture(
+                Request.SetPropertyFormWithVerifyRequest request
+        ) =>
+            new SetPropertyFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SetPropertyFormWithVerifyResult> SetPropertyFormWithVerifyAsync(
+                Request.SetPropertyFormWithVerifyRequest request
+        ) =>
+            new SetPropertyFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SetPropertyFormWithVerifyResult>();
+    #else
+		public SetPropertyFormWithVerifyTask SetPropertyFormWithVerifyAsync(
+                Request.SetPropertyFormWithVerifyRequest request
+        )
+		{
+			return new SetPropertyFormWithVerifyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SetPropertyFormWithVerifyResult> SetPropertyFormWithVerifyAsync(
+                Request.SetPropertyFormWithVerifyRequest request
+        ) =>
+            new SetPropertyFormWithVerifyTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

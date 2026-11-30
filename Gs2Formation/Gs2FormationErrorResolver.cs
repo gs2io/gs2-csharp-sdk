@@ -37,9 +37,11 @@ namespace Gs2.Gs2Formation
 				case "SetForm":
 				case "SetFormByUserId":
 				case "SetFormWithSignature":
+				case "SetFormWithVerify":
 				case "SetPropertyForm":
 				case "SetPropertyFormByUserId":
 				case "SetPropertyFormWithSignature":
+				case "SetPropertyFormWithVerify":
 					if (error.Errors.Any(v => v != null && v.code == "formation.slot.propertyId.notMatchRegex")) {
 						resolved = new Exception.PropertyIdNotMatchRegexException(error);
 					}

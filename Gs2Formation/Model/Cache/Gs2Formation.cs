@@ -540,6 +540,14 @@ namespace Gs2.Gs2Formation.Model.Cache
                         Request.SetFormWithSignatureRequest.FromJson(requestPayload)
                     );
                     break;
+                case "setFormWithVerify":
+                    Result.SetFormWithVerifyResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SetFormWithVerifyRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "acquireActionsToFormProperties":
                     Result.AcquireActionsToFormPropertiesResult.FromJson(resultPayload).PutCache(
                         cache,
@@ -650,6 +658,14 @@ namespace Gs2.Gs2Formation.Model.Cache
                         userId,
                         null,
                         Request.SetPropertyFormWithSignatureRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "setPropertyFormWithVerify":
+                    Result.SetPropertyFormWithVerifyResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SetPropertyFormWithVerifyRequest.FromJson(requestPayload)
                     );
                     break;
                 case "acquireActionsToPropertyFormProperties":
