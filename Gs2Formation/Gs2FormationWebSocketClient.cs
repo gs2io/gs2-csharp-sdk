@@ -1485,6 +1485,16 @@ namespace Gs2.Gs2Formation
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.EnableUniquePropertyId != null)
+                {
+                    jsonWriter.WritePropertyName("enableUniquePropertyId");
+                    jsonWriter.Write(request.EnableUniquePropertyId.ToString());
+                }
+                if (request.UniquePropertyIdRegex != null)
+                {
+                    jsonWriter.WritePropertyName("uniquePropertyIdRegex");
+                    jsonWriter.Write(request.UniquePropertyIdRegex.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -1696,6 +1706,16 @@ namespace Gs2.Gs2Formation
                         item.WriteJson(jsonWriter);
                     }
                     jsonWriter.WriteArrayEnd();
+                }
+                if (request.EnableUniquePropertyId != null)
+                {
+                    jsonWriter.WritePropertyName("enableUniquePropertyId");
+                    jsonWriter.Write(request.EnableUniquePropertyId.ToString());
+                }
+                if (request.UniquePropertyIdRegex != null)
+                {
+                    jsonWriter.WritePropertyName("uniquePropertyIdRegex");
+                    jsonWriter.Write(request.UniquePropertyIdRegex.ToString());
                 }
                 if (request.ContextStack != null)
                 {
@@ -2535,6 +2555,16 @@ namespace Gs2.Gs2Formation
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.EnableUniquePropertyId != null)
+                {
+                    jsonWriter.WritePropertyName("enableUniquePropertyId");
+                    jsonWriter.Write(request.EnableUniquePropertyId.ToString());
+                }
+                if (request.UniquePropertyIdRegex != null)
+                {
+                    jsonWriter.WritePropertyName("uniquePropertyIdRegex");
+                    jsonWriter.Write(request.UniquePropertyIdRegex.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -2746,6 +2776,16 @@ namespace Gs2.Gs2Formation
                         item.WriteJson(jsonWriter);
                     }
                     jsonWriter.WriteArrayEnd();
+                }
+                if (request.EnableUniquePropertyId != null)
+                {
+                    jsonWriter.WritePropertyName("enableUniquePropertyId");
+                    jsonWriter.Write(request.EnableUniquePropertyId.ToString());
+                }
+                if (request.UniquePropertyIdRegex != null)
+                {
+                    jsonWriter.WritePropertyName("uniquePropertyIdRegex");
+                    jsonWriter.Write(request.UniquePropertyIdRegex.ToString());
                 }
                 if (request.ContextStack != null)
                 {

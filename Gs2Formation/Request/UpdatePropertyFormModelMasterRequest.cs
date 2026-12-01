@@ -41,6 +41,8 @@ namespace Gs2.Gs2Formation.Request
          public string Description { set; get; } = null!;
          public string Metadata { set; get; } = null!;
          public Gs2.Gs2Formation.Model.SlotModel[] Slots { set; get; } = null!;
+         public string EnableUniquePropertyId { set; get; } = null!;
+         public string UniquePropertyIdRegex { set; get; } = null!;
         public UpdatePropertyFormModelMasterRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
             return this;
@@ -61,6 +63,14 @@ namespace Gs2.Gs2Formation.Request
             this.Slots = slots;
             return this;
         }
+        public UpdatePropertyFormModelMasterRequest WithEnableUniquePropertyId(string enableUniquePropertyId) {
+            this.EnableUniquePropertyId = enableUniquePropertyId;
+            return this;
+        }
+        public UpdatePropertyFormModelMasterRequest WithUniquePropertyIdRegex(string uniquePropertyIdRegex) {
+            this.UniquePropertyIdRegex = uniquePropertyIdRegex;
+            return this;
+        }
 
 #if UNITY_2017_1_OR_NEWER
     	[Preserve]
@@ -77,7 +87,9 @@ namespace Gs2.Gs2Formation.Request
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithSlots(!data.Keys.Contains("slots") || data["slots"] == null || !data["slots"].IsArray ? null : data["slots"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Formation.Model.SlotModel.FromJson(v);
-                }).ToArray());
+                }).ToArray())
+                .WithEnableUniquePropertyId(!data.Keys.Contains("enableUniquePropertyId") || data["enableUniquePropertyId"] == null ? null : data["enableUniquePropertyId"].ToString())
+                .WithUniquePropertyIdRegex(!data.Keys.Contains("uniquePropertyIdRegex") || data["uniquePropertyIdRegex"] == null ? null : data["uniquePropertyIdRegex"].ToString());
         }
 
         public override JsonData ToJson()
@@ -97,6 +109,8 @@ namespace Gs2.Gs2Formation.Request
                 ["description"] = Description,
                 ["metadata"] = Metadata,
                 ["slots"] = slotsJsonData,
+                ["enableUniquePropertyId"] = EnableUniquePropertyId,
+                ["uniquePropertyIdRegex"] = UniquePropertyIdRegex,
             };
         }
 
@@ -130,6 +144,14 @@ namespace Gs2.Gs2Formation.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (EnableUniquePropertyId != null) {
+                writer.WritePropertyName("enableUniquePropertyId");
+                writer.Write(EnableUniquePropertyId.ToString());
+            }
+            if (UniquePropertyIdRegex != null) {
+                writer.WritePropertyName("uniquePropertyIdRegex");
+                writer.Write(UniquePropertyIdRegex.ToString());
+            }
             writer.WriteObjectEnd();
         }
 
@@ -140,6 +162,8 @@ namespace Gs2.Gs2Formation.Request
             key += Description + ":";
             key += Metadata + ":";
             key += Slots + ":";
+            key += EnableUniquePropertyId + ":";
+            key += UniquePropertyIdRegex + ":";
             return key;
         }
     }

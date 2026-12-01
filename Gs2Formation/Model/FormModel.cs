@@ -38,6 +38,8 @@ namespace Gs2.Gs2Formation.Model
         public string Name { set; get; }
         public string Metadata { set; get; }
         public Gs2.Gs2Formation.Model.SlotModel[] Slots { set; get; }
+        public string EnableUniquePropertyId { set; get; }
+        public string UniquePropertyIdRegex { set; get; }
         public FormModel WithFormModelId(string formModelId) {
             this.FormModelId = formModelId;
             return this;
@@ -52,6 +54,14 @@ namespace Gs2.Gs2Formation.Model
         }
         public FormModel WithSlots(Gs2.Gs2Formation.Model.SlotModel[] slots) {
             this.Slots = slots;
+            return this;
+        }
+        public FormModel WithEnableUniquePropertyId(string enableUniquePropertyId) {
+            this.EnableUniquePropertyId = enableUniquePropertyId;
+            return this;
+        }
+        public FormModel WithUniquePropertyIdRegex(string uniquePropertyIdRegex) {
+            this.UniquePropertyIdRegex = uniquePropertyIdRegex;
             return this;
         }
 
@@ -140,7 +150,9 @@ namespace Gs2.Gs2Formation.Model
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithSlots(!data.Keys.Contains("slots") || data["slots"] == null || !data["slots"].IsArray ? null : data["slots"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Formation.Model.SlotModel.FromJson(v);
-                }).ToArray());
+                }).ToArray())
+                .WithEnableUniquePropertyId(!data.Keys.Contains("enableUniquePropertyId") || data["enableUniquePropertyId"] == null ? null : data["enableUniquePropertyId"].ToString())
+                .WithUniquePropertyIdRegex(!data.Keys.Contains("uniquePropertyIdRegex") || data["uniquePropertyIdRegex"] == null ? null : data["uniquePropertyIdRegex"].ToString());
         }
 
         public JsonData ToJson()
@@ -159,6 +171,8 @@ namespace Gs2.Gs2Formation.Model
                 ["name"] = Name,
                 ["metadata"] = Metadata,
                 ["slots"] = slotsJsonData,
+                ["enableUniquePropertyId"] = EnableUniquePropertyId,
+                ["uniquePropertyIdRegex"] = UniquePropertyIdRegex,
             };
         }
 
@@ -187,6 +201,14 @@ namespace Gs2.Gs2Formation.Model
                     }
                 }
                 writer.WriteArrayEnd();
+            }
+            if (EnableUniquePropertyId != null) {
+                writer.WritePropertyName("enableUniquePropertyId");
+                writer.Write(EnableUniquePropertyId.ToString());
+            }
+            if (UniquePropertyIdRegex != null) {
+                writer.WritePropertyName("uniquePropertyIdRegex");
+                writer.Write(UniquePropertyIdRegex.ToString());
             }
             writer.WriteObjectEnd();
         }
@@ -219,6 +241,16 @@ namespace Gs2.Gs2Formation.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(Slots, other.Slots);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(EnableUniquePropertyId, other.EnableUniquePropertyId);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(UniquePropertyIdRegex, other.UniquePropertyIdRegex);
             if (diff != 0)
             {
                 return diff;
@@ -260,6 +292,24 @@ namespace Gs2.Gs2Formation.Model
                     });
                 }
             }
+            {
+                switch (EnableUniquePropertyId) {
+                    case "enable":
+                    case "disable":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("formModel", "formation.formModel.enableUniquePropertyId.error.invalid"),
+                        });
+                }
+            }
+            {
+                if (UniquePropertyIdRegex.Length > 1024) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("formModel", "formation.formModel.uniquePropertyIdRegex.error.tooLong"),
+                    });
+                }
+            }
         }
 
         public object Clone() {
@@ -268,6 +318,8 @@ namespace Gs2.Gs2Formation.Model
                 Name = Name,
                 Metadata = Metadata,
                 Slots = Slots?.Clone() as Gs2.Gs2Formation.Model.SlotModel[],
+                EnableUniquePropertyId = EnableUniquePropertyId,
+                UniquePropertyIdRegex = UniquePropertyIdRegex,
             };
         }
     }

@@ -45,6 +45,9 @@ namespace Gs2.Gs2Formation
 					if (error.Errors.Any(v => v != null && v.code == "formation.slot.propertyId.notMatchRegex")) {
 						resolved = new Exception.PropertyIdNotMatchRegexException(error);
 					}
+					else if (error.Errors.Any(v => v != null && v.code == "formation.slot.propertyId.duplicated")) {
+						resolved = new Exception.PropertyIdDuplicatedException(error);
+					}
 					break;
 			}
 			if (resolved == null) {
