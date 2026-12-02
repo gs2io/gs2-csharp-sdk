@@ -42,6 +42,7 @@ namespace Gs2.Gs2Grade.Request
          public string Metadata { set; get; } = null!;
          public Gs2.Gs2Grade.Model.DefaultGradeModel[] DefaultGrades { set; get; } = null!;
          public string ExperienceModelId { set; get; } = null!;
+         public string AcquireExperienceSuffix { set; get; } = null!;
          public Gs2.Gs2Grade.Model.GradeEntryModel[] GradeEntries { set; get; } = null!;
          public Gs2.Gs2Grade.Model.AcquireActionRate[] AcquireActionRates { set; get; } = null!;
         public CreateGradeModelMasterRequest WithNamespaceName(string namespaceName) {
@@ -66,6 +67,10 @@ namespace Gs2.Gs2Grade.Request
         }
         public CreateGradeModelMasterRequest WithExperienceModelId(string experienceModelId) {
             this.ExperienceModelId = experienceModelId;
+            return this;
+        }
+        public CreateGradeModelMasterRequest WithAcquireExperienceSuffix(string acquireExperienceSuffix) {
+            this.AcquireExperienceSuffix = acquireExperienceSuffix;
             return this;
         }
         public CreateGradeModelMasterRequest WithGradeEntries(Gs2.Gs2Grade.Model.GradeEntryModel[] gradeEntries) {
@@ -94,6 +99,7 @@ namespace Gs2.Gs2Grade.Request
                     return Gs2.Gs2Grade.Model.DefaultGradeModel.FromJson(v);
                 }).ToArray())
                 .WithExperienceModelId(!data.Keys.Contains("experienceModelId") || data["experienceModelId"] == null ? null : data["experienceModelId"].ToString())
+                .WithAcquireExperienceSuffix(!data.Keys.Contains("acquireExperienceSuffix") || data["acquireExperienceSuffix"] == null ? null : data["acquireExperienceSuffix"].ToString())
                 .WithGradeEntries(!data.Keys.Contains("gradeEntries") || data["gradeEntries"] == null || !data["gradeEntries"].IsArray ? null : data["gradeEntries"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Grade.Model.GradeEntryModel.FromJson(v);
                 }).ToArray())
@@ -138,6 +144,7 @@ namespace Gs2.Gs2Grade.Request
                 ["metadata"] = Metadata,
                 ["defaultGrades"] = defaultGradesJsonData,
                 ["experienceModelId"] = ExperienceModelId,
+                ["acquireExperienceSuffix"] = AcquireExperienceSuffix,
                 ["gradeEntries"] = gradeEntriesJsonData,
                 ["acquireActionRates"] = acquireActionRatesJsonData,
             };
@@ -177,6 +184,10 @@ namespace Gs2.Gs2Grade.Request
                 writer.WritePropertyName("experienceModelId");
                 writer.Write(ExperienceModelId.ToString());
             }
+            if (AcquireExperienceSuffix != null) {
+                writer.WritePropertyName("acquireExperienceSuffix");
+                writer.Write(AcquireExperienceSuffix.ToString());
+            }
             if (GradeEntries != null) {
                 writer.WritePropertyName("gradeEntries");
                 writer.WriteArrayStart();
@@ -210,6 +221,7 @@ namespace Gs2.Gs2Grade.Request
             key += Metadata + ":";
             key += DefaultGrades + ":";
             key += ExperienceModelId + ":";
+            key += AcquireExperienceSuffix + ":";
             key += GradeEntries + ":";
             key += AcquireActionRates + ":";
             return key;

@@ -40,6 +40,7 @@ namespace Gs2.Gs2Grade.Model
         public string Metadata { set; get; }
         public Gs2.Gs2Grade.Model.DefaultGradeModel[] DefaultGrades { set; get; }
         public string ExperienceModelId { set; get; }
+        public string AcquireExperienceSuffix { set; get; }
         public Gs2.Gs2Grade.Model.GradeEntryModel[] GradeEntries { set; get; }
         public Gs2.Gs2Grade.Model.AcquireActionRate[] AcquireActionRates { set; get; }
         public long? CreatedAt { set; get; }
@@ -67,6 +68,10 @@ namespace Gs2.Gs2Grade.Model
         }
         public GradeModelMaster WithExperienceModelId(string experienceModelId) {
             this.ExperienceModelId = experienceModelId;
+            return this;
+        }
+        public GradeModelMaster WithAcquireExperienceSuffix(string acquireExperienceSuffix) {
+            this.AcquireExperienceSuffix = acquireExperienceSuffix;
             return this;
         }
         public GradeModelMaster WithGradeEntries(Gs2.Gs2Grade.Model.GradeEntryModel[] gradeEntries) {
@@ -178,6 +183,7 @@ namespace Gs2.Gs2Grade.Model
                     return Gs2.Gs2Grade.Model.DefaultGradeModel.FromJson(v);
                 }).ToArray())
                 .WithExperienceModelId(!data.Keys.Contains("experienceModelId") || data["experienceModelId"] == null ? null : data["experienceModelId"].ToString())
+                .WithAcquireExperienceSuffix(!data.Keys.Contains("acquireExperienceSuffix") || data["acquireExperienceSuffix"] == null ? null : data["acquireExperienceSuffix"].ToString())
                 .WithGradeEntries(!data.Keys.Contains("gradeEntries") || data["gradeEntries"] == null || !data["gradeEntries"].IsArray ? null : data["gradeEntries"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Grade.Model.GradeEntryModel.FromJson(v);
                 }).ToArray())
@@ -225,6 +231,7 @@ namespace Gs2.Gs2Grade.Model
                 ["metadata"] = Metadata,
                 ["defaultGrades"] = defaultGradesJsonData,
                 ["experienceModelId"] = ExperienceModelId,
+                ["acquireExperienceSuffix"] = AcquireExperienceSuffix,
                 ["gradeEntries"] = gradeEntriesJsonData,
                 ["acquireActionRates"] = acquireActionRatesJsonData,
                 ["createdAt"] = CreatedAt,
@@ -266,6 +273,10 @@ namespace Gs2.Gs2Grade.Model
             if (ExperienceModelId != null) {
                 writer.WritePropertyName("experienceModelId");
                 writer.Write(ExperienceModelId.ToString());
+            }
+            if (AcquireExperienceSuffix != null) {
+                writer.WritePropertyName("acquireExperienceSuffix");
+                writer.Write(AcquireExperienceSuffix.ToString());
             }
             if (GradeEntries != null) {
                 writer.WritePropertyName("gradeEntries");
@@ -346,6 +357,11 @@ namespace Gs2.Gs2Grade.Model
             {
                 return diff;
             }
+            diff = ModelComparer.Compare(AcquireExperienceSuffix, other.AcquireExperienceSuffix);
+            if (diff != 0)
+            {
+                return diff;
+            }
             diff = ModelComparer.CompareArray(GradeEntries, other.GradeEntries);
             if (diff != 0)
             {
@@ -418,6 +434,13 @@ namespace Gs2.Gs2Grade.Model
                 }
             }
             {
+                if (AcquireExperienceSuffix.Length > 1024) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("gradeModelMaster", "grade.gradeModelMaster.acquireExperienceSuffix.error.tooLong"),
+                    });
+                }
+            }
+            {
                 if (GradeEntries.Length > 100) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("gradeModelMaster", "grade.gradeModelMaster.gradeEntries.error.tooMany"),
@@ -477,6 +500,7 @@ namespace Gs2.Gs2Grade.Model
                 Metadata = Metadata,
                 DefaultGrades = DefaultGrades?.Clone() as Gs2.Gs2Grade.Model.DefaultGradeModel[],
                 ExperienceModelId = ExperienceModelId,
+                AcquireExperienceSuffix = AcquireExperienceSuffix,
                 GradeEntries = GradeEntries?.Clone() as Gs2.Gs2Grade.Model.GradeEntryModel[],
                 AcquireActionRates = AcquireActionRates?.Clone() as Gs2.Gs2Grade.Model.AcquireActionRate[],
                 CreatedAt = CreatedAt,

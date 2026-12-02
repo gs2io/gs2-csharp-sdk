@@ -1600,6 +1600,11 @@ namespace Gs2.Gs2Grade
                     jsonWriter.WritePropertyName("experienceModelId");
                     jsonWriter.Write(request.ExperienceModelId);
                 }
+                if (request.AcquireExperienceSuffix != null)
+                {
+                    jsonWriter.WritePropertyName("acquireExperienceSuffix");
+                    jsonWriter.Write(request.AcquireExperienceSuffix);
+                }
                 if (request.GradeEntries != null)
                 {
                     jsonWriter.WritePropertyName("gradeEntries");
@@ -1833,6 +1838,11 @@ namespace Gs2.Gs2Grade
                 {
                     jsonWriter.WritePropertyName("experienceModelId");
                     jsonWriter.Write(request.ExperienceModelId);
+                }
+                if (request.AcquireExperienceSuffix != null)
+                {
+                    jsonWriter.WritePropertyName("acquireExperienceSuffix");
+                    jsonWriter.Write(request.AcquireExperienceSuffix);
                 }
                 if (request.GradeEntries != null)
                 {
