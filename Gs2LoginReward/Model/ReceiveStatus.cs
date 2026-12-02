@@ -39,6 +39,8 @@ namespace Gs2.Gs2LoginReward.Model
         public string UserId { set; get; }
         public bool[] ReceivedSteps { set; get; }
         public long? LastReceivedAt { set; get; }
+        public bool? Receivable { set; get; }
+        public long? NextReceivableAt { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
         public long? Revision { set; get; }
@@ -60,6 +62,14 @@ namespace Gs2.Gs2LoginReward.Model
         }
         public ReceiveStatus WithLastReceivedAt(long? lastReceivedAt) {
             this.LastReceivedAt = lastReceivedAt;
+            return this;
+        }
+        public ReceiveStatus WithReceivable(bool? receivable) {
+            this.Receivable = receivable;
+            return this;
+        }
+        public ReceiveStatus WithNextReceivableAt(long? nextReceivableAt) {
+            this.NextReceivableAt = nextReceivableAt;
             return this;
         }
         public ReceiveStatus WithCreatedAt(long? createdAt) {
@@ -179,6 +189,8 @@ namespace Gs2.Gs2LoginReward.Model
                     return bool.Parse(v.ToString());
                 }).ToArray())
                 .WithLastReceivedAt(!data.Keys.Contains("lastReceivedAt") || data["lastReceivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastReceivedAt"].ToString()))
+                .WithReceivable(!data.Keys.Contains("receivable") || data["receivable"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["receivable"].ToString()))
+                .WithNextReceivableAt(!data.Keys.Contains("nextReceivableAt") || data["nextReceivableAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextReceivableAt"].ToString()))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
                 .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
@@ -201,6 +213,8 @@ namespace Gs2.Gs2LoginReward.Model
                 ["userId"] = UserId,
                 ["receivedSteps"] = receivedStepsJsonData,
                 ["lastReceivedAt"] = LastReceivedAt,
+                ["receivable"] = Receivable,
+                ["nextReceivableAt"] = NextReceivableAt,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
                 ["revision"] = Revision,
@@ -234,6 +248,14 @@ namespace Gs2.Gs2LoginReward.Model
             if (LastReceivedAt != null) {
                 writer.WritePropertyName("lastReceivedAt");
                 writer.Write((LastReceivedAt.ToString().Contains(".") ? (long)double.Parse(LastReceivedAt.ToString()) : long.Parse(LastReceivedAt.ToString())));
+            }
+            if (Receivable != null) {
+                writer.WritePropertyName("receivable");
+                writer.Write(bool.Parse(Receivable.ToString()));
+            }
+            if (NextReceivableAt != null) {
+                writer.WritePropertyName("nextReceivableAt");
+                writer.Write((NextReceivableAt.ToString().Contains(".") ? (long)double.Parse(NextReceivableAt.ToString()) : long.Parse(NextReceivableAt.ToString())));
             }
             if (CreatedAt != null) {
                 writer.WritePropertyName("createdAt");
@@ -283,6 +305,16 @@ namespace Gs2.Gs2LoginReward.Model
                 return diff;
             }
             diff = ModelComparer.Compare(LastReceivedAt, other.LastReceivedAt);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(Receivable, other.Receivable);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(NextReceivableAt, other.NextReceivableAt);
             if (diff != 0)
             {
                 return diff;
@@ -347,6 +379,20 @@ namespace Gs2.Gs2LoginReward.Model
                 }
             }
             {
+            }
+            {
+                if (NextReceivableAt < 0) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("receiveStatus", "loginReward.receiveStatus.nextReceivableAt.error.invalid"),
+                    });
+                }
+                if (NextReceivableAt > 32503680000000) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("receiveStatus", "loginReward.receiveStatus.nextReceivableAt.error.invalid"),
+                    });
+                }
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("receiveStatus", "loginReward.receiveStatus.createdAt.error.invalid"),
@@ -391,6 +437,8 @@ namespace Gs2.Gs2LoginReward.Model
                 UserId = UserId,
                 ReceivedSteps = ReceivedSteps?.Clone() as bool[],
                 LastReceivedAt = LastReceivedAt,
+                Receivable = Receivable,
+                NextReceivableAt = NextReceivableAt,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
                 Revision = Revision,

@@ -85,6 +85,7 @@ namespace Gs2.Gs2LoginReward.Model.Transaction
             receivedSteps[stepNumber] = true;
             clone.ReceivedSteps = receivedSteps;
             clone.LastReceivedAt = currentTimeMillis;
+            clone.Receivable = false; /* diff +++ */
             clone.UpdatedAt = currentTimeMillis;
             clone.Revision = 0;
             return clone;
