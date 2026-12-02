@@ -38,6 +38,8 @@ namespace Gs2.Gs2Experience.Model
                     return VerifyRankByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Experience:VerifyRankCapByUserId":
                     return VerifyRankCapByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Experience:SubLevelSyncCapacityByUserId":
+                    return SubLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }
@@ -64,6 +66,10 @@ namespace Gs2.Gs2Experience.Model
                     return SetRankCapByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Experience:MultiplyAcquireActionsByUserId":
                     return MultiplyAcquireActionsByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Experience:AddLevelSyncCapacityByUserId":
+                    return AddLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Experience:SetLevelSyncCapacityByUserId":
+                    return SetLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

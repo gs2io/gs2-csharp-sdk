@@ -92,6 +92,17 @@ namespace Gs2.Gs2Experience.Domain.SpeculativeExecutor
                     request
                 );
             }
+            if (SubLevelSyncCapacityByUserIdSpeculativeExecutor.Action() == consumeAction.Action) {
+                var request = SubLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(consumeAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await SubLevelSyncCapacityByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             return null;
         }
     }

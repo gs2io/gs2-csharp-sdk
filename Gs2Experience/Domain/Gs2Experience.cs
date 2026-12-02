@@ -415,6 +415,18 @@ namespace Gs2.Gs2Experience.Domain
         public static Action<string, MultiplyAcquireActionsByUserIdRequest, MultiplyAcquireActionsByUserIdResult> MultiplyAcquireActionsByUserIdComplete;
     #endif
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, AddLevelSyncCapacityByUserIdRequest, AddLevelSyncCapacityByUserIdResult> AddLevelSyncCapacityByUserIdComplete = new UnityEvent<string, AddLevelSyncCapacityByUserIdRequest, AddLevelSyncCapacityByUserIdResult>();
+    #else
+        public static Action<string, AddLevelSyncCapacityByUserIdRequest, AddLevelSyncCapacityByUserIdResult> AddLevelSyncCapacityByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, SetLevelSyncCapacityByUserIdRequest, SetLevelSyncCapacityByUserIdResult> SetLevelSyncCapacityByUserIdComplete = new UnityEvent<string, SetLevelSyncCapacityByUserIdRequest, SetLevelSyncCapacityByUserIdResult>();
+    #else
+        public static Action<string, SetLevelSyncCapacityByUserIdRequest, SetLevelSyncCapacityByUserIdResult> SetLevelSyncCapacityByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampSheet(
                 string transactionId,
                 int? timeOffset,
@@ -513,6 +525,42 @@ namespace Gs2.Gs2Experience.Domain
                         );
                         break;
                     }
+                    case "AddLevelSyncCapacityByUserId": {
+                        var requestModel = AddLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = AddLevelSyncCapacityByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        AddLevelSyncCapacityByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "SetLevelSyncCapacityByUserId": {
+                        var requestModel = SetLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = SetLevelSyncCapacityByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        SetLevelSyncCapacityByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
                 }
         }
 
@@ -526,6 +574,12 @@ namespace Gs2.Gs2Experience.Domain
         public static UnityEvent<string, SubRankCapByUserIdRequest, SubRankCapByUserIdResult> SubRankCapByUserIdComplete = new UnityEvent<string, SubRankCapByUserIdRequest, SubRankCapByUserIdResult>();
     #else
         public static Action<string, SubRankCapByUserIdRequest, SubRankCapByUserIdResult> SubRankCapByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdComplete = new UnityEvent<string, SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult>();
+    #else
+        public static Action<string, SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdComplete;
     #endif
 
         public void UpdateCacheFromStampTask(
@@ -566,6 +620,24 @@ namespace Gs2.Gs2Experience.Domain
                         );
 
                         SubRankCapByUserIdComplete?.Invoke(
+                            taskId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "SubLevelSyncCapacityByUserId": {
+                        var requestModel = SubLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = SubLevelSyncCapacityByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        SubLevelSyncCapacityByUserIdComplete?.Invoke(
                             taskId,
                             requestModel,
                             resultModel
@@ -694,6 +766,42 @@ namespace Gs2.Gs2Experience.Domain
                     );
 
                     MultiplyAcquireActionsByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "add_level_sync_capacity_by_user_id": {
+                    var requestModel = AddLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = AddLevelSyncCapacityByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    AddLevelSyncCapacityByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "set_level_sync_capacity_by_user_id": {
+                    var requestModel = SetLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = SetLevelSyncCapacityByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    SetLevelSyncCapacityByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

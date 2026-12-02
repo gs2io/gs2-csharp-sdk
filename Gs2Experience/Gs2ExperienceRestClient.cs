@@ -1645,6 +1645,11 @@ namespace Gs2.Gs2Experience
                     jsonWriter.WritePropertyName("rankThresholdName");
                     jsonWriter.Write(request.RankThresholdName);
                 }
+                if (request.LevelSync != null)
+                {
+                    jsonWriter.WritePropertyName("levelSync");
+                    request.LevelSync.WriteJson(jsonWriter);
+                }
                 if (request.AcquireActionRates != null)
                 {
                     jsonWriter.WritePropertyName("acquireActionRates");
@@ -1873,6 +1878,11 @@ namespace Gs2.Gs2Experience
                 {
                     jsonWriter.WritePropertyName("rankThresholdName");
                     jsonWriter.Write(request.RankThresholdName);
+                }
+                if (request.LevelSync != null)
+                {
+                    jsonWriter.WritePropertyName("levelSync");
+                    request.LevelSync.WriteJson(jsonWriter);
                 }
                 if (request.AcquireActionRates != null)
                 {
@@ -4976,6 +4986,11 @@ namespace Gs2.Gs2Experience
                     jsonWriter.WritePropertyName("multiplyValueSpecifyingQuantity");
                     jsonWriter.Write(request.MultiplyValueSpecifyingQuantity.ToString());
                 }
+                if (request.UseEffectiveRank != null)
+                {
+                    jsonWriter.WritePropertyName("useEffectiveRank");
+                    jsonWriter.Write(request.UseEffectiveRank.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -5101,6 +5116,11 @@ namespace Gs2.Gs2Experience
                 {
                     jsonWriter.WritePropertyName("multiplyValueSpecifyingQuantity");
                     jsonWriter.Write(request.MultiplyValueSpecifyingQuantity.ToString());
+                }
+                if (request.UseEffectiveRank != null)
+                {
+                    jsonWriter.WritePropertyName("useEffectiveRank");
+                    jsonWriter.Write(request.UseEffectiveRank.ToString());
                 }
                 if (request.ContextStack != null)
                 {
@@ -6128,6 +6148,11 @@ namespace Gs2.Gs2Experience
                     jsonWriter.WritePropertyName("baseRate");
                     jsonWriter.Write(request.BaseRate.ToString());
                 }
+                if (request.UseEffectiveRank != null)
+                {
+                    jsonWriter.WritePropertyName("useEffectiveRank");
+                    jsonWriter.Write(request.UseEffectiveRank.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -6533,6 +6558,1310 @@ namespace Gs2.Gs2Experience
                 Request.VerifyRankCapByStampTaskRequest request
         ) =>
             new VerifyRankCapByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetLevelSyncTask : Gs2RestSessionTask<GetLevelSyncRequest, GetLevelSyncResult>
+        {
+            public GetLevelSyncTask(IGs2Session session, RestSessionRequestFactory factory, GetLevelSyncRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetLevelSyncRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/levelSync/{experienceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetLevelSync(
+                Request.GetLevelSyncRequest request,
+                UnityAction<AsyncResult<Result.GetLevelSyncResult>> callback
+        ) =>
+            new GetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetLevelSyncResult> GetLevelSyncFuture(
+                Request.GetLevelSyncRequest request
+        ) =>
+            new GetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetLevelSyncResult> GetLevelSyncAsync(
+                Request.GetLevelSyncRequest request
+        ) =>
+            new GetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetLevelSyncResult>();
+    #else
+		public GetLevelSyncTask GetLevelSyncAsync(
+                Request.GetLevelSyncRequest request
+        )
+		{
+			return new GetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetLevelSyncResult> GetLevelSyncAsync(
+                Request.GetLevelSyncRequest request
+        ) =>
+            new GetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetLevelSyncByUserIdTask : Gs2RestSessionTask<GetLevelSyncByUserIdRequest, GetLevelSyncByUserIdResult>
+        {
+            public GetLevelSyncByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, GetLevelSyncByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetLevelSyncByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/levelSync/{experienceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetLevelSyncByUserId(
+                Request.GetLevelSyncByUserIdRequest request,
+                UnityAction<AsyncResult<Result.GetLevelSyncByUserIdResult>> callback
+        ) =>
+            new GetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetLevelSyncByUserIdResult> GetLevelSyncByUserIdFuture(
+                Request.GetLevelSyncByUserIdRequest request
+        ) =>
+            new GetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetLevelSyncByUserIdResult> GetLevelSyncByUserIdAsync(
+                Request.GetLevelSyncByUserIdRequest request
+        ) =>
+            new GetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetLevelSyncByUserIdResult>();
+    #else
+		public GetLevelSyncByUserIdTask GetLevelSyncByUserIdAsync(
+                Request.GetLevelSyncByUserIdRequest request
+        )
+		{
+			return new GetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetLevelSyncByUserIdResult> GetLevelSyncByUserIdAsync(
+                Request.GetLevelSyncByUserIdRequest request
+        ) =>
+            new GetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SetLevelSyncTask : Gs2RestSessionTask<SetLevelSyncRequest, SetLevelSyncResult>
+        {
+            public SetLevelSyncTask(IGs2Session session, RestSessionRequestFactory factory, SetLevelSyncRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SetLevelSyncRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/levelSync/{experienceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.PropertyIds != null)
+                {
+                    jsonWriter.WritePropertyName("propertyIds");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.PropertyIds)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SetLevelSync(
+                Request.SetLevelSyncRequest request,
+                UnityAction<AsyncResult<Result.SetLevelSyncResult>> callback
+        ) =>
+            new SetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SetLevelSyncResult> SetLevelSyncFuture(
+                Request.SetLevelSyncRequest request
+        ) =>
+            new SetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SetLevelSyncResult> SetLevelSyncAsync(
+                Request.SetLevelSyncRequest request
+        ) =>
+            new SetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SetLevelSyncResult>();
+    #else
+		public SetLevelSyncTask SetLevelSyncAsync(
+                Request.SetLevelSyncRequest request
+        )
+		{
+			return new SetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SetLevelSyncResult> SetLevelSyncAsync(
+                Request.SetLevelSyncRequest request
+        ) =>
+            new SetLevelSyncTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SetLevelSyncByUserIdTask : Gs2RestSessionTask<SetLevelSyncByUserIdRequest, SetLevelSyncByUserIdResult>
+        {
+            public SetLevelSyncByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, SetLevelSyncByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SetLevelSyncByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/levelSync/{experienceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.PropertyIds != null)
+                {
+                    jsonWriter.WritePropertyName("propertyIds");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.PropertyIds)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SetLevelSyncByUserId(
+                Request.SetLevelSyncByUserIdRequest request,
+                UnityAction<AsyncResult<Result.SetLevelSyncByUserIdResult>> callback
+        ) =>
+            new SetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SetLevelSyncByUserIdResult> SetLevelSyncByUserIdFuture(
+                Request.SetLevelSyncByUserIdRequest request
+        ) =>
+            new SetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SetLevelSyncByUserIdResult> SetLevelSyncByUserIdAsync(
+                Request.SetLevelSyncByUserIdRequest request
+        ) =>
+            new SetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SetLevelSyncByUserIdResult>();
+    #else
+		public SetLevelSyncByUserIdTask SetLevelSyncByUserIdAsync(
+                Request.SetLevelSyncByUserIdRequest request
+        )
+		{
+			return new SetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SetLevelSyncByUserIdResult> SetLevelSyncByUserIdAsync(
+                Request.SetLevelSyncByUserIdRequest request
+        ) =>
+            new SetLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SetLevelSyncCapacityByUserIdTask : Gs2RestSessionTask<SetLevelSyncCapacityByUserIdRequest, SetLevelSyncCapacityByUserIdResult>
+        {
+            public SetLevelSyncCapacityByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, SetLevelSyncCapacityByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SetLevelSyncCapacityByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Capacity != null)
+                {
+                    jsonWriter.WritePropertyName("capacity");
+                    jsonWriter.Write(request.Capacity.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SetLevelSyncCapacityByUserId(
+                Request.SetLevelSyncCapacityByUserIdRequest request,
+                UnityAction<AsyncResult<Result.SetLevelSyncCapacityByUserIdResult>> callback
+        ) =>
+            new SetLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SetLevelSyncCapacityByUserIdResult> SetLevelSyncCapacityByUserIdFuture(
+                Request.SetLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new SetLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SetLevelSyncCapacityByUserIdResult> SetLevelSyncCapacityByUserIdAsync(
+                Request.SetLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new SetLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SetLevelSyncCapacityByUserIdResult>();
+    #else
+		public SetLevelSyncCapacityByUserIdTask SetLevelSyncCapacityByUserIdAsync(
+                Request.SetLevelSyncCapacityByUserIdRequest request
+        )
+		{
+			return new SetLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SetLevelSyncCapacityByUserIdResult> SetLevelSyncCapacityByUserIdAsync(
+                Request.SetLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new SetLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class AddLevelSyncCapacityByUserIdTask : Gs2RestSessionTask<AddLevelSyncCapacityByUserIdRequest, AddLevelSyncCapacityByUserIdResult>
+        {
+            public AddLevelSyncCapacityByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, AddLevelSyncCapacityByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(AddLevelSyncCapacityByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Capacity != null)
+                {
+                    jsonWriter.WritePropertyName("capacity");
+                    jsonWriter.Write(request.Capacity.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator AddLevelSyncCapacityByUserId(
+                Request.AddLevelSyncCapacityByUserIdRequest request,
+                UnityAction<AsyncResult<Result.AddLevelSyncCapacityByUserIdResult>> callback
+        ) =>
+            new AddLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.AddLevelSyncCapacityByUserIdResult> AddLevelSyncCapacityByUserIdFuture(
+                Request.AddLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new AddLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.AddLevelSyncCapacityByUserIdResult> AddLevelSyncCapacityByUserIdAsync(
+                Request.AddLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new AddLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.AddLevelSyncCapacityByUserIdResult>();
+    #else
+		public AddLevelSyncCapacityByUserIdTask AddLevelSyncCapacityByUserIdAsync(
+                Request.AddLevelSyncCapacityByUserIdRequest request
+        )
+		{
+			return new AddLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.AddLevelSyncCapacityByUserIdResult> AddLevelSyncCapacityByUserIdAsync(
+                Request.AddLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new AddLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SubLevelSyncCapacityTask : Gs2RestSessionTask<SubLevelSyncCapacityRequest, SubLevelSyncCapacityResult>
+        {
+            public SubLevelSyncCapacityTask(IGs2Session session, RestSessionRequestFactory factory, SubLevelSyncCapacityRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SubLevelSyncCapacityRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/levelSync/{experienceName}/capacity/sub";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Capacity != null)
+                {
+                    jsonWriter.WritePropertyName("capacity");
+                    jsonWriter.Write(request.Capacity.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SubLevelSyncCapacity(
+                Request.SubLevelSyncCapacityRequest request,
+                UnityAction<AsyncResult<Result.SubLevelSyncCapacityResult>> callback
+        ) =>
+            new SubLevelSyncCapacityTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SubLevelSyncCapacityResult> SubLevelSyncCapacityFuture(
+                Request.SubLevelSyncCapacityRequest request
+        ) =>
+            new SubLevelSyncCapacityTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SubLevelSyncCapacityResult> SubLevelSyncCapacityAsync(
+                Request.SubLevelSyncCapacityRequest request
+        ) =>
+            new SubLevelSyncCapacityTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SubLevelSyncCapacityResult>();
+    #else
+		public SubLevelSyncCapacityTask SubLevelSyncCapacityAsync(
+                Request.SubLevelSyncCapacityRequest request
+        )
+		{
+			return new SubLevelSyncCapacityTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SubLevelSyncCapacityResult> SubLevelSyncCapacityAsync(
+                Request.SubLevelSyncCapacityRequest request
+        ) =>
+            new SubLevelSyncCapacityTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SubLevelSyncCapacityByUserIdTask : Gs2RestSessionTask<SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult>
+        {
+            public SubLevelSyncCapacityByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, SubLevelSyncCapacityByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SubLevelSyncCapacityByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity/sub";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Capacity != null)
+                {
+                    jsonWriter.WritePropertyName("capacity");
+                    jsonWriter.Write(request.Capacity.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SubLevelSyncCapacityByUserId(
+                Request.SubLevelSyncCapacityByUserIdRequest request,
+                UnityAction<AsyncResult<Result.SubLevelSyncCapacityByUserIdResult>> callback
+        ) =>
+            new SubLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdFuture(
+                Request.SubLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new SubLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdAsync(
+                Request.SubLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new SubLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SubLevelSyncCapacityByUserIdResult>();
+    #else
+		public SubLevelSyncCapacityByUserIdTask SubLevelSyncCapacityByUserIdAsync(
+                Request.SubLevelSyncCapacityByUserIdRequest request
+        )
+		{
+			return new SubLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdAsync(
+                Request.SubLevelSyncCapacityByUserIdRequest request
+        ) =>
+            new SubLevelSyncCapacityByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteLevelSyncByUserIdTask : Gs2RestSessionTask<DeleteLevelSyncByUserIdRequest, DeleteLevelSyncByUserIdResult>
+        {
+            public DeleteLevelSyncByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, DeleteLevelSyncByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteLevelSyncByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/levelSync/{experienceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{experienceName}", !string.IsNullOrEmpty(request.ExperienceName) ? request.ExperienceName.ToString() : "null");
+
+                var sessionRequest = Factory.Delete(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteLevelSyncByUserId(
+                Request.DeleteLevelSyncByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DeleteLevelSyncByUserIdResult>> callback
+        ) =>
+            new DeleteLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteLevelSyncByUserIdResult> DeleteLevelSyncByUserIdFuture(
+                Request.DeleteLevelSyncByUserIdRequest request
+        ) =>
+            new DeleteLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteLevelSyncByUserIdResult> DeleteLevelSyncByUserIdAsync(
+                Request.DeleteLevelSyncByUserIdRequest request
+        ) =>
+            new DeleteLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteLevelSyncByUserIdResult>();
+    #else
+		public DeleteLevelSyncByUserIdTask DeleteLevelSyncByUserIdAsync(
+                Request.DeleteLevelSyncByUserIdRequest request
+        )
+		{
+			return new DeleteLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteLevelSyncByUserIdResult> DeleteLevelSyncByUserIdAsync(
+                Request.DeleteLevelSyncByUserIdRequest request
+        ) =>
+            new DeleteLevelSyncByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class AddLevelSyncCapacityByStampSheetTask : Gs2RestSessionTask<AddLevelSyncCapacityByStampSheetRequest, AddLevelSyncCapacityByStampSheetResult>
+        {
+            public AddLevelSyncCapacityByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, AddLevelSyncCapacityByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(AddLevelSyncCapacityByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/levelSync/capacity/add";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator AddLevelSyncCapacityByStampSheet(
+                Request.AddLevelSyncCapacityByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.AddLevelSyncCapacityByStampSheetResult>> callback
+        ) =>
+            new AddLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.AddLevelSyncCapacityByStampSheetResult> AddLevelSyncCapacityByStampSheetFuture(
+                Request.AddLevelSyncCapacityByStampSheetRequest request
+        ) =>
+            new AddLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.AddLevelSyncCapacityByStampSheetResult> AddLevelSyncCapacityByStampSheetAsync(
+                Request.AddLevelSyncCapacityByStampSheetRequest request
+        ) =>
+            new AddLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.AddLevelSyncCapacityByStampSheetResult>();
+    #else
+		public AddLevelSyncCapacityByStampSheetTask AddLevelSyncCapacityByStampSheetAsync(
+                Request.AddLevelSyncCapacityByStampSheetRequest request
+        )
+		{
+			return new AddLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.AddLevelSyncCapacityByStampSheetResult> AddLevelSyncCapacityByStampSheetAsync(
+                Request.AddLevelSyncCapacityByStampSheetRequest request
+        ) =>
+            new AddLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SubLevelSyncCapacityByStampTaskTask : Gs2RestSessionTask<SubLevelSyncCapacityByStampTaskRequest, SubLevelSyncCapacityByStampTaskResult>
+        {
+            public SubLevelSyncCapacityByStampTaskTask(IGs2Session session, RestSessionRequestFactory factory, SubLevelSyncCapacityByStampTaskRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SubLevelSyncCapacityByStampTaskRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/levelSync/capacity/sub";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampTask != null)
+                {
+                    jsonWriter.WritePropertyName("stampTask");
+                    jsonWriter.Write(request.StampTask);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SubLevelSyncCapacityByStampTask(
+                Request.SubLevelSyncCapacityByStampTaskRequest request,
+                UnityAction<AsyncResult<Result.SubLevelSyncCapacityByStampTaskResult>> callback
+        ) =>
+            new SubLevelSyncCapacityByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SubLevelSyncCapacityByStampTaskResult> SubLevelSyncCapacityByStampTaskFuture(
+                Request.SubLevelSyncCapacityByStampTaskRequest request
+        ) =>
+            new SubLevelSyncCapacityByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SubLevelSyncCapacityByStampTaskResult> SubLevelSyncCapacityByStampTaskAsync(
+                Request.SubLevelSyncCapacityByStampTaskRequest request
+        ) =>
+            new SubLevelSyncCapacityByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SubLevelSyncCapacityByStampTaskResult>();
+    #else
+		public SubLevelSyncCapacityByStampTaskTask SubLevelSyncCapacityByStampTaskAsync(
+                Request.SubLevelSyncCapacityByStampTaskRequest request
+        )
+		{
+			return new SubLevelSyncCapacityByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SubLevelSyncCapacityByStampTaskResult> SubLevelSyncCapacityByStampTaskAsync(
+                Request.SubLevelSyncCapacityByStampTaskRequest request
+        ) =>
+            new SubLevelSyncCapacityByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class SetLevelSyncCapacityByStampSheetTask : Gs2RestSessionTask<SetLevelSyncCapacityByStampSheetRequest, SetLevelSyncCapacityByStampSheetResult>
+        {
+            public SetLevelSyncCapacityByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, SetLevelSyncCapacityByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(SetLevelSyncCapacityByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "experience")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/levelSync/capacity/set";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator SetLevelSyncCapacityByStampSheet(
+                Request.SetLevelSyncCapacityByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.SetLevelSyncCapacityByStampSheetResult>> callback
+        ) =>
+            new SetLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.SetLevelSyncCapacityByStampSheetResult> SetLevelSyncCapacityByStampSheetFuture(
+                Request.SetLevelSyncCapacityByStampSheetRequest request
+        ) =>
+            new SetLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.SetLevelSyncCapacityByStampSheetResult> SetLevelSyncCapacityByStampSheetAsync(
+                Request.SetLevelSyncCapacityByStampSheetRequest request
+        ) =>
+            new SetLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.SetLevelSyncCapacityByStampSheetResult>();
+    #else
+		public SetLevelSyncCapacityByStampSheetTask SetLevelSyncCapacityByStampSheetAsync(
+                Request.SetLevelSyncCapacityByStampSheetRequest request
+        )
+		{
+			return new SetLevelSyncCapacityByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.SetLevelSyncCapacityByStampSheetResult> SetLevelSyncCapacityByStampSheetAsync(
+                Request.SetLevelSyncCapacityByStampSheetRequest request
+        ) =>
+            new SetLevelSyncCapacityByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

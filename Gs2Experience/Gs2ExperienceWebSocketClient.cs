@@ -2816,6 +2816,11 @@ namespace Gs2.Gs2Experience
                     jsonWriter.WritePropertyName("multiplyValueSpecifyingQuantity");
                     jsonWriter.Write(request.MultiplyValueSpecifyingQuantity.ToString());
                 }
+                if (request.UseEffectiveRank != null)
+                {
+                    jsonWriter.WritePropertyName("useEffectiveRank");
+                    jsonWriter.Write(request.UseEffectiveRank.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -2946,6 +2951,11 @@ namespace Gs2.Gs2Experience
                 {
                     jsonWriter.WritePropertyName("multiplyValueSpecifyingQuantity");
                     jsonWriter.Write(request.MultiplyValueSpecifyingQuantity.ToString());
+                }
+                if (request.UseEffectiveRank != null)
+                {
+                    jsonWriter.WritePropertyName("useEffectiveRank");
+                    jsonWriter.Write(request.UseEffectiveRank.ToString());
                 }
                 if (request.TimeOffsetToken != null)
                 {

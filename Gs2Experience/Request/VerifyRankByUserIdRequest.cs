@@ -43,6 +43,7 @@ namespace Gs2.Gs2Experience.Request
          public string PropertyId { set; get; } = null!;
          public long? RankValue { set; get; } = null!;
          public bool? MultiplyValueSpecifyingQuantity { set; get; } = null!;
+         public bool? UseEffectiveRank { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public VerifyRankByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -73,6 +74,10 @@ namespace Gs2.Gs2Experience.Request
             this.MultiplyValueSpecifyingQuantity = multiplyValueSpecifyingQuantity;
             return this;
         }
+        public VerifyRankByUserIdRequest WithUseEffectiveRank(bool? useEffectiveRank) {
+            this.UseEffectiveRank = useEffectiveRank;
+            return this;
+        }
         public VerifyRankByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
             this.TimeOffsetToken = timeOffsetToken;
             return this;
@@ -99,6 +104,7 @@ namespace Gs2.Gs2Experience.Request
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
                 .WithRankValue(!data.Keys.Contains("rankValue") || data["rankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["rankValue"].ToString()))
                 .WithMultiplyValueSpecifyingQuantity(!data.Keys.Contains("multiplyValueSpecifyingQuantity") || data["multiplyValueSpecifyingQuantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["multiplyValueSpecifyingQuantity"].ToString()))
+                .WithUseEffectiveRank(!data.Keys.Contains("useEffectiveRank") || data["useEffectiveRank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["useEffectiveRank"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -112,6 +118,7 @@ namespace Gs2.Gs2Experience.Request
                 ["propertyId"] = PropertyId,
                 ["rankValue"] = RankValue,
                 ["multiplyValueSpecifyingQuantity"] = MultiplyValueSpecifyingQuantity,
+                ["useEffectiveRank"] = UseEffectiveRank,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -147,6 +154,10 @@ namespace Gs2.Gs2Experience.Request
                 writer.WritePropertyName("multiplyValueSpecifyingQuantity");
                 writer.Write(bool.Parse(MultiplyValueSpecifyingQuantity.ToString()));
             }
+            if (UseEffectiveRank != null) {
+                writer.WritePropertyName("useEffectiveRank");
+                writer.Write(bool.Parse(UseEffectiveRank.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -163,6 +174,7 @@ namespace Gs2.Gs2Experience.Request
             key += PropertyId + ":";
             key += RankValue + ":";
             key += MultiplyValueSpecifyingQuantity + ":";
+            key += UseEffectiveRank + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

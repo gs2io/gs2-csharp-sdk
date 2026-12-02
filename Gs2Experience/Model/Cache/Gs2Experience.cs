@@ -35,6 +35,9 @@ namespace Gs2.Gs2Experience.Model.Cache
             string payload
         ) {
             switch (kind) {
+                case "levelSync":
+                    return Gs2.Gs2Experience.Model.LevelSync.FromJson(JsonMapper.ToObject(payload))
+                        ?.PutUserData(cache, namespaceName, userId, timeOffset);
                 case "status":
                     return Gs2.Gs2Experience.Model.Status.FromJson(JsonMapper.ToObject(payload))
                         ?.PutUserData(cache, namespaceName, userId, timeOffset);
@@ -49,6 +52,9 @@ namespace Gs2.Gs2Experience.Model.Cache
             string parentKey
         ) {
             switch (kind) {
+                case "levelSync":
+                    cache.SetListCached<Gs2.Gs2Experience.Model.LevelSync>(parentKey);
+                    return true;
                 case "status":
                     cache.SetListCached<Gs2.Gs2Experience.Model.Status>(parentKey);
                     return true;
@@ -470,6 +476,78 @@ namespace Gs2.Gs2Experience.Model.Cache
                         userId,
                         null,
                         Request.MultiplyAcquireActionsByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getLevelSync":
+                    Result.GetLevelSyncResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetLevelSyncRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getLevelSyncByUserId":
+                    Result.GetLevelSyncByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetLevelSyncByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "setLevelSync":
+                    Result.SetLevelSyncResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SetLevelSyncRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "setLevelSyncByUserId":
+                    Result.SetLevelSyncByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SetLevelSyncByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "setLevelSyncCapacityByUserId":
+                    Result.SetLevelSyncCapacityByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SetLevelSyncCapacityByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "addLevelSyncCapacityByUserId":
+                    Result.AddLevelSyncCapacityByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.AddLevelSyncCapacityByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "subLevelSyncCapacity":
+                    Result.SubLevelSyncCapacityResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SubLevelSyncCapacityRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "subLevelSyncCapacityByUserId":
+                    Result.SubLevelSyncCapacityByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.SubLevelSyncCapacityByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "deleteLevelSyncByUserId":
+                    Result.DeleteLevelSyncByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DeleteLevelSyncByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
             }

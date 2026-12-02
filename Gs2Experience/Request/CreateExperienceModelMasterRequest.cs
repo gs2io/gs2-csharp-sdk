@@ -44,6 +44,7 @@ namespace Gs2.Gs2Experience.Request
          public long? DefaultRankCap { set; get; } = null!;
          public long? MaxRankCap { set; get; } = null!;
          public string RankThresholdName { set; get; } = null!;
+         public Gs2.Gs2Experience.Model.LevelSyncSetting LevelSync { set; get; } = null!;
          public Gs2.Gs2Experience.Model.AcquireActionRate[] AcquireActionRates { set; get; } = null!;
         public CreateExperienceModelMasterRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -77,6 +78,10 @@ namespace Gs2.Gs2Experience.Request
             this.RankThresholdName = rankThresholdName;
             return this;
         }
+        public CreateExperienceModelMasterRequest WithLevelSync(Gs2.Gs2Experience.Model.LevelSyncSetting levelSync) {
+            this.LevelSync = levelSync;
+            return this;
+        }
         public CreateExperienceModelMasterRequest WithAcquireActionRates(Gs2.Gs2Experience.Model.AcquireActionRate[] acquireActionRates) {
             this.AcquireActionRates = acquireActionRates;
             return this;
@@ -99,6 +104,7 @@ namespace Gs2.Gs2Experience.Request
                 .WithDefaultRankCap(!data.Keys.Contains("defaultRankCap") || data["defaultRankCap"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["defaultRankCap"].ToString()))
                 .WithMaxRankCap(!data.Keys.Contains("maxRankCap") || data["maxRankCap"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["maxRankCap"].ToString()))
                 .WithRankThresholdName(!data.Keys.Contains("rankThresholdName") || data["rankThresholdName"] == null ? null : data["rankThresholdName"].ToString())
+                .WithLevelSync(!data.Keys.Contains("levelSync") || data["levelSync"] == null ? null : Gs2.Gs2Experience.Model.LevelSyncSetting.FromJson(data["levelSync"]))
                 .WithAcquireActionRates(!data.Keys.Contains("acquireActionRates") || data["acquireActionRates"] == null || !data["acquireActionRates"].IsArray ? null : data["acquireActionRates"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Experience.Model.AcquireActionRate.FromJson(v);
                 }).ToArray());
@@ -124,6 +130,7 @@ namespace Gs2.Gs2Experience.Request
                 ["defaultRankCap"] = DefaultRankCap,
                 ["maxRankCap"] = MaxRankCap,
                 ["rankThresholdName"] = RankThresholdName,
+                ["levelSync"] = LevelSync?.ToJson(),
                 ["acquireActionRates"] = acquireActionRatesJsonData,
             };
         }
@@ -163,6 +170,9 @@ namespace Gs2.Gs2Experience.Request
                 writer.WritePropertyName("rankThresholdName");
                 writer.Write(RankThresholdName.ToString());
             }
+            if (LevelSync != null) {
+                LevelSync.WriteJson(writer);
+            }
             if (AcquireActionRates != null) {
                 writer.WritePropertyName("acquireActionRates");
                 writer.WriteArrayStart();
@@ -187,6 +197,7 @@ namespace Gs2.Gs2Experience.Request
             key += DefaultRankCap + ":";
             key += MaxRankCap + ":";
             key += RankThresholdName + ":";
+            key += LevelSync + ":";
             key += AcquireActionRates + ":";
             return key;
         }

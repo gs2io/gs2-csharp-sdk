@@ -134,6 +134,28 @@ namespace Gs2.Gs2Experience.Domain.SpeculativeExecutor
 /* diff +++ end */
                 );
             }
+            if (AddLevelSyncCapacityByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = AddLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await AddLevelSyncCapacityByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
+            if (SetLevelSyncCapacityByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = SetLevelSyncCapacityByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await SetLevelSyncCapacityByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             return null;
         }
     }

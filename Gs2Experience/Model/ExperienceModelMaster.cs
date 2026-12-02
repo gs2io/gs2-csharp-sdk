@@ -42,6 +42,7 @@ namespace Gs2.Gs2Experience.Model
         public long? DefaultRankCap { set; get; }
         public long? MaxRankCap { set; get; }
         public string RankThresholdName { set; get; }
+        public Gs2.Gs2Experience.Model.LevelSyncSetting LevelSync { set; get; }
         public Gs2.Gs2Experience.Model.AcquireActionRate[] AcquireActionRates { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
@@ -76,6 +77,10 @@ namespace Gs2.Gs2Experience.Model
         }
         public ExperienceModelMaster WithRankThresholdName(string rankThresholdName) {
             this.RankThresholdName = rankThresholdName;
+            return this;
+        }
+        public ExperienceModelMaster WithLevelSync(Gs2.Gs2Experience.Model.LevelSyncSetting levelSync) {
+            this.LevelSync = levelSync;
             return this;
         }
         public ExperienceModelMaster WithAcquireActionRates(Gs2.Gs2Experience.Model.AcquireActionRate[] acquireActionRates) {
@@ -183,6 +188,7 @@ namespace Gs2.Gs2Experience.Model
                 .WithDefaultRankCap(!data.Keys.Contains("defaultRankCap") || data["defaultRankCap"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["defaultRankCap"].ToString()))
                 .WithMaxRankCap(!data.Keys.Contains("maxRankCap") || data["maxRankCap"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["maxRankCap"].ToString()))
                 .WithRankThresholdName(!data.Keys.Contains("rankThresholdName") || data["rankThresholdName"] == null ? null : data["rankThresholdName"].ToString())
+                .WithLevelSync(!data.Keys.Contains("levelSync") || data["levelSync"] == null ? null : Gs2.Gs2Experience.Model.LevelSyncSetting.FromJson(data["levelSync"]))
                 .WithAcquireActionRates(!data.Keys.Contains("acquireActionRates") || data["acquireActionRates"] == null || !data["acquireActionRates"].IsArray ? null : data["acquireActionRates"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Experience.Model.AcquireActionRate.FromJson(v);
                 }).ToArray())
@@ -211,6 +217,7 @@ namespace Gs2.Gs2Experience.Model
                 ["defaultRankCap"] = DefaultRankCap,
                 ["maxRankCap"] = MaxRankCap,
                 ["rankThresholdName"] = RankThresholdName,
+                ["levelSync"] = LevelSync?.ToJson(),
                 ["acquireActionRates"] = acquireActionRatesJsonData,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
@@ -252,6 +259,10 @@ namespace Gs2.Gs2Experience.Model
             if (RankThresholdName != null) {
                 writer.WritePropertyName("rankThresholdName");
                 writer.Write(RankThresholdName.ToString());
+            }
+            if (LevelSync != null) {
+                writer.WritePropertyName("levelSync");
+                LevelSync.WriteJson(writer);
             }
             if (AcquireActionRates != null) {
                 writer.WritePropertyName("acquireActionRates");
@@ -327,6 +338,11 @@ namespace Gs2.Gs2Experience.Model
                 return diff;
             }
             diff = ModelComparer.Compare(RankThresholdName, other.RankThresholdName);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(LevelSync, other.LevelSync);
             if (diff != 0)
             {
                 return diff;
@@ -427,6 +443,8 @@ namespace Gs2.Gs2Experience.Model
                 }
             }
             {
+            }
+            {
                 if (AcquireActionRates.Length > 100) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("experienceModelMaster", "experience.experienceModelMaster.acquireActionRates.error.tooMany"),
@@ -481,6 +499,7 @@ namespace Gs2.Gs2Experience.Model
                 DefaultRankCap = DefaultRankCap,
                 MaxRankCap = MaxRankCap,
                 RankThresholdName = RankThresholdName,
+                LevelSync = LevelSync?.Clone() as Gs2.Gs2Experience.Model.LevelSyncSetting,
                 AcquireActionRates = AcquireActionRates?.Clone() as Gs2.Gs2Experience.Model.AcquireActionRate[],
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,

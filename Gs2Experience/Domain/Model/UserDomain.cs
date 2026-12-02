@@ -213,6 +213,17 @@ namespace Gs2.Gs2Experience.Domain.Model
             );
         }
 
+        public Gs2.Gs2Experience.Domain.Model.LevelSyncDomain LevelSync(
+            string experienceName
+        ) {
+            return new Gs2.Gs2Experience.Domain.Model.LevelSyncDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.UserId,
+                experienceName
+            );
+        }
+
     }
 
     public partial class UserDomain {

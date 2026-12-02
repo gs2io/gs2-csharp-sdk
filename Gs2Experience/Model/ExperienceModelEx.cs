@@ -61,8 +61,29 @@ namespace Gs2.Gs2Experience.Model
             clone.RankValue = rankValue;
             clone.RankCapValue = rankCapValue;
             clone.NextRankUpExperienceValue = nextRankUpExperienceValue;
+            clone.EffectiveRankValue = self.RecalculateEffectiveRank(source, rankValue, rankCapValue);
             clone.Revision = 0;
             return clone;
+        }
+
+        // 実効ランクはサーバーが返すときに計算する値で、同期ランクは手元に無い。
+        // 同期していた（実効ランクがランクより高かった）なら前の実効ランクを同期ランクの代わりに使い、
+        // exceedRankCap が disable ならランクキャップで頭打ちにする。元のキャラクターが育って同期ランクが変わる分は、読み直すまで反映されない
+        private static long RecalculateEffectiveRank(
+            this ExperienceModel self,
+            Status source,
+            long rankValue,
+            long rankCapValue
+        ) {
+            if (source.EffectiveRankValue == null || source.RankValue == null ||
+                source.EffectiveRankValue.Value <= source.RankValue.Value) {
+                return rankValue;
+            }
+            var synced = source.EffectiveRankValue.Value;
+            if (self.LevelSync?.ExceedRankCap != "enable") {
+                synced = Math.Min(synced, rankCapValue);
+            }
+            return Math.Max(synced, rankValue);
         }
 
         public static long Rank(this ExperienceModel self, Status status) {

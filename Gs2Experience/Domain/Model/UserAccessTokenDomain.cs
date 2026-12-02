@@ -210,5 +210,16 @@ namespace Gs2.Gs2Experience.Domain.Model
             );
         }
 
+        public Gs2.Gs2Experience.Domain.Model.LevelSyncAccessTokenDomain LevelSync(
+            string experienceName
+        ) {
+            return new Gs2.Gs2Experience.Domain.Model.LevelSyncAccessTokenDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.AccessToken,
+                experienceName
+            );
+        }
+
     }
 }

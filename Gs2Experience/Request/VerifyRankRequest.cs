@@ -43,6 +43,7 @@ namespace Gs2.Gs2Experience.Request
          public string PropertyId { set; get; } = null!;
          public long? RankValue { set; get; } = null!;
          public bool? MultiplyValueSpecifyingQuantity { set; get; } = null!;
+         public bool? UseEffectiveRank { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public VerifyRankRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -72,6 +73,10 @@ namespace Gs2.Gs2Experience.Request
             this.MultiplyValueSpecifyingQuantity = multiplyValueSpecifyingQuantity;
             return this;
         }
+        public VerifyRankRequest WithUseEffectiveRank(bool? useEffectiveRank) {
+            this.UseEffectiveRank = useEffectiveRank;
+            return this;
+        }
 
         public VerifyRankRequest WithDuplicationAvoider(string duplicationAvoider) {
             this.DuplicationAvoider = duplicationAvoider;
@@ -93,7 +98,8 @@ namespace Gs2.Gs2Experience.Request
                 .WithVerifyType(!data.Keys.Contains("verifyType") || data["verifyType"] == null ? null : data["verifyType"].ToString())
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
                 .WithRankValue(!data.Keys.Contains("rankValue") || data["rankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["rankValue"].ToString()))
-                .WithMultiplyValueSpecifyingQuantity(!data.Keys.Contains("multiplyValueSpecifyingQuantity") || data["multiplyValueSpecifyingQuantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["multiplyValueSpecifyingQuantity"].ToString()));
+                .WithMultiplyValueSpecifyingQuantity(!data.Keys.Contains("multiplyValueSpecifyingQuantity") || data["multiplyValueSpecifyingQuantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["multiplyValueSpecifyingQuantity"].ToString()))
+                .WithUseEffectiveRank(!data.Keys.Contains("useEffectiveRank") || data["useEffectiveRank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["useEffectiveRank"].ToString()));
         }
 
         public override JsonData ToJson()
@@ -106,6 +112,7 @@ namespace Gs2.Gs2Experience.Request
                 ["propertyId"] = PropertyId,
                 ["rankValue"] = RankValue,
                 ["multiplyValueSpecifyingQuantity"] = MultiplyValueSpecifyingQuantity,
+                ["useEffectiveRank"] = UseEffectiveRank,
             };
         }
 
@@ -140,6 +147,10 @@ namespace Gs2.Gs2Experience.Request
                 writer.WritePropertyName("multiplyValueSpecifyingQuantity");
                 writer.Write(bool.Parse(MultiplyValueSpecifyingQuantity.ToString()));
             }
+            if (UseEffectiveRank != null) {
+                writer.WritePropertyName("useEffectiveRank");
+                writer.Write(bool.Parse(UseEffectiveRank.ToString()));
+            }
             writer.WriteObjectEnd();
         }
 
@@ -152,6 +163,7 @@ namespace Gs2.Gs2Experience.Request
             key += PropertyId + ":";
             key += RankValue + ":";
             key += MultiplyValueSpecifyingQuantity + ":";
+            key += UseEffectiveRank + ":";
             return key;
         }
     }

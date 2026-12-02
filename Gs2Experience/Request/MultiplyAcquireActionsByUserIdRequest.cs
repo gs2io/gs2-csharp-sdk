@@ -43,6 +43,7 @@ namespace Gs2.Gs2Experience.Request
          public string RateName { set; get; } = null!;
          public Gs2.Core.Model.AcquireAction[] AcquireActions { set; get; } = null!;
          public float? BaseRate { set; get; } = null!;
+         public bool? UseEffectiveRank { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public MultiplyAcquireActionsByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -73,6 +74,10 @@ namespace Gs2.Gs2Experience.Request
             this.BaseRate = baseRate;
             return this;
         }
+        public MultiplyAcquireActionsByUserIdRequest WithUseEffectiveRank(bool? useEffectiveRank) {
+            this.UseEffectiveRank = useEffectiveRank;
+            return this;
+        }
         public MultiplyAcquireActionsByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
             this.TimeOffsetToken = timeOffsetToken;
             return this;
@@ -101,6 +106,7 @@ namespace Gs2.Gs2Experience.Request
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
                 .WithBaseRate(!data.Keys.Contains("baseRate") || data["baseRate"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["baseRate"].ToString()))
+                .WithUseEffectiveRank(!data.Keys.Contains("useEffectiveRank") || data["useEffectiveRank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["useEffectiveRank"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -123,6 +129,7 @@ namespace Gs2.Gs2Experience.Request
                 ["rateName"] = RateName,
                 ["acquireActions"] = acquireActionsJsonData,
                 ["baseRate"] = BaseRate,
+                ["useEffectiveRank"] = UseEffectiveRank,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -165,6 +172,10 @@ namespace Gs2.Gs2Experience.Request
                 writer.WritePropertyName("baseRate");
                 writer.Write(float.Parse(BaseRate.ToString()));
             }
+            if (UseEffectiveRank != null) {
+                writer.WritePropertyName("useEffectiveRank");
+                writer.Write(bool.Parse(UseEffectiveRank.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -180,6 +191,7 @@ namespace Gs2.Gs2Experience.Request
             key += PropertyId + ":";
             key += RateName + ":";
             key += AcquireActions + ":";
+            key += UseEffectiveRank + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

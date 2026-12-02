@@ -41,6 +41,7 @@ namespace Gs2.Gs2Experience.Model
         public long? ExperienceValue { set; get; }
         public long? RankValue { set; get; }
         public long? RankCapValue { set; get; }
+        public long? EffectiveRankValue { set; get; }
         public long? NextRankUpExperienceValue { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
@@ -71,6 +72,10 @@ namespace Gs2.Gs2Experience.Model
         }
         public Status WithRankCapValue(long? rankCapValue) {
             this.RankCapValue = rankCapValue;
+            return this;
+        }
+        public Status WithEffectiveRankValue(long? effectiveRankValue) {
+            this.EffectiveRankValue = effectiveRankValue;
             return this;
         }
         public Status WithNextRankUpExperienceValue(long? nextRankUpExperienceValue) {
@@ -211,6 +216,7 @@ namespace Gs2.Gs2Experience.Model
                 .WithExperienceValue(!data.Keys.Contains("experienceValue") || data["experienceValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["experienceValue"].ToString()))
                 .WithRankValue(!data.Keys.Contains("rankValue") || data["rankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["rankValue"].ToString()))
                 .WithRankCapValue(!data.Keys.Contains("rankCapValue") || data["rankCapValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["rankCapValue"].ToString()))
+                .WithEffectiveRankValue(!data.Keys.Contains("effectiveRankValue") || data["effectiveRankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["effectiveRankValue"].ToString()))
                 .WithNextRankUpExperienceValue(!data.Keys.Contains("nextRankUpExperienceValue") || data["nextRankUpExperienceValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextRankUpExperienceValue"].ToString()))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
@@ -227,6 +233,7 @@ namespace Gs2.Gs2Experience.Model
                 ["experienceValue"] = ExperienceValue,
                 ["rankValue"] = RankValue,
                 ["rankCapValue"] = RankCapValue,
+                ["effectiveRankValue"] = EffectiveRankValue,
                 ["nextRankUpExperienceValue"] = NextRankUpExperienceValue,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
@@ -264,6 +271,10 @@ namespace Gs2.Gs2Experience.Model
             if (RankCapValue != null) {
                 writer.WritePropertyName("rankCapValue");
                 writer.Write((RankCapValue.ToString().Contains(".") ? (long)double.Parse(RankCapValue.ToString()) : long.Parse(RankCapValue.ToString())));
+            }
+            if (EffectiveRankValue != null) {
+                writer.WritePropertyName("effectiveRankValue");
+                writer.Write((EffectiveRankValue.ToString().Contains(".") ? (long)double.Parse(EffectiveRankValue.ToString()) : long.Parse(EffectiveRankValue.ToString())));
             }
             if (NextRankUpExperienceValue != null) {
                 writer.WritePropertyName("nextRankUpExperienceValue");
@@ -327,6 +338,11 @@ namespace Gs2.Gs2Experience.Model
                 return diff;
             }
             diff = ModelComparer.Compare(RankCapValue, other.RankCapValue);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(EffectiveRankValue, other.EffectiveRankValue);
             if (diff != 0)
             {
                 return diff;
@@ -420,6 +436,18 @@ namespace Gs2.Gs2Experience.Model
                 }
             }
             {
+                if (EffectiveRankValue < 0) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("status", "experience.status.effectiveRankValue.error.invalid"),
+                    });
+                }
+                if (EffectiveRankValue > 9223372036854775805) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("status", "experience.status.effectiveRankValue.error.invalid"),
+                    });
+                }
+            }
+            {
                 if (NextRankUpExperienceValue < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("status", "experience.status.nextRankUpExperienceValue.error.invalid"),
@@ -478,6 +506,7 @@ namespace Gs2.Gs2Experience.Model
                 ExperienceValue = ExperienceValue,
                 RankValue = RankValue,
                 RankCapValue = RankCapValue,
+                EffectiveRankValue = EffectiveRankValue,
                 NextRankUpExperienceValue = NextRankUpExperienceValue,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
