@@ -65,6 +65,7 @@ namespace Gs2.Gs2Quest.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string TransactionId { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public ProgressDomain(
             Gs2.Core.Domain.Gs2 gs2,

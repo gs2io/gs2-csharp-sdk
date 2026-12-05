@@ -66,6 +66,7 @@ namespace Gs2.Gs2Money.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public string TransactionId { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public ReceiptAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

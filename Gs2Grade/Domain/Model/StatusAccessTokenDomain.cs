@@ -68,6 +68,7 @@ namespace Gs2.Gs2Grade.Domain.Model
         public string GradeName { get; } = null!;
         public string PropertyId { get; } = null!;
         public string ExperienceNamespaceName { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public StatusAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

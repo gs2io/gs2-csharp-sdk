@@ -66,6 +66,7 @@ namespace Gs2.Gs2SkillTree.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public string PropertyId { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public StatusAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -117,87 +118,6 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.ReleaseAsync(request)
-            );
-            var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
-                this._gs2,
-                this.AccessToken,
-                result.AutoRunStampSheet ?? false,
-                result.TransactionId,
-                result.StampSheet,
-                result.StampSheetEncryptionKeyId,
-                result.AtomicCommit,
-                result.TransactionResult,
-                result.Metadata
-            );
-            if (result.StampSheet != null) {
-                await transaction.WaitAsync(true);
-            }
-            return transaction;
-        }
-
-        #if UNITY_2017_1_OR_NEWER
-        public IFuture<Gs2.Gs2SkillTree.Domain.Model.StatusAccessTokenDomain> MarkRestrainFuture(
-            MarkRestrainRequest request
-        ) => MarkRestrainAsync(request).ToGs2Future();
-        #endif
-
-        #if GS2_ENABLE_UNITASK
-        public async UniTask<Gs2.Gs2SkillTree.Domain.Model.StatusAccessTokenDomain> MarkRestrainAsync(
-        #else
-        public async Task<Gs2.Gs2SkillTree.Domain.Model.StatusAccessTokenDomain> MarkRestrainAsync(
-        #endif
-            MarkRestrainRequest request
-        ) {
-            request = request
-                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
-                .WithNamespaceName(this.NamespaceName)
-                .WithAccessToken(this.AccessToken?.Token)
-                .WithPropertyId(this.PropertyId);
-            var result = await request.InvokeAsync(
-                _gs2.Cache,
-                this.UserId,
-                this.AccessToken?.TimeOffset,
-                () => this._client.MarkRestrainAsync(request)
-            );
-            var domain = this;
-
-            return domain;
-        }
-
-        #if UNITY_2017_1_OR_NEWER
-        public IFuture<Gs2.Core.Domain.TransactionAccessTokenDomain> RestrainFuture(
-            RestrainRequest request,
-            bool speculativeExecute = true
-        ) => RestrainAsync(request, speculativeExecute).ToGs2Future();
-        #endif
-
-        #if GS2_ENABLE_UNITASK
-        public async UniTask<Gs2.Core.Domain.TransactionAccessTokenDomain> RestrainAsync(
-        #else
-        public async Task<Gs2.Core.Domain.TransactionAccessTokenDomain> RestrainAsync(
-        #endif
-            RestrainRequest request,
-            bool speculativeExecute = true
-        ) {
-            request = request
-                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
-                .WithNamespaceName(this.NamespaceName)
-                .WithAccessToken(this.AccessToken?.Token)
-                .WithPropertyId(this.PropertyId);
-
-            if (speculativeExecute) {
-                var commit = await Gs2.Gs2SkillTree.Domain.Transaction.SpeculativeExecutor.RestrainByUserIdSpeculativeExecutor.ExecuteAsync(
-                    this._gs2,
-                    AccessToken,
-                    RestrainByUserIdRequest.FromJson(request.ToJson())
-                );
-                commit?.Invoke();
-            }
-            var result = await request.InvokeAsync(
-                _gs2.Cache,
-                this.UserId,
-                this.AccessToken?.TimeOffset,
-                () => this._client.RestrainAsync(request)
             );
             var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
                 this._gs2,

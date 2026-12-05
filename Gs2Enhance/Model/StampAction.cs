@@ -50,6 +50,8 @@ namespace Gs2.Gs2Enhance.Model
                     return UnleashByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Enhance:CreateProgressByUserId":
                     return CreateProgressByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Enhance:RestoreProgressByUserId":
+                    return RestoreProgressByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

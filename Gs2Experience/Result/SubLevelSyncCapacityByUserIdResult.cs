@@ -35,6 +35,7 @@ namespace Gs2.Gs2Experience.Result
 	{
         public Gs2.Gs2Experience.Model.LevelSync Item { set; get; }
         public Gs2.Gs2Experience.Model.ExperienceModel ExperienceModel { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public SubLevelSyncCapacityByUserIdResult WithItem(Gs2.Gs2Experience.Model.LevelSync item) {
@@ -44,6 +45,11 @@ namespace Gs2.Gs2Experience.Result
 
         public SubLevelSyncCapacityByUserIdResult WithExperienceModel(Gs2.Gs2Experience.Model.ExperienceModel experienceModel) {
             this.ExperienceModel = experienceModel;
+            return this;
+        }
+
+        public SubLevelSyncCapacityByUserIdResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -63,14 +69,27 @@ namespace Gs2.Gs2Experience.Result
             return new SubLevelSyncCapacityByUserIdResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2Experience.Model.LevelSync.FromJson(data["item"]))
                 .WithExperienceModel(!data.Keys.Contains("experienceModel") || data["experienceModel"] == null ? null : Gs2.Gs2Experience.Model.ExperienceModel.FromJson(data["experienceModel"]))
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
         public JsonData ToJson()
         {
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["experienceModel"] = ExperienceModel?.ToJson(),
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -83,6 +102,17 @@ namespace Gs2.Gs2Experience.Result
             }
             if (ExperienceModel != null) {
                 ExperienceModel.WriteJson(writer);
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");

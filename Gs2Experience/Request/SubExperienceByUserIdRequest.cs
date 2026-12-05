@@ -41,6 +41,7 @@ namespace Gs2.Gs2Experience.Request
          public string ExperienceName { set; get; } = null!;
          public string PropertyId { set; get; } = null!;
          public long? ExperienceValue { set; get; } = null!;
+         public bool? IgnoreBuff { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public SubExperienceByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -61,6 +62,10 @@ namespace Gs2.Gs2Experience.Request
         }
         public SubExperienceByUserIdRequest WithExperienceValue(long? experienceValue) {
             this.ExperienceValue = experienceValue;
+            return this;
+        }
+        public SubExperienceByUserIdRequest WithIgnoreBuff(bool? ignoreBuff) {
+            this.IgnoreBuff = ignoreBuff;
             return this;
         }
         public SubExperienceByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -87,6 +92,7 @@ namespace Gs2.Gs2Experience.Request
                 .WithExperienceName(!data.Keys.Contains("experienceName") || data["experienceName"] == null ? null : data["experienceName"].ToString())
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
                 .WithExperienceValue(!data.Keys.Contains("experienceValue") || data["experienceValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["experienceValue"].ToString()))
+                .WithIgnoreBuff(!data.Keys.Contains("ignoreBuff") || data["ignoreBuff"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["ignoreBuff"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -98,6 +104,7 @@ namespace Gs2.Gs2Experience.Request
                 ["experienceName"] = ExperienceName,
                 ["propertyId"] = PropertyId,
                 ["experienceValue"] = ExperienceValue,
+                ["ignoreBuff"] = IgnoreBuff,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -125,6 +132,10 @@ namespace Gs2.Gs2Experience.Request
                 writer.WritePropertyName("experienceValue");
                 writer.Write((ExperienceValue.ToString().Contains(".") ? (long)double.Parse(ExperienceValue.ToString()) : long.Parse(ExperienceValue.ToString())));
             }
+            if (IgnoreBuff != null) {
+                writer.WritePropertyName("ignoreBuff");
+                writer.Write(bool.Parse(IgnoreBuff.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -138,6 +149,7 @@ namespace Gs2.Gs2Experience.Request
             key += UserId + ":";
             key += ExperienceName + ":";
             key += PropertyId + ":";
+            key += IgnoreBuff + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

@@ -35,6 +35,7 @@ namespace Gs2.Gs2Stamina.Result
 	{
         public Gs2.Gs2Stamina.Model.Stamina Item { set; get; }
         public Gs2.Gs2Stamina.Model.StaminaModel StaminaModel { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public ConsumeStaminaResult WithItem(Gs2.Gs2Stamina.Model.Stamina item) {
@@ -44,6 +45,11 @@ namespace Gs2.Gs2Stamina.Result
 
         public ConsumeStaminaResult WithStaminaModel(Gs2.Gs2Stamina.Model.StaminaModel staminaModel) {
             this.StaminaModel = staminaModel;
+            return this;
+        }
+
+        public ConsumeStaminaResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -63,14 +69,27 @@ namespace Gs2.Gs2Stamina.Result
             return new ConsumeStaminaResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2Stamina.Model.Stamina.FromJson(data["item"]))
                 .WithStaminaModel(!data.Keys.Contains("staminaModel") || data["staminaModel"] == null ? null : Gs2.Gs2Stamina.Model.StaminaModel.FromJson(data["staminaModel"]))
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
         public JsonData ToJson()
         {
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["staminaModel"] = StaminaModel?.ToJson(),
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -83,6 +102,17 @@ namespace Gs2.Gs2Stamina.Result
             }
             if (StaminaModel != null) {
                 StaminaModel.WriteJson(writer);
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");

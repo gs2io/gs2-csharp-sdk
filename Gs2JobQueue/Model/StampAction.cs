@@ -46,6 +46,8 @@ namespace Gs2.Gs2JobQueue.Model
             switch (action.Action) {
                 case "Gs2JobQueue:PushByUserId":
                     return PushByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2JobQueue:RestoreJobByUserId":
+                    return RestoreJobByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

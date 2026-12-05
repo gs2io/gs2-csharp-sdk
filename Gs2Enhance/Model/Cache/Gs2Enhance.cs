@@ -376,6 +376,14 @@ namespace Gs2.Gs2Enhance.Model.Cache
                         Request.EndByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "restoreProgressByUserId":
+                    Result.RestoreProgressByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RestoreProgressByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "deleteProgress":
                     Result.DeleteProgressResult.FromJson(resultPayload).PutCache(
                         cache,

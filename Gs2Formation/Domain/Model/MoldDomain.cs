@@ -65,6 +65,7 @@ namespace Gs2.Gs2Formation.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string MoldModelName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public MoldDomain(

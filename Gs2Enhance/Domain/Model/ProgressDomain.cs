@@ -66,6 +66,7 @@ namespace Gs2.Gs2Enhance.Domain.Model
         public string UserId { get; } = null!;
         public long? AcquireExperience { get; set; } = null!;
         public float? BonusRate { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public ProgressDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -216,6 +217,34 @@ namespace Gs2.Gs2Enhance.Domain.Model
                 await transaction.WaitAsync(true);
             }
             return transaction;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Enhance.Domain.Model.ProgressDomain> RestoreFuture(
+            RestoreProgressByUserIdRequest request
+        ) => RestoreAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Enhance.Domain.Model.ProgressDomain> RestoreAsync(
+        #else
+        public async Task<Gs2.Gs2Enhance.Domain.Model.ProgressDomain> RestoreAsync(
+        #endif
+            RestoreProgressByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.RestoreProgressByUserIdAsync(request)
+            );
+            var domain = this;
+
+            return domain;
         }
 
         #if UNITY_2017_1_OR_NEWER

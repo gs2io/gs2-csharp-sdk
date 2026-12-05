@@ -1961,6 +1961,11 @@ namespace Gs2.Gs2Money2
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -2209,6 +2214,11 @@ namespace Gs2.Gs2Money2
                 {
                     jsonWriter.WritePropertyName("paidOnly");
                     jsonWriter.Write(request.PaidOnly.ToString());
+                }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
                 }
                 if (request.ContextStack != null)
                 {

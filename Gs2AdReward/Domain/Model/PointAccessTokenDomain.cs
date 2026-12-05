@@ -65,6 +65,7 @@ namespace Gs2.Gs2AdReward.Domain.Model
         public string NamespaceName { get; } = null!;
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public PointAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

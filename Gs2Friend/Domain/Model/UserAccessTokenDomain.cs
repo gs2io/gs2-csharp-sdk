@@ -83,6 +83,87 @@ namespace Gs2.Gs2Friend.Domain.Model
         }
 
         #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFollowFuture(
+            VerifyFollowRequest request
+        ) => VerifyFollowAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFollowAsync(
+        #else
+        public async Task<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFollowAsync(
+        #endif
+            VerifyFollowRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithAccessToken(this.AccessToken?.Token);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                this.AccessToken?.TimeOffset,
+                () => this._client.VerifyFollowAsync(request)
+            );
+            var domain = this;
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFriendFuture(
+            VerifyFriendRequest request
+        ) => VerifyFriendAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFriendAsync(
+        #else
+        public async Task<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFriendAsync(
+        #endif
+            VerifyFriendRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithAccessToken(this.AccessToken?.Token);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                this.AccessToken?.TimeOffset,
+                () => this._client.VerifyFriendAsync(request)
+            );
+            var domain = this;
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFriendCountFuture(
+            VerifyFriendCountRequest request
+        ) => VerifyFriendCountAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFriendCountAsync(
+        #else
+        public async Task<Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain> VerifyFriendCountAsync(
+        #endif
+            VerifyFriendCountRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithAccessToken(this.AccessToken?.Token);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                this.AccessToken?.TimeOffset,
+                () => this._client.VerifyFriendCountAsync(request)
+            );
+            var domain = this;
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Gs2Friend.Domain.Model.SendFriendRequestAccessTokenDomain> SendRequestFuture(
             SendRequestRequest request
         ) => SendRequestAsync(request).ToGs2Future();

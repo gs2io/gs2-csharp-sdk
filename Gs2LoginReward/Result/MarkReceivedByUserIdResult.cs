@@ -35,6 +35,7 @@ namespace Gs2.Gs2LoginReward.Result
 	{
         public Gs2.Gs2LoginReward.Model.ReceiveStatus Item { set; get; }
         public Gs2.Gs2LoginReward.Model.BonusModel BonusModel { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public MarkReceivedByUserIdResult WithItem(Gs2.Gs2LoginReward.Model.ReceiveStatus item) {
@@ -44,6 +45,11 @@ namespace Gs2.Gs2LoginReward.Result
 
         public MarkReceivedByUserIdResult WithBonusModel(Gs2.Gs2LoginReward.Model.BonusModel bonusModel) {
             this.BonusModel = bonusModel;
+            return this;
+        }
+
+        public MarkReceivedByUserIdResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -63,14 +69,27 @@ namespace Gs2.Gs2LoginReward.Result
             return new MarkReceivedByUserIdResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2LoginReward.Model.ReceiveStatus.FromJson(data["item"]))
                 .WithBonusModel(!data.Keys.Contains("bonusModel") || data["bonusModel"] == null ? null : Gs2.Gs2LoginReward.Model.BonusModel.FromJson(data["bonusModel"]))
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
         public JsonData ToJson()
         {
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["bonusModel"] = BonusModel?.ToJson(),
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -83,6 +102,17 @@ namespace Gs2.Gs2LoginReward.Result
             }
             if (BonusModel != null) {
                 BonusModel.WriteJson(writer);
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");

@@ -41,6 +41,7 @@ namespace Gs2.Gs2Money.Request
          public int? Slot { set; get; } = null!;
          public float? Price { set; get; } = null!;
          public int? Count { set; get; } = null!;
+         public bool? IgnoreBuff { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public DepositByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -61,6 +62,10 @@ namespace Gs2.Gs2Money.Request
         }
         public DepositByUserIdRequest WithCount(int? count) {
             this.Count = count;
+            return this;
+        }
+        public DepositByUserIdRequest WithIgnoreBuff(bool? ignoreBuff) {
+            this.IgnoreBuff = ignoreBuff;
             return this;
         }
         public DepositByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -87,6 +92,7 @@ namespace Gs2.Gs2Money.Request
                 .WithSlot(!data.Keys.Contains("slot") || data["slot"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["slot"].ToString()))
                 .WithPrice(!data.Keys.Contains("price") || data["price"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["price"].ToString()))
                 .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"].ToString()))
+                .WithIgnoreBuff(!data.Keys.Contains("ignoreBuff") || data["ignoreBuff"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["ignoreBuff"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -98,6 +104,7 @@ namespace Gs2.Gs2Money.Request
                 ["slot"] = Slot,
                 ["price"] = Price,
                 ["count"] = Count,
+                ["ignoreBuff"] = IgnoreBuff,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -125,6 +132,10 @@ namespace Gs2.Gs2Money.Request
                 writer.WritePropertyName("count");
                 writer.Write((Count.ToString().Contains(".") ? (int)double.Parse(Count.ToString()) : int.Parse(Count.ToString())));
             }
+            if (IgnoreBuff != null) {
+                writer.WritePropertyName("ignoreBuff");
+                writer.Write(bool.Parse(IgnoreBuff.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -138,6 +149,7 @@ namespace Gs2.Gs2Money.Request
             key += UserId + ":";
             key += Slot + ":";
             key += Price + ":";
+            key += IgnoreBuff + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

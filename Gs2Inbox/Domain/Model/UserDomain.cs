@@ -345,6 +345,39 @@ namespace Gs2.Gs2Inbox.Domain.Model
             return transaction;
         }
 
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Inbox.Domain.Model.MessageDomain> RestoreMessageFuture(
+            RestoreMessageByUserIdRequest request
+        ) => RestoreMessageAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Inbox.Domain.Model.MessageDomain> RestoreMessageAsync(
+        #else
+        public async Task<Gs2.Gs2Inbox.Domain.Model.MessageDomain> RestoreMessageAsync(
+        #endif
+            RestoreMessageByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.RestoreMessageByUserIdAsync(request)
+            );
+            var domain = new Gs2.Gs2Inbox.Domain.Model.MessageDomain(
+                this._gs2,
+                this.NamespaceName,
+                result?.Item?.UserId,
+                result?.Item?.Name
+            );
+
+            return domain;
+        }
+
     }
 
     public partial class UserDomain {

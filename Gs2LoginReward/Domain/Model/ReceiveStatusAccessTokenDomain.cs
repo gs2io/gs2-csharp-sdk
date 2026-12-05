@@ -66,6 +66,7 @@ namespace Gs2.Gs2LoginReward.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public string BonusModelName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public ReceiveStatusAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

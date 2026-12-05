@@ -42,6 +42,8 @@ namespace Gs2.Gs2Schedule.Request
          public string TriggerStrategy { set; get; } = null!;
          public int? Ttl { set; get; } = null!;
          public string EventId { set; get; } = null!;
+         public long? TriggeredAt { set; get; } = null!;
+         public long? ExpiresAt { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public TriggerByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -66,6 +68,14 @@ namespace Gs2.Gs2Schedule.Request
         }
         public TriggerByUserIdRequest WithEventId(string eventId) {
             this.EventId = eventId;
+            return this;
+        }
+        public TriggerByUserIdRequest WithTriggeredAt(long? triggeredAt) {
+            this.TriggeredAt = triggeredAt;
+            return this;
+        }
+        public TriggerByUserIdRequest WithExpiresAt(long? expiresAt) {
+            this.ExpiresAt = expiresAt;
             return this;
         }
         public TriggerByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -93,6 +103,8 @@ namespace Gs2.Gs2Schedule.Request
                 .WithTriggerStrategy(!data.Keys.Contains("triggerStrategy") || data["triggerStrategy"] == null ? null : data["triggerStrategy"].ToString())
                 .WithTtl(!data.Keys.Contains("ttl") || data["ttl"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["ttl"].ToString()))
                 .WithEventId(!data.Keys.Contains("eventId") || data["eventId"] == null ? null : data["eventId"].ToString())
+                .WithTriggeredAt(!data.Keys.Contains("triggeredAt") || data["triggeredAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["triggeredAt"].ToString()))
+                .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -105,6 +117,8 @@ namespace Gs2.Gs2Schedule.Request
                 ["triggerStrategy"] = TriggerStrategy,
                 ["ttl"] = Ttl,
                 ["eventId"] = EventId,
+                ["triggeredAt"] = TriggeredAt,
+                ["expiresAt"] = ExpiresAt,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -136,6 +150,14 @@ namespace Gs2.Gs2Schedule.Request
                 writer.WritePropertyName("eventId");
                 writer.Write(EventId.ToString());
             }
+            if (TriggeredAt != null) {
+                writer.WritePropertyName("triggeredAt");
+                writer.Write((TriggeredAt.ToString().Contains(".") ? (long)double.Parse(TriggeredAt.ToString()) : long.Parse(TriggeredAt.ToString())));
+            }
+            if (ExpiresAt != null) {
+                writer.WritePropertyName("expiresAt");
+                writer.Write((ExpiresAt.ToString().Contains(".") ? (long)double.Parse(ExpiresAt.ToString()) : long.Parse(ExpiresAt.ToString())));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -151,6 +173,8 @@ namespace Gs2.Gs2Schedule.Request
             key += TriggerStrategy + ":";
             key += Ttl + ":";
             key += EventId + ":";
+            key += TriggeredAt + ":";
+            key += ExpiresAt + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

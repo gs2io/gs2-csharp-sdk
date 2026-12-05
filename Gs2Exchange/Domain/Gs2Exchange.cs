@@ -404,6 +404,12 @@ namespace Gs2.Gs2Exchange.Domain
     #endif
 
     #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, RestoreAwaitByUserIdRequest, RestoreAwaitByUserIdResult> RestoreAwaitByUserIdComplete = new UnityEvent<string, RestoreAwaitByUserIdRequest, RestoreAwaitByUserIdResult>();
+    #else
+        public static Action<string, RestoreAwaitByUserIdRequest, RestoreAwaitByUserIdResult> RestoreAwaitByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
         public static UnityEvent<string, AcquireForceByUserIdRequest, AcquireForceByUserIdResult> AcquireForceByUserIdComplete = new UnityEvent<string, AcquireForceByUserIdRequest, AcquireForceByUserIdResult>();
     #else
         public static Action<string, AcquireForceByUserIdRequest, AcquireForceByUserIdResult> AcquireForceByUserIdComplete;
@@ -457,6 +463,24 @@ namespace Gs2.Gs2Exchange.Domain
                         );
 
                         CreateAwaitByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "RestoreAwaitByUserId": {
+                        var requestModel = RestoreAwaitByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = RestoreAwaitByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        RestoreAwaitByUserIdComplete?.Invoke(
                             transactionId,
                             requestModel,
                             resultModel
@@ -578,6 +602,24 @@ namespace Gs2.Gs2Exchange.Domain
                     );
 
                     CreateAwaitByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "restore_await_by_user_id": {
+                    var requestModel = RestoreAwaitByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = RestoreAwaitByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    RestoreAwaitByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

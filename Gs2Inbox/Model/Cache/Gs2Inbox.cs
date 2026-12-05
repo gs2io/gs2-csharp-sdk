@@ -288,6 +288,14 @@ namespace Gs2.Gs2Inbox.Model.Cache
                         Request.BatchReadMessagesByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "restoreMessageByUserId":
+                    Result.RestoreMessageByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RestoreMessageByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "deleteMessage":
                     Result.DeleteMessageResult.FromJson(resultPayload).PutCache(
                         cache,

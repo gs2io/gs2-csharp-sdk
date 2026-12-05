@@ -1119,6 +1119,126 @@ namespace Gs2.Gs2Mission
 #endif
 
 
+        public class BatchRevertReceiveByUserIdTask : Gs2RestSessionTask<BatchRevertReceiveByUserIdRequest, BatchRevertReceiveByUserIdResult>
+        {
+            public BatchRevertReceiveByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, BatchRevertReceiveByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(BatchRevertReceiveByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "mission")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/complete/group/{missionGroupName}/task/any/revert/batch";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{missionGroupName}", !string.IsNullOrEmpty(request.MissionGroupName) ? request.MissionGroupName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.MissionTaskNames != null)
+                {
+                    jsonWriter.WritePropertyName("missionTaskNames");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.MissionTaskNames)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator BatchRevertReceiveByUserId(
+                Request.BatchRevertReceiveByUserIdRequest request,
+                UnityAction<AsyncResult<Result.BatchRevertReceiveByUserIdResult>> callback
+        ) =>
+            new BatchRevertReceiveByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.BatchRevertReceiveByUserIdResult> BatchRevertReceiveByUserIdFuture(
+                Request.BatchRevertReceiveByUserIdRequest request
+        ) =>
+            new BatchRevertReceiveByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.BatchRevertReceiveByUserIdResult> BatchRevertReceiveByUserIdAsync(
+                Request.BatchRevertReceiveByUserIdRequest request
+        ) =>
+            new BatchRevertReceiveByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.BatchRevertReceiveByUserIdResult>();
+    #else
+		public BatchRevertReceiveByUserIdTask BatchRevertReceiveByUserIdAsync(
+                Request.BatchRevertReceiveByUserIdRequest request
+        )
+		{
+			return new BatchRevertReceiveByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.BatchRevertReceiveByUserIdResult> BatchRevertReceiveByUserIdAsync(
+                Request.BatchRevertReceiveByUserIdRequest request
+        ) =>
+            new BatchRevertReceiveByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class GetCompleteTask : Gs2RestSessionTask<GetCompleteRequest, GetCompleteResult>
         {
             public GetCompleteTask(IGs2Session session, RestSessionRequestFactory factory, GetCompleteRequest request) : base(session, factory, request)
@@ -2162,6 +2282,114 @@ namespace Gs2.Gs2Mission
                 Request.RevertReceiveByStampSheetRequest request
         ) =>
             new RevertReceiveByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class BatchRevertReceiveByStampSheetTask : Gs2RestSessionTask<BatchRevertReceiveByStampSheetRequest, BatchRevertReceiveByStampSheetResult>
+        {
+            public BatchRevertReceiveByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, BatchRevertReceiveByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(BatchRevertReceiveByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "mission")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/revert/batch";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator BatchRevertReceiveByStampSheet(
+                Request.BatchRevertReceiveByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.BatchRevertReceiveByStampSheetResult>> callback
+        ) =>
+            new BatchRevertReceiveByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.BatchRevertReceiveByStampSheetResult> BatchRevertReceiveByStampSheetFuture(
+                Request.BatchRevertReceiveByStampSheetRequest request
+        ) =>
+            new BatchRevertReceiveByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.BatchRevertReceiveByStampSheetResult> BatchRevertReceiveByStampSheetAsync(
+                Request.BatchRevertReceiveByStampSheetRequest request
+        ) =>
+            new BatchRevertReceiveByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.BatchRevertReceiveByStampSheetResult>();
+    #else
+		public BatchRevertReceiveByStampSheetTask BatchRevertReceiveByStampSheetAsync(
+                Request.BatchRevertReceiveByStampSheetRequest request
+        )
+		{
+			return new BatchRevertReceiveByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.BatchRevertReceiveByStampSheetResult> BatchRevertReceiveByStampSheetAsync(
+                Request.BatchRevertReceiveByStampSheetRequest request
+        ) =>
+            new BatchRevertReceiveByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

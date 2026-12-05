@@ -48,6 +48,10 @@ namespace Gs2.Gs2Inbox.Model
             switch (action.Action) {
                 case "Gs2Inbox:SendMessageByUserId":
                     return SendMessageByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Inbox:CloseMessageByUserId":
+                    return CloseMessageByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Inbox:RestoreMessageByUserId":
+                    return RestoreMessageByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

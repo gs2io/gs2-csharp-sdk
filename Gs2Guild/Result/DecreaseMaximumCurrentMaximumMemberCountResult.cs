@@ -34,10 +34,16 @@ namespace Gs2.Gs2Guild.Result
 	public class DecreaseMaximumCurrentMaximumMemberCountResult : IResult
 	{
         public Gs2.Gs2Guild.Model.Guild Item { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public DecreaseMaximumCurrentMaximumMemberCountResult WithItem(Gs2.Gs2Guild.Model.Guild item) {
             this.Item = item;
+            return this;
+        }
+
+        public DecreaseMaximumCurrentMaximumMemberCountResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -56,13 +62,26 @@ namespace Gs2.Gs2Guild.Result
             }
             return new DecreaseMaximumCurrentMaximumMemberCountResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2Guild.Model.Guild.FromJson(data["item"]))
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
         public JsonData ToJson()
         {
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -72,6 +91,17 @@ namespace Gs2.Gs2Guild.Result
             writer.WriteObjectStart();
             if (Item != null) {
                 Item.WriteJson(writer);
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");

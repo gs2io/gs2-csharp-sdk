@@ -35,6 +35,7 @@ namespace Gs2.Gs2Mission.Result
 	{
         public Gs2.Gs2Mission.Model.Counter Item { set; get; }
         public Gs2.Gs2Mission.Model.Complete[] ChangedCompletes { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public DecreaseCounterByUserIdResult WithItem(Gs2.Gs2Mission.Model.Counter item) {
@@ -44,6 +45,11 @@ namespace Gs2.Gs2Mission.Result
 
         public DecreaseCounterByUserIdResult WithChangedCompletes(Gs2.Gs2Mission.Model.Complete[] changedCompletes) {
             this.ChangedCompletes = changedCompletes;
+            return this;
+        }
+
+        public DecreaseCounterByUserIdResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -65,6 +71,9 @@ namespace Gs2.Gs2Mission.Result
                 .WithChangedCompletes(!data.Keys.Contains("changedCompletes") || data["changedCompletes"] == null || !data["changedCompletes"].IsArray ? null : data["changedCompletes"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Mission.Model.Complete.FromJson(v);
                 }).ToArray())
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
@@ -79,9 +88,19 @@ namespace Gs2.Gs2Mission.Result
                     changedCompletesJsonData.Add(changedComplete.ToJson());
                 }
             }
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["changedCompletes"] = changedCompletesJsonData,
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -99,6 +118,17 @@ namespace Gs2.Gs2Mission.Result
                 {
                     if (changedComplete != null) {
                         changedComplete.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();

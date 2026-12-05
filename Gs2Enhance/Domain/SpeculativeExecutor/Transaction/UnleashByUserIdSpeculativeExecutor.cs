@@ -245,7 +245,7 @@ namespace Gs2.Gs2Enhance.Domain.Transaction.SpeculativeExecutor
             }
 
             if (gradeStatus != null) {
-                AcquireAction action = new AcquireAction()
+                Gs2.Core.Model.AcquireAction action = new Gs2.Core.Model.AcquireAction()
                     .WithAction(GradeAddExecutor.Action())
                     .WithRequest(new AddGradeByUserIdRequest()
                         .WithNamespaceName(gradeNamespace)

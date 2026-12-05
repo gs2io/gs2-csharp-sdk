@@ -72,6 +72,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public string Body { get; set; }
         public string Signature { get; set; }
         public long? OverflowCount { get; set; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; }
 
         public ItemSetDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -266,6 +267,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 () => this._client.ConsumeItemSetByUserIdAsync(request)
             );
             var domain = this;
+            this.RevertAcquireActions = result?.RevertAcquireActions;
             return domain;
         }
 

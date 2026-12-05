@@ -58,6 +58,10 @@ namespace Gs2.Gs2Ranking2.Model
 
         public static Gs2Request ToRequest(Gs2.Core.Model.AcquireAction action) {
             switch (action.Action) {
+                case "Gs2Ranking2:DeleteGlobalRankingReceivedRewardByUserId":
+                    return DeleteGlobalRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Ranking2:DeleteClusterRankingReceivedRewardByUserId":
+                    return DeleteClusterRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

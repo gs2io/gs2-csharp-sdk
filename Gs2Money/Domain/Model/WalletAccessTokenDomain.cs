@@ -67,6 +67,7 @@ namespace Gs2.Gs2Money.Domain.Model
         public string UserId => this.AccessToken.UserId;
         public int? Slot { get; } = null!;
         public float? Price { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public WalletAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

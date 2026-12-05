@@ -391,6 +391,12 @@ namespace Gs2.Gs2Quest.Domain
         public static Action<string, CreateProgressByUserIdRequest, CreateProgressByUserIdResult> CreateProgressByUserIdComplete;
     #endif
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, RestoreProgressByUserIdRequest, RestoreProgressByUserIdResult> RestoreProgressByUserIdComplete = new UnityEvent<string, RestoreProgressByUserIdRequest, RestoreProgressByUserIdResult>();
+    #else
+        public static Action<string, RestoreProgressByUserIdRequest, RestoreProgressByUserIdResult> RestoreProgressByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampSheet(
                 string transactionId,
                 int? timeOffset,
@@ -411,6 +417,24 @@ namespace Gs2.Gs2Quest.Domain
                         );
 
                         CreateProgressByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "RestoreProgressByUserId": {
+                        var requestModel = RestoreProgressByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = RestoreProgressByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        RestoreProgressByUserIdComplete?.Invoke(
                             transactionId,
                             requestModel,
                             resultModel
@@ -488,6 +512,24 @@ namespace Gs2.Gs2Quest.Domain
                     );
 
                     CreateProgressByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "restore_progress_by_user_id": {
+                    var requestModel = RestoreProgressByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = RestoreProgressByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    RestoreProgressByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

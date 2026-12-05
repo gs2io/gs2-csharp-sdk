@@ -39,8 +39,6 @@ namespace Gs2.Gs2SkillTree.Model
         public string Metadata { set; get; }
         public Gs2.Core.Model.VerifyAction[] ReleaseVerifyActions { set; get; }
         public Gs2.Core.Model.ConsumeAction[] ReleaseConsumeActions { set; get; }
-        public Gs2.Core.Model.AcquireAction[] ReturnAcquireActions { set; get; }
-        public float? RestrainReturnRate { set; get; }
         public string[] PremiseNodeNames { set; get; }
         public NodeModel WithNodeModelId(string nodeModelId) {
             this.NodeModelId = nodeModelId;
@@ -60,14 +58,6 @@ namespace Gs2.Gs2SkillTree.Model
         }
         public NodeModel WithReleaseConsumeActions(Gs2.Core.Model.ConsumeAction[] releaseConsumeActions) {
             this.ReleaseConsumeActions = releaseConsumeActions;
-            return this;
-        }
-        public NodeModel WithReturnAcquireActions(Gs2.Core.Model.AcquireAction[] returnAcquireActions) {
-            this.ReturnAcquireActions = returnAcquireActions;
-            return this;
-        }
-        public NodeModel WithRestrainReturnRate(float? restrainReturnRate) {
-            this.RestrainReturnRate = restrainReturnRate;
             return this;
         }
         public NodeModel WithPremiseNodeNames(string[] premiseNodeNames) {
@@ -164,10 +154,6 @@ namespace Gs2.Gs2SkillTree.Model
                 .WithReleaseConsumeActions(!data.Keys.Contains("releaseConsumeActions") || data["releaseConsumeActions"] == null || !data["releaseConsumeActions"].IsArray ? null : data["releaseConsumeActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.ConsumeAction.FromJson(v);
                 }).ToArray())
-                .WithReturnAcquireActions(!data.Keys.Contains("returnAcquireActions") || data["returnAcquireActions"] == null || !data["returnAcquireActions"].IsArray ? null : data["returnAcquireActions"].Cast<JsonData>().Select(v => {
-                    return Gs2.Core.Model.AcquireAction.FromJson(v);
-                }).ToArray())
-                .WithRestrainReturnRate(!data.Keys.Contains("restrainReturnRate") || data["restrainReturnRate"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["restrainReturnRate"].ToString()))
                 .WithPremiseNodeNames(!data.Keys.Contains("premiseNodeNames") || data["premiseNodeNames"] == null || !data["premiseNodeNames"].IsArray ? null : data["premiseNodeNames"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray());
@@ -193,15 +179,6 @@ namespace Gs2.Gs2SkillTree.Model
                     releaseConsumeActionsJsonData.Add(releaseConsumeAction.ToJson());
                 }
             }
-            JsonData returnAcquireActionsJsonData = null;
-            if (ReturnAcquireActions != null && ReturnAcquireActions.Length > 0)
-            {
-                returnAcquireActionsJsonData = new JsonData();
-                foreach (var returnAcquireAction in ReturnAcquireActions)
-                {
-                    returnAcquireActionsJsonData.Add(returnAcquireAction.ToJson());
-                }
-            }
             JsonData premiseNodeNamesJsonData = null;
             if (PremiseNodeNames != null && PremiseNodeNames.Length > 0)
             {
@@ -217,8 +194,6 @@ namespace Gs2.Gs2SkillTree.Model
                 ["metadata"] = Metadata,
                 ["releaseVerifyActions"] = releaseVerifyActionsJsonData,
                 ["releaseConsumeActions"] = releaseConsumeActionsJsonData,
-                ["returnAcquireActions"] = returnAcquireActionsJsonData,
-                ["restrainReturnRate"] = RestrainReturnRate,
                 ["premiseNodeNames"] = premiseNodeNamesJsonData,
             };
         }
@@ -259,21 +234,6 @@ namespace Gs2.Gs2SkillTree.Model
                     }
                 }
                 writer.WriteArrayEnd();
-            }
-            if (ReturnAcquireActions != null) {
-                writer.WritePropertyName("returnAcquireActions");
-                writer.WriteArrayStart();
-                foreach (var returnAcquireAction in ReturnAcquireActions)
-                {
-                    if (returnAcquireAction != null) {
-                        returnAcquireAction.WriteJson(writer);
-                    }
-                }
-                writer.WriteArrayEnd();
-            }
-            if (RestrainReturnRate != null) {
-                writer.WritePropertyName("restrainReturnRate");
-                writer.Write(float.Parse(RestrainReturnRate.ToString()));
             }
             if (PremiseNodeNames != null) {
                 writer.WritePropertyName("premiseNodeNames");
@@ -322,16 +282,6 @@ namespace Gs2.Gs2SkillTree.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(ReleaseConsumeActions, other.ReleaseConsumeActions);
-            if (diff != 0)
-            {
-                return diff;
-            }
-            diff = ModelComparer.CompareArray(ReturnAcquireActions, other.ReturnAcquireActions);
-            if (diff != 0)
-            {
-                return diff;
-            }
-            diff = ModelComparer.Compare(RestrainReturnRate, other.RestrainReturnRate);
             if (diff != 0)
             {
                 return diff;
@@ -386,25 +336,6 @@ namespace Gs2.Gs2SkillTree.Model
                 }
             }
             {
-                if (ReturnAcquireActions.Length > 10) {
-                    throw new Gs2.Core.Exception.BadRequestException(new [] {
-                        new RequestError("nodeModel", "skillTree.nodeModel.returnAcquireActions.error.tooMany"),
-                    });
-                }
-            }
-            {
-                if (RestrainReturnRate < 0.0) {
-                    throw new Gs2.Core.Exception.BadRequestException(new [] {
-                        new RequestError("nodeModel", "skillTree.nodeModel.restrainReturnRate.error.invalid"),
-                    });
-                }
-                if (RestrainReturnRate > 1.0) {
-                    throw new Gs2.Core.Exception.BadRequestException(new [] {
-                        new RequestError("nodeModel", "skillTree.nodeModel.restrainReturnRate.error.invalid"),
-                    });
-                }
-            }
-            {
                 if (PremiseNodeNames.Length > 10) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("nodeModel", "skillTree.nodeModel.premiseNodeNames.error.tooMany"),
@@ -420,8 +351,6 @@ namespace Gs2.Gs2SkillTree.Model
                 Metadata = Metadata,
                 ReleaseVerifyActions = ReleaseVerifyActions?.Clone() as Gs2.Core.Model.VerifyAction[],
                 ReleaseConsumeActions = ReleaseConsumeActions?.Clone() as Gs2.Core.Model.ConsumeAction[],
-                ReturnAcquireActions = ReturnAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
-                RestrainReturnRate = RestrainReturnRate,
                 PremiseNodeNames = PremiseNodeNames?.Clone() as string[],
             };
         }

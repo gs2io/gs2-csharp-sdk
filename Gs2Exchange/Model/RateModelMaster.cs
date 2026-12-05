@@ -43,6 +43,8 @@ namespace Gs2.Gs2Exchange.Model
         public string TimingType { set; get; }
         public int? LockTime { set; get; }
         public Gs2.Core.Model.AcquireAction[] AcquireActions { set; get; }
+        public string CancelMode { set; get; }
+        public Gs2.Core.Model.AcquireAction[] CancelAcquireActions { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
         public long? Revision { set; get; }
@@ -80,6 +82,14 @@ namespace Gs2.Gs2Exchange.Model
         }
         public RateModelMaster WithAcquireActions(Gs2.Core.Model.AcquireAction[] acquireActions) {
             this.AcquireActions = acquireActions;
+            return this;
+        }
+        public RateModelMaster WithCancelMode(string cancelMode) {
+            this.CancelMode = cancelMode;
+            return this;
+        }
+        public RateModelMaster WithCancelAcquireActions(Gs2.Core.Model.AcquireAction[] cancelAcquireActions) {
+            this.CancelAcquireActions = cancelAcquireActions;
             return this;
         }
         public RateModelMaster WithCreatedAt(long? createdAt) {
@@ -190,6 +200,10 @@ namespace Gs2.Gs2Exchange.Model
                 .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
+                .WithCancelMode(!data.Keys.Contains("cancelMode") || data["cancelMode"] == null ? null : data["cancelMode"].ToString())
+                .WithCancelAcquireActions(!data.Keys.Contains("cancelAcquireActions") || data["cancelAcquireActions"] == null || !data["cancelAcquireActions"].IsArray ? null : data["cancelAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
                 .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
@@ -224,6 +238,15 @@ namespace Gs2.Gs2Exchange.Model
                     acquireActionsJsonData.Add(acquireAction.ToJson());
                 }
             }
+            JsonData cancelAcquireActionsJsonData = null;
+            if (CancelAcquireActions != null && CancelAcquireActions.Length > 0)
+            {
+                cancelAcquireActionsJsonData = new JsonData();
+                foreach (var cancelAcquireAction in CancelAcquireActions)
+                {
+                    cancelAcquireActionsJsonData.Add(cancelAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["rateModelId"] = RateModelId,
                 ["name"] = Name,
@@ -234,6 +257,8 @@ namespace Gs2.Gs2Exchange.Model
                 ["timingType"] = TimingType,
                 ["lockTime"] = LockTime,
                 ["acquireActions"] = acquireActionsJsonData,
+                ["cancelMode"] = CancelMode,
+                ["cancelAcquireActions"] = cancelAcquireActionsJsonData,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
                 ["revision"] = Revision,
@@ -296,6 +321,21 @@ namespace Gs2.Gs2Exchange.Model
                 {
                     if (acquireAction != null) {
                         acquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (CancelMode != null) {
+                writer.WritePropertyName("cancelMode");
+                writer.Write(CancelMode.ToString());
+            }
+            if (CancelAcquireActions != null) {
+                writer.WritePropertyName("cancelAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var cancelAcquireAction in CancelAcquireActions)
+                {
+                    if (cancelAcquireAction != null) {
+                        cancelAcquireAction.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();
@@ -368,6 +408,16 @@ namespace Gs2.Gs2Exchange.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(AcquireActions, other.AcquireActions);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(CancelMode, other.CancelMode);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.CompareArray(CancelAcquireActions, other.CancelAcquireActions);
             if (diff != 0)
             {
                 return diff;
@@ -463,6 +513,25 @@ namespace Gs2.Gs2Exchange.Model
                     });
                 }
             }
+            if (TimingType == "await") {
+                switch (CancelMode) {
+                    case "disabled":
+                    case "fixed":
+                    case "revert":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("rateModelMaster", "exchange.rateModelMaster.cancelMode.error.invalid"),
+                        });
+                }
+            }
+            {
+                if (CancelAcquireActions.Length > 100) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("rateModelMaster", "exchange.rateModelMaster.cancelAcquireActions.error.tooMany"),
+                    });
+                }
+            }
             {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
@@ -512,6 +581,8 @@ namespace Gs2.Gs2Exchange.Model
                 TimingType = TimingType,
                 LockTime = LockTime,
                 AcquireActions = AcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
+                CancelMode = CancelMode,
+                CancelAcquireActions = CancelAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
                 Revision = Revision,

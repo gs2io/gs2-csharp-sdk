@@ -35,6 +35,7 @@ namespace Gs2.Gs2Formation.Result
 	{
         public Gs2.Gs2Formation.Model.Mold Item { set; get; }
         public Gs2.Gs2Formation.Model.MoldModel MoldModel { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public SubMoldCapacityResult WithItem(Gs2.Gs2Formation.Model.Mold item) {
@@ -44,6 +45,11 @@ namespace Gs2.Gs2Formation.Result
 
         public SubMoldCapacityResult WithMoldModel(Gs2.Gs2Formation.Model.MoldModel moldModel) {
             this.MoldModel = moldModel;
+            return this;
+        }
+
+        public SubMoldCapacityResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -63,14 +69,27 @@ namespace Gs2.Gs2Formation.Result
             return new SubMoldCapacityResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2Formation.Model.Mold.FromJson(data["item"]))
                 .WithMoldModel(!data.Keys.Contains("moldModel") || data["moldModel"] == null ? null : Gs2.Gs2Formation.Model.MoldModel.FromJson(data["moldModel"]))
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
         public JsonData ToJson()
         {
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["moldModel"] = MoldModel?.ToJson(),
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -83,6 +102,17 @@ namespace Gs2.Gs2Formation.Result
             }
             if (MoldModel != null) {
                 MoldModel.WriteJson(writer);
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");

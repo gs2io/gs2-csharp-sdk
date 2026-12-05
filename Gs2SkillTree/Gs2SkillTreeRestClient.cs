@@ -1790,11 +1790,6 @@ namespace Gs2.Gs2SkillTree
                     }
                     jsonWriter.WriteArrayEnd();
                 }
-                if (request.RestrainReturnRate != null)
-                {
-                    jsonWriter.WritePropertyName("restrainReturnRate");
-                    jsonWriter.Write(request.RestrainReturnRate.ToString());
-                }
                 if (request.PremiseNodeNames != null)
                 {
                     jsonWriter.WritePropertyName("premiseNodeNames");
@@ -2024,11 +2019,6 @@ namespace Gs2.Gs2SkillTree
                     }
                     jsonWriter.WriteArrayEnd();
                 }
-                if (request.RestrainReturnRate != null)
-                {
-                    jsonWriter.WritePropertyName("restrainReturnRate");
-                    jsonWriter.Write(request.RestrainReturnRate.ToString());
-                }
                 if (request.PremiseNodeNames != null)
                 {
                     jsonWriter.WritePropertyName("premiseNodeNames");
@@ -2236,6 +2226,20 @@ namespace Gs2.Gs2SkillTree
                     foreach(var item in request.NodeModelNames)
                     {
                         jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.RevertAcquireActions != null)
+                {
+                    jsonWriter.WritePropertyName("revertAcquireActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.RevertAcquireActions)
+                    {
+                        if (item == null) {
+                            jsonWriter.Write(null);
+                        } else {
+                            item.WriteJson(jsonWriter);
+                        }
                     }
                     jsonWriter.WriteArrayEnd();
                 }
@@ -2579,504 +2583,6 @@ namespace Gs2.Gs2SkillTree
                 Request.ReleaseByUserIdRequest request
         ) =>
             new ReleaseByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class MarkRestrainTask : Gs2RestSessionTask<MarkRestrainRequest, MarkRestrainResult>
-        {
-            public MarkRestrainTask(IGs2Session session, RestSessionRequestFactory factory, MarkRestrainRequest request) : base(session, factory, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(MarkRestrainRequest request)
-            {
-                var url = Gs2RestSession.EndpointHost
-                    .Replace("{service}", "skill-tree")
-                    .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/me/status/{propertyId}/node/restrain/mark";
-
-                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{propertyId}", !string.IsNullOrEmpty(request.PropertyId) ? request.PropertyId.ToString() : "null");
-
-                var sessionRequest = Factory.Post(url);
-
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-                jsonWriter.WriteObjectStart();
-                if (request.NodeModelNames != null)
-                {
-                    jsonWriter.WritePropertyName("nodeModelNames");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.NodeModelNames)
-                    {
-                        jsonWriter.Write(item);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                jsonWriter.WriteObjectEnd();
-
-                var body = stringBuilder.ToString();
-                if (!string.IsNullOrEmpty(body))
-                {
-                    sessionRequest.Body = body;
-                }
-                sessionRequest.AddHeader("Content-Type", "application/json");
-                if (request.AccessToken != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    sessionRequest
-                );
-
-                return sessionRequest;
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-		public IEnumerator MarkRestrain(
-                Request.MarkRestrainRequest request,
-                UnityAction<AsyncResult<Result.MarkRestrainResult>> callback
-        ) =>
-            new MarkRestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToCoroutine(callback);
-
-		public IFuture<Result.MarkRestrainResult> MarkRestrainFuture(
-                Request.MarkRestrainRequest request
-        ) =>
-            new MarkRestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-		public UniTask<Result.MarkRestrainResult> MarkRestrainAsync(
-                Request.MarkRestrainRequest request
-        ) =>
-            new MarkRestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().AsUniTask<Result.MarkRestrainResult>();
-    #else
-		public MarkRestrainTask MarkRestrainAsync(
-                Request.MarkRestrainRequest request
-        )
-		{
-			return new MarkRestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-			    request
-            );
-        }
-    #endif
-#else
-		public Task<Result.MarkRestrainResult> MarkRestrainAsync(
-                Request.MarkRestrainRequest request
-        ) =>
-            new MarkRestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class MarkRestrainByUserIdTask : Gs2RestSessionTask<MarkRestrainByUserIdRequest, MarkRestrainByUserIdResult>
-        {
-            public MarkRestrainByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, MarkRestrainByUserIdRequest request) : base(session, factory, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(MarkRestrainByUserIdRequest request)
-            {
-                var url = Gs2RestSession.EndpointHost
-                    .Replace("{service}", "skill-tree")
-                    .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain/mark";
-
-                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
-                url = url.Replace("{propertyId}", !string.IsNullOrEmpty(request.PropertyId) ? request.PropertyId.ToString() : "null");
-
-                var sessionRequest = Factory.Post(url);
-
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-                jsonWriter.WriteObjectStart();
-                if (request.NodeModelNames != null)
-                {
-                    jsonWriter.WritePropertyName("nodeModelNames");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.NodeModelNames)
-                    {
-                        jsonWriter.Write(item);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                jsonWriter.WriteObjectEnd();
-
-                var body = stringBuilder.ToString();
-                if (!string.IsNullOrEmpty(body))
-                {
-                    sessionRequest.Body = body;
-                }
-                sessionRequest.AddHeader("Content-Type", "application/json");
-                if (request.DuplicationAvoider != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
-                }
-                if (request.TimeOffsetToken != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
-                }
-                if (request.DryRun)
-                {
-                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    sessionRequest
-                );
-
-                return sessionRequest;
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-		public IEnumerator MarkRestrainByUserId(
-                Request.MarkRestrainByUserIdRequest request,
-                UnityAction<AsyncResult<Result.MarkRestrainByUserIdResult>> callback
-        ) =>
-            new MarkRestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToCoroutine(callback);
-
-		public IFuture<Result.MarkRestrainByUserIdResult> MarkRestrainByUserIdFuture(
-                Request.MarkRestrainByUserIdRequest request
-        ) =>
-            new MarkRestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-		public UniTask<Result.MarkRestrainByUserIdResult> MarkRestrainByUserIdAsync(
-                Request.MarkRestrainByUserIdRequest request
-        ) =>
-            new MarkRestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().AsUniTask<Result.MarkRestrainByUserIdResult>();
-    #else
-		public MarkRestrainByUserIdTask MarkRestrainByUserIdAsync(
-                Request.MarkRestrainByUserIdRequest request
-        )
-		{
-			return new MarkRestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-			    request
-            );
-        }
-    #endif
-#else
-		public Task<Result.MarkRestrainByUserIdResult> MarkRestrainByUserIdAsync(
-                Request.MarkRestrainByUserIdRequest request
-        ) =>
-            new MarkRestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class RestrainTask : Gs2RestSessionTask<RestrainRequest, RestrainResult>
-        {
-            public RestrainTask(IGs2Session session, RestSessionRequestFactory factory, RestrainRequest request) : base(session, factory, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(RestrainRequest request)
-            {
-                var url = Gs2RestSession.EndpointHost
-                    .Replace("{service}", "skill-tree")
-                    .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/me/status/{propertyId}/node/restrain";
-
-                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{propertyId}", !string.IsNullOrEmpty(request.PropertyId) ? request.PropertyId.ToString() : "null");
-
-                var sessionRequest = Factory.Post(url);
-
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-                jsonWriter.WriteObjectStart();
-                if (request.NodeModelNames != null)
-                {
-                    jsonWriter.WritePropertyName("nodeModelNames");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.NodeModelNames)
-                    {
-                        jsonWriter.Write(item);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.Config != null)
-                {
-                    jsonWriter.WritePropertyName("config");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.Config)
-                    {
-                        item.WriteJson(jsonWriter);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                jsonWriter.WriteObjectEnd();
-
-                var body = stringBuilder.ToString();
-                if (!string.IsNullOrEmpty(body))
-                {
-                    sessionRequest.Body = body;
-                }
-                sessionRequest.AddHeader("Content-Type", "application/json");
-                if (request.AccessToken != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    sessionRequest
-                );
-
-                return sessionRequest;
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-		public IEnumerator Restrain(
-                Request.RestrainRequest request,
-                UnityAction<AsyncResult<Result.RestrainResult>> callback
-        ) =>
-            new RestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToCoroutine(callback);
-
-		public IFuture<Result.RestrainResult> RestrainFuture(
-                Request.RestrainRequest request
-        ) =>
-            new RestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-		public UniTask<Result.RestrainResult> RestrainAsync(
-                Request.RestrainRequest request
-        ) =>
-            new RestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().AsUniTask<Result.RestrainResult>();
-    #else
-		public RestrainTask RestrainAsync(
-                Request.RestrainRequest request
-        )
-		{
-			return new RestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-			    request
-            );
-        }
-    #endif
-#else
-		public Task<Result.RestrainResult> RestrainAsync(
-                Request.RestrainRequest request
-        ) =>
-            new RestrainTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class RestrainByUserIdTask : Gs2RestSessionTask<RestrainByUserIdRequest, RestrainByUserIdResult>
-        {
-            public RestrainByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RestrainByUserIdRequest request) : base(session, factory, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(RestrainByUserIdRequest request)
-            {
-                var url = Gs2RestSession.EndpointHost
-                    .Replace("{service}", "skill-tree")
-                    .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain";
-
-                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
-                url = url.Replace("{propertyId}", !string.IsNullOrEmpty(request.PropertyId) ? request.PropertyId.ToString() : "null");
-
-                var sessionRequest = Factory.Post(url);
-
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-                jsonWriter.WriteObjectStart();
-                if (request.NodeModelNames != null)
-                {
-                    jsonWriter.WritePropertyName("nodeModelNames");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.NodeModelNames)
-                    {
-                        jsonWriter.Write(item);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.Config != null)
-                {
-                    jsonWriter.WritePropertyName("config");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.Config)
-                    {
-                        item.WriteJson(jsonWriter);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                jsonWriter.WriteObjectEnd();
-
-                var body = stringBuilder.ToString();
-                if (!string.IsNullOrEmpty(body))
-                {
-                    sessionRequest.Body = body;
-                }
-                sessionRequest.AddHeader("Content-Type", "application/json");
-                if (request.DuplicationAvoider != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
-                }
-                if (request.TimeOffsetToken != null)
-                {
-                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
-                }
-                if (request.DryRun)
-                {
-                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    sessionRequest
-                );
-
-                return sessionRequest;
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-		public IEnumerator RestrainByUserId(
-                Request.RestrainByUserIdRequest request,
-                UnityAction<AsyncResult<Result.RestrainByUserIdResult>> callback
-        ) =>
-            new RestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToCoroutine(callback);
-
-		public IFuture<Result.RestrainByUserIdResult> RestrainByUserIdFuture(
-                Request.RestrainByUserIdRequest request
-        ) =>
-            new RestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-		public UniTask<Result.RestrainByUserIdResult> RestrainByUserIdAsync(
-                Request.RestrainByUserIdRequest request
-        ) =>
-            new RestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-                request
-            ).Invoke().AsUniTask<Result.RestrainByUserIdResult>();
-    #else
-		public RestrainByUserIdTask RestrainByUserIdAsync(
-                Request.RestrainByUserIdRequest request
-        )
-		{
-			return new RestrainByUserIdTask(
-                Gs2RestSession,
-                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
-			    request
-            );
-        }
-    #endif
-#else
-		public Task<Result.RestrainByUserIdResult> RestrainByUserIdAsync(
-                Request.RestrainByUserIdRequest request
-        ) =>
-            new RestrainByUserIdTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
@@ -3903,6 +3409,230 @@ namespace Gs2.Gs2SkillTree
 #endif
 
 
+        public class MarkResetByUserIdTask : Gs2RestSessionTask<MarkResetByUserIdRequest, MarkResetByUserIdResult>
+        {
+            public MarkResetByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, MarkResetByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(MarkResetByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "skill-tree")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/status/{propertyId}/reset/mark";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{propertyId}", !string.IsNullOrEmpty(request.PropertyId) ? request.PropertyId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator MarkResetByUserId(
+                Request.MarkResetByUserIdRequest request,
+                UnityAction<AsyncResult<Result.MarkResetByUserIdResult>> callback
+        ) =>
+            new MarkResetByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.MarkResetByUserIdResult> MarkResetByUserIdFuture(
+                Request.MarkResetByUserIdRequest request
+        ) =>
+            new MarkResetByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.MarkResetByUserIdResult> MarkResetByUserIdAsync(
+                Request.MarkResetByUserIdRequest request
+        ) =>
+            new MarkResetByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.MarkResetByUserIdResult>();
+    #else
+		public MarkResetByUserIdTask MarkResetByUserIdAsync(
+                Request.MarkResetByUserIdRequest request
+        )
+		{
+			return new MarkResetByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.MarkResetByUserIdResult> MarkResetByUserIdAsync(
+                Request.MarkResetByUserIdRequest request
+        ) =>
+            new MarkResetByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreStatusByUserIdTask : Gs2RestSessionTask<RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult>
+        {
+            public RestoreStatusByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RestoreStatusByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreStatusByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "skill-tree")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/status/restore";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Status != null)
+                {
+                    jsonWriter.WritePropertyName("status");
+                    request.Status.WriteJson(jsonWriter);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreStatusByUserId(
+                Request.RestoreStatusByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RestoreStatusByUserIdResult>> callback
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreStatusByUserIdResult> RestoreStatusByUserIdFuture(
+                Request.RestoreStatusByUserIdRequest request
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreStatusByUserIdResult> RestoreStatusByUserIdAsync(
+                Request.RestoreStatusByUserIdRequest request
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreStatusByUserIdResult>();
+    #else
+		public RestoreStatusByUserIdTask RestoreStatusByUserIdAsync(
+                Request.RestoreStatusByUserIdRequest request
+        )
+		{
+			return new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreStatusByUserIdResult> RestoreStatusByUserIdAsync(
+                Request.RestoreStatusByUserIdRequest request
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class MarkReleaseByStampSheetTask : Gs2RestSessionTask<MarkReleaseByStampSheetRequest, MarkReleaseByStampSheetResult>
         {
             public MarkReleaseByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, MarkReleaseByStampSheetRequest request) : base(session, factory, request)
@@ -4011,18 +3741,18 @@ namespace Gs2.Gs2SkillTree
 #endif
 
 
-        public class MarkRestrainByStampTaskTask : Gs2RestSessionTask<MarkRestrainByStampTaskRequest, MarkRestrainByStampTaskResult>
+        public class MarkResetByStampTaskTask : Gs2RestSessionTask<MarkResetByStampTaskRequest, MarkResetByStampTaskResult>
         {
-            public MarkRestrainByStampTaskTask(IGs2Session session, RestSessionRequestFactory factory, MarkRestrainByStampTaskRequest request) : base(session, factory, request)
+            public MarkResetByStampTaskTask(IGs2Session session, RestSessionRequestFactory factory, MarkResetByStampTaskRequest request) : base(session, factory, request)
             {
             }
 
-            protected override IGs2SessionRequest CreateRequest(MarkRestrainByStampTaskRequest request)
+            protected override IGs2SessionRequest CreateRequest(MarkResetByStampTaskRequest request)
             {
                 var url = Gs2RestSession.EndpointHost
                     .Replace("{service}", "skill-tree")
                     .Replace("{region}", Session.Region.DisplayName())
-                    + "/stamp/status/restrain";
+                    + "/stamp/status/reset/mark";
 
                 var sessionRequest = Factory.Post(url);
 
@@ -4067,40 +3797,40 @@ namespace Gs2.Gs2SkillTree
         }
 
 #if UNITY_2017_1_OR_NEWER
-		public IEnumerator MarkRestrainByStampTask(
-                Request.MarkRestrainByStampTaskRequest request,
-                UnityAction<AsyncResult<Result.MarkRestrainByStampTaskResult>> callback
+		public IEnumerator MarkResetByStampTask(
+                Request.MarkResetByStampTaskRequest request,
+                UnityAction<AsyncResult<Result.MarkResetByStampTaskResult>> callback
         ) =>
-            new MarkRestrainByStampTaskTask(
+            new MarkResetByStampTaskTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
                 request
             ).Invoke().ToCoroutine(callback);
 
-		public IFuture<Result.MarkRestrainByStampTaskResult> MarkRestrainByStampTaskFuture(
-                Request.MarkRestrainByStampTaskRequest request
+		public IFuture<Result.MarkResetByStampTaskResult> MarkResetByStampTaskFuture(
+                Request.MarkResetByStampTaskRequest request
         ) =>
-            new MarkRestrainByStampTaskTask(
+            new MarkResetByStampTaskTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
                 request
             ).Invoke().ToGs2Future();
 
     #if GS2_ENABLE_UNITASK
-		public UniTask<Result.MarkRestrainByStampTaskResult> MarkRestrainByStampTaskAsync(
-                Request.MarkRestrainByStampTaskRequest request
+		public UniTask<Result.MarkResetByStampTaskResult> MarkResetByStampTaskAsync(
+                Request.MarkResetByStampTaskRequest request
         ) =>
-            new MarkRestrainByStampTaskTask(
+            new MarkResetByStampTaskTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
                 request
-            ).Invoke().AsUniTask<Result.MarkRestrainByStampTaskResult>();
+            ).Invoke().AsUniTask<Result.MarkResetByStampTaskResult>();
     #else
-		public MarkRestrainByStampTaskTask MarkRestrainByStampTaskAsync(
-                Request.MarkRestrainByStampTaskRequest request
+		public MarkResetByStampTaskTask MarkResetByStampTaskAsync(
+                Request.MarkResetByStampTaskRequest request
         )
 		{
-			return new MarkRestrainByStampTaskTask(
+			return new MarkResetByStampTaskTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
 			    request
@@ -4108,10 +3838,118 @@ namespace Gs2.Gs2SkillTree
         }
     #endif
 #else
-		public Task<Result.MarkRestrainByStampTaskResult> MarkRestrainByStampTaskAsync(
-                Request.MarkRestrainByStampTaskRequest request
+		public Task<Result.MarkResetByStampTaskResult> MarkResetByStampTaskAsync(
+                Request.MarkResetByStampTaskRequest request
         ) =>
-            new MarkRestrainByStampTaskTask(
+            new MarkResetByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreStatusByStampSheetTask : Gs2RestSessionTask<RestoreStatusByStampSheetRequest, RestoreStatusByStampSheetResult>
+        {
+            public RestoreStatusByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, RestoreStatusByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreStatusByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "skill-tree")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/status/restore";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreStatusByStampSheet(
+                Request.RestoreStatusByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RestoreStatusByStampSheetResult>> callback
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreStatusByStampSheetResult> RestoreStatusByStampSheetFuture(
+                Request.RestoreStatusByStampSheetRequest request
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreStatusByStampSheetResult> RestoreStatusByStampSheetAsync(
+                Request.RestoreStatusByStampSheetRequest request
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreStatusByStampSheetResult>();
+    #else
+		public RestoreStatusByStampSheetTask RestoreStatusByStampSheetAsync(
+                Request.RestoreStatusByStampSheetRequest request
+        )
+		{
+			return new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreStatusByStampSheetResult> RestoreStatusByStampSheetAsync(
+                Request.RestoreStatusByStampSheetRequest request
+        ) =>
+            new RestoreStatusByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

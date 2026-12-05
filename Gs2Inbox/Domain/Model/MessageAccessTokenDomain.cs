@@ -67,6 +67,7 @@ namespace Gs2.Gs2Inbox.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public string MessageName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public MessageAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

@@ -66,6 +66,7 @@ namespace Gs2.Gs2Dictionary.Domain.Model
         public string NamespaceName { get; } = null!;
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public UserAccessTokenDomain(

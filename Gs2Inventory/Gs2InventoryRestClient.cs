@@ -8118,6 +8118,11 @@ namespace Gs2.Gs2Inventory
                     jsonWriter.WritePropertyName("itemSetName");
                     jsonWriter.Write(request.ItemSetName);
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -8494,6 +8499,11 @@ namespace Gs2.Gs2Inventory
                 {
                     jsonWriter.WritePropertyName("itemSetName");
                     jsonWriter.Write(request.ItemSetName);
+                }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
                 }
                 if (request.ContextStack != null)
                 {
@@ -11346,6 +11356,11 @@ namespace Gs2.Gs2Inventory
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -11594,6 +11609,11 @@ namespace Gs2.Gs2Inventory
                         item.WriteJson(jsonWriter);
                     }
                     jsonWriter.WriteArrayEnd();
+                }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
                 }
                 if (request.ContextStack != null)
                 {
@@ -12997,6 +13017,11 @@ namespace Gs2.Gs2Inventory
                     jsonWriter.WritePropertyName("acquireCount");
                     jsonWriter.Write(request.AcquireCount);
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -13237,6 +13262,11 @@ namespace Gs2.Gs2Inventory
                 {
                     jsonWriter.WritePropertyName("consumeCount");
                     jsonWriter.Write(request.ConsumeCount);
+                }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
                 }
                 if (request.ContextStack != null)
                 {

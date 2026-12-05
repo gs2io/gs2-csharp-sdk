@@ -67,6 +67,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public string UserId => this.AccessToken.UserId;
         public string InventoryName { get; } = null!;
         public string ItemName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public BigItemAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

@@ -210,6 +210,14 @@ namespace Gs2.Gs2JobQueue.Model.Cache
                         Request.RunByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "restoreJobByUserId":
+                    Result.RestoreJobByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RestoreJobByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "deleteJob":
                     Result.DeleteJobResult.FromJson(resultPayload).PutCache(
                         cache,

@@ -81,6 +81,17 @@ namespace Gs2.Gs2SkillTree.Domain.SpeculativeExecutor
                     request
                 );
             }
+            if (RestoreStatusByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await RestoreStatusByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             return null;
         }
     }

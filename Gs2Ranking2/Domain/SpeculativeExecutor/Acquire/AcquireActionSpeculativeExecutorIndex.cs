@@ -32,6 +32,7 @@ using Gs2.Core.Domain;
 using Gs2.Core.Model;
 using Gs2.Core.Util;
 using Gs2.Gs2Auth.Model;
+using Gs2.Gs2Ranking2.Model.Transaction;
 using Gs2.Gs2Ranking2.Request;
 using Gs2.Util.LitJson;
 #if UNITY_2017_1_OR_NEWER
@@ -69,6 +70,28 @@ namespace Gs2.Gs2Ranking2.Domain.SpeculativeExecutor
             acquireAction.Action = acquireAction.Action.Replace("{region}", domain.RestSession.Region.DisplayName());
             acquireAction.Action = acquireAction.Action.Replace("{ownerId}", domain.RestSession.OwnerId);
             acquireAction.Action = acquireAction.Action.Replace("{userId}", accessToken.UserId);
+            if (DeleteGlobalRankingReceivedRewardByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = DeleteGlobalRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await DeleteGlobalRankingReceivedRewardByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
+            if (DeleteClusterRankingReceivedRewardByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = DeleteClusterRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await DeleteClusterRankingReceivedRewardByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             return null;
         }
     }

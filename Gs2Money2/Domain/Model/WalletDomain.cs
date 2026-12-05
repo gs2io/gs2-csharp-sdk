@@ -67,6 +67,7 @@ namespace Gs2.Gs2Money2.Domain.Model
         public string UserId { get; } = null!;
         public int? Slot { get; } = null!;
         public Gs2.Gs2Money2.Model.DepositTransaction[] WithdrawTransactions { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public WalletDomain(
             Gs2.Core.Domain.Gs2 gs2,

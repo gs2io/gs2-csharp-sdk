@@ -41,6 +41,7 @@ namespace Gs2.Gs2Exchange.Request
          public string RateName { set; get; } = null!;
          public int? Count { set; get; } = null!;
          public Gs2.Gs2Exchange.Model.Config[] Config { set; get; } = null!;
+         public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public CreateAwaitByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -61,6 +62,10 @@ namespace Gs2.Gs2Exchange.Request
         }
         public CreateAwaitByUserIdRequest WithConfig(Gs2.Gs2Exchange.Model.Config[] config) {
             this.Config = config;
+            return this;
+        }
+        public CreateAwaitByUserIdRequest WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
         public CreateAwaitByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -89,6 +94,9 @@ namespace Gs2.Gs2Exchange.Request
                 .WithConfig(!data.Keys.Contains("config") || data["config"] == null || !data["config"].IsArray ? null : data["config"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Exchange.Model.Config.FromJson(v);
                 }).ToArray())
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -103,12 +111,22 @@ namespace Gs2.Gs2Exchange.Request
                     configJsonData.Add(confi.ToJson());
                 }
             }
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["userId"] = UserId,
                 ["rateName"] = RateName,
                 ["count"] = Count,
                 ["config"] = configJsonData,
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -143,6 +161,17 @@ namespace Gs2.Gs2Exchange.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -156,6 +185,7 @@ namespace Gs2.Gs2Exchange.Request
             key += UserId + ":";
             key += RateName + ":";
             key += Config + ":";
+            key += RevertAcquireActions + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

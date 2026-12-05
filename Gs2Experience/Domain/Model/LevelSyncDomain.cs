@@ -65,6 +65,7 @@ namespace Gs2.Gs2Experience.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string ExperienceName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public LevelSyncDomain(
             Gs2.Core.Domain.Gs2 gs2,

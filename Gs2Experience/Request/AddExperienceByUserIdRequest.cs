@@ -42,6 +42,7 @@ namespace Gs2.Gs2Experience.Request
          public string PropertyId { set; get; } = null!;
          public long? ExperienceValue { set; get; } = null!;
          public bool? TruncateExperienceWhenRankUp { set; get; } = null!;
+         public bool? IgnoreBuff { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public AddExperienceByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -66,6 +67,10 @@ namespace Gs2.Gs2Experience.Request
         }
         public AddExperienceByUserIdRequest WithTruncateExperienceWhenRankUp(bool? truncateExperienceWhenRankUp) {
             this.TruncateExperienceWhenRankUp = truncateExperienceWhenRankUp;
+            return this;
+        }
+        public AddExperienceByUserIdRequest WithIgnoreBuff(bool? ignoreBuff) {
+            this.IgnoreBuff = ignoreBuff;
             return this;
         }
         public AddExperienceByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -93,6 +98,7 @@ namespace Gs2.Gs2Experience.Request
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
                 .WithExperienceValue(!data.Keys.Contains("experienceValue") || data["experienceValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["experienceValue"].ToString()))
                 .WithTruncateExperienceWhenRankUp(!data.Keys.Contains("truncateExperienceWhenRankUp") || data["truncateExperienceWhenRankUp"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["truncateExperienceWhenRankUp"].ToString()))
+                .WithIgnoreBuff(!data.Keys.Contains("ignoreBuff") || data["ignoreBuff"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["ignoreBuff"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -105,6 +111,7 @@ namespace Gs2.Gs2Experience.Request
                 ["propertyId"] = PropertyId,
                 ["experienceValue"] = ExperienceValue,
                 ["truncateExperienceWhenRankUp"] = TruncateExperienceWhenRankUp,
+                ["ignoreBuff"] = IgnoreBuff,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -136,6 +143,10 @@ namespace Gs2.Gs2Experience.Request
                 writer.WritePropertyName("truncateExperienceWhenRankUp");
                 writer.Write(bool.Parse(TruncateExperienceWhenRankUp.ToString()));
             }
+            if (IgnoreBuff != null) {
+                writer.WritePropertyName("ignoreBuff");
+                writer.Write(bool.Parse(IgnoreBuff.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -150,6 +161,7 @@ namespace Gs2.Gs2Experience.Request
             key += ExperienceName + ":";
             key += PropertyId + ":";
             key += TruncateExperienceWhenRankUp + ":";
+            key += IgnoreBuff + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

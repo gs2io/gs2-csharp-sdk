@@ -4383,6 +4383,114 @@ namespace Gs2.Gs2Ranking2
 #endif
 
 
+        public class DeleteGlobalRankingReceivedRewardByStampSheetTask : Gs2RestSessionTask<DeleteGlobalRankingReceivedRewardByStampSheetRequest, DeleteGlobalRankingReceivedRewardByStampSheetResult>
+        {
+            public DeleteGlobalRankingReceivedRewardByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, DeleteGlobalRankingReceivedRewardByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteGlobalRankingReceivedRewardByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/ranking/global/reward/received/delete";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteGlobalRankingReceivedRewardByStampSheet(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult>> callback
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult> DeleteGlobalRankingReceivedRewardByStampSheetFuture(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult> DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult>();
+    #else
+		public DeleteGlobalRankingReceivedRewardByStampSheetTask DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        )
+		{
+			return new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult> DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DescribeGlobalRankingsTask : Gs2RestSessionTask<DescribeGlobalRankingsRequest, DescribeGlobalRankingsResult>
         {
             public DescribeGlobalRankingsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeGlobalRankingsRequest request) : base(session, factory, request)
@@ -7761,6 +7869,114 @@ namespace Gs2.Gs2Ranking2
                 Request.CreateClusterRankingReceivedRewardByStampTaskRequest request
         ) =>
             new CreateClusterRankingReceivedRewardByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteClusterRankingReceivedRewardByStampSheetTask : Gs2RestSessionTask<DeleteClusterRankingReceivedRewardByStampSheetRequest, DeleteClusterRankingReceivedRewardByStampSheetResult>
+        {
+            public DeleteClusterRankingReceivedRewardByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, DeleteClusterRankingReceivedRewardByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteClusterRankingReceivedRewardByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/ranking/cluster/reward/received/delete";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteClusterRankingReceivedRewardByStampSheet(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.DeleteClusterRankingReceivedRewardByStampSheetResult>> callback
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteClusterRankingReceivedRewardByStampSheetResult> DeleteClusterRankingReceivedRewardByStampSheetFuture(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteClusterRankingReceivedRewardByStampSheetResult> DeleteClusterRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteClusterRankingReceivedRewardByStampSheetResult>();
+    #else
+		public DeleteClusterRankingReceivedRewardByStampSheetTask DeleteClusterRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        )
+		{
+			return new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteClusterRankingReceivedRewardByStampSheetResult> DeleteClusterRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

@@ -66,6 +66,7 @@ namespace Gs2.Gs2Limit.Domain.Model
         public string UserId { get; } = null!;
         public string LimitName { get; } = null!;
         public string CounterName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public CounterDomain(
             Gs2.Core.Domain.Gs2 gs2,

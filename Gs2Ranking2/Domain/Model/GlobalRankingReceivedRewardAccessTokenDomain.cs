@@ -71,6 +71,7 @@ namespace Gs2.Gs2Ranking2.Domain.Model
  diff --- end */
         public AccessToken AccessToken { get; } = null!; /* diff +++ */
         public string UserId => this.AccessToken.UserId;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public Gs2.Core.Model.AcquireAction[] AcquireActions { get; set; } = null!;
 
         public GlobalRankingReceivedRewardAccessTokenDomain(

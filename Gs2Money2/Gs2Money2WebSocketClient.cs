@@ -1162,6 +1162,11 @@ namespace Gs2.Gs2Money2
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.TimeOffsetToken != null)
                 {
                     jsonWriter.WritePropertyName("timeOffsetToken");

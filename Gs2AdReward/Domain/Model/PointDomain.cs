@@ -64,6 +64,7 @@ namespace Gs2.Gs2AdReward.Domain.Model
         private readonly Gs2AdRewardRestClient _client;
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public PointDomain(
             Gs2.Core.Domain.Gs2 gs2,

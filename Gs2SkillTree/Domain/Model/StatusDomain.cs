@@ -65,6 +65,7 @@ namespace Gs2.Gs2SkillTree.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string PropertyId { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public StatusDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -138,76 +139,6 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ReleaseByUserIdAsync(request)
-            );
-            var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
-                this._gs2,
-                this.UserId,
-                result.AutoRunStampSheet ?? false,
-                result.TransactionId,
-                result.StampSheet,
-                result.StampSheetEncryptionKeyId,
-                result.AtomicCommit,
-                result.TransactionResult,
-                result.Metadata
-            );
-            if (result.StampSheet != null) {
-                await transaction.WaitAsync(true);
-            }
-            return transaction;
-        }
-
-        #if UNITY_2017_1_OR_NEWER
-        public IFuture<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> MarkRestrainFuture(
-            MarkRestrainByUserIdRequest request
-        ) => MarkRestrainAsync(request).ToGs2Future();
-        #endif
-
-        #if GS2_ENABLE_UNITASK
-        public async UniTask<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> MarkRestrainAsync(
-        #else
-        public async Task<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> MarkRestrainAsync(
-        #endif
-            MarkRestrainByUserIdRequest request
-        ) {
-            request = request
-                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
-                .WithNamespaceName(this.NamespaceName)
-                .WithUserId(this.UserId)
-                .WithPropertyId(this.PropertyId);
-            var result = await request.InvokeAsync(
-                _gs2.Cache,
-                this.UserId,
-                null,
-                () => this._client.MarkRestrainByUserIdAsync(request)
-            );
-            var domain = this;
-
-            return domain;
-        }
-
-        #if UNITY_2017_1_OR_NEWER
-        public IFuture<Gs2.Core.Domain.TransactionDomain> RestrainFuture(
-            RestrainByUserIdRequest request
-        ) => RestrainAsync(request).ToGs2Future();
-        #endif
-
-        #if GS2_ENABLE_UNITASK
-        public async UniTask<Gs2.Core.Domain.TransactionDomain> RestrainAsync(
-        #else
-        public async Task<Gs2.Core.Domain.TransactionDomain> RestrainAsync(
-        #endif
-            RestrainByUserIdRequest request
-        ) {
-            request = request
-                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
-                .WithNamespaceName(this.NamespaceName)
-                .WithUserId(this.UserId)
-                .WithPropertyId(this.PropertyId);
-            var result = await request.InvokeAsync(
-                _gs2.Cache,
-                this.UserId,
-                null,
-                () => this._client.RestrainByUserIdAsync(request)
             );
             var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
                 this._gs2,
@@ -321,6 +252,35 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 await transaction.WaitAsync(true);
             }
             return transaction;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> MarkResetFuture(
+            MarkResetByUserIdRequest request
+        ) => MarkResetAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> MarkResetAsync(
+        #else
+        public async Task<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> MarkResetAsync(
+        #endif
+            MarkResetByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId)
+                .WithPropertyId(this.PropertyId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.MarkResetByUserIdAsync(request)
+            );
+            var domain = this;
+
+            return domain;
         }
 
     }

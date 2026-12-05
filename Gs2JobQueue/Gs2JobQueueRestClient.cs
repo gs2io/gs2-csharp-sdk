@@ -2011,6 +2011,120 @@ namespace Gs2.Gs2JobQueue
 #endif
 
 
+        public class RestoreJobByUserIdTask : Gs2RestSessionTask<RestoreJobByUserIdRequest, RestoreJobByUserIdResult>
+        {
+            public RestoreJobByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RestoreJobByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreJobByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "job-queue")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/job/restore";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Job != null)
+                {
+                    jsonWriter.WritePropertyName("job");
+                    request.Job.WriteJson(jsonWriter);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreJobByUserId(
+                Request.RestoreJobByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RestoreJobByUserIdResult>> callback
+        ) =>
+            new RestoreJobByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreJobByUserIdResult> RestoreJobByUserIdFuture(
+                Request.RestoreJobByUserIdRequest request
+        ) =>
+            new RestoreJobByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreJobByUserIdResult> RestoreJobByUserIdAsync(
+                Request.RestoreJobByUserIdRequest request
+        ) =>
+            new RestoreJobByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreJobByUserIdResult>();
+    #else
+		public RestoreJobByUserIdTask RestoreJobByUserIdAsync(
+                Request.RestoreJobByUserIdRequest request
+        )
+		{
+			return new RestoreJobByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreJobByUserIdResult> RestoreJobByUserIdAsync(
+                Request.RestoreJobByUserIdRequest request
+        ) =>
+            new RestoreJobByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DeleteJobTask : Gs2RestSessionTask<DeleteJobRequest, DeleteJobResult>
         {
             public DeleteJobTask(IGs2Session session, RestSessionRequestFactory factory, DeleteJobRequest request) : base(session, factory, request)
@@ -2305,6 +2419,114 @@ namespace Gs2.Gs2JobQueue
                 Request.PushByStampSheetRequest request
         ) =>
             new PushByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreJobByStampSheetTask : Gs2RestSessionTask<RestoreJobByStampSheetRequest, RestoreJobByStampSheetResult>
+        {
+            public RestoreJobByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, RestoreJobByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreJobByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "job-queue")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/job/restore";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreJobByStampSheet(
+                Request.RestoreJobByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RestoreJobByStampSheetResult>> callback
+        ) =>
+            new RestoreJobByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreJobByStampSheetResult> RestoreJobByStampSheetFuture(
+                Request.RestoreJobByStampSheetRequest request
+        ) =>
+            new RestoreJobByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreJobByStampSheetResult> RestoreJobByStampSheetAsync(
+                Request.RestoreJobByStampSheetRequest request
+        ) =>
+            new RestoreJobByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreJobByStampSheetResult>();
+    #else
+		public RestoreJobByStampSheetTask RestoreJobByStampSheetAsync(
+                Request.RestoreJobByStampSheetRequest request
+        )
+		{
+			return new RestoreJobByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreJobByStampSheetResult> RestoreJobByStampSheetAsync(
+                Request.RestoreJobByStampSheetRequest request
+        ) =>
+            new RestoreJobByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

@@ -41,6 +41,7 @@ namespace Gs2.Gs2Exchange.Model
         public int? Count { set; get; }
         public int? SkipSeconds { set; get; }
         public Gs2.Gs2Exchange.Model.Config[] Config { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public long? AcquirableAt { set; get; }
         public long? ExchangedAt { set; get; }
         public long? CreatedAt { set; get; }
@@ -71,6 +72,10 @@ namespace Gs2.Gs2Exchange.Model
         }
         public Await WithConfig(Gs2.Gs2Exchange.Model.Config[] config) {
             this.Config = config;
+            return this;
+        }
+        public Await WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
         public Await WithAcquirableAt(long? acquirableAt) {
@@ -196,6 +201,9 @@ namespace Gs2.Gs2Exchange.Model
                 .WithConfig(!data.Keys.Contains("config") || data["config"] == null || !data["config"].IsArray ? null : data["config"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Exchange.Model.Config.FromJson(v);
                 }).ToArray())
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithAcquirableAt(!data.Keys.Contains("acquirableAt") || data["acquirableAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["acquirableAt"].ToString()))
                 .WithExchangedAt(!data.Keys.Contains("exchangedAt") || data["exchangedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["exchangedAt"].ToString()))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
@@ -213,6 +221,15 @@ namespace Gs2.Gs2Exchange.Model
                     configJsonData.Add(confi.ToJson());
                 }
             }
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["awaitId"] = AwaitId,
                 ["userId"] = UserId,
@@ -221,6 +238,7 @@ namespace Gs2.Gs2Exchange.Model
                 ["count"] = Count,
                 ["skipSeconds"] = SkipSeconds,
                 ["config"] = configJsonData,
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["acquirableAt"] = AcquirableAt,
                 ["exchangedAt"] = ExchangedAt,
                 ["createdAt"] = CreatedAt,
@@ -262,6 +280,17 @@ namespace Gs2.Gs2Exchange.Model
                 {
                     if (confi != null) {
                         confi.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();
@@ -328,6 +357,11 @@ namespace Gs2.Gs2Exchange.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(Config, other.Config);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.CompareArray(RevertAcquireActions, other.RevertAcquireActions);
             if (diff != 0)
             {
                 return diff;
@@ -416,6 +450,13 @@ namespace Gs2.Gs2Exchange.Model
                 }
             }
             {
+                if (RevertAcquireActions.Length > 100) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("await", "exchange.await.revertAcquireActions.error.tooMany"),
+                    });
+                }
+            }
+            {
                 if (AcquirableAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("await", "exchange.await.acquirableAt.error.invalid"),
@@ -474,6 +515,7 @@ namespace Gs2.Gs2Exchange.Model
                 Count = Count,
                 SkipSeconds = SkipSeconds,
                 Config = Config?.Clone() as Gs2.Gs2Exchange.Model.Config[],
+                RevertAcquireActions = RevertAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
                 AcquirableAt = AcquirableAt,
                 ExchangedAt = ExchangedAt,
                 CreatedAt = CreatedAt,

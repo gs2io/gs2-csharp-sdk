@@ -70,12 +70,12 @@ namespace Gs2.Gs2SkillTree.Domain.SpeculativeExecutor
             consumeAction.Action = consumeAction.Action.Replace("{region}", domain.RestSession.Region.DisplayName());
             consumeAction.Action = consumeAction.Action.Replace("{ownerId}", domain.RestSession.OwnerId);
             consumeAction.Action = consumeAction.Action.Replace("{userId}", accessToken.UserId);
-            if (MarkRestrainByUserIdSpeculativeExecutor.Action() == consumeAction.Action) {
-                var request = MarkRestrainByUserIdRequest.FromJson(JsonMapper.ToObject(consumeAction.Request));
+            if (MarkResetByUserIdSpeculativeExecutor.Action() == consumeAction.Action) {
+                var request = MarkResetByUserIdRequest.FromJson(JsonMapper.ToObject(consumeAction.Request));
                 if (rate != 1) {
                     request = request.Rate(rate);
                 }
-                return await MarkRestrainByUserIdSpeculativeExecutor.ExecuteAsync(
+                return await MarkResetByUserIdSpeculativeExecutor.ExecuteAsync(
                     domain,
                     accessToken,
                     request

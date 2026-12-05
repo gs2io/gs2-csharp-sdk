@@ -416,6 +416,22 @@ namespace Gs2.Gs2Exchange.Model.Cache
                         Request.AcquireByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "cancelAwait":
+                    Result.CancelAwaitResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.CancelAwaitRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "cancelAwaitByUserId":
+                    Result.CancelAwaitByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.CancelAwaitByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "acquireForceByUserId":
                     Result.AcquireForceByUserIdResult.FromJson(resultPayload).PutCache(
                         cache,
@@ -430,6 +446,14 @@ namespace Gs2.Gs2Exchange.Model.Cache
                         userId,
                         null,
                         Request.SkipByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "restoreAwaitByUserId":
+                    Result.RestoreAwaitByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RestoreAwaitByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
                 case "deleteAwait":

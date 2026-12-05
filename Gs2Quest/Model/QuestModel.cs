@@ -42,6 +42,7 @@ namespace Gs2.Gs2Quest.Model
         public Gs2.Core.Model.AcquireAction[] FirstCompleteAcquireActions { set; get; }
         public Gs2.Core.Model.VerifyAction[] VerifyActions { set; get; }
         public Gs2.Core.Model.ConsumeAction[] ConsumeActions { set; get; }
+        public string FailedAcquireActionsMode { set; get; }
         public Gs2.Core.Model.AcquireAction[] FailedAcquireActions { set; get; }
         public string[] PremiseQuestNames { set; get; }
         public QuestModel WithQuestModelId(string questModelId) {
@@ -74,6 +75,10 @@ namespace Gs2.Gs2Quest.Model
         }
         public QuestModel WithConsumeActions(Gs2.Core.Model.ConsumeAction[] consumeActions) {
             this.ConsumeActions = consumeActions;
+            return this;
+        }
+        public QuestModel WithFailedAcquireActionsMode(string failedAcquireActionsMode) {
+            this.FailedAcquireActionsMode = failedAcquireActionsMode;
             return this;
         }
         public QuestModel WithFailedAcquireActions(Gs2.Core.Model.AcquireAction[] failedAcquireActions) {
@@ -198,6 +203,7 @@ namespace Gs2.Gs2Quest.Model
                 .WithConsumeActions(!data.Keys.Contains("consumeActions") || data["consumeActions"] == null || !data["consumeActions"].IsArray ? null : data["consumeActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.ConsumeAction.FromJson(v);
                 }).ToArray())
+                .WithFailedAcquireActionsMode(!data.Keys.Contains("failedAcquireActionsMode") || data["failedAcquireActionsMode"] == null ? null : data["failedAcquireActionsMode"].ToString())
                 .WithFailedAcquireActions(!data.Keys.Contains("failedAcquireActions") || data["failedAcquireActions"] == null || !data["failedAcquireActions"].IsArray ? null : data["failedAcquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
@@ -271,6 +277,7 @@ namespace Gs2.Gs2Quest.Model
                 ["firstCompleteAcquireActions"] = firstCompleteAcquireActionsJsonData,
                 ["verifyActions"] = verifyActionsJsonData,
                 ["consumeActions"] = consumeActionsJsonData,
+                ["failedAcquireActionsMode"] = FailedAcquireActionsMode,
                 ["failedAcquireActions"] = failedAcquireActionsJsonData,
                 ["premiseQuestNames"] = premiseQuestNamesJsonData,
             };
@@ -338,6 +345,10 @@ namespace Gs2.Gs2Quest.Model
                     }
                 }
                 writer.WriteArrayEnd();
+            }
+            if (FailedAcquireActionsMode != null) {
+                writer.WritePropertyName("failedAcquireActionsMode");
+                writer.Write(FailedAcquireActionsMode.ToString());
             }
             if (FailedAcquireActions != null) {
                 writer.WritePropertyName("failedAcquireActions");
@@ -412,6 +423,11 @@ namespace Gs2.Gs2Quest.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(ConsumeActions, other.ConsumeActions);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(FailedAcquireActionsMode, other.FailedAcquireActionsMode);
             if (diff != 0)
             {
                 return diff;
@@ -492,6 +508,17 @@ namespace Gs2.Gs2Quest.Model
                 }
             }
             {
+                switch (FailedAcquireActionsMode) {
+                    case "fixed":
+                    case "revert":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("questModel", "quest.questModel.failedAcquireActionsMode.error.invalid"),
+                        });
+                }
+            }
+            {
                 if (FailedAcquireActions.Length > 100) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("questModel", "quest.questModel.failedAcquireActions.error.tooMany"),
@@ -517,6 +544,7 @@ namespace Gs2.Gs2Quest.Model
                 FirstCompleteAcquireActions = FirstCompleteAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
                 VerifyActions = VerifyActions?.Clone() as Gs2.Core.Model.VerifyAction[],
                 ConsumeActions = ConsumeActions?.Clone() as Gs2.Core.Model.ConsumeAction[],
+                FailedAcquireActionsMode = FailedAcquireActionsMode,
                 FailedAcquireActions = FailedAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
                 PremiseQuestNames = PremiseQuestNames?.Clone() as string[],
             };

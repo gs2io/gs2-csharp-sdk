@@ -65,6 +65,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string InventoryName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public SimpleInventoryDomain(
@@ -276,6 +277,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.InventoryName,
                 v?.ItemName
             )).ToArray() ?? Array.Empty<Gs2.Gs2Inventory.Domain.Model.SimpleItemDomain>();
+            this.RevertAcquireActions = result?.RevertAcquireActions;
             return domain;
         }
 

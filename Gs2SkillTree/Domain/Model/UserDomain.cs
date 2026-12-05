@@ -202,6 +202,39 @@ namespace Gs2.Gs2SkillTree.Domain.Model
 
     public partial class UserDomain {
 
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> RestoreStatusFuture(
+            RestoreStatusByUserIdRequest request
+        ) => RestoreStatusAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> RestoreStatusAsync(
+        #else
+        public async Task<Gs2.Gs2SkillTree.Domain.Model.StatusDomain> RestoreStatusAsync(
+        #endif
+            RestoreStatusByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.RestoreStatusByUserIdAsync(request)
+            );
+            var domain = new Gs2.Gs2SkillTree.Domain.Model.StatusDomain(
+                this._gs2,
+                this.NamespaceName,
+                result?.Item?.UserId,
+                result?.Item?.PropertyId
+            );
+
+            return domain;
+        }
+
     }
 
     public partial class UserDomain {

@@ -68,6 +68,7 @@ namespace Gs2.Gs2Dictionary.Domain.Model
         public string EntryModelName { get; } = null!;
         public string Body { get; set; } = null!;
         public string Signature { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public EntryDomain(
             Gs2.Core.Domain.Gs2 gs2,

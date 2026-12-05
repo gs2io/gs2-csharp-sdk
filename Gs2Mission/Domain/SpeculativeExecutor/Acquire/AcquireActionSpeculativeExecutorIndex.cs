@@ -81,6 +81,17 @@ namespace Gs2.Gs2Mission.Domain.SpeculativeExecutor
                     request
                 );
             }
+            if (BatchRevertReceiveByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = BatchRevertReceiveByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await BatchRevertReceiveByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             if (IncreaseCounterByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
                 var request = IncreaseCounterByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
                 if (rate != 1) {

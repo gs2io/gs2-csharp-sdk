@@ -3953,6 +3953,11 @@ namespace Gs2.Gs2Experience
                     jsonWriter.WritePropertyName("truncateExperienceWhenRankUp");
                     jsonWriter.Write(request.TruncateExperienceWhenRankUp.ToString());
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -4183,6 +4188,11 @@ namespace Gs2.Gs2Experience
                 {
                     jsonWriter.WritePropertyName("experienceValue");
                     jsonWriter.Write(request.ExperienceValue.ToString());
+                }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
                 }
                 if (request.ContextStack != null)
                 {

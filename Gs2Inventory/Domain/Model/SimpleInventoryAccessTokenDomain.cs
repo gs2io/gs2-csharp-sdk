@@ -66,6 +66,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public string InventoryName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public SimpleInventoryAccessTokenDomain(
@@ -114,6 +115,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.InventoryName,
                 v?.ItemName
             )).ToArray() ?? Array.Empty<Gs2.Gs2Inventory.Domain.Model.SimpleItemAccessTokenDomain>();
+            this.RevertAcquireActions = result?.RevertAcquireActions;
             return domain;
         }
         #if UNITY_2017_1_OR_NEWER

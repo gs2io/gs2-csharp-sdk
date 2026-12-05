@@ -69,6 +69,7 @@ namespace Gs2.Gs2Guild.Domain.Model
         public string Url { get; set; } = null!;
         public string UploadToken { get; set; } = null!;
         public string UploadUrl { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public NamespaceDomain(

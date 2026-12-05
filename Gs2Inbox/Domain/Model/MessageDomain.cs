@@ -65,6 +65,7 @@ namespace Gs2.Gs2Inbox.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string MessageName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public MessageDomain(
             Gs2.Core.Domain.Gs2 gs2,

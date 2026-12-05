@@ -103,6 +103,17 @@ namespace Gs2.Gs2Exchange.Domain.SpeculativeExecutor
                     request
                 );
             }
+            if (RestoreAwaitByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = RestoreAwaitByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await RestoreAwaitByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             if (AcquireForceByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
                 var request = AcquireForceByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
                 if (rate != 1) {

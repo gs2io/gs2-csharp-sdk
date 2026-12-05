@@ -256,38 +256,6 @@ namespace Gs2.Gs2SkillTree.Model.Cache
                         Request.ReleaseByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
-                case "markRestrain":
-                    Result.MarkRestrainResult.FromJson(resultPayload).PutCache(
-                        cache,
-                        userId,
-                        null,
-                        Request.MarkRestrainRequest.FromJson(requestPayload)
-                    );
-                    break;
-                case "markRestrainByUserId":
-                    Result.MarkRestrainByUserIdResult.FromJson(resultPayload).PutCache(
-                        cache,
-                        userId,
-                        null,
-                        Request.MarkRestrainByUserIdRequest.FromJson(requestPayload)
-                    );
-                    break;
-                case "restrain":
-                    Result.RestrainResult.FromJson(resultPayload).PutCache(
-                        cache,
-                        userId,
-                        null,
-                        Request.RestrainRequest.FromJson(requestPayload)
-                    );
-                    break;
-                case "restrainByUserId":
-                    Result.RestrainByUserIdResult.FromJson(resultPayload).PutCache(
-                        cache,
-                        userId,
-                        null,
-                        Request.RestrainByUserIdRequest.FromJson(requestPayload)
-                    );
-                    break;
                 case "describeStatuses":
                     Result.DescribeStatusesResult.FromJson(resultPayload).PutCache(
                         cache,
@@ -350,6 +318,22 @@ namespace Gs2.Gs2SkillTree.Model.Cache
                         userId,
                         null,
                         Request.ResetByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "markResetByUserId":
+                    Result.MarkResetByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.MarkResetByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "restoreStatusByUserId":
+                    Result.RestoreStatusByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RestoreStatusByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
                 case "exportMaster":

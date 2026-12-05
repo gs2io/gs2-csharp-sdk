@@ -35,6 +35,7 @@ namespace Gs2.Gs2Money2.Result
 	{
         public Gs2.Gs2Money2.Model.Wallet Item { set; get; }
         public Gs2.Gs2Money2.Model.DepositTransaction[] WithdrawTransactions { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public WithdrawByUserIdResult WithItem(Gs2.Gs2Money2.Model.Wallet item) {
@@ -44,6 +45,11 @@ namespace Gs2.Gs2Money2.Result
 
         public WithdrawByUserIdResult WithWithdrawTransactions(Gs2.Gs2Money2.Model.DepositTransaction[] withdrawTransactions) {
             this.WithdrawTransactions = withdrawTransactions;
+            return this;
+        }
+
+        public WithdrawByUserIdResult WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
 
@@ -65,6 +71,9 @@ namespace Gs2.Gs2Money2.Result
                 .WithWithdrawTransactions(!data.Keys.Contains("withdrawTransactions") || data["withdrawTransactions"] == null || !data["withdrawTransactions"].IsArray ? null : data["withdrawTransactions"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Money2.Model.DepositTransaction.FromJson(v);
                 }).ToArray())
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
@@ -79,9 +88,19 @@ namespace Gs2.Gs2Money2.Result
                     withdrawTransactionsJsonData.Add(withdrawTransaction.ToJson());
                 }
             }
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["withdrawTransactions"] = withdrawTransactionsJsonData,
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -99,6 +118,17 @@ namespace Gs2.Gs2Money2.Result
                 {
                     if (withdrawTransaction != null) {
                         withdrawTransaction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();

@@ -67,6 +67,7 @@ namespace Gs2.Gs2Enhance.Domain.Model
         public string UserId => this.AccessToken.UserId;
         public long? AcquireExperience { get; set; } = null!;
         public float? BonusRate { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public ProgressAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

@@ -42,6 +42,7 @@ namespace Gs2.Gs2Inventory.Request
          public string UserId { set; get; } = null!;
          public string ItemName { set; get; } = null!;
          public string ConsumeCount { set; get; } = null!;
+         public bool? IgnoreBuff { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public ConsumeBigItemByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -62,6 +63,10 @@ namespace Gs2.Gs2Inventory.Request
         }
         public ConsumeBigItemByUserIdRequest WithConsumeCount(string consumeCount) {
             this.ConsumeCount = consumeCount;
+            return this;
+        }
+        public ConsumeBigItemByUserIdRequest WithIgnoreBuff(bool? ignoreBuff) {
+            this.IgnoreBuff = ignoreBuff;
             return this;
         }
         public ConsumeBigItemByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -88,6 +93,7 @@ namespace Gs2.Gs2Inventory.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithItemName(!data.Keys.Contains("itemName") || data["itemName"] == null ? null : data["itemName"].ToString())
                 .WithConsumeCount(!data.Keys.Contains("consumeCount") || data["consumeCount"] == null ? null : data["consumeCount"].ToString())
+                .WithIgnoreBuff(!data.Keys.Contains("ignoreBuff") || data["ignoreBuff"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["ignoreBuff"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -99,6 +105,7 @@ namespace Gs2.Gs2Inventory.Request
                 ["userId"] = UserId,
                 ["itemName"] = ItemName,
                 ["consumeCount"] = ConsumeCount,
+                ["ignoreBuff"] = IgnoreBuff,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -126,6 +133,10 @@ namespace Gs2.Gs2Inventory.Request
                 writer.WritePropertyName("consumeCount");
                 writer.Write(ConsumeCount.ToString());
             }
+            if (IgnoreBuff != null) {
+                writer.WritePropertyName("ignoreBuff");
+                writer.Write(bool.Parse(IgnoreBuff.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -139,6 +150,7 @@ namespace Gs2.Gs2Inventory.Request
             key += InventoryName + ":";
             key += UserId + ":";
             key += ItemName + ":";
+            key += IgnoreBuff + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

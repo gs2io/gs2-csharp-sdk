@@ -66,6 +66,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public string UserId { get; } = null!;
         public string InventoryName { get; } = null!;
         public string ItemName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public BigItemDomain(
             Gs2.Core.Domain.Gs2 gs2,

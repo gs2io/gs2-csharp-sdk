@@ -391,6 +391,18 @@ namespace Gs2.Gs2Inbox.Domain
         public static Action<string, SendMessageByUserIdRequest, SendMessageByUserIdResult> SendMessageByUserIdComplete;
     #endif
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, CloseMessageByUserIdRequest, CloseMessageByUserIdResult> CloseMessageByUserIdComplete = new UnityEvent<string, CloseMessageByUserIdRequest, CloseMessageByUserIdResult>();
+    #else
+        public static Action<string, CloseMessageByUserIdRequest, CloseMessageByUserIdResult> CloseMessageByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, RestoreMessageByUserIdRequest, RestoreMessageByUserIdResult> RestoreMessageByUserIdComplete = new UnityEvent<string, RestoreMessageByUserIdRequest, RestoreMessageByUserIdResult>();
+    #else
+        public static Action<string, RestoreMessageByUserIdRequest, RestoreMessageByUserIdResult> RestoreMessageByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampSheet(
                 string transactionId,
                 int? timeOffset,
@@ -411,6 +423,42 @@ namespace Gs2.Gs2Inbox.Domain
                         );
 
                         SendMessageByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "CloseMessageByUserId": {
+                        var requestModel = CloseMessageByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = CloseMessageByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        CloseMessageByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "RestoreMessageByUserId": {
+                        var requestModel = RestoreMessageByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = RestoreMessageByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        RestoreMessageByUserIdComplete?.Invoke(
                             transactionId,
                             requestModel,
                             resultModel
@@ -498,6 +546,42 @@ namespace Gs2.Gs2Inbox.Domain
                     );
 
                     SendMessageByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "close_message_by_user_id": {
+                    var requestModel = CloseMessageByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = CloseMessageByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    CloseMessageByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "restore_message_by_user_id": {
+                    var requestModel = RestoreMessageByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = RestoreMessageByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    RestoreMessageByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

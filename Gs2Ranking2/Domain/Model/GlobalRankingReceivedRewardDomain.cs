@@ -67,6 +67,7 @@ namespace Gs2.Gs2Ranking2.Domain.Model
         public string RankingName { get; } = null!;
         public long? Season { get; } = null!;
         public string UserId { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public Gs2.Core.Model.AcquireAction[] AcquireActions { get; set; } = null!;
 
         public GlobalRankingReceivedRewardDomain(

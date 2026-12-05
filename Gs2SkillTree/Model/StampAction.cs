@@ -30,8 +30,8 @@ namespace Gs2.Gs2SkillTree.Model
     {
         public static Gs2Request ToRequest(Gs2.Core.Model.ConsumeAction action) {
             switch (action.Action) {
-                case "Gs2SkillTree:MarkRestrainByUserId":
-                    return MarkRestrainByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2SkillTree:MarkResetByUserId":
+                    return MarkResetByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2SkillTree:VerifyStatusByUserId":
                     return VerifyStatusByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
@@ -50,6 +50,8 @@ namespace Gs2.Gs2SkillTree.Model
             switch (action.Action) {
                 case "Gs2SkillTree:MarkReleaseByUserId":
                     return MarkReleaseByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2SkillTree:RestoreStatusByUserId":
+                    return RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

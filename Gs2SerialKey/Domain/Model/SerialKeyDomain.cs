@@ -67,6 +67,7 @@ namespace Gs2.Gs2SerialKey.Domain.Model
         public string UserId { get; } = null!;
         public string SerialKeyCode { get; } = null!;
         public string Url { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public SerialKeyDomain(
             Gs2.Core.Domain.Gs2 gs2,

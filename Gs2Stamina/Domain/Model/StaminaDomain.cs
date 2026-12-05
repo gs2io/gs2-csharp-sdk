@@ -65,6 +65,7 @@ namespace Gs2.Gs2Stamina.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string StaminaName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public int? OverflowValue { get; set; } = null!;
 
         public StaminaDomain(

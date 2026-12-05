@@ -43,6 +43,8 @@ namespace Gs2.Gs2Exchange.Request
          public string TimingType { set; get; } = null!;
          public int? LockTime { set; get; } = null!;
          public Gs2.Core.Model.AcquireAction[] AcquireActions { set; get; } = null!;
+         public string CancelMode { set; get; } = null!;
+         public Gs2.Core.Model.AcquireAction[] CancelAcquireActions { set; get; } = null!;
          public Gs2.Core.Model.VerifyAction[] VerifyActions { set; get; } = null!;
          public Gs2.Core.Model.ConsumeAction[] ConsumeActions { set; get; } = null!;
         public UpdateRateModelMasterRequest WithNamespaceName(string namespaceName) {
@@ -73,6 +75,14 @@ namespace Gs2.Gs2Exchange.Request
             this.AcquireActions = acquireActions;
             return this;
         }
+        public UpdateRateModelMasterRequest WithCancelMode(string cancelMode) {
+            this.CancelMode = cancelMode;
+            return this;
+        }
+        public UpdateRateModelMasterRequest WithCancelAcquireActions(Gs2.Core.Model.AcquireAction[] cancelAcquireActions) {
+            this.CancelAcquireActions = cancelAcquireActions;
+            return this;
+        }
         public UpdateRateModelMasterRequest WithVerifyActions(Gs2.Core.Model.VerifyAction[] verifyActions) {
             this.VerifyActions = verifyActions;
             return this;
@@ -100,6 +110,10 @@ namespace Gs2.Gs2Exchange.Request
                 .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
+                .WithCancelMode(!data.Keys.Contains("cancelMode") || data["cancelMode"] == null ? null : data["cancelMode"].ToString())
+                .WithCancelAcquireActions(!data.Keys.Contains("cancelAcquireActions") || data["cancelAcquireActions"] == null || !data["cancelAcquireActions"].IsArray ? null : data["cancelAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithVerifyActions(!data.Keys.Contains("verifyActions") || data["verifyActions"] == null || !data["verifyActions"].IsArray ? null : data["verifyActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.VerifyAction.FromJson(v);
                 }).ToArray())
@@ -117,6 +131,15 @@ namespace Gs2.Gs2Exchange.Request
                 foreach (var acquireAction in AcquireActions)
                 {
                     acquireActionsJsonData.Add(acquireAction.ToJson());
+                }
+            }
+            JsonData cancelAcquireActionsJsonData = null;
+            if (CancelAcquireActions != null && CancelAcquireActions.Length > 0)
+            {
+                cancelAcquireActionsJsonData = new JsonData();
+                foreach (var cancelAcquireAction in CancelAcquireActions)
+                {
+                    cancelAcquireActionsJsonData.Add(cancelAcquireAction.ToJson());
                 }
             }
             JsonData verifyActionsJsonData = null;
@@ -145,6 +168,8 @@ namespace Gs2.Gs2Exchange.Request
                 ["timingType"] = TimingType,
                 ["lockTime"] = LockTime,
                 ["acquireActions"] = acquireActionsJsonData,
+                ["cancelMode"] = CancelMode,
+                ["cancelAcquireActions"] = cancelAcquireActionsJsonData,
                 ["verifyActions"] = verifyActionsJsonData,
                 ["consumeActions"] = consumeActionsJsonData,
             };
@@ -188,6 +213,21 @@ namespace Gs2.Gs2Exchange.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (CancelMode != null) {
+                writer.WritePropertyName("cancelMode");
+                writer.Write(CancelMode.ToString());
+            }
+            if (CancelAcquireActions != null) {
+                writer.WritePropertyName("cancelAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var cancelAcquireAction in CancelAcquireActions)
+                {
+                    if (cancelAcquireAction != null) {
+                        cancelAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             if (VerifyActions != null) {
                 writer.WritePropertyName("verifyActions");
                 writer.WriteArrayStart();
@@ -222,6 +262,8 @@ namespace Gs2.Gs2Exchange.Request
             key += TimingType + ":";
             key += LockTime + ":";
             key += AcquireActions + ":";
+            key += CancelMode + ":";
+            key += CancelAcquireActions + ":";
             key += VerifyActions + ":";
             key += ConsumeActions + ":";
             return key;

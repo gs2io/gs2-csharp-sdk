@@ -142,6 +142,14 @@ namespace Gs2.Gs2Mission.Model.Cache
                         Request.RevertReceiveByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "batchRevertReceiveByUserId":
+                    Result.BatchRevertReceiveByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.BatchRevertReceiveByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "getComplete":
                     Result.GetCompleteResult.FromJson(resultPayload).PutCache(
                         cache,

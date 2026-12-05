@@ -391,6 +391,12 @@ namespace Gs2.Gs2SkillTree.Domain
         public static Action<string, MarkReleaseByUserIdRequest, MarkReleaseByUserIdResult> MarkReleaseByUserIdComplete;
     #endif
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult> RestoreStatusByUserIdComplete = new UnityEvent<string, RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult>();
+    #else
+        public static Action<string, RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult> RestoreStatusByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampSheet(
                 string transactionId,
                 int? timeOffset,
@@ -417,13 +423,31 @@ namespace Gs2.Gs2SkillTree.Domain
                         );
                         break;
                     }
+                    case "RestoreStatusByUserId": {
+                        var requestModel = RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = RestoreStatusByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        RestoreStatusByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
                 }
         }
 
     #if UNITY_2017_1_OR_NEWER
-        public static UnityEvent<string, MarkRestrainByUserIdRequest, MarkRestrainByUserIdResult> MarkRestrainByUserIdComplete = new UnityEvent<string, MarkRestrainByUserIdRequest, MarkRestrainByUserIdResult>();
+        public static UnityEvent<string, MarkResetByUserIdRequest, MarkResetByUserIdResult> MarkResetByUserIdComplete = new UnityEvent<string, MarkResetByUserIdRequest, MarkResetByUserIdResult>();
     #else
-        public static Action<string, MarkRestrainByUserIdRequest, MarkRestrainByUserIdResult> MarkRestrainByUserIdComplete;
+        public static Action<string, MarkResetByUserIdRequest, MarkResetByUserIdResult> MarkResetByUserIdComplete;
     #endif
 
         public void UpdateCacheFromStampTask(
@@ -434,9 +458,9 @@ namespace Gs2.Gs2SkillTree.Domain
                 string result
         ) {
                 switch (method) {
-                    case "MarkRestrainByUserId": {
-                        var requestModel = MarkRestrainByUserIdRequest.FromJson(JsonMapper.ToObject(request));
-                        var resultModel = MarkRestrainByUserIdResult.FromJson(JsonMapper.ToObject(result));
+                    case "MarkResetByUserId": {
+                        var requestModel = MarkResetByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = MarkResetByUserIdResult.FromJson(JsonMapper.ToObject(result));
 
                         resultModel.PutCache(
                             _gs2.Cache,
@@ -445,7 +469,7 @@ namespace Gs2.Gs2SkillTree.Domain
                             requestModel
                         );
 
-                        MarkRestrainByUserIdComplete?.Invoke(
+                        MarkResetByUserIdComplete?.Invoke(
                             taskId,
                             requestModel,
                             resultModel
@@ -488,6 +512,24 @@ namespace Gs2.Gs2SkillTree.Domain
                     );
 
                     MarkReleaseByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "restore_status_by_user_id": {
+                    var requestModel = RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = RestoreStatusByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    RestoreStatusByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

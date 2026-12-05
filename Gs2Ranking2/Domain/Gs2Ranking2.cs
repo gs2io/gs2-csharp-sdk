@@ -385,6 +385,18 @@ namespace Gs2.Gs2Ranking2.Domain
             );
         }
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, DeleteGlobalRankingReceivedRewardByUserIdRequest, DeleteGlobalRankingReceivedRewardByUserIdResult> DeleteGlobalRankingReceivedRewardByUserIdComplete = new UnityEvent<string, DeleteGlobalRankingReceivedRewardByUserIdRequest, DeleteGlobalRankingReceivedRewardByUserIdResult>();
+    #else
+        public static Action<string, DeleteGlobalRankingReceivedRewardByUserIdRequest, DeleteGlobalRankingReceivedRewardByUserIdResult> DeleteGlobalRankingReceivedRewardByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, DeleteClusterRankingReceivedRewardByUserIdRequest, DeleteClusterRankingReceivedRewardByUserIdResult> DeleteClusterRankingReceivedRewardByUserIdComplete = new UnityEvent<string, DeleteClusterRankingReceivedRewardByUserIdRequest, DeleteClusterRankingReceivedRewardByUserIdResult>();
+    #else
+        public static Action<string, DeleteClusterRankingReceivedRewardByUserIdRequest, DeleteClusterRankingReceivedRewardByUserIdResult> DeleteClusterRankingReceivedRewardByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampSheet(
                 string transactionId,
                 int? timeOffset,
@@ -392,6 +404,44 @@ namespace Gs2.Gs2Ranking2.Domain
                 string request,
                 string result
         ) {
+                switch (method) {
+                    case "DeleteGlobalRankingReceivedRewardByUserId": {
+                        var requestModel = DeleteGlobalRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = DeleteGlobalRankingReceivedRewardByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        DeleteGlobalRankingReceivedRewardByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "DeleteClusterRankingReceivedRewardByUserId": {
+                        var requestModel = DeleteClusterRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = DeleteClusterRankingReceivedRewardByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        DeleteClusterRankingReceivedRewardByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                }
         }
 
     #if UNITY_2017_1_OR_NEWER
@@ -501,6 +551,44 @@ namespace Gs2.Gs2Ranking2.Domain
                 Gs2.Gs2JobQueue.Model.Job job,
                 Gs2.Gs2JobQueue.Model.JobResultBody result
         ) {
+            switch (method) {
+                case "delete_global_ranking_received_reward_by_user_id": {
+                    var requestModel = DeleteGlobalRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = DeleteGlobalRankingReceivedRewardByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    DeleteGlobalRankingReceivedRewardByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "delete_cluster_ranking_received_reward_by_user_id": {
+                    var requestModel = DeleteClusterRankingReceivedRewardByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = DeleteClusterRankingReceivedRewardByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    DeleteClusterRankingReceivedRewardByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+            }
         }
 
         public void HandleNotification(

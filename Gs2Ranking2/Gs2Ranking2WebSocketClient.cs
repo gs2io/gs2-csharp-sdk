@@ -2158,238 +2158,6 @@ namespace Gs2.Gs2Ranking2
 #endif
 
 
-        public class CreateGlobalRankingReceivedRewardTask : Gs2WebSocketSessionTask<Request.CreateGlobalRankingReceivedRewardRequest, Result.CreateGlobalRankingReceivedRewardResult>
-        {
-            public CreateGlobalRankingReceivedRewardTask(IGs2Session session, Request.CreateGlobalRankingReceivedRewardRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.CreateGlobalRankingReceivedRewardRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.RankingName != null)
-                {
-                    jsonWriter.WritePropertyName("rankingName");
-                    jsonWriter.Write(request.RankingName.ToString());
-                }
-                if (request.AccessToken != null)
-                {
-                    jsonWriter.WritePropertyName("accessToken");
-                    jsonWriter.Write(request.AccessToken.ToString());
-                }
-                if (request.Season != null)
-                {
-                    jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.AccessToken != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2AccessToken");
-                    jsonWriter.Write(request.AccessToken);
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
-                    jsonWriter.Write(request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "ranking2",
-                    "globalRankingReceivedReward",
-                    "createGlobalRankingReceivedReward",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator CreateGlobalRankingReceivedReward(
-                Request.CreateGlobalRankingReceivedRewardRequest request,
-                UnityAction<AsyncResult<Result.CreateGlobalRankingReceivedRewardResult>> callback
-        ) =>
-            new CreateGlobalRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.CreateGlobalRankingReceivedRewardResult> CreateGlobalRankingReceivedRewardFuture(
-                Request.CreateGlobalRankingReceivedRewardRequest request
-        ) =>
-            new CreateGlobalRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.CreateGlobalRankingReceivedRewardResult> CreateGlobalRankingReceivedRewardAsync(
-            Request.CreateGlobalRankingReceivedRewardRequest request
-        ) =>
-            new CreateGlobalRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.CreateGlobalRankingReceivedRewardResult>();
-    #else
-        public CreateGlobalRankingReceivedRewardTask CreateGlobalRankingReceivedRewardAsync(
-                Request.CreateGlobalRankingReceivedRewardRequest request
-        )
-        {
-            return new CreateGlobalRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.CreateGlobalRankingReceivedRewardResult> CreateGlobalRankingReceivedRewardAsync(
-            Request.CreateGlobalRankingReceivedRewardRequest request
-        ) =>
-            new CreateGlobalRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class CreateGlobalRankingReceivedRewardByUserIdTask : Gs2WebSocketSessionTask<Request.CreateGlobalRankingReceivedRewardByUserIdRequest, Result.CreateGlobalRankingReceivedRewardByUserIdResult>
-        {
-            public CreateGlobalRankingReceivedRewardByUserIdTask(IGs2Session session, Request.CreateGlobalRankingReceivedRewardByUserIdRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.CreateGlobalRankingReceivedRewardByUserIdRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.RankingName != null)
-                {
-                    jsonWriter.WritePropertyName("rankingName");
-                    jsonWriter.Write(request.RankingName.ToString());
-                }
-                if (request.UserId != null)
-                {
-                    jsonWriter.WritePropertyName("userId");
-                    jsonWriter.Write(request.UserId.ToString());
-                }
-                if (request.Season != null)
-                {
-                    jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
-                }
-                if (request.TimeOffsetToken != null)
-                {
-                    jsonWriter.WritePropertyName("timeOffsetToken");
-                    jsonWriter.Write(request.TimeOffsetToken.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
-                    jsonWriter.Write(request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "ranking2",
-                    "globalRankingReceivedReward",
-                    "createGlobalRankingReceivedRewardByUserId",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator CreateGlobalRankingReceivedRewardByUserId(
-                Request.CreateGlobalRankingReceivedRewardByUserIdRequest request,
-                UnityAction<AsyncResult<Result.CreateGlobalRankingReceivedRewardByUserIdResult>> callback
-        ) =>
-            new CreateGlobalRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.CreateGlobalRankingReceivedRewardByUserIdResult> CreateGlobalRankingReceivedRewardByUserIdFuture(
-                Request.CreateGlobalRankingReceivedRewardByUserIdRequest request
-        ) =>
-            new CreateGlobalRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.CreateGlobalRankingReceivedRewardByUserIdResult> CreateGlobalRankingReceivedRewardByUserIdAsync(
-            Request.CreateGlobalRankingReceivedRewardByUserIdRequest request
-        ) =>
-            new CreateGlobalRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.CreateGlobalRankingReceivedRewardByUserIdResult>();
-    #else
-        public CreateGlobalRankingReceivedRewardByUserIdTask CreateGlobalRankingReceivedRewardByUserIdAsync(
-                Request.CreateGlobalRankingReceivedRewardByUserIdRequest request
-        )
-        {
-            return new CreateGlobalRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.CreateGlobalRankingReceivedRewardByUserIdResult> CreateGlobalRankingReceivedRewardByUserIdAsync(
-            Request.CreateGlobalRankingReceivedRewardByUserIdRequest request
-        ) =>
-            new CreateGlobalRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
         public class GetGlobalRankingReceivedRewardTask : Gs2WebSocketSessionTask<Request.GetGlobalRankingReceivedRewardRequest, Result.GetGlobalRankingReceivedRewardResult>
         {
             public GetGlobalRankingReceivedRewardTask(IGs2Session session, Request.GetGlobalRankingReceivedRewardRequest request) : base(session, request)
@@ -2722,6 +2490,102 @@ namespace Gs2.Gs2Ranking2
             Request.DeleteGlobalRankingReceivedRewardByUserIdRequest request
         ) =>
             new DeleteGlobalRankingReceivedRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteGlobalRankingReceivedRewardByStampSheetTask : Gs2WebSocketSessionTask<Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest, Result.DeleteGlobalRankingReceivedRewardByStampSheetResult>
+        {
+            public DeleteGlobalRankingReceivedRewardByStampSheetTask(IGs2Session session, Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet.ToString());
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "ranking2",
+                    "globalRankingReceivedReward",
+                    "deleteGlobalRankingReceivedRewardByStampSheet",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator DeleteGlobalRankingReceivedRewardByStampSheet(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult>> callback
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult> DeleteGlobalRankingReceivedRewardByStampSheetFuture(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult> DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+            Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult>();
+    #else
+        public DeleteGlobalRankingReceivedRewardByStampSheetTask DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        )
+        {
+            return new DeleteGlobalRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult> DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+            Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteGlobalRankingReceivedRewardByStampSheetTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();
@@ -3837,248 +3701,6 @@ namespace Gs2.Gs2Ranking2
 #endif
 
 
-        public class CreateClusterRankingReceivedRewardTask : Gs2WebSocketSessionTask<Request.CreateClusterRankingReceivedRewardRequest, Result.CreateClusterRankingReceivedRewardResult>
-        {
-            public CreateClusterRankingReceivedRewardTask(IGs2Session session, Request.CreateClusterRankingReceivedRewardRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.CreateClusterRankingReceivedRewardRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.RankingName != null)
-                {
-                    jsonWriter.WritePropertyName("rankingName");
-                    jsonWriter.Write(request.RankingName.ToString());
-                }
-                if (request.ClusterName != null)
-                {
-                    jsonWriter.WritePropertyName("clusterName");
-                    jsonWriter.Write(request.ClusterName.ToString());
-                }
-                if (request.AccessToken != null)
-                {
-                    jsonWriter.WritePropertyName("accessToken");
-                    jsonWriter.Write(request.AccessToken.ToString());
-                }
-                if (request.Season != null)
-                {
-                    jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.AccessToken != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2AccessToken");
-                    jsonWriter.Write(request.AccessToken);
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
-                    jsonWriter.Write(request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "ranking2",
-                    "clusterRankingReceivedReward",
-                    "createClusterRankingReceivedReward",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator CreateClusterRankingReceivedReward(
-                Request.CreateClusterRankingReceivedRewardRequest request,
-                UnityAction<AsyncResult<Result.CreateClusterRankingReceivedRewardResult>> callback
-        ) =>
-            new CreateClusterRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.CreateClusterRankingReceivedRewardResult> CreateClusterRankingReceivedRewardFuture(
-                Request.CreateClusterRankingReceivedRewardRequest request
-        ) =>
-            new CreateClusterRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.CreateClusterRankingReceivedRewardResult> CreateClusterRankingReceivedRewardAsync(
-            Request.CreateClusterRankingReceivedRewardRequest request
-        ) =>
-            new CreateClusterRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.CreateClusterRankingReceivedRewardResult>();
-    #else
-        public CreateClusterRankingReceivedRewardTask CreateClusterRankingReceivedRewardAsync(
-                Request.CreateClusterRankingReceivedRewardRequest request
-        )
-        {
-            return new CreateClusterRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.CreateClusterRankingReceivedRewardResult> CreateClusterRankingReceivedRewardAsync(
-            Request.CreateClusterRankingReceivedRewardRequest request
-        ) =>
-            new CreateClusterRankingReceivedRewardTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class CreateClusterRankingReceivedRewardByUserIdTask : Gs2WebSocketSessionTask<Request.CreateClusterRankingReceivedRewardByUserIdRequest, Result.CreateClusterRankingReceivedRewardByUserIdResult>
-        {
-            public CreateClusterRankingReceivedRewardByUserIdTask(IGs2Session session, Request.CreateClusterRankingReceivedRewardByUserIdRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.CreateClusterRankingReceivedRewardByUserIdRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.RankingName != null)
-                {
-                    jsonWriter.WritePropertyName("rankingName");
-                    jsonWriter.Write(request.RankingName.ToString());
-                }
-                if (request.ClusterName != null)
-                {
-                    jsonWriter.WritePropertyName("clusterName");
-                    jsonWriter.Write(request.ClusterName.ToString());
-                }
-                if (request.UserId != null)
-                {
-                    jsonWriter.WritePropertyName("userId");
-                    jsonWriter.Write(request.UserId.ToString());
-                }
-                if (request.Season != null)
-                {
-                    jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
-                }
-                if (request.TimeOffsetToken != null)
-                {
-                    jsonWriter.WritePropertyName("timeOffsetToken");
-                    jsonWriter.Write(request.TimeOffsetToken.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
-                    jsonWriter.Write(request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "ranking2",
-                    "clusterRankingReceivedReward",
-                    "createClusterRankingReceivedRewardByUserId",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator CreateClusterRankingReceivedRewardByUserId(
-                Request.CreateClusterRankingReceivedRewardByUserIdRequest request,
-                UnityAction<AsyncResult<Result.CreateClusterRankingReceivedRewardByUserIdResult>> callback
-        ) =>
-            new CreateClusterRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.CreateClusterRankingReceivedRewardByUserIdResult> CreateClusterRankingReceivedRewardByUserIdFuture(
-                Request.CreateClusterRankingReceivedRewardByUserIdRequest request
-        ) =>
-            new CreateClusterRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.CreateClusterRankingReceivedRewardByUserIdResult> CreateClusterRankingReceivedRewardByUserIdAsync(
-            Request.CreateClusterRankingReceivedRewardByUserIdRequest request
-        ) =>
-            new CreateClusterRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.CreateClusterRankingReceivedRewardByUserIdResult>();
-    #else
-        public CreateClusterRankingReceivedRewardByUserIdTask CreateClusterRankingReceivedRewardByUserIdAsync(
-                Request.CreateClusterRankingReceivedRewardByUserIdRequest request
-        )
-        {
-            return new CreateClusterRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.CreateClusterRankingReceivedRewardByUserIdResult> CreateClusterRankingReceivedRewardByUserIdAsync(
-            Request.CreateClusterRankingReceivedRewardByUserIdRequest request
-        ) =>
-            new CreateClusterRankingReceivedRewardByUserIdTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
         public class GetClusterRankingReceivedRewardTask : Gs2WebSocketSessionTask<Request.GetClusterRankingReceivedRewardRequest, Result.GetClusterRankingReceivedRewardResult>
         {
             public GetClusterRankingReceivedRewardTask(IGs2Session session, Request.GetClusterRankingReceivedRewardRequest request) : base(session, request)
@@ -4426,6 +4048,102 @@ namespace Gs2.Gs2Ranking2
             Request.DeleteClusterRankingReceivedRewardByUserIdRequest request
         ) =>
             new DeleteClusterRankingReceivedRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteClusterRankingReceivedRewardByStampSheetTask : Gs2WebSocketSessionTask<Request.DeleteClusterRankingReceivedRewardByStampSheetRequest, Result.DeleteClusterRankingReceivedRewardByStampSheetResult>
+        {
+            public DeleteClusterRankingReceivedRewardByStampSheetTask(IGs2Session session, Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet.ToString());
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "ranking2",
+                    "clusterRankingReceivedReward",
+                    "deleteClusterRankingReceivedRewardByStampSheet",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator DeleteClusterRankingReceivedRewardByStampSheet(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.DeleteClusterRankingReceivedRewardByStampSheetResult>> callback
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.DeleteClusterRankingReceivedRewardByStampSheetResult> DeleteClusterRankingReceivedRewardByStampSheetFuture(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.DeleteClusterRankingReceivedRewardByStampSheetResult> DeleteClusterRankingReceivedRewardByStampSheetAsync(
+            Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.DeleteClusterRankingReceivedRewardByStampSheetResult>();
+    #else
+        public DeleteClusterRankingReceivedRewardByStampSheetTask DeleteClusterRankingReceivedRewardByStampSheetAsync(
+                Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        )
+        {
+            return new DeleteClusterRankingReceivedRewardByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.DeleteClusterRankingReceivedRewardByStampSheetResult> DeleteClusterRankingReceivedRewardByStampSheetAsync(
+            Request.DeleteClusterRankingReceivedRewardByStampSheetRequest request
+        ) =>
+            new DeleteClusterRankingReceivedRewardByStampSheetTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

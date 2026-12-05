@@ -46,6 +46,7 @@ namespace Gs2.Gs2Quest.Request
          public Gs2.Core.Model.AcquireAction[] FirstCompleteAcquireActions { set; get; } = null!;
          public Gs2.Core.Model.VerifyAction[] VerifyActions { set; get; } = null!;
          public Gs2.Core.Model.ConsumeAction[] ConsumeActions { set; get; } = null!;
+         public string FailedAcquireActionsMode { set; get; } = null!;
          public Gs2.Core.Model.AcquireAction[] FailedAcquireActions { set; get; } = null!;
          public string[] PremiseQuestNames { set; get; } = null!;
         public CreateQuestModelMasterRequest WithNamespaceName(string namespaceName) {
@@ -88,6 +89,10 @@ namespace Gs2.Gs2Quest.Request
             this.ConsumeActions = consumeActions;
             return this;
         }
+        public CreateQuestModelMasterRequest WithFailedAcquireActionsMode(string failedAcquireActionsMode) {
+            this.FailedAcquireActionsMode = failedAcquireActionsMode;
+            return this;
+        }
         public CreateQuestModelMasterRequest WithFailedAcquireActions(Gs2.Core.Model.AcquireAction[] failedAcquireActions) {
             this.FailedAcquireActions = failedAcquireActions;
             return this;
@@ -124,6 +129,7 @@ namespace Gs2.Gs2Quest.Request
                 .WithConsumeActions(!data.Keys.Contains("consumeActions") || data["consumeActions"] == null || !data["consumeActions"].IsArray ? null : data["consumeActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.ConsumeAction.FromJson(v);
                 }).ToArray())
+                .WithFailedAcquireActionsMode(!data.Keys.Contains("failedAcquireActionsMode") || data["failedAcquireActionsMode"] == null ? null : data["failedAcquireActionsMode"].ToString())
                 .WithFailedAcquireActions(!data.Keys.Contains("failedAcquireActions") || data["failedAcquireActions"] == null || !data["failedAcquireActions"].IsArray ? null : data["failedAcquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
@@ -199,6 +205,7 @@ namespace Gs2.Gs2Quest.Request
                 ["firstCompleteAcquireActions"] = firstCompleteAcquireActionsJsonData,
                 ["verifyActions"] = verifyActionsJsonData,
                 ["consumeActions"] = consumeActionsJsonData,
+                ["failedAcquireActionsMode"] = FailedAcquireActionsMode,
                 ["failedAcquireActions"] = failedAcquireActionsJsonData,
                 ["premiseQuestNames"] = premiseQuestNamesJsonData,
             };
@@ -275,6 +282,10 @@ namespace Gs2.Gs2Quest.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (FailedAcquireActionsMode != null) {
+                writer.WritePropertyName("failedAcquireActionsMode");
+                writer.Write(FailedAcquireActionsMode.ToString());
+            }
             if (FailedAcquireActions != null) {
                 writer.WritePropertyName("failedAcquireActions");
                 writer.WriteArrayStart();
@@ -310,6 +321,7 @@ namespace Gs2.Gs2Quest.Request
             key += FirstCompleteAcquireActions + ":";
             key += VerifyActions + ":";
             key += ConsumeActions + ":";
+            key += FailedAcquireActionsMode + ":";
             key += FailedAcquireActions + ":";
             key += PremiseQuestNames + ":";
             return key;

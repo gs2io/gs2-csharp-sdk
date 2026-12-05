@@ -60,6 +60,8 @@ namespace Gs2.Gs2Mission.Model
             switch (action.Action) {
                 case "Gs2Mission:RevertReceiveByUserId":
                     return RevertReceiveByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Mission:BatchRevertReceiveByUserId":
+                    return BatchRevertReceiveByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Mission:IncreaseCounterByUserId":
                     return IncreaseCounterByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Mission:SetCounterByUserId":

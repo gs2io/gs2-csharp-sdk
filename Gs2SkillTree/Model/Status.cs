@@ -38,6 +38,7 @@ namespace Gs2.Gs2SkillTree.Model
         public string UserId { set; get; }
         public string PropertyId { set; get; }
         public string[] ReleasedNodeNames { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
         public long? Revision { set; get; }
@@ -55,6 +56,10 @@ namespace Gs2.Gs2SkillTree.Model
         }
         public Status WithReleasedNodeNames(string[] releasedNodeNames) {
             this.ReleasedNodeNames = releasedNodeNames;
+            return this;
+        }
+        public Status WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
         public Status WithCreatedAt(long? createdAt) {
@@ -173,6 +178,9 @@ namespace Gs2.Gs2SkillTree.Model
                 .WithReleasedNodeNames(!data.Keys.Contains("releasedNodeNames") || data["releasedNodeNames"] == null || !data["releasedNodeNames"].IsArray ? null : data["releasedNodeNames"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
                 .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
@@ -189,11 +197,21 @@ namespace Gs2.Gs2SkillTree.Model
                     releasedNodeNamesJsonData.Add(releasedNodeName);
                 }
             }
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["statusId"] = StatusId,
                 ["userId"] = UserId,
                 ["propertyId"] = PropertyId,
                 ["releasedNodeNames"] = releasedNodeNamesJsonData,
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
                 ["revision"] = Revision,
@@ -222,6 +240,17 @@ namespace Gs2.Gs2SkillTree.Model
                 {
                     if (releasedNodeName != null) {
                         writer.Write(releasedNodeName.ToString());
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();
@@ -269,6 +298,11 @@ namespace Gs2.Gs2SkillTree.Model
                 return diff;
             }
             diff = ModelComparer.CompareArray(ReleasedNodeNames, other.ReleasedNodeNames);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.CompareArray(RevertAcquireActions, other.RevertAcquireActions);
             if (diff != 0)
             {
                 return diff;
@@ -321,6 +355,13 @@ namespace Gs2.Gs2SkillTree.Model
                 }
             }
             {
+                if (RevertAcquireActions.Length > 1000) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("status", "skillTree.status.revertAcquireActions.error.tooMany"),
+                    });
+                }
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("status", "skillTree.status.createdAt.error.invalid"),
@@ -364,6 +405,7 @@ namespace Gs2.Gs2SkillTree.Model
                 UserId = UserId,
                 PropertyId = PropertyId,
                 ReleasedNodeNames = ReleasedNodeNames?.Clone() as string[],
+                RevertAcquireActions = RevertAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
                 Revision = Revision,

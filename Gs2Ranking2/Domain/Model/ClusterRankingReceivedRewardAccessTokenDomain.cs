@@ -69,6 +69,7 @@ namespace Gs2.Gs2Ranking2.Domain.Model
         public long? Season { get; } = null!;
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public Gs2.Core.Model.AcquireAction[] AcquireActions { get; set; } = null!;
 
         public ClusterRankingReceivedRewardAccessTokenDomain(

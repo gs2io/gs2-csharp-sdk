@@ -42,7 +42,6 @@ namespace Gs2.Gs2SkillTree.Request
          public string Metadata { set; get; } = null!;
          public Gs2.Core.Model.VerifyAction[] ReleaseVerifyActions { set; get; } = null!;
          public Gs2.Core.Model.ConsumeAction[] ReleaseConsumeActions { set; get; } = null!;
-         public float? RestrainReturnRate { set; get; } = null!;
          public string[] PremiseNodeNames { set; get; } = null!;
         public CreateNodeModelMasterRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -66,10 +65,6 @@ namespace Gs2.Gs2SkillTree.Request
         }
         public CreateNodeModelMasterRequest WithReleaseConsumeActions(Gs2.Core.Model.ConsumeAction[] releaseConsumeActions) {
             this.ReleaseConsumeActions = releaseConsumeActions;
-            return this;
-        }
-        public CreateNodeModelMasterRequest WithRestrainReturnRate(float? restrainReturnRate) {
-            this.RestrainReturnRate = restrainReturnRate;
             return this;
         }
         public CreateNodeModelMasterRequest WithPremiseNodeNames(string[] premiseNodeNames) {
@@ -96,7 +91,6 @@ namespace Gs2.Gs2SkillTree.Request
                 .WithReleaseConsumeActions(!data.Keys.Contains("releaseConsumeActions") || data["releaseConsumeActions"] == null || !data["releaseConsumeActions"].IsArray ? null : data["releaseConsumeActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.ConsumeAction.FromJson(v);
                 }).ToArray())
-                .WithRestrainReturnRate(!data.Keys.Contains("restrainReturnRate") || data["restrainReturnRate"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["restrainReturnRate"].ToString()))
                 .WithPremiseNodeNames(!data.Keys.Contains("premiseNodeNames") || data["premiseNodeNames"] == null || !data["premiseNodeNames"].IsArray ? null : data["premiseNodeNames"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray());
@@ -138,7 +132,6 @@ namespace Gs2.Gs2SkillTree.Request
                 ["metadata"] = Metadata,
                 ["releaseVerifyActions"] = releaseVerifyActionsJsonData,
                 ["releaseConsumeActions"] = releaseConsumeActionsJsonData,
-                ["restrainReturnRate"] = RestrainReturnRate,
                 ["premiseNodeNames"] = premiseNodeNamesJsonData,
             };
         }
@@ -184,10 +177,6 @@ namespace Gs2.Gs2SkillTree.Request
                 }
                 writer.WriteArrayEnd();
             }
-            if (RestrainReturnRate != null) {
-                writer.WritePropertyName("restrainReturnRate");
-                writer.Write(float.Parse(RestrainReturnRate.ToString()));
-            }
             if (PremiseNodeNames != null) {
                 writer.WritePropertyName("premiseNodeNames");
                 writer.WriteArrayStart();
@@ -208,7 +197,6 @@ namespace Gs2.Gs2SkillTree.Request
             key += Metadata + ":";
             key += ReleaseVerifyActions + ":";
             key += ReleaseConsumeActions + ":";
-            key += RestrainReturnRate + ":";
             key += PremiseNodeNames + ":";
             return key;
         }

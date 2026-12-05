@@ -69,6 +69,7 @@ namespace Gs2.Gs2JobQueue.Domain.Model
         public string JobName { get; } = null!;
         public bool? AutoRun { get; set; } = null!;
         public bool? IsLastJob { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         internal Gs2.Gs2JobQueue.Model.Job Item { get; set; } = null!; /* diff +++ */
         public JobResultBody Result { get; set; } /* diff +++ */
         public bool? NeedRetry { get; set; } = null!;

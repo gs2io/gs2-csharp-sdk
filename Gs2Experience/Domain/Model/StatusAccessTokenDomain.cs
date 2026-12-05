@@ -69,6 +69,7 @@ namespace Gs2.Gs2Experience.Domain.Model
         public string PropertyId { get; } = null!;
         public string Body { get; set; } = null!;
         public string Signature { get; set; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public StatusAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

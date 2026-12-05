@@ -2479,6 +2479,16 @@ namespace Gs2.Gs2Schedule
                     jsonWriter.WritePropertyName("eventId");
                     jsonWriter.Write(request.EventId);
                 }
+                if (request.TriggeredAt != null)
+                {
+                    jsonWriter.WritePropertyName("triggeredAt");
+                    jsonWriter.Write(request.TriggeredAt.ToString());
+                }
+                if (request.ExpiresAt != null)
+                {
+                    jsonWriter.WritePropertyName("expiresAt");
+                    jsonWriter.Write(request.ExpiresAt.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");

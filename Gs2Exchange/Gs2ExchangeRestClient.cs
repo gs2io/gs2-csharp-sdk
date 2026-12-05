@@ -1840,6 +1840,21 @@ namespace Gs2.Gs2Exchange
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.CancelMode != null)
+                {
+                    jsonWriter.WritePropertyName("cancelMode");
+                    jsonWriter.Write(request.CancelMode);
+                }
+                if (request.CancelAcquireActions != null)
+                {
+                    jsonWriter.WritePropertyName("cancelAcquireActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.CancelAcquireActions)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.VerifyActions != null)
                 {
                     jsonWriter.WritePropertyName("verifyActions");
@@ -2074,6 +2089,21 @@ namespace Gs2.Gs2Exchange
                     jsonWriter.WritePropertyName("acquireActions");
                     jsonWriter.WriteArrayStart();
                     foreach(var item in request.AcquireActions)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.CancelMode != null)
+                {
+                    jsonWriter.WritePropertyName("cancelMode");
+                    jsonWriter.Write(request.CancelMode);
+                }
+                if (request.CancelAcquireActions != null)
+                {
+                    jsonWriter.WritePropertyName("cancelAcquireActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.CancelAcquireActions)
                     {
                         item.WriteJson(jsonWriter);
                     }
@@ -4365,6 +4395,20 @@ namespace Gs2.Gs2Exchange
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.RevertAcquireActions != null)
+                {
+                    jsonWriter.WritePropertyName("revertAcquireActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.RevertAcquireActions)
+                    {
+                        if (item == null) {
+                            jsonWriter.Write(null);
+                        } else {
+                            item.WriteJson(jsonWriter);
+                        }
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -5088,6 +5132,245 @@ namespace Gs2.Gs2Exchange
 #endif
 
 
+        public class CancelAwaitTask : Gs2RestSessionTask<CancelAwaitRequest, CancelAwaitResult>
+        {
+            public CancelAwaitTask(IGs2Session session, RestSessionRequestFactory factory, CancelAwaitRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(CancelAwaitRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "exchange")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/exchange/await/{awaitName}/cancel";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{awaitName}", !string.IsNullOrEmpty(request.AwaitName) ? request.AwaitName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Config != null)
+                {
+                    jsonWriter.WritePropertyName("config");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Config)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator CancelAwait(
+                Request.CancelAwaitRequest request,
+                UnityAction<AsyncResult<Result.CancelAwaitResult>> callback
+        ) =>
+            new CancelAwaitTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.CancelAwaitResult> CancelAwaitFuture(
+                Request.CancelAwaitRequest request
+        ) =>
+            new CancelAwaitTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.CancelAwaitResult> CancelAwaitAsync(
+                Request.CancelAwaitRequest request
+        ) =>
+            new CancelAwaitTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.CancelAwaitResult>();
+    #else
+		public CancelAwaitTask CancelAwaitAsync(
+                Request.CancelAwaitRequest request
+        )
+		{
+			return new CancelAwaitTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.CancelAwaitResult> CancelAwaitAsync(
+                Request.CancelAwaitRequest request
+        ) =>
+            new CancelAwaitTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class CancelAwaitByUserIdTask : Gs2RestSessionTask<CancelAwaitByUserIdRequest, CancelAwaitByUserIdResult>
+        {
+            public CancelAwaitByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, CancelAwaitByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(CancelAwaitByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "exchange")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/exchange/await/{awaitName}/cancel";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{awaitName}", !string.IsNullOrEmpty(request.AwaitName) ? request.AwaitName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Config != null)
+                {
+                    jsonWriter.WritePropertyName("config");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Config)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator CancelAwaitByUserId(
+                Request.CancelAwaitByUserIdRequest request,
+                UnityAction<AsyncResult<Result.CancelAwaitByUserIdResult>> callback
+        ) =>
+            new CancelAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.CancelAwaitByUserIdResult> CancelAwaitByUserIdFuture(
+                Request.CancelAwaitByUserIdRequest request
+        ) =>
+            new CancelAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.CancelAwaitByUserIdResult> CancelAwaitByUserIdAsync(
+                Request.CancelAwaitByUserIdRequest request
+        ) =>
+            new CancelAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.CancelAwaitByUserIdResult>();
+    #else
+		public CancelAwaitByUserIdTask CancelAwaitByUserIdAsync(
+                Request.CancelAwaitByUserIdRequest request
+        )
+		{
+			return new CancelAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.CancelAwaitByUserIdResult> CancelAwaitByUserIdAsync(
+                Request.CancelAwaitByUserIdRequest request
+        ) =>
+            new CancelAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class AcquireForceByUserIdTask : Gs2RestSessionTask<AcquireForceByUserIdRequest, AcquireForceByUserIdResult>
         {
             public AcquireForceByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, AcquireForceByUserIdRequest request) : base(session, factory, request)
@@ -5326,6 +5609,120 @@ namespace Gs2.Gs2Exchange
                 Request.SkipByUserIdRequest request
         ) =>
             new SkipByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreAwaitByUserIdTask : Gs2RestSessionTask<RestoreAwaitByUserIdRequest, RestoreAwaitByUserIdResult>
+        {
+            public RestoreAwaitByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RestoreAwaitByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreAwaitByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "exchange")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/exchange/await/restore";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ExchangeAwait != null)
+                {
+                    jsonWriter.WritePropertyName("exchangeAwait");
+                    request.ExchangeAwait.WriteJson(jsonWriter);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreAwaitByUserId(
+                Request.RestoreAwaitByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RestoreAwaitByUserIdResult>> callback
+        ) =>
+            new RestoreAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreAwaitByUserIdResult> RestoreAwaitByUserIdFuture(
+                Request.RestoreAwaitByUserIdRequest request
+        ) =>
+            new RestoreAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreAwaitByUserIdResult> RestoreAwaitByUserIdAsync(
+                Request.RestoreAwaitByUserIdRequest request
+        ) =>
+            new RestoreAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreAwaitByUserIdResult>();
+    #else
+		public RestoreAwaitByUserIdTask RestoreAwaitByUserIdAsync(
+                Request.RestoreAwaitByUserIdRequest request
+        )
+		{
+			return new RestoreAwaitByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreAwaitByUserIdResult> RestoreAwaitByUserIdAsync(
+                Request.RestoreAwaitByUserIdRequest request
+        ) =>
+            new RestoreAwaitByUserIdTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
@@ -5627,6 +6024,114 @@ namespace Gs2.Gs2Exchange
                 Request.CreateAwaitByStampSheetRequest request
         ) =>
             new CreateAwaitByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreAwaitByStampSheetTask : Gs2RestSessionTask<RestoreAwaitByStampSheetRequest, RestoreAwaitByStampSheetResult>
+        {
+            public RestoreAwaitByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, RestoreAwaitByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreAwaitByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "exchange")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/await/restore";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreAwaitByStampSheet(
+                Request.RestoreAwaitByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RestoreAwaitByStampSheetResult>> callback
+        ) =>
+            new RestoreAwaitByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreAwaitByStampSheetResult> RestoreAwaitByStampSheetFuture(
+                Request.RestoreAwaitByStampSheetRequest request
+        ) =>
+            new RestoreAwaitByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreAwaitByStampSheetResult> RestoreAwaitByStampSheetAsync(
+                Request.RestoreAwaitByStampSheetRequest request
+        ) =>
+            new RestoreAwaitByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreAwaitByStampSheetResult>();
+    #else
+		public RestoreAwaitByStampSheetTask RestoreAwaitByStampSheetAsync(
+                Request.RestoreAwaitByStampSheetRequest request
+        )
+		{
+			return new RestoreAwaitByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreAwaitByStampSheetResult> RestoreAwaitByStampSheetAsync(
+                Request.RestoreAwaitByStampSheetRequest request
+        ) =>
+            new RestoreAwaitByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

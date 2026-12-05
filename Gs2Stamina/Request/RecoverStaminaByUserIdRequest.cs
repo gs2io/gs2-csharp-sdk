@@ -40,6 +40,7 @@ namespace Gs2.Gs2Stamina.Request
          public string StaminaName { set; get; } = null!;
          public string UserId { set; get; } = null!;
          public int? RecoverValue { set; get; } = null!;
+         public bool? IgnoreBuff { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public RecoverStaminaByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -56,6 +57,10 @@ namespace Gs2.Gs2Stamina.Request
         }
         public RecoverStaminaByUserIdRequest WithRecoverValue(int? recoverValue) {
             this.RecoverValue = recoverValue;
+            return this;
+        }
+        public RecoverStaminaByUserIdRequest WithIgnoreBuff(bool? ignoreBuff) {
+            this.IgnoreBuff = ignoreBuff;
             return this;
         }
         public RecoverStaminaByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -81,6 +86,7 @@ namespace Gs2.Gs2Stamina.Request
                 .WithStaminaName(!data.Keys.Contains("staminaName") || data["staminaName"] == null ? null : data["staminaName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithRecoverValue(!data.Keys.Contains("recoverValue") || data["recoverValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverValue"].ToString()))
+                .WithIgnoreBuff(!data.Keys.Contains("ignoreBuff") || data["ignoreBuff"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["ignoreBuff"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -91,6 +97,7 @@ namespace Gs2.Gs2Stamina.Request
                 ["staminaName"] = StaminaName,
                 ["userId"] = UserId,
                 ["recoverValue"] = RecoverValue,
+                ["ignoreBuff"] = IgnoreBuff,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -114,6 +121,10 @@ namespace Gs2.Gs2Stamina.Request
                 writer.WritePropertyName("recoverValue");
                 writer.Write((RecoverValue.ToString().Contains(".") ? (int)double.Parse(RecoverValue.ToString()) : int.Parse(RecoverValue.ToString())));
             }
+            if (IgnoreBuff != null) {
+                writer.WritePropertyName("ignoreBuff");
+                writer.Write(bool.Parse(IgnoreBuff.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -126,6 +137,7 @@ namespace Gs2.Gs2Stamina.Request
             key += NamespaceName + ":";
             key += StaminaName + ":";
             key += UserId + ":";
+            key += IgnoreBuff + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

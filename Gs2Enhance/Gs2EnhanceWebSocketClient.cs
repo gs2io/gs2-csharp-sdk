@@ -2269,119 +2269,13 @@ namespace Gs2.Gs2Enhance
 #endif
 
 
-        public class DeleteProgressTask : Gs2WebSocketSessionTask<Request.DeleteProgressRequest, Result.DeleteProgressResult>
+        public class RestoreProgressByUserIdTask : Gs2WebSocketSessionTask<Request.RestoreProgressByUserIdRequest, Result.RestoreProgressByUserIdResult>
         {
-            public DeleteProgressTask(IGs2Session session, Request.DeleteProgressRequest request) : base(session, request)
+            public RestoreProgressByUserIdTask(IGs2Session session, Request.RestoreProgressByUserIdRequest request) : base(session, request)
             {
             }
 
-            protected override IGs2SessionRequest CreateRequest(Request.DeleteProgressRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.AccessToken != null)
-                {
-                    jsonWriter.WritePropertyName("accessToken");
-                    jsonWriter.Write(request.AccessToken.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.AccessToken != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2AccessToken");
-                    jsonWriter.Write(request.AccessToken);
-                }
-                if (request.DuplicationAvoider != null)
-                {
-                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
-                    jsonWriter.Write(request.DuplicationAvoider);
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "enhance",
-                    "progress",
-                    "deleteProgress",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator DeleteProgress(
-                Request.DeleteProgressRequest request,
-                UnityAction<AsyncResult<Result.DeleteProgressResult>> callback
-        ) =>
-            new DeleteProgressTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.DeleteProgressResult> DeleteProgressFuture(
-                Request.DeleteProgressRequest request
-        ) =>
-            new DeleteProgressTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.DeleteProgressResult> DeleteProgressAsync(
-            Request.DeleteProgressRequest request
-        ) =>
-            new DeleteProgressTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.DeleteProgressResult>();
-    #else
-        public DeleteProgressTask DeleteProgressAsync(
-                Request.DeleteProgressRequest request
-        )
-        {
-            return new DeleteProgressTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.DeleteProgressResult> DeleteProgressAsync(
-            Request.DeleteProgressRequest request
-        ) =>
-            new DeleteProgressTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class DeleteProgressByUserIdTask : Gs2WebSocketSessionTask<Request.DeleteProgressByUserIdRequest, Result.DeleteProgressByUserIdResult>
-        {
-            public DeleteProgressByUserIdTask(IGs2Session session, Request.DeleteProgressByUserIdRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.DeleteProgressByUserIdRequest request)
+            protected override IGs2SessionRequest CreateRequest(Request.RestoreProgressByUserIdRequest request)
             {
                 var stringBuilder = new StringBuilder();
                 var jsonWriter = new JsonWriter(stringBuilder);
@@ -2397,6 +2291,11 @@ namespace Gs2.Gs2Enhance
                 {
                     jsonWriter.WritePropertyName("userId");
                     jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.Progress != null)
+                {
+                    jsonWriter.WritePropertyName("progress");
+                    request.Progress.WriteJson(jsonWriter);
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2423,7 +2322,7 @@ namespace Gs2.Gs2Enhance
                     Session.Credential,
                     "enhance",
                     "progress",
-                    "deleteProgressByUserId",
+                    "restoreProgressByUserId",
                     jsonWriter
                 );
 
@@ -2434,47 +2333,47 @@ namespace Gs2.Gs2Enhance
         }
 
 #if UNITY_2017_1_OR_NEWER
-        public IEnumerator DeleteProgressByUserId(
-                Request.DeleteProgressByUserIdRequest request,
-                UnityAction<AsyncResult<Result.DeleteProgressByUserIdResult>> callback
+        public IEnumerator RestoreProgressByUserId(
+                Request.RestoreProgressByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RestoreProgressByUserIdResult>> callback
         ) =>
-            new DeleteProgressByUserIdTask(
+            new RestoreProgressByUserIdTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().ToCoroutine(callback);
 
-        public IFuture<Result.DeleteProgressByUserIdResult> DeleteProgressByUserIdFuture(
-                Request.DeleteProgressByUserIdRequest request
+        public IFuture<Result.RestoreProgressByUserIdResult> RestoreProgressByUserIdFuture(
+                Request.RestoreProgressByUserIdRequest request
         ) =>
-            new DeleteProgressByUserIdTask(
+            new RestoreProgressByUserIdTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().ToGs2Future();
 
     #if GS2_ENABLE_UNITASK
-        public UniTask<Result.DeleteProgressByUserIdResult> DeleteProgressByUserIdAsync(
-            Request.DeleteProgressByUserIdRequest request
+        public UniTask<Result.RestoreProgressByUserIdResult> RestoreProgressByUserIdAsync(
+            Request.RestoreProgressByUserIdRequest request
         ) =>
-            new DeleteProgressByUserIdTask(
+            new RestoreProgressByUserIdTask(
                 Gs2WebSocketSession,
                 request
-            ).Invoke().AsUniTask<Result.DeleteProgressByUserIdResult>();
+            ).Invoke().AsUniTask<Result.RestoreProgressByUserIdResult>();
     #else
-        public DeleteProgressByUserIdTask DeleteProgressByUserIdAsync(
-                Request.DeleteProgressByUserIdRequest request
+        public RestoreProgressByUserIdTask RestoreProgressByUserIdAsync(
+                Request.RestoreProgressByUserIdRequest request
         )
         {
-            return new DeleteProgressByUserIdTask(
+            return new RestoreProgressByUserIdTask(
                 Gs2WebSocketSession,
                 request
             );
         }
     #endif
 #else
-        public Task<Result.DeleteProgressByUserIdResult> DeleteProgressByUserIdAsync(
-            Request.DeleteProgressByUserIdRequest request
+        public Task<Result.RestoreProgressByUserIdResult> RestoreProgressByUserIdAsync(
+            Request.RestoreProgressByUserIdRequest request
         ) =>
-            new DeleteProgressByUserIdTask(
+            new RestoreProgressByUserIdTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();
@@ -2571,6 +2470,102 @@ namespace Gs2.Gs2Enhance
             Request.CreateProgressByStampSheetRequest request
         ) =>
             new CreateProgressByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreProgressByStampSheetTask : Gs2WebSocketSessionTask<Request.RestoreProgressByStampSheetRequest, Result.RestoreProgressByStampSheetResult>
+        {
+            public RestoreProgressByStampSheetTask(IGs2Session session, Request.RestoreProgressByStampSheetRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.RestoreProgressByStampSheetRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet.ToString());
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "enhance",
+                    "progress",
+                    "restoreProgressByStampSheet",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator RestoreProgressByStampSheet(
+                Request.RestoreProgressByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RestoreProgressByStampSheetResult>> callback
+        ) =>
+            new RestoreProgressByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.RestoreProgressByStampSheetResult> RestoreProgressByStampSheetFuture(
+                Request.RestoreProgressByStampSheetRequest request
+        ) =>
+            new RestoreProgressByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.RestoreProgressByStampSheetResult> RestoreProgressByStampSheetAsync(
+            Request.RestoreProgressByStampSheetRequest request
+        ) =>
+            new RestoreProgressByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.RestoreProgressByStampSheetResult>();
+    #else
+        public RestoreProgressByStampSheetTask RestoreProgressByStampSheetAsync(
+                Request.RestoreProgressByStampSheetRequest request
+        )
+        {
+            return new RestoreProgressByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.RestoreProgressByStampSheetResult> RestoreProgressByStampSheetAsync(
+            Request.RestoreProgressByStampSheetRequest request
+        ) =>
+            new RestoreProgressByStampSheetTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

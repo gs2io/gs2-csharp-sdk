@@ -5028,6 +5028,11 @@ namespace Gs2.Gs2Stamina
                     jsonWriter.WritePropertyName("consumeValue");
                     jsonWriter.Write(request.ConsumeValue.ToString());
                 }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -5366,6 +5371,11 @@ namespace Gs2.Gs2Stamina
                 {
                     jsonWriter.WritePropertyName("recoverValue");
                     jsonWriter.Write(request.RecoverValue.ToString());
+                }
+                if (request.IgnoreBuff != null)
+                {
+                    jsonWriter.WritePropertyName("ignoreBuff");
+                    jsonWriter.Write(request.IgnoreBuff.ToString());
                 }
                 if (request.ContextStack != null)
                 {

@@ -40,6 +40,7 @@ namespace Gs2.Gs2SkillTree.Request
          public string UserId { set; get; } = null!;
          public string PropertyId { set; get; } = null!;
          public string[] NodeModelNames { set; get; } = null!;
+         public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public MarkReleaseByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -56,6 +57,10 @@ namespace Gs2.Gs2SkillTree.Request
         }
         public MarkReleaseByUserIdRequest WithNodeModelNames(string[] nodeModelNames) {
             this.NodeModelNames = nodeModelNames;
+            return this;
+        }
+        public MarkReleaseByUserIdRequest WithRevertAcquireActions(Gs2.Core.Model.AcquireAction[] revertAcquireActions) {
+            this.RevertAcquireActions = revertAcquireActions;
             return this;
         }
         public MarkReleaseByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -83,6 +88,9 @@ namespace Gs2.Gs2SkillTree.Request
                 .WithNodeModelNames(!data.Keys.Contains("nodeModelNames") || data["nodeModelNames"] == null || !data["nodeModelNames"].IsArray ? null : data["nodeModelNames"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
+                .WithRevertAcquireActions(!data.Keys.Contains("revertAcquireActions") || data["revertAcquireActions"] == null || !data["revertAcquireActions"].IsArray ? null : data["revertAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray())
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -97,11 +105,21 @@ namespace Gs2.Gs2SkillTree.Request
                     nodeModelNamesJsonData.Add(nodeModelName);
                 }
             }
+            JsonData revertAcquireActionsJsonData = null;
+            if (RevertAcquireActions != null && RevertAcquireActions.Length > 0)
+            {
+                revertAcquireActionsJsonData = new JsonData();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    revertAcquireActionsJsonData.Add(revertAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["userId"] = UserId,
                 ["propertyId"] = PropertyId,
                 ["nodeModelNames"] = nodeModelNamesJsonData,
+                ["revertAcquireActions"] = revertAcquireActionsJsonData,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -130,6 +148,17 @@ namespace Gs2.Gs2SkillTree.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (RevertAcquireActions != null) {
+                writer.WritePropertyName("revertAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var revertAcquireAction in RevertAcquireActions)
+                {
+                    if (revertAcquireAction != null) {
+                        revertAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -143,6 +172,7 @@ namespace Gs2.Gs2SkillTree.Request
             key += UserId + ":";
             key += PropertyId + ":";
             key += NodeModelNames + ":";
+            key += RevertAcquireActions + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

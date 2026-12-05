@@ -4587,6 +4587,120 @@ namespace Gs2.Gs2Enhance
 #endif
 
 
+        public class RestoreProgressByUserIdTask : Gs2RestSessionTask<RestoreProgressByUserIdRequest, RestoreProgressByUserIdResult>
+        {
+            public RestoreProgressByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RestoreProgressByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreProgressByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "enhance")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/progress/restore";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Progress != null)
+                {
+                    jsonWriter.WritePropertyName("progress");
+                    request.Progress.WriteJson(jsonWriter);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreProgressByUserId(
+                Request.RestoreProgressByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RestoreProgressByUserIdResult>> callback
+        ) =>
+            new RestoreProgressByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreProgressByUserIdResult> RestoreProgressByUserIdFuture(
+                Request.RestoreProgressByUserIdRequest request
+        ) =>
+            new RestoreProgressByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreProgressByUserIdResult> RestoreProgressByUserIdAsync(
+                Request.RestoreProgressByUserIdRequest request
+        ) =>
+            new RestoreProgressByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreProgressByUserIdResult>();
+    #else
+		public RestoreProgressByUserIdTask RestoreProgressByUserIdAsync(
+                Request.RestoreProgressByUserIdRequest request
+        )
+		{
+			return new RestoreProgressByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreProgressByUserIdResult> RestoreProgressByUserIdAsync(
+                Request.RestoreProgressByUserIdRequest request
+        ) =>
+            new RestoreProgressByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DeleteProgressTask : Gs2RestSessionTask<DeleteProgressRequest, DeleteProgressResult>
         {
             public DeleteProgressTask(IGs2Session session, RestSessionRequestFactory factory, DeleteProgressRequest request) : base(session, factory, request)
@@ -4879,6 +4993,114 @@ namespace Gs2.Gs2Enhance
                 Request.CreateProgressByStampSheetRequest request
         ) =>
             new CreateProgressByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreProgressByStampSheetTask : Gs2RestSessionTask<RestoreProgressByStampSheetRequest, RestoreProgressByStampSheetResult>
+        {
+            public RestoreProgressByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, RestoreProgressByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreProgressByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "enhance")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/progress/restore";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreProgressByStampSheet(
+                Request.RestoreProgressByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RestoreProgressByStampSheetResult>> callback
+        ) =>
+            new RestoreProgressByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreProgressByStampSheetResult> RestoreProgressByStampSheetFuture(
+                Request.RestoreProgressByStampSheetRequest request
+        ) =>
+            new RestoreProgressByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreProgressByStampSheetResult> RestoreProgressByStampSheetAsync(
+                Request.RestoreProgressByStampSheetRequest request
+        ) =>
+            new RestoreProgressByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreProgressByStampSheetResult>();
+    #else
+		public RestoreProgressByStampSheetTask RestoreProgressByStampSheetAsync(
+                Request.RestoreProgressByStampSheetRequest request
+        )
+		{
+			return new RestoreProgressByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreProgressByStampSheetResult> RestoreProgressByStampSheetAsync(
+                Request.RestoreProgressByStampSheetRequest request
+        ) =>
+            new RestoreProgressByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

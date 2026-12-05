@@ -65,6 +65,7 @@ namespace Gs2.Gs2Exchange.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public string AwaitName { get; } = null!;
+        public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
 
         public AwaitDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -135,6 +136,47 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AcquireByUserIdAsync(request)
+            );
+            var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
+                this._gs2,
+                this.UserId,
+                result.AutoRunStampSheet ?? false,
+                result.TransactionId,
+                result.StampSheet,
+                result.StampSheetEncryptionKeyId,
+                result.AtomicCommit,
+                result.TransactionResult,
+                result.Metadata
+            );
+            if (result.StampSheet != null) {
+                await transaction.WaitAsync(true);
+            }
+            return transaction;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Core.Domain.TransactionDomain> CancelFuture(
+            CancelAwaitByUserIdRequest request
+        ) => CancelAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Core.Domain.TransactionDomain> CancelAsync(
+        #else
+        public async Task<Gs2.Core.Domain.TransactionDomain> CancelAsync(
+        #endif
+            CancelAwaitByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId)
+                .WithAwaitName(this.AwaitName);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.CancelAwaitByUserIdAsync(request)
             );
             var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
                 this._gs2,

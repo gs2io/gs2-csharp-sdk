@@ -40,6 +40,7 @@ namespace Gs2.Gs2Money2.Request
          public string UserId { set; get; } = null!;
          public int? Slot { set; get; } = null!;
          public Gs2.Gs2Money2.Model.DepositTransaction[] DepositTransactions { set; get; } = null!;
+         public bool? IgnoreBuff { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public DepositByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -56,6 +57,10 @@ namespace Gs2.Gs2Money2.Request
         }
         public DepositByUserIdRequest WithDepositTransactions(Gs2.Gs2Money2.Model.DepositTransaction[] depositTransactions) {
             this.DepositTransactions = depositTransactions;
+            return this;
+        }
+        public DepositByUserIdRequest WithIgnoreBuff(bool? ignoreBuff) {
+            this.IgnoreBuff = ignoreBuff;
             return this;
         }
         public DepositByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -83,6 +88,7 @@ namespace Gs2.Gs2Money2.Request
                 .WithDepositTransactions(!data.Keys.Contains("depositTransactions") || data["depositTransactions"] == null || !data["depositTransactions"].IsArray ? null : data["depositTransactions"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Money2.Model.DepositTransaction.FromJson(v);
                 }).ToArray())
+                .WithIgnoreBuff(!data.Keys.Contains("ignoreBuff") || data["ignoreBuff"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["ignoreBuff"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -102,6 +108,7 @@ namespace Gs2.Gs2Money2.Request
                 ["userId"] = UserId,
                 ["slot"] = Slot,
                 ["depositTransactions"] = depositTransactionsJsonData,
+                ["ignoreBuff"] = IgnoreBuff,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -132,6 +139,10 @@ namespace Gs2.Gs2Money2.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (IgnoreBuff != null) {
+                writer.WritePropertyName("ignoreBuff");
+                writer.Write(bool.Parse(IgnoreBuff.ToString()));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -145,6 +156,7 @@ namespace Gs2.Gs2Money2.Request
             key += UserId + ":";
             key += Slot + ":";
             key += DepositTransactions + ":";
+            key += IgnoreBuff + ":";
             key += TimeOffsetToken + ":";
             return key;
         }
