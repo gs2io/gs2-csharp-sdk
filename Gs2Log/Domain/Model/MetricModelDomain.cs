@@ -64,6 +64,12 @@ namespace Gs2.Gs2Log.Domain.Model
         private readonly Gs2LogRestClient _client;
         public string NamespaceName { get; } = null!;
         public string Name { get; } = null!;
+        public Gs2.Gs2Log.Model.ResourceFlowNode[] Nodes { get; set; } = null!;
+        public Gs2.Gs2Log.Model.ResourceFlowLink[] Links { get; set; } = null!;
+        public Gs2.Gs2Log.Model.ResourceFlowTrigger[] Triggers { get; set; } = null!;
+        public double? Acquired { get; set; } = null!;
+        public double? Consumed { get; set; } = null!;
+        public long? Units { get; set; } = null!;
 
         public MetricModelDomain(
             Gs2.Core.Domain.Gs2 gs2,

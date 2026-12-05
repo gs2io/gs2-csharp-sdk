@@ -4648,5 +4648,240 @@ namespace Gs2.Gs2Log
                 request
             ).Invoke().AsTask();
 #endif
+
+
+        public class QueryResourceFlowTask : Gs2RestSessionTask<QueryResourceFlowRequest, QueryResourceFlowResult>
+        {
+            public QueryResourceFlowTask(IGs2Session session, RestSessionRequestFactory factory, QueryResourceFlowRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(QueryResourceFlowRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "log")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/metrics/resourceFlow";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Begin != null)
+                {
+                    jsonWriter.WritePropertyName("begin");
+                    jsonWriter.Write(request.Begin.ToString());
+                }
+                if (request.End != null)
+                {
+                    jsonWriter.WritePropertyName("end");
+                    jsonWriter.Write(request.End.ToString());
+                }
+                if (request.PivotType != null)
+                {
+                    jsonWriter.WritePropertyName("pivotType");
+                    jsonWriter.Write(request.PivotType);
+                }
+                if (request.PivotKey != null)
+                {
+                    jsonWriter.WritePropertyName("pivotKey");
+                    jsonWriter.Write(request.PivotKey);
+                }
+                if (request.MaxNodesPerColumn != null)
+                {
+                    jsonWriter.WritePropertyName("maxNodesPerColumn");
+                    jsonWriter.Write(request.MaxNodesPerColumn.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator QueryResourceFlow(
+                Request.QueryResourceFlowRequest request,
+                UnityAction<AsyncResult<Result.QueryResourceFlowResult>> callback
+        ) =>
+            new QueryResourceFlowTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.QueryResourceFlowResult> QueryResourceFlowFuture(
+                Request.QueryResourceFlowRequest request
+        ) =>
+            new QueryResourceFlowTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.QueryResourceFlowResult> QueryResourceFlowAsync(
+                Request.QueryResourceFlowRequest request
+        ) =>
+            new QueryResourceFlowTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.QueryResourceFlowResult>();
+    #else
+		public QueryResourceFlowTask QueryResourceFlowAsync(
+                Request.QueryResourceFlowRequest request
+        )
+		{
+			return new QueryResourceFlowTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.QueryResourceFlowResult> QueryResourceFlowAsync(
+                Request.QueryResourceFlowRequest request
+        ) =>
+            new QueryResourceFlowTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeResourceFlowPivotsTask : Gs2RestSessionTask<DescribeResourceFlowPivotsRequest, DescribeResourceFlowPivotsResult>
+        {
+            public DescribeResourceFlowPivotsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeResourceFlowPivotsRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeResourceFlowPivotsRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "log")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/metrics/resourceFlow/pivots";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Begin != null)
+                {
+                    jsonWriter.WritePropertyName("begin");
+                    jsonWriter.Write(request.Begin.ToString());
+                }
+                if (request.End != null)
+                {
+                    jsonWriter.WritePropertyName("end");
+                    jsonWriter.Write(request.End.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeResourceFlowPivots(
+                Request.DescribeResourceFlowPivotsRequest request,
+                UnityAction<AsyncResult<Result.DescribeResourceFlowPivotsResult>> callback
+        ) =>
+            new DescribeResourceFlowPivotsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeResourceFlowPivotsResult> DescribeResourceFlowPivotsFuture(
+                Request.DescribeResourceFlowPivotsRequest request
+        ) =>
+            new DescribeResourceFlowPivotsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeResourceFlowPivotsResult> DescribeResourceFlowPivotsAsync(
+                Request.DescribeResourceFlowPivotsRequest request
+        ) =>
+            new DescribeResourceFlowPivotsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeResourceFlowPivotsResult>();
+    #else
+		public DescribeResourceFlowPivotsTask DescribeResourceFlowPivotsAsync(
+                Request.DescribeResourceFlowPivotsRequest request
+        )
+		{
+			return new DescribeResourceFlowPivotsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeResourceFlowPivotsResult> DescribeResourceFlowPivotsAsync(
+                Request.DescribeResourceFlowPivotsRequest request
+        ) =>
+            new DescribeResourceFlowPivotsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
 	}
 }

@@ -394,6 +394,22 @@ namespace Gs2.Gs2Log.Model.Cache
                         Request.DescribeLabelValuesRequest.FromJson(requestPayload)
                     );
                     break;
+                case "queryResourceFlow":
+                    Result.QueryResourceFlowResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.QueryResourceFlowRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeResourceFlowPivots":
+                    Result.DescribeResourceFlowPivotsResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeResourceFlowPivotsRequest.FromJson(requestPayload)
+                    );
+                    break;
             }
         }
     }
