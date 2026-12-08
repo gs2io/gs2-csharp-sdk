@@ -45,8 +45,6 @@ namespace Gs2.Gs2Chat
 				case "DescribeMessagesByUserId":
 				case "DescribeLatestMessages":
 				case "DescribeLatestMessagesByUserId":
-				case "Post":
-				case "PostByUserId":
 				case "GetMessage":
 				case "GetMessageByUserId":
 					if (error.Errors.Any(v => v != null && v.code == "room.allowUserIds.notInclude")) {
@@ -57,6 +55,21 @@ namespace Gs2.Gs2Chat
 					}
 					else if (error.Errors.Any(v => v != null && v.code == "room.password.invalid")) {
 						resolved = new Exception.PasswordIncorrectException(error);
+					}
+					break;
+				case "Post":
+				case "PostByUserId":
+					if (error.Errors.Any(v => v != null && v.code == "room.allowUserIds.notInclude")) {
+						resolved = new Exception.NoAccessPrivilegesException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "room.password.require")) {
+						resolved = new Exception.PasswordRequiredException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "room.password.invalid")) {
+						resolved = new Exception.PasswordIncorrectException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "user.postBan.banned")) {
+						resolved = new Exception.PostBannedException(error);
 					}
 					break;
 			}
