@@ -12,6 +12,7 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ * deny overwrite
  */
 // ReSharper disable RedundantNameQualifier
 // ReSharper disable RedundantUsingDirective
@@ -65,6 +66,29 @@ namespace Gs2.Gs2Friend.Domain.Model
         public string NamespaceName { get; } = null!;
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
+        public string NewContextStack { get; set; } = null!; /* diff +++ */
+        private Gs2.Gs2Friend.Model.BlackList _newBlackList; /* diff +++ */
+/* diff +++ start */
+
+        // 新しいコンテキストスタックを、以後の要求に付ける Gs2 を作る。
+        // セッションは共有するが、コンテキストスタックで API の応答が変わるのでキャッシュは共有しない
+        public Gs2.Core.Domain.Gs2 CreateGs2WithNewContextStack() {
+            var newGs2 = new Core.Domain.Gs2(
+                this._gs2.RestSession,
+                this._gs2.WebSocketSession,
+                this._gs2.DistributorNamespaceName
+            );
+            newGs2.DefaultContextStack = this.NewContextStack;
+            // 新しいコンテキストスタックと一緒に返ってきたブラックリストは、新しい Gs2 にも反映する
+            this._newBlackList?.PutCache(
+                newGs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.AccessToken?.TimeOffset
+            );
+            return newGs2;
+        }
+/* diff +++ end */
 
         public BlackListAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -77,6 +101,48 @@ namespace Gs2.Gs2Friend.Domain.Model
             );
             this.NamespaceName = namespaceName;
             this.AccessToken = accessToken;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+/* diff --- start
+        public IFuture<Gs2.Gs2Friend.Domain.Model.BlackListAccessTokenDomain> ApplyFuture(
+ diff --- end */
+        public IFuture<Gs2.Core.Domain.Gs2> ApplyFuture( /* diff +++ */
+            ApplyBlackListRequest request
+        ) => ApplyAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+/* diff --- start
+        public async UniTask<Gs2.Gs2Friend.Domain.Model.BlackListAccessTokenDomain> ApplyAsync(
+ diff --- end */
+        public async UniTask<Gs2.Core.Domain.Gs2> ApplyAsync( /* diff +++ */
+        #else
+/* diff --- start
+        public async Task<Gs2.Gs2Friend.Domain.Model.BlackListAccessTokenDomain> ApplyAsync(
+ diff --- end */
+        public async Task<Gs2.Core.Domain.Gs2> ApplyAsync( /* diff +++ */
+        #endif
+            ApplyBlackListRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithAccessToken(this.AccessToken?.Token);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                this.AccessToken?.TimeOffset,
+                () => this._client.ApplyBlackListAsync(request)
+            );
+            var domain = this;
+            domain.NewContextStack = result?.NewContextStack;
+            domain._newBlackList = result?.Item; /* diff +++ */
+
+/* diff --- start
+            return domain;
+ diff --- end */
+            return domain.CreateGs2WithNewContextStack(); /* diff +++ */
         }
 
         #if UNITY_2017_1_OR_NEWER
@@ -103,6 +169,8 @@ namespace Gs2.Gs2Friend.Domain.Model
                 () => this._client.RegisterBlackListAsync(request)
             );
             var domain = this;
+            domain.NewContextStack = result?.NewContextStack;
+            domain._newBlackList = result?.Item; /* diff +++ */
 
             return domain;
         }
@@ -131,6 +199,8 @@ namespace Gs2.Gs2Friend.Domain.Model
                 () => this._client.UnregisterBlackListAsync(request)
             );
             var domain = this;
+            domain.NewContextStack = result?.NewContextStack;
+            domain._newBlackList = result?.Item; /* diff +++ */
 
             return domain;
         }

@@ -320,6 +320,22 @@ namespace Gs2.Gs2Friend.Model.Cache
                         Request.DescribeBlackListByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "applyBlackList":
+                    Result.ApplyBlackListResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ApplyBlackListRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "applyBlackListByUserId":
+                    Result.ApplyBlackListByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ApplyBlackListByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "registerBlackList":
                     Result.RegisterBlackListResult.FromJson(resultPayload).PutCache(
                         cache,

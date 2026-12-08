@@ -3609,6 +3609,215 @@ namespace Gs2.Gs2Friend
 #endif
 
 
+        public class ApplyBlackListTask : Gs2RestSessionTask<ApplyBlackListRequest, ApplyBlackListResult>
+        {
+            public ApplyBlackListTask(IGs2Session session, RestSessionRequestFactory factory, ApplyBlackListRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ApplyBlackListRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "friend")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/blackList/apply";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ApplyBlackList(
+                Request.ApplyBlackListRequest request,
+                UnityAction<AsyncResult<Result.ApplyBlackListResult>> callback
+        ) =>
+            new ApplyBlackListTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ApplyBlackListResult> ApplyBlackListFuture(
+                Request.ApplyBlackListRequest request
+        ) =>
+            new ApplyBlackListTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ApplyBlackListResult> ApplyBlackListAsync(
+                Request.ApplyBlackListRequest request
+        ) =>
+            new ApplyBlackListTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ApplyBlackListResult>();
+    #else
+		public ApplyBlackListTask ApplyBlackListAsync(
+                Request.ApplyBlackListRequest request
+        )
+		{
+			return new ApplyBlackListTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ApplyBlackListResult> ApplyBlackListAsync(
+                Request.ApplyBlackListRequest request
+        ) =>
+            new ApplyBlackListTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class ApplyBlackListByUserIdTask : Gs2RestSessionTask<ApplyBlackListByUserIdRequest, ApplyBlackListByUserIdResult>
+        {
+            public ApplyBlackListByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, ApplyBlackListByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ApplyBlackListByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "friend")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/blackList/apply";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ApplyBlackListByUserId(
+                Request.ApplyBlackListByUserIdRequest request,
+                UnityAction<AsyncResult<Result.ApplyBlackListByUserIdResult>> callback
+        ) =>
+            new ApplyBlackListByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ApplyBlackListByUserIdResult> ApplyBlackListByUserIdFuture(
+                Request.ApplyBlackListByUserIdRequest request
+        ) =>
+            new ApplyBlackListByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ApplyBlackListByUserIdResult> ApplyBlackListByUserIdAsync(
+                Request.ApplyBlackListByUserIdRequest request
+        ) =>
+            new ApplyBlackListByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ApplyBlackListByUserIdResult>();
+    #else
+		public ApplyBlackListByUserIdTask ApplyBlackListByUserIdAsync(
+                Request.ApplyBlackListByUserIdRequest request
+        )
+		{
+			return new ApplyBlackListByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ApplyBlackListByUserIdResult> ApplyBlackListByUserIdAsync(
+                Request.ApplyBlackListByUserIdRequest request
+        ) =>
+            new ApplyBlackListByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class RegisterBlackListTask : Gs2RestSessionTask<RegisterBlackListRequest, RegisterBlackListResult>
         {
             public RegisterBlackListTask(IGs2Session session, RestSessionRequestFactory factory, RegisterBlackListRequest request) : base(session, factory, request)

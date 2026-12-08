@@ -34,10 +34,16 @@ namespace Gs2.Gs2Friend.Result
 	public class RegisterBlackListByUserIdResult : IResult
 	{
         public Gs2.Gs2Friend.Model.BlackList Item { set; get; }
+        public string NewContextStack { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public RegisterBlackListByUserIdResult WithItem(Gs2.Gs2Friend.Model.BlackList item) {
             this.Item = item;
+            return this;
+        }
+
+        public RegisterBlackListByUserIdResult WithNewContextStack(string newContextStack) {
+            this.NewContextStack = newContextStack;
             return this;
         }
 
@@ -56,6 +62,7 @@ namespace Gs2.Gs2Friend.Result
             }
             return new RegisterBlackListByUserIdResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2Friend.Model.BlackList.FromJson(data["item"]))
+                .WithNewContextStack(!data.Keys.Contains("newContextStack") || data["newContextStack"] == null ? null : data["newContextStack"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
@@ -63,6 +70,7 @@ namespace Gs2.Gs2Friend.Result
         {
             return new JsonData {
                 ["item"] = Item?.ToJson(),
+                ["newContextStack"] = NewContextStack,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -72,6 +80,10 @@ namespace Gs2.Gs2Friend.Result
             writer.WriteObjectStart();
             if (Item != null) {
                 Item.WriteJson(writer);
+            }
+            if (NewContextStack != null) {
+                writer.WritePropertyName("newContextStack");
+                writer.Write(NewContextStack.ToString());
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");
