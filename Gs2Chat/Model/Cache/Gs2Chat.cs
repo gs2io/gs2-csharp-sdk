@@ -35,6 +35,9 @@ namespace Gs2.Gs2Chat.Model.Cache
             string payload
         ) {
             switch (kind) {
+                case "postBan":
+                    return Gs2.Gs2Chat.Model.PostBan.FromJson(JsonMapper.ToObject(payload))
+                        ?.PutUserData(cache, namespaceName, userId, timeOffset);
             }
             return null;
         }
@@ -46,6 +49,9 @@ namespace Gs2.Gs2Chat.Model.Cache
             string parentKey
         ) {
             switch (kind) {
+                case "postBan":
+                    cache.SetListCached<Gs2.Gs2Chat.Model.PostBan>(parentKey);
+                    return true;
             }
             return false;
         }
@@ -392,6 +398,38 @@ namespace Gs2.Gs2Chat.Model.Cache
                         userId,
                         null,
                         Request.UnsubscribeByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describePostBans":
+                    Result.DescribePostBansResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribePostBansRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describePostBansByUserId":
+                    Result.DescribePostBansByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribePostBansByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "addPostBanByUserId":
+                    Result.AddPostBanByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.AddPostBanByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "deletePostBanByUserId":
+                    Result.DeletePostBanByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DeletePostBanByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
                 case "describeCategoryModels":

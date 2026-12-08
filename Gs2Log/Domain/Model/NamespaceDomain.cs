@@ -67,6 +67,9 @@ namespace Gs2.Gs2Log.Domain.Model
         private readonly Gs2LogRestClient _client;
         public string NamespaceName { get; } = null!;
         public string Status { get; set; } = null!;
+        public double? Acquired { get; set; } = null!;
+        public double? Consumed { get; set; } = null!;
+        public long? Units { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
         public long? TotalCount { get; set; } = null!;
         public long? ScanSize { get; set; } = null!;

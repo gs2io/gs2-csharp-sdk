@@ -2450,6 +2450,238 @@ namespace Gs2.Gs2Chat
 #endif
 
 
+        public class AddPostBanByUserIdTask : Gs2WebSocketSessionTask<Request.AddPostBanByUserIdRequest, Result.AddPostBanByUserIdResult>
+        {
+            public AddPostBanByUserIdTask(IGs2Session session, Request.AddPostBanByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.AddPostBanByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.RoomName != null)
+                {
+                    jsonWriter.WritePropertyName("roomName");
+                    jsonWriter.Write(request.RoomName.ToString());
+                }
+                if (request.Reason != null)
+                {
+                    jsonWriter.WritePropertyName("reason");
+                    jsonWriter.Write(request.Reason.ToString());
+                }
+                if (request.ReleaseAt != null)
+                {
+                    jsonWriter.WritePropertyName("releaseAt");
+                    jsonWriter.Write(request.ReleaseAt.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "chat",
+                    "postBan",
+                    "addPostBanByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator AddPostBanByUserId(
+                Request.AddPostBanByUserIdRequest request,
+                UnityAction<AsyncResult<Result.AddPostBanByUserIdResult>> callback
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.AddPostBanByUserIdResult> AddPostBanByUserIdFuture(
+                Request.AddPostBanByUserIdRequest request
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.AddPostBanByUserIdResult> AddPostBanByUserIdAsync(
+            Request.AddPostBanByUserIdRequest request
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.AddPostBanByUserIdResult>();
+    #else
+        public AddPostBanByUserIdTask AddPostBanByUserIdAsync(
+                Request.AddPostBanByUserIdRequest request
+        )
+        {
+            return new AddPostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.AddPostBanByUserIdResult> AddPostBanByUserIdAsync(
+            Request.AddPostBanByUserIdRequest request
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeletePostBanByUserIdTask : Gs2WebSocketSessionTask<Request.DeletePostBanByUserIdRequest, Result.DeletePostBanByUserIdResult>
+        {
+            public DeletePostBanByUserIdTask(IGs2Session session, Request.DeletePostBanByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.DeletePostBanByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.PostBanName != null)
+                {
+                    jsonWriter.WritePropertyName("postBanName");
+                    jsonWriter.Write(request.PostBanName.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "chat",
+                    "postBan",
+                    "deletePostBanByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator DeletePostBanByUserId(
+                Request.DeletePostBanByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DeletePostBanByUserIdResult>> callback
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.DeletePostBanByUserIdResult> DeletePostBanByUserIdFuture(
+                Request.DeletePostBanByUserIdRequest request
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.DeletePostBanByUserIdResult> DeletePostBanByUserIdAsync(
+            Request.DeletePostBanByUserIdRequest request
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.DeletePostBanByUserIdResult>();
+    #else
+        public DeletePostBanByUserIdTask DeletePostBanByUserIdAsync(
+                Request.DeletePostBanByUserIdRequest request
+        )
+        {
+            return new DeletePostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.DeletePostBanByUserIdResult> DeletePostBanByUserIdAsync(
+            Request.DeletePostBanByUserIdRequest request
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class GetCategoryModelTask : Gs2WebSocketSessionTask<Request.GetCategoryModelRequest, Result.GetCategoryModelResult>
         {
             public GetCategoryModelTask(IGs2Session session, Request.GetCategoryModelRequest request) : base(session, request)

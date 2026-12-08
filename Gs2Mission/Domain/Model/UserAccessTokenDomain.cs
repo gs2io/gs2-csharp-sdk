@@ -66,6 +66,7 @@ namespace Gs2.Gs2Mission.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public Gs2.Gs2Mission.Model.Complete[] ChangedCompletes { get; set; } = null!;
+        public Gs2.Gs2Mission.Model.CompletedMissionTask[] NewlyCompletedMissionTasks { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public UserAccessTokenDomain(

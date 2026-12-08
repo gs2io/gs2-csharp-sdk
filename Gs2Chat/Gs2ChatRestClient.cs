@@ -208,6 +208,11 @@ namespace Gs2.Gs2Chat
                     jsonWriter.WritePropertyName("messageLifeTimeDays");
                     jsonWriter.Write(request.MessageLifeTimeDays.ToString());
                 }
+                if (request.EnableBackendPostBan != null)
+                {
+                    jsonWriter.WritePropertyName("enableBackendPostBan");
+                    jsonWriter.Write(request.EnableBackendPostBan.ToString());
+                }
                 if (request.PostMessageScript != null)
                 {
                     jsonWriter.WritePropertyName("postMessageScript");
@@ -541,6 +546,11 @@ namespace Gs2.Gs2Chat
                 {
                     jsonWriter.WritePropertyName("messageLifeTimeDays");
                     jsonWriter.Write(request.MessageLifeTimeDays.ToString());
+                }
+                if (request.EnableBackendPostBan != null)
+                {
+                    jsonWriter.WritePropertyName("enableBackendPostBan");
+                    jsonWriter.Write(request.EnableBackendPostBan.ToString());
                 }
                 if (request.PostMessageScript != null)
                 {
@@ -4622,6 +4632,422 @@ namespace Gs2.Gs2Chat
                 Request.UnsubscribeByUserIdRequest request
         ) =>
             new UnsubscribeByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribePostBansTask : Gs2RestSessionTask<DescribePostBansRequest, DescribePostBansResult>
+        {
+            public DescribePostBansTask(IGs2Session session, RestSessionRequestFactory factory, DescribePostBansRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribePostBansRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "chat")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/postBan";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribePostBans(
+                Request.DescribePostBansRequest request,
+                UnityAction<AsyncResult<Result.DescribePostBansResult>> callback
+        ) =>
+            new DescribePostBansTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribePostBansResult> DescribePostBansFuture(
+                Request.DescribePostBansRequest request
+        ) =>
+            new DescribePostBansTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribePostBansResult> DescribePostBansAsync(
+                Request.DescribePostBansRequest request
+        ) =>
+            new DescribePostBansTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribePostBansResult>();
+    #else
+		public DescribePostBansTask DescribePostBansAsync(
+                Request.DescribePostBansRequest request
+        )
+		{
+			return new DescribePostBansTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribePostBansResult> DescribePostBansAsync(
+                Request.DescribePostBansRequest request
+        ) =>
+            new DescribePostBansTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribePostBansByUserIdTask : Gs2RestSessionTask<DescribePostBansByUserIdRequest, DescribePostBansByUserIdResult>
+        {
+            public DescribePostBansByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, DescribePostBansByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribePostBansByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "chat")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/postBan";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribePostBansByUserId(
+                Request.DescribePostBansByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DescribePostBansByUserIdResult>> callback
+        ) =>
+            new DescribePostBansByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribePostBansByUserIdResult> DescribePostBansByUserIdFuture(
+                Request.DescribePostBansByUserIdRequest request
+        ) =>
+            new DescribePostBansByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribePostBansByUserIdResult> DescribePostBansByUserIdAsync(
+                Request.DescribePostBansByUserIdRequest request
+        ) =>
+            new DescribePostBansByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribePostBansByUserIdResult>();
+    #else
+		public DescribePostBansByUserIdTask DescribePostBansByUserIdAsync(
+                Request.DescribePostBansByUserIdRequest request
+        )
+		{
+			return new DescribePostBansByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribePostBansByUserIdResult> DescribePostBansByUserIdAsync(
+                Request.DescribePostBansByUserIdRequest request
+        ) =>
+            new DescribePostBansByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class AddPostBanByUserIdTask : Gs2RestSessionTask<AddPostBanByUserIdRequest, AddPostBanByUserIdResult>
+        {
+            public AddPostBanByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, AddPostBanByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(AddPostBanByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "chat")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/postBan";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.RoomName != null)
+                {
+                    jsonWriter.WritePropertyName("roomName");
+                    jsonWriter.Write(request.RoomName);
+                }
+                if (request.Reason != null)
+                {
+                    jsonWriter.WritePropertyName("reason");
+                    jsonWriter.Write(request.Reason);
+                }
+                if (request.ReleaseAt != null)
+                {
+                    jsonWriter.WritePropertyName("releaseAt");
+                    jsonWriter.Write(request.ReleaseAt.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator AddPostBanByUserId(
+                Request.AddPostBanByUserIdRequest request,
+                UnityAction<AsyncResult<Result.AddPostBanByUserIdResult>> callback
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.AddPostBanByUserIdResult> AddPostBanByUserIdFuture(
+                Request.AddPostBanByUserIdRequest request
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.AddPostBanByUserIdResult> AddPostBanByUserIdAsync(
+                Request.AddPostBanByUserIdRequest request
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.AddPostBanByUserIdResult>();
+    #else
+		public AddPostBanByUserIdTask AddPostBanByUserIdAsync(
+                Request.AddPostBanByUserIdRequest request
+        )
+		{
+			return new AddPostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.AddPostBanByUserIdResult> AddPostBanByUserIdAsync(
+                Request.AddPostBanByUserIdRequest request
+        ) =>
+            new AddPostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeletePostBanByUserIdTask : Gs2RestSessionTask<DeletePostBanByUserIdRequest, DeletePostBanByUserIdResult>
+        {
+            public DeletePostBanByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, DeletePostBanByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeletePostBanByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "chat")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/postBan/{postBanName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{postBanName}", !string.IsNullOrEmpty(request.PostBanName) ? request.PostBanName.ToString() : "null");
+
+                var sessionRequest = Factory.Delete(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeletePostBanByUserId(
+                Request.DeletePostBanByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DeletePostBanByUserIdResult>> callback
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeletePostBanByUserIdResult> DeletePostBanByUserIdFuture(
+                Request.DeletePostBanByUserIdRequest request
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeletePostBanByUserIdResult> DeletePostBanByUserIdAsync(
+                Request.DeletePostBanByUserIdRequest request
+        ) =>
+            new DeletePostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeletePostBanByUserIdResult>();
+    #else
+		public DeletePostBanByUserIdTask DeletePostBanByUserIdAsync(
+                Request.DeletePostBanByUserIdRequest request
+        )
+		{
+			return new DeletePostBanByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeletePostBanByUserIdResult> DeletePostBanByUserIdAsync(
+                Request.DeletePostBanByUserIdRequest request
+        ) =>
+            new DeletePostBanByUserIdTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

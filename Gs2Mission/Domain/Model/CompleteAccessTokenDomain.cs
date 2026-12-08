@@ -67,6 +67,7 @@ namespace Gs2.Gs2Mission.Domain.Model
         public string UserId => this.AccessToken.UserId;
         public string MissionGroupName { get; } = null!;
         public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
+        public Gs2.Gs2Mission.Model.CompletedMissionTask[] NewlyCompletedMissionTasks { get; set; } = null!;
 
         public CompleteAccessTokenDomain(
             Gs2.Core.Domain.Gs2 gs2,

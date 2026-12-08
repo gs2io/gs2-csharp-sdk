@@ -42,6 +42,7 @@ namespace Gs2.Gs2Chat.Model
         public Gs2.Gs2Chat.Model.TransactionSettingV2 TransactionSettingV2 { set; get; }
         public bool? AllowCreateRoom { set; get; }
         public int? MessageLifeTimeDays { set; get; }
+        public bool? EnableBackendPostBan { set; get; }
         public Gs2.Gs2Chat.Model.ScriptSetting PostMessageScript { set; get; }
         public Gs2.Gs2Chat.Model.ScriptSetting CreateRoomScript { set; get; }
         public Gs2.Gs2Chat.Model.ScriptSetting DeleteRoomScript { set; get; }
@@ -79,6 +80,10 @@ namespace Gs2.Gs2Chat.Model
         }
         public Namespace WithMessageLifeTimeDays(int? messageLifeTimeDays) {
             this.MessageLifeTimeDays = messageLifeTimeDays;
+            return this;
+        }
+        public Namespace WithEnableBackendPostBan(bool? enableBackendPostBan) {
+            this.EnableBackendPostBan = enableBackendPostBan;
             return this;
         }
         public Namespace WithPostMessageScript(Gs2.Gs2Chat.Model.ScriptSetting postMessageScript) {
@@ -192,6 +197,7 @@ namespace Gs2.Gs2Chat.Model
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2Chat.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
                 .WithAllowCreateRoom(!data.Keys.Contains("allowCreateRoom") || data["allowCreateRoom"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowCreateRoom"].ToString()))
                 .WithMessageLifeTimeDays(!data.Keys.Contains("messageLifeTimeDays") || data["messageLifeTimeDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["messageLifeTimeDays"].ToString()))
+                .WithEnableBackendPostBan(!data.Keys.Contains("enableBackendPostBan") || data["enableBackendPostBan"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableBackendPostBan"].ToString()))
                 .WithPostMessageScript(!data.Keys.Contains("postMessageScript") || data["postMessageScript"] == null ? null : Gs2.Gs2Chat.Model.ScriptSetting.FromJson(data["postMessageScript"]))
                 .WithCreateRoomScript(!data.Keys.Contains("createRoomScript") || data["createRoomScript"] == null ? null : Gs2.Gs2Chat.Model.ScriptSetting.FromJson(data["createRoomScript"]))
                 .WithDeleteRoomScript(!data.Keys.Contains("deleteRoomScript") || data["deleteRoomScript"] == null ? null : Gs2.Gs2Chat.Model.ScriptSetting.FromJson(data["deleteRoomScript"]))
@@ -213,6 +219,7 @@ namespace Gs2.Gs2Chat.Model
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
                 ["allowCreateRoom"] = AllowCreateRoom,
                 ["messageLifeTimeDays"] = MessageLifeTimeDays,
+                ["enableBackendPostBan"] = EnableBackendPostBan,
                 ["postMessageScript"] = PostMessageScript?.ToJson(),
                 ["createRoomScript"] = CreateRoomScript?.ToJson(),
                 ["deleteRoomScript"] = DeleteRoomScript?.ToJson(),
@@ -256,6 +263,10 @@ namespace Gs2.Gs2Chat.Model
             if (MessageLifeTimeDays != null) {
                 writer.WritePropertyName("messageLifeTimeDays");
                 writer.Write((MessageLifeTimeDays.ToString().Contains(".") ? (int)double.Parse(MessageLifeTimeDays.ToString()) : int.Parse(MessageLifeTimeDays.ToString())));
+            }
+            if (EnableBackendPostBan != null) {
+                writer.WritePropertyName("enableBackendPostBan");
+                writer.Write(bool.Parse(EnableBackendPostBan.ToString()));
             }
             if (PostMessageScript != null) {
                 writer.WritePropertyName("postMessageScript");
@@ -343,6 +354,11 @@ namespace Gs2.Gs2Chat.Model
                 return diff;
             }
             diff = ModelComparer.Compare(MessageLifeTimeDays, other.MessageLifeTimeDays);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(EnableBackendPostBan, other.EnableBackendPostBan);
             if (diff != 0)
             {
                 return diff;
@@ -453,6 +469,8 @@ namespace Gs2.Gs2Chat.Model
             {
             }
             {
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("namespace", "chat.namespace.createdAt.error.invalid"),
@@ -499,6 +517,7 @@ namespace Gs2.Gs2Chat.Model
                 TransactionSettingV2 = TransactionSettingV2?.Clone() as Gs2.Gs2Chat.Model.TransactionSettingV2,
                 AllowCreateRoom = AllowCreateRoom,
                 MessageLifeTimeDays = MessageLifeTimeDays,
+                EnableBackendPostBan = EnableBackendPostBan,
                 PostMessageScript = PostMessageScript?.Clone() as Gs2.Gs2Chat.Model.ScriptSetting,
                 CreateRoomScript = CreateRoomScript?.Clone() as Gs2.Gs2Chat.Model.ScriptSetting,
                 DeleteRoomScript = DeleteRoomScript?.Clone() as Gs2.Gs2Chat.Model.ScriptSetting,

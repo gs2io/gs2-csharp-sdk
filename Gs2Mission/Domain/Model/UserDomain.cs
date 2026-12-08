@@ -65,6 +65,7 @@ namespace Gs2.Gs2Mission.Domain.Model
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
         public Gs2.Gs2Mission.Model.Complete[] ChangedCompletes { get; set; } = null!;
+        public Gs2.Gs2Mission.Model.CompletedMissionTask[] NewlyCompletedMissionTasks { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public UserDomain(

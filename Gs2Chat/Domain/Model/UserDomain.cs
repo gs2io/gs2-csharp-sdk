@@ -453,10 +453,162 @@ namespace Gs2.Gs2Chat.Domain.Model
                 roomName
             );
         }
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2Chat.Model.PostBan> PostBans(
+            string timeOffsetToken = null
+        )
+        {
+            return new DescribePostBansByUserIdIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                this.UserId,
+                timeOffsetToken
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2Chat.Model.PostBan> PostBansAsync(
+        #else
+        public DescribePostBansByUserIdIterator PostBansAsync(
+        #endif
+            string timeOffsetToken = null
+        )
+        {
+            return new DescribePostBansByUserIdIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                this.UserId,
+                timeOffsetToken
+            );
+        }
+
+        public ulong SubscribePostBans(
+            Action<Gs2.Gs2Chat.Model.PostBan[]> callback
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2Chat.Model.PostBan>(
+                (null as Gs2.Gs2Chat.Model.PostBan).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                ),
+                callback,
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await PostBansAsync(
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribePostBansWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribePostBansWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2Chat.Model.PostBan[]> callback
+        )
+        {
+            var items = await PostBansAsync(
+            ).ToArrayAsync();
+            var callbackId = SubscribePostBans(
+                callback
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribePostBans(
+            ulong callbackId
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2Chat.Model.PostBan>(
+                (null as Gs2.Gs2Chat.Model.PostBan).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidatePostBans(
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2Chat.Model.PostBan>(
+                (null as Gs2.Gs2Chat.Model.PostBan).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2Chat.Domain.Model.PostBanDomain PostBan(
+            string postBanName
+        ) {
+            return new Gs2.Gs2Chat.Domain.Model.PostBanDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.UserId,
+                postBanName
+            );
+        }
 
     }
 
     public partial class UserDomain {
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Chat.Domain.Model.PostBanDomain> AddPostBanFuture(
+            AddPostBanByUserIdRequest request
+        ) => AddPostBanAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Chat.Domain.Model.PostBanDomain> AddPostBanAsync(
+        #else
+        public async Task<Gs2.Gs2Chat.Domain.Model.PostBanDomain> AddPostBanAsync(
+        #endif
+            AddPostBanByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.AddPostBanByUserIdAsync(request)
+            );
+            var domain = new Gs2.Gs2Chat.Domain.Model.PostBanDomain(
+                this._gs2,
+                this.NamespaceName,
+                result?.Item?.UserId,
+                result?.Item?.Name
+            );
+
+            return domain;
+        }
 
     }
 

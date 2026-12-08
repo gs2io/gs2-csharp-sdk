@@ -43,6 +43,7 @@ namespace Gs2.Gs2Chat.Request
          public Gs2.Gs2Chat.Model.TransactionSettingV2 TransactionSettingV2 { set; get; } = null!;
          public bool? AllowCreateRoom { set; get; } = null!;
          public int? MessageLifeTimeDays { set; get; } = null!;
+         public bool? EnableBackendPostBan { set; get; } = null!;
          public Gs2.Gs2Chat.Model.ScriptSetting PostMessageScript { set; get; } = null!;
          public Gs2.Gs2Chat.Model.ScriptSetting CreateRoomScript { set; get; } = null!;
          public Gs2.Gs2Chat.Model.ScriptSetting DeleteRoomScript { set; get; } = null!;
@@ -73,6 +74,10 @@ namespace Gs2.Gs2Chat.Request
         }
         public UpdateNamespaceRequest WithMessageLifeTimeDays(int? messageLifeTimeDays) {
             this.MessageLifeTimeDays = messageLifeTimeDays;
+            return this;
+        }
+        public UpdateNamespaceRequest WithEnableBackendPostBan(bool? enableBackendPostBan) {
+            this.EnableBackendPostBan = enableBackendPostBan;
             return this;
         }
         public UpdateNamespaceRequest WithPostMessageScript(Gs2.Gs2Chat.Model.ScriptSetting postMessageScript) {
@@ -118,6 +123,7 @@ namespace Gs2.Gs2Chat.Request
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2Chat.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
                 .WithAllowCreateRoom(!data.Keys.Contains("allowCreateRoom") || data["allowCreateRoom"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowCreateRoom"].ToString()))
                 .WithMessageLifeTimeDays(!data.Keys.Contains("messageLifeTimeDays") || data["messageLifeTimeDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["messageLifeTimeDays"].ToString()))
+                .WithEnableBackendPostBan(!data.Keys.Contains("enableBackendPostBan") || data["enableBackendPostBan"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableBackendPostBan"].ToString()))
                 .WithPostMessageScript(!data.Keys.Contains("postMessageScript") || data["postMessageScript"] == null ? null : Gs2.Gs2Chat.Model.ScriptSetting.FromJson(data["postMessageScript"]))
                 .WithCreateRoomScript(!data.Keys.Contains("createRoomScript") || data["createRoomScript"] == null ? null : Gs2.Gs2Chat.Model.ScriptSetting.FromJson(data["createRoomScript"]))
                 .WithDeleteRoomScript(!data.Keys.Contains("deleteRoomScript") || data["deleteRoomScript"] == null ? null : Gs2.Gs2Chat.Model.ScriptSetting.FromJson(data["deleteRoomScript"]))
@@ -135,6 +141,7 @@ namespace Gs2.Gs2Chat.Request
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
                 ["allowCreateRoom"] = AllowCreateRoom,
                 ["messageLifeTimeDays"] = MessageLifeTimeDays,
+                ["enableBackendPostBan"] = EnableBackendPostBan,
                 ["postMessageScript"] = PostMessageScript?.ToJson(),
                 ["createRoomScript"] = CreateRoomScript?.ToJson(),
                 ["deleteRoomScript"] = DeleteRoomScript?.ToJson(),
@@ -170,6 +177,10 @@ namespace Gs2.Gs2Chat.Request
                 writer.WritePropertyName("messageLifeTimeDays");
                 writer.Write((MessageLifeTimeDays.ToString().Contains(".") ? (int)double.Parse(MessageLifeTimeDays.ToString()) : int.Parse(MessageLifeTimeDays.ToString())));
             }
+            if (EnableBackendPostBan != null) {
+                writer.WritePropertyName("enableBackendPostBan");
+                writer.Write(bool.Parse(EnableBackendPostBan.ToString()));
+            }
             if (PostMessageScript != null) {
                 PostMessageScript.WriteJson(writer);
             }
@@ -201,6 +212,7 @@ namespace Gs2.Gs2Chat.Request
             key += TransactionSettingV2 + ":";
             key += AllowCreateRoom + ":";
             key += MessageLifeTimeDays + ":";
+            key += EnableBackendPostBan + ":";
             key += PostMessageScript + ":";
             key += CreateRoomScript + ":";
             key += DeleteRoomScript + ":";

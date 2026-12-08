@@ -36,6 +36,7 @@ namespace Gs2.Gs2Mission.Result
         public Gs2.Gs2Mission.Model.Counter Item { set; get; }
         public Gs2.Gs2Mission.Model.Counter Old { set; get; }
         public Gs2.Gs2Mission.Model.Complete[] ChangedCompletes { set; get; }
+        public Gs2.Gs2Mission.Model.CompletedMissionTask[] NewlyCompletedMissionTasks { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public SetByStampSheetResult WithItem(Gs2.Gs2Mission.Model.Counter item) {
@@ -50,6 +51,11 @@ namespace Gs2.Gs2Mission.Result
 
         public SetByStampSheetResult WithChangedCompletes(Gs2.Gs2Mission.Model.Complete[] changedCompletes) {
             this.ChangedCompletes = changedCompletes;
+            return this;
+        }
+
+        public SetByStampSheetResult WithNewlyCompletedMissionTasks(Gs2.Gs2Mission.Model.CompletedMissionTask[] newlyCompletedMissionTasks) {
+            this.NewlyCompletedMissionTasks = newlyCompletedMissionTasks;
             return this;
         }
 
@@ -72,6 +78,9 @@ namespace Gs2.Gs2Mission.Result
                 .WithChangedCompletes(!data.Keys.Contains("changedCompletes") || data["changedCompletes"] == null || !data["changedCompletes"].IsArray ? null : data["changedCompletes"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Mission.Model.Complete.FromJson(v);
                 }).ToArray())
+                .WithNewlyCompletedMissionTasks(!data.Keys.Contains("newlyCompletedMissionTasks") || data["newlyCompletedMissionTasks"] == null || !data["newlyCompletedMissionTasks"].IsArray ? null : data["newlyCompletedMissionTasks"].Cast<JsonData>().Select(v => {
+                    return Gs2.Gs2Mission.Model.CompletedMissionTask.FromJson(v);
+                }).ToArray())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
@@ -86,10 +95,20 @@ namespace Gs2.Gs2Mission.Result
                     changedCompletesJsonData.Add(changedComplete.ToJson());
                 }
             }
+            JsonData newlyCompletedMissionTasksJsonData = null;
+            if (NewlyCompletedMissionTasks != null && NewlyCompletedMissionTasks.Length > 0)
+            {
+                newlyCompletedMissionTasksJsonData = new JsonData();
+                foreach (var newlyCompletedMissionTask in NewlyCompletedMissionTasks)
+                {
+                    newlyCompletedMissionTasksJsonData.Add(newlyCompletedMissionTask.ToJson());
+                }
+            }
             return new JsonData {
                 ["item"] = Item?.ToJson(),
                 ["old"] = Old?.ToJson(),
                 ["changedCompletes"] = changedCompletesJsonData,
+                ["newlyCompletedMissionTasks"] = newlyCompletedMissionTasksJsonData,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -110,6 +129,17 @@ namespace Gs2.Gs2Mission.Result
                 {
                     if (changedComplete != null) {
                         changedComplete.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (NewlyCompletedMissionTasks != null) {
+                writer.WritePropertyName("newlyCompletedMissionTasks");
+                writer.WriteArrayStart();
+                foreach (var newlyCompletedMissionTask in NewlyCompletedMissionTasks)
+                {
+                    if (newlyCompletedMissionTask != null) {
+                        newlyCompletedMissionTask.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();
