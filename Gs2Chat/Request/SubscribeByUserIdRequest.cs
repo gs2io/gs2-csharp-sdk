@@ -38,6 +38,7 @@ namespace Gs2.Gs2Chat.Request
 	{
          public string NamespaceName { set; get; } = null!;
          public string RoomName { set; get; } = null!;
+         public string Password { set; get; } = null!;
          public string UserId { set; get; } = null!;
          public Gs2.Gs2Chat.Model.NotificationType[] NotificationTypes { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
@@ -48,6 +49,10 @@ namespace Gs2.Gs2Chat.Request
         }
         public SubscribeByUserIdRequest WithRoomName(string roomName) {
             this.RoomName = roomName;
+            return this;
+        }
+        public SubscribeByUserIdRequest WithPassword(string password) {
+            this.Password = password;
             return this;
         }
         public SubscribeByUserIdRequest WithUserId(string userId) {
@@ -79,6 +84,7 @@ namespace Gs2.Gs2Chat.Request
             return new SubscribeByUserIdRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithRoomName(!data.Keys.Contains("roomName") || data["roomName"] == null ? null : data["roomName"].ToString())
+                .WithPassword(!data.Keys.Contains("password") || data["password"] == null ? null : data["password"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithNotificationTypes(!data.Keys.Contains("notificationTypes") || data["notificationTypes"] == null || !data["notificationTypes"].IsArray ? null : data["notificationTypes"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Chat.Model.NotificationType.FromJson(v);
@@ -100,6 +106,7 @@ namespace Gs2.Gs2Chat.Request
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["roomName"] = RoomName,
+                ["password"] = Password,
                 ["userId"] = UserId,
                 ["notificationTypes"] = notificationTypesJsonData,
                 ["timeOffsetToken"] = TimeOffsetToken,
@@ -116,6 +123,10 @@ namespace Gs2.Gs2Chat.Request
             if (RoomName != null) {
                 writer.WritePropertyName("roomName");
                 writer.Write(RoomName.ToString());
+            }
+            if (Password != null) {
+                writer.WritePropertyName("password");
+                writer.Write(Password.ToString());
             }
             if (UserId != null) {
                 writer.WritePropertyName("userId");
@@ -143,6 +154,7 @@ namespace Gs2.Gs2Chat.Request
             var key = "";
             key += NamespaceName + ":";
             key += RoomName + ":";
+            key += Password + ":";
             key += UserId + ":";
             key += NotificationTypes + ":";
             key += TimeOffsetToken + ":";

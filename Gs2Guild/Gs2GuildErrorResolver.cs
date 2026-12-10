@@ -62,6 +62,9 @@ namespace Gs2.Gs2Guild
 					else if (error.Errors.Any(v => v != null && v.code == "guild.members.tooMany")) {
 						resolved = new Exception.MaximumMembersReachedException(error);
 					}
+					else if (error.Errors.Any(v => v != null && v.code == "guild.blackList.blocked")) {
+						resolved = new Exception.BlockedByBlackListException(error);
+					}
 					break;
 				case "SendRequest":
 				case "SendRequestByUserId":
@@ -79,6 +82,9 @@ namespace Gs2.Gs2Guild
 					}
 					else if (error.Errors.Any(v => v != null && v.code == "guild.sendRequests.notMeetJoinRequirements")) {
 						resolved = new Exception.DotMeetJoinRequirementsException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "guild.blackList.blocked")) {
+						resolved = new Exception.BlockedByBlackListException(error);
 					}
 					break;
 			}

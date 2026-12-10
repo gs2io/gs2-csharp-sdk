@@ -1555,6 +1555,11 @@ namespace Gs2.Gs2Chat
                     jsonWriter.WritePropertyName("roomName");
                     jsonWriter.Write(request.RoomName.ToString());
                 }
+                if (request.Password != null)
+                {
+                    jsonWriter.WritePropertyName("password");
+                    jsonWriter.Write(request.Password.ToString());
+                }
                 if (request.AccessToken != null)
                 {
                     jsonWriter.WritePropertyName("accessToken");
@@ -1602,6 +1607,11 @@ namespace Gs2.Gs2Chat
                 jsonWriter.WriteObjectEnd();
 
                 return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2ChatErrorResolver.Resolve("Subscribe", error));
             }
         }
 
@@ -1676,6 +1686,11 @@ namespace Gs2.Gs2Chat
                     jsonWriter.WritePropertyName("roomName");
                     jsonWriter.Write(request.RoomName.ToString());
                 }
+                if (request.Password != null)
+                {
+                    jsonWriter.WritePropertyName("password");
+                    jsonWriter.Write(request.Password.ToString());
+                }
                 if (request.UserId != null)
                 {
                     jsonWriter.WritePropertyName("userId");
@@ -1723,6 +1738,11 @@ namespace Gs2.Gs2Chat
                 jsonWriter.WriteObjectEnd();
 
                 return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2ChatErrorResolver.Resolve("SubscribeByUserId", error));
             }
         }
 

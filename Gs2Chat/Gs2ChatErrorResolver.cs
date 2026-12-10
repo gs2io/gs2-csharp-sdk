@@ -47,6 +47,8 @@ namespace Gs2.Gs2Chat
 				case "DescribeLatestMessagesByUserId":
 				case "GetMessage":
 				case "GetMessageByUserId":
+				case "Subscribe":
+				case "SubscribeByUserId":
 					if (error.Errors.Any(v => v != null && v.code == "room.allowUserIds.notInclude")) {
 						resolved = new Exception.NoAccessPrivilegesException(error);
 					}

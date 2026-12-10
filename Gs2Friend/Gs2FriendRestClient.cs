@@ -198,6 +198,11 @@ namespace Gs2.Gs2Friend
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
                 }
+                if (request.EnableBlackListRestriction != null)
+                {
+                    jsonWriter.WritePropertyName("enableBlackListRestriction");
+                    jsonWriter.Write(request.EnableBlackListRestriction.ToString());
+                }
                 if (request.FollowScript != null)
                 {
                     jsonWriter.WritePropertyName("followScript");
@@ -561,6 +566,11 @@ namespace Gs2.Gs2Friend
                 {
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
+                }
+                if (request.EnableBlackListRestriction != null)
+                {
+                    jsonWriter.WritePropertyName("enableBlackListRestriction");
+                    jsonWriter.Write(request.EnableBlackListRestriction.ToString());
                 }
                 if (request.FollowScript != null)
                 {

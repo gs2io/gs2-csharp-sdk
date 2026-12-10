@@ -41,6 +41,7 @@ namespace Gs2.Gs2Friend.Request
         [Obsolete("This method is deprecated")]
          public Gs2.Gs2Friend.Model.TransactionSetting TransactionSetting { set; get; } = null!;
          public Gs2.Gs2Friend.Model.TransactionSettingV2 TransactionSettingV2 { set; get; } = null!;
+         public bool? EnableBlackListRestriction { set; get; } = null!;
          public Gs2.Gs2Friend.Model.ScriptSetting FollowScript { set; get; } = null!;
          public Gs2.Gs2Friend.Model.ScriptSetting UnfollowScript { set; get; } = null!;
          public Gs2.Gs2Friend.Model.ScriptSetting SendRequestScript { set; get; } = null!;
@@ -71,6 +72,10 @@ namespace Gs2.Gs2Friend.Request
         }
         public CreateNamespaceRequest WithTransactionSettingV2(Gs2.Gs2Friend.Model.TransactionSettingV2 transactionSettingV2) {
             this.TransactionSettingV2 = transactionSettingV2;
+            return this;
+        }
+        public CreateNamespaceRequest WithEnableBlackListRestriction(bool? enableBlackListRestriction) {
+            this.EnableBlackListRestriction = enableBlackListRestriction;
             return this;
         }
         public CreateNamespaceRequest WithFollowScript(Gs2.Gs2Friend.Model.ScriptSetting followScript) {
@@ -146,6 +151,7 @@ namespace Gs2.Gs2Friend.Request
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2Friend.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
+                .WithEnableBlackListRestriction(!data.Keys.Contains("enableBlackListRestriction") || data["enableBlackListRestriction"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableBlackListRestriction"].ToString()))
                 .WithFollowScript(!data.Keys.Contains("followScript") || data["followScript"] == null ? null : Gs2.Gs2Friend.Model.ScriptSetting.FromJson(data["followScript"]))
                 .WithUnfollowScript(!data.Keys.Contains("unfollowScript") || data["unfollowScript"] == null ? null : Gs2.Gs2Friend.Model.ScriptSetting.FromJson(data["unfollowScript"]))
                 .WithSendRequestScript(!data.Keys.Contains("sendRequestScript") || data["sendRequestScript"] == null ? null : Gs2.Gs2Friend.Model.ScriptSetting.FromJson(data["sendRequestScript"]))
@@ -169,6 +175,7 @@ namespace Gs2.Gs2Friend.Request
                 ["name"] = Name,
                 ["description"] = Description,
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
+                ["enableBlackListRestriction"] = EnableBlackListRestriction,
                 ["followScript"] = FollowScript?.ToJson(),
                 ["unfollowScript"] = UnfollowScript?.ToJson(),
                 ["sendRequestScript"] = SendRequestScript?.ToJson(),
@@ -203,6 +210,10 @@ namespace Gs2.Gs2Friend.Request
             }
             if (TransactionSettingV2 != null) {
                 TransactionSettingV2.WriteJson(writer);
+            }
+            if (EnableBlackListRestriction != null) {
+                writer.WritePropertyName("enableBlackListRestriction");
+                writer.Write(bool.Parse(EnableBlackListRestriction.ToString()));
             }
             if (FollowScript != null) {
                 FollowScript.WriteJson(writer);
@@ -257,6 +268,7 @@ namespace Gs2.Gs2Friend.Request
             key += Name + ":";
             key += Description + ":";
             key += TransactionSettingV2 + ":";
+            key += EnableBlackListRestriction + ":";
             key += FollowScript + ":";
             key += UnfollowScript + ":";
             key += SendRequestScript + ":";

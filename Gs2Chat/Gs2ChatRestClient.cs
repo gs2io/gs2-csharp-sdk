@@ -3804,6 +3804,11 @@ namespace Gs2.Gs2Chat
                 var stringBuilder = new StringBuilder();
                 var jsonWriter = new JsonWriter(stringBuilder);
                 jsonWriter.WriteObjectStart();
+                if (request.Password != null)
+                {
+                    jsonWriter.WritePropertyName("password");
+                    jsonWriter.Write(request.Password);
+                }
                 if (request.NotificationTypes != null)
                 {
                     jsonWriter.WritePropertyName("notificationTypes");
@@ -3846,6 +3851,11 @@ namespace Gs2.Gs2Chat
                 );
 
                 return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2ChatErrorResolver.Resolve("Subscribe", error));
             }
         }
 
@@ -3924,6 +3934,11 @@ namespace Gs2.Gs2Chat
                 var stringBuilder = new StringBuilder();
                 var jsonWriter = new JsonWriter(stringBuilder);
                 jsonWriter.WriteObjectStart();
+                if (request.Password != null)
+                {
+                    jsonWriter.WritePropertyName("password");
+                    jsonWriter.Write(request.Password);
+                }
                 if (request.NotificationTypes != null)
                 {
                     jsonWriter.WritePropertyName("notificationTypes");
@@ -3966,6 +3981,11 @@ namespace Gs2.Gs2Chat
                 );
 
                 return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2ChatErrorResolver.Resolve("SubscribeByUserId", error));
             }
         }
 
