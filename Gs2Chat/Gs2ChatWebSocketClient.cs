@@ -1575,6 +1575,11 @@ namespace Gs2.Gs2Chat
                     }
                     jsonWriter.WriteArrayEnd();
                 }
+                if (request.Ttl != null)
+                {
+                    jsonWriter.WritePropertyName("ttl");
+                    request.Ttl.WriteJson(jsonWriter);
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -1705,6 +1710,11 @@ namespace Gs2.Gs2Chat
                         item.WriteJson(jsonWriter);
                     }
                     jsonWriter.WriteArrayEnd();
+                }
+                if (request.Ttl != null)
+                {
+                    jsonWriter.WritePropertyName("ttl");
+                    request.Ttl.WriteJson(jsonWriter);
                 }
                 if (request.TimeOffsetToken != null)
                 {

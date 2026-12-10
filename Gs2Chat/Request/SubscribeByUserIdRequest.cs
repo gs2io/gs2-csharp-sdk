@@ -41,6 +41,7 @@ namespace Gs2.Gs2Chat.Request
          public string Password { set; get; } = null!;
          public string UserId { set; get; } = null!;
          public Gs2.Gs2Chat.Model.NotificationType[] NotificationTypes { set; get; } = null!;
+         public Gs2.Gs2Chat.Model.TimeSpan_ Ttl { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public SubscribeByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -61,6 +62,10 @@ namespace Gs2.Gs2Chat.Request
         }
         public SubscribeByUserIdRequest WithNotificationTypes(Gs2.Gs2Chat.Model.NotificationType[] notificationTypes) {
             this.NotificationTypes = notificationTypes;
+            return this;
+        }
+        public SubscribeByUserIdRequest WithTtl(Gs2.Gs2Chat.Model.TimeSpan_ ttl) {
+            this.Ttl = ttl;
             return this;
         }
         public SubscribeByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -89,6 +94,7 @@ namespace Gs2.Gs2Chat.Request
                 .WithNotificationTypes(!data.Keys.Contains("notificationTypes") || data["notificationTypes"] == null || !data["notificationTypes"].IsArray ? null : data["notificationTypes"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Chat.Model.NotificationType.FromJson(v);
                 }).ToArray())
+                .WithTtl(!data.Keys.Contains("ttl") || data["ttl"] == null ? null : Gs2.Gs2Chat.Model.TimeSpan_.FromJson(data["ttl"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -109,6 +115,7 @@ namespace Gs2.Gs2Chat.Request
                 ["password"] = Password,
                 ["userId"] = UserId,
                 ["notificationTypes"] = notificationTypesJsonData,
+                ["ttl"] = Ttl?.ToJson(),
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -143,6 +150,9 @@ namespace Gs2.Gs2Chat.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (Ttl != null) {
+                Ttl.WriteJson(writer);
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -157,6 +167,7 @@ namespace Gs2.Gs2Chat.Request
             key += Password + ":";
             key += UserId + ":";
             key += NotificationTypes + ":";
+            key += Ttl + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

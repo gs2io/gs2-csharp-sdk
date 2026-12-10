@@ -39,6 +39,7 @@ namespace Gs2.Gs2Chat.Model
         public string RoomName { set; get; }
         public Gs2.Gs2Chat.Model.NotificationType[] NotificationTypes { set; get; }
         public long? CreatedAt { set; get; }
+        public long? ExpiresAt { set; get; }
         public long? Revision { set; get; }
         public Subscribe WithSubscribeId(string subscribeId) {
             this.SubscribeId = subscribeId;
@@ -58,6 +59,10 @@ namespace Gs2.Gs2Chat.Model
         }
         public Subscribe WithCreatedAt(long? createdAt) {
             this.CreatedAt = createdAt;
+            return this;
+        }
+        public Subscribe WithExpiresAt(long? expiresAt) {
+            this.ExpiresAt = expiresAt;
             return this;
         }
         public Subscribe WithRevision(long? revision) {
@@ -169,6 +174,7 @@ namespace Gs2.Gs2Chat.Model
                     return Gs2.Gs2Chat.Model.NotificationType.FromJson(v);
                 }).ToArray())
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
+                .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"].ToString()))
                 .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
         }
 
@@ -189,6 +195,7 @@ namespace Gs2.Gs2Chat.Model
                 ["roomName"] = RoomName,
                 ["notificationTypes"] = notificationTypesJsonData,
                 ["createdAt"] = CreatedAt,
+                ["expiresAt"] = ExpiresAt,
                 ["revision"] = Revision,
             };
         }
@@ -222,6 +229,10 @@ namespace Gs2.Gs2Chat.Model
             if (CreatedAt != null) {
                 writer.WritePropertyName("createdAt");
                 writer.Write((CreatedAt.ToString().Contains(".") ? (long)double.Parse(CreatedAt.ToString()) : long.Parse(CreatedAt.ToString())));
+            }
+            if (ExpiresAt != null) {
+                writer.WritePropertyName("expiresAt");
+                writer.Write((ExpiresAt.ToString().Contains(".") ? (long)double.Parse(ExpiresAt.ToString()) : long.Parse(ExpiresAt.ToString())));
             }
             if (Revision != null) {
                 writer.WritePropertyName("revision");
@@ -263,6 +274,11 @@ namespace Gs2.Gs2Chat.Model
                 return diff;
             }
             diff = ModelComparer.Compare(CreatedAt, other.CreatedAt);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(ExpiresAt, other.ExpiresAt);
             if (diff != 0)
             {
                 return diff;
@@ -317,6 +333,18 @@ namespace Gs2.Gs2Chat.Model
                 }
             }
             {
+                if (ExpiresAt < 0) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("subscribe", "chat.subscribe.expiresAt.error.invalid"),
+                    });
+                }
+                if (ExpiresAt > 32503680000000) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("subscribe", "chat.subscribe.expiresAt.error.invalid"),
+                    });
+                }
+            }
+            {
                 if (Revision < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("subscribe", "chat.subscribe.revision.error.invalid"),
@@ -337,6 +365,7 @@ namespace Gs2.Gs2Chat.Model
                 RoomName = RoomName,
                 NotificationTypes = NotificationTypes?.Clone() as Gs2.Gs2Chat.Model.NotificationType[],
                 CreatedAt = CreatedAt,
+                ExpiresAt = ExpiresAt,
                 Revision = Revision,
             };
         }

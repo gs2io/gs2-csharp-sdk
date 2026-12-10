@@ -41,6 +41,7 @@ namespace Gs2.Gs2Chat.Request
          public string Password { set; get; } = null!;
          public string AccessToken { set; get; } = null!;
          public Gs2.Gs2Chat.Model.NotificationType[] NotificationTypes { set; get; } = null!;
+         public Gs2.Gs2Chat.Model.TimeSpan_ Ttl { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public SubscribeRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -60,6 +61,10 @@ namespace Gs2.Gs2Chat.Request
         }
         public SubscribeRequest WithNotificationTypes(Gs2.Gs2Chat.Model.NotificationType[] notificationTypes) {
             this.NotificationTypes = notificationTypes;
+            return this;
+        }
+        public SubscribeRequest WithTtl(Gs2.Gs2Chat.Model.TimeSpan_ ttl) {
+            this.Ttl = ttl;
             return this;
         }
 
@@ -83,7 +88,8 @@ namespace Gs2.Gs2Chat.Request
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
                 .WithNotificationTypes(!data.Keys.Contains("notificationTypes") || data["notificationTypes"] == null || !data["notificationTypes"].IsArray ? null : data["notificationTypes"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Chat.Model.NotificationType.FromJson(v);
-                }).ToArray());
+                }).ToArray())
+                .WithTtl(!data.Keys.Contains("ttl") || data["ttl"] == null ? null : Gs2.Gs2Chat.Model.TimeSpan_.FromJson(data["ttl"]));
         }
 
         public override JsonData ToJson()
@@ -103,6 +109,7 @@ namespace Gs2.Gs2Chat.Request
                 ["password"] = Password,
                 ["accessToken"] = AccessToken,
                 ["notificationTypes"] = notificationTypesJsonData,
+                ["ttl"] = Ttl?.ToJson(),
             };
         }
 
@@ -136,6 +143,9 @@ namespace Gs2.Gs2Chat.Request
                 }
                 writer.WriteArrayEnd();
             }
+            if (Ttl != null) {
+                Ttl.WriteJson(writer);
+            }
             writer.WriteObjectEnd();
         }
 
@@ -146,6 +156,7 @@ namespace Gs2.Gs2Chat.Request
             key += Password + ":";
             key += AccessToken + ":";
             key += NotificationTypes + ":";
+            key += Ttl + ":";
             return key;
         }
     }
