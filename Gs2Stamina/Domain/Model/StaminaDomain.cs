@@ -67,6 +67,7 @@ namespace Gs2.Gs2Stamina.Domain.Model
         public string StaminaName { get; } = null!;
         public Gs2.Core.Model.AcquireAction[] RevertAcquireActions { get; set; } = null!;
         public int? OverflowValue { get; set; } = null!;
+        public int? RecoverValue { get; set; } = null!;
 
         public StaminaDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -226,6 +227,37 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 () => this._client.RecoverStaminaByUserIdAsync(request)
             );
             var domain = this;
+            domain.OverflowValue = result?.OverflowValue;
+
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Stamina.Domain.Model.StaminaDomain> RecoverByRateFuture(
+            RecoverStaminaByRateByUserIdRequest request
+        ) => RecoverByRateAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Stamina.Domain.Model.StaminaDomain> RecoverByRateAsync(
+        #else
+        public async Task<Gs2.Gs2Stamina.Domain.Model.StaminaDomain> RecoverByRateAsync(
+        #endif
+            RecoverStaminaByRateByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithStaminaName(this.StaminaName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.RecoverStaminaByRateByUserIdAsync(request)
+            );
+            var domain = this;
+            domain.RecoverValue = result?.RecoverValue;
             domain.OverflowValue = result?.OverflowValue;
 
             return domain;

@@ -81,6 +81,17 @@ namespace Gs2.Gs2Stamina.Domain.SpeculativeExecutor
                     request
                 );
             }
+            if (RecoverStaminaByRateByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
+                var request = RecoverStaminaByRateByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await RecoverStaminaByRateByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             if (RaiseMaxValueByUserIdSpeculativeExecutor.Action() == acquireAction.Action) {
                 var request = RaiseMaxValueByUserIdRequest.FromJson(JsonMapper.ToObject(acquireAction.Request));
                 if (rate != 1) {

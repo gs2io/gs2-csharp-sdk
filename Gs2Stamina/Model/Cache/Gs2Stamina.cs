@@ -472,6 +472,14 @@ namespace Gs2.Gs2Stamina.Model.Cache
                         Request.RecoverStaminaByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "recoverStaminaByRateByUserId":
+                    Result.RecoverStaminaByRateByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RecoverStaminaByRateByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "raiseMaxValueByUserId":
                     Result.RaiseMaxValueByUserIdResult.FromJson(resultPayload).PutCache(
                         cache,

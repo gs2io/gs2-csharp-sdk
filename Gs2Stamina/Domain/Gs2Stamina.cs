@@ -392,6 +392,12 @@ namespace Gs2.Gs2Stamina.Domain
     #endif
 
     #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, RecoverStaminaByRateByUserIdRequest, RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdComplete = new UnityEvent<string, RecoverStaminaByRateByUserIdRequest, RecoverStaminaByRateByUserIdResult>();
+    #else
+        public static Action<string, RecoverStaminaByRateByUserIdRequest, RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
         public static UnityEvent<string, RaiseMaxValueByUserIdRequest, RaiseMaxValueByUserIdResult> RaiseMaxValueByUserIdComplete = new UnityEvent<string, RaiseMaxValueByUserIdRequest, RaiseMaxValueByUserIdResult>();
     #else
         public static Action<string, RaiseMaxValueByUserIdRequest, RaiseMaxValueByUserIdResult> RaiseMaxValueByUserIdComplete;
@@ -435,6 +441,24 @@ namespace Gs2.Gs2Stamina.Domain
                         );
 
                         RecoverStaminaByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "RecoverStaminaByRateByUserId": {
+                        var requestModel = RecoverStaminaByRateByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = RecoverStaminaByRateByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        RecoverStaminaByRateByUserIdComplete?.Invoke(
                             transactionId,
                             requestModel,
                             resultModel
@@ -664,6 +688,24 @@ namespace Gs2.Gs2Stamina.Domain
                     );
 
                     RecoverStaminaByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "recover_stamina_by_rate_by_user_id": {
+                    var requestModel = RecoverStaminaByRateByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = RecoverStaminaByRateByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    RecoverStaminaByRateByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

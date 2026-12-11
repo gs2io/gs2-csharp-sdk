@@ -66,6 +66,7 @@ namespace Gs2.Gs2Stamina.Domain.Model
         public AccessToken AccessToken { get; }
         public string UserId => this.AccessToken.UserId;
         public int? OverflowValue { get; set; } = null!;
+        public int? RecoverValue { get; set; } = null!;
         public string NextPageToken { get; set; } = null!;
 
         public UserAccessTokenDomain(

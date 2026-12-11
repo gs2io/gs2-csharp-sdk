@@ -68,6 +68,8 @@ namespace Gs2.Gs2Stamina.Model
             switch (action.Action) {
                 case "Gs2Stamina:RecoverStaminaByUserId":
                     return RecoverStaminaByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2Stamina:RecoverStaminaByRateByUserId":
+                    return RecoverStaminaByRateByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Stamina:RaiseMaxValueByUserId":
                     return RaiseMaxValueByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2Stamina:SetMaxValueByUserId":

@@ -3985,6 +3985,122 @@ namespace Gs2.Gs2Stamina
 #endif
 
 
+        public class RecoverStaminaByRateByUserIdTask : Gs2WebSocketSessionTask<Request.RecoverStaminaByRateByUserIdRequest, Result.RecoverStaminaByRateByUserIdResult>
+        {
+            public RecoverStaminaByRateByUserIdTask(IGs2Session session, Request.RecoverStaminaByRateByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.RecoverStaminaByRateByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.StaminaName != null)
+                {
+                    jsonWriter.WritePropertyName("staminaName");
+                    jsonWriter.Write(request.StaminaName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.RecoverRate != null)
+                {
+                    jsonWriter.WritePropertyName("recoverRate");
+                    jsonWriter.Write(request.RecoverRate.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "stamina",
+                    "stamina",
+                    "recoverStaminaByRateByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator RecoverStaminaByRateByUserId(
+                Request.RecoverStaminaByRateByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RecoverStaminaByRateByUserIdResult>> callback
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdFuture(
+                Request.RecoverStaminaByRateByUserIdRequest request
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdAsync(
+            Request.RecoverStaminaByRateByUserIdRequest request
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.RecoverStaminaByRateByUserIdResult>();
+    #else
+        public RecoverStaminaByRateByUserIdTask RecoverStaminaByRateByUserIdAsync(
+                Request.RecoverStaminaByRateByUserIdRequest request
+        )
+        {
+            return new RecoverStaminaByRateByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdAsync(
+            Request.RecoverStaminaByRateByUserIdRequest request
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class RaiseMaxValueByUserIdTask : Gs2WebSocketSessionTask<Request.RaiseMaxValueByUserIdRequest, Result.RaiseMaxValueByUserIdResult>
         {
             public RaiseMaxValueByUserIdTask(IGs2Session session, Request.RaiseMaxValueByUserIdRequest request) : base(session, request)
@@ -6288,6 +6404,102 @@ namespace Gs2.Gs2Stamina
             Request.RecoverStaminaByStampSheetRequest request
         ) =>
             new RecoverStaminaByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RecoverStaminaByRateByStampSheetTask : Gs2WebSocketSessionTask<Request.RecoverStaminaByRateByStampSheetRequest, Result.RecoverStaminaByRateByStampSheetResult>
+        {
+            public RecoverStaminaByRateByStampSheetTask(IGs2Session session, Request.RecoverStaminaByRateByStampSheetRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.RecoverStaminaByRateByStampSheetRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet.ToString());
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "stamina",
+                    "stamina",
+                    "recoverStaminaByRateByStampSheet",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator RecoverStaminaByRateByStampSheet(
+                Request.RecoverStaminaByRateByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RecoverStaminaByRateByStampSheetResult>> callback
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.RecoverStaminaByRateByStampSheetResult> RecoverStaminaByRateByStampSheetFuture(
+                Request.RecoverStaminaByRateByStampSheetRequest request
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.RecoverStaminaByRateByStampSheetResult> RecoverStaminaByRateByStampSheetAsync(
+            Request.RecoverStaminaByRateByStampSheetRequest request
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.RecoverStaminaByRateByStampSheetResult>();
+    #else
+        public RecoverStaminaByRateByStampSheetTask RecoverStaminaByRateByStampSheetAsync(
+                Request.RecoverStaminaByRateByStampSheetRequest request
+        )
+        {
+            return new RecoverStaminaByRateByStampSheetTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.RecoverStaminaByRateByStampSheetResult> RecoverStaminaByRateByStampSheetAsync(
+            Request.RecoverStaminaByRateByStampSheetRequest request
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

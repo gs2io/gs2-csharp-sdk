@@ -5465,6 +5465,121 @@ namespace Gs2.Gs2Stamina
 #endif
 
 
+        public class RecoverStaminaByRateByUserIdTask : Gs2RestSessionTask<RecoverStaminaByRateByUserIdRequest, RecoverStaminaByRateByUserIdResult>
+        {
+            public RecoverStaminaByRateByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RecoverStaminaByRateByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RecoverStaminaByRateByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "stamina")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/stamina/{staminaName}/recover/rate";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{staminaName}", !string.IsNullOrEmpty(request.StaminaName) ? request.StaminaName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.RecoverRate != null)
+                {
+                    jsonWriter.WritePropertyName("recoverRate");
+                    jsonWriter.Write(request.RecoverRate.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RecoverStaminaByRateByUserId(
+                Request.RecoverStaminaByRateByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RecoverStaminaByRateByUserIdResult>> callback
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdFuture(
+                Request.RecoverStaminaByRateByUserIdRequest request
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdAsync(
+                Request.RecoverStaminaByRateByUserIdRequest request
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RecoverStaminaByRateByUserIdResult>();
+    #else
+		public RecoverStaminaByRateByUserIdTask RecoverStaminaByRateByUserIdAsync(
+                Request.RecoverStaminaByRateByUserIdRequest request
+        )
+		{
+			return new RecoverStaminaByRateByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RecoverStaminaByRateByUserIdResult> RecoverStaminaByRateByUserIdAsync(
+                Request.RecoverStaminaByRateByUserIdRequest request
+        ) =>
+            new RecoverStaminaByRateByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class RaiseMaxValueByUserIdTask : Gs2RestSessionTask<RaiseMaxValueByUserIdRequest, RaiseMaxValueByUserIdResult>
         {
             public RaiseMaxValueByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RaiseMaxValueByUserIdRequest request) : base(session, factory, request)
@@ -7929,6 +8044,114 @@ namespace Gs2.Gs2Stamina
                 Request.RecoverStaminaByStampSheetRequest request
         ) =>
             new RecoverStaminaByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RecoverStaminaByRateByStampSheetTask : Gs2RestSessionTask<RecoverStaminaByRateByStampSheetRequest, RecoverStaminaByRateByStampSheetResult>
+        {
+            public RecoverStaminaByRateByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, RecoverStaminaByRateByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RecoverStaminaByRateByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "stamina")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamina/recover/rate";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RecoverStaminaByRateByStampSheet(
+                Request.RecoverStaminaByRateByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RecoverStaminaByRateByStampSheetResult>> callback
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RecoverStaminaByRateByStampSheetResult> RecoverStaminaByRateByStampSheetFuture(
+                Request.RecoverStaminaByRateByStampSheetRequest request
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RecoverStaminaByRateByStampSheetResult> RecoverStaminaByRateByStampSheetAsync(
+                Request.RecoverStaminaByRateByStampSheetRequest request
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RecoverStaminaByRateByStampSheetResult>();
+    #else
+		public RecoverStaminaByRateByStampSheetTask RecoverStaminaByRateByStampSheetAsync(
+                Request.RecoverStaminaByRateByStampSheetRequest request
+        )
+		{
+			return new RecoverStaminaByRateByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RecoverStaminaByRateByStampSheetResult> RecoverStaminaByRateByStampSheetAsync(
+                Request.RecoverStaminaByRateByStampSheetRequest request
+        ) =>
+            new RecoverStaminaByRateByStampSheetTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
