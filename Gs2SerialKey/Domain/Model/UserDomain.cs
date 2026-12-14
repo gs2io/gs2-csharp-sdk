@@ -346,6 +346,70 @@ namespace Gs2.Gs2SerialKey.Domain.Model
             return domain;
         }
 
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> InvalidateSerialKeyFuture(
+            InvalidateSerialKeyRequest request
+        ) => InvalidateSerialKeyAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> InvalidateSerialKeyAsync(
+        #else
+        public async Task<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> InvalidateSerialKeyAsync(
+        #endif
+            InvalidateSerialKeyRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.InvalidateSerialKeyAsync(request)
+            );
+            var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.UserId,
+                result?.Item?.Code
+            );
+
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> ActivateSerialKeyFuture(
+            ActivateSerialKeyRequest request
+        ) => ActivateSerialKeyAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> ActivateSerialKeyAsync(
+        #else
+        public async Task<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> ActivateSerialKeyAsync(
+        #endif
+            ActivateSerialKeyRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.ActivateSerialKeyAsync(request)
+            );
+            var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.UserId,
+                result?.Item?.Code
+            );
+
+            return domain;
+        }
+
     }
 
     public partial class UserDomain {

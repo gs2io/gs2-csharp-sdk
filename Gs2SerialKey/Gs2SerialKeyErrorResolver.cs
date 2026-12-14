@@ -36,6 +36,8 @@ namespace Gs2.Gs2SerialKey
 			switch (method) {
 				case "Use":
 				case "UseByUserId":
+				case "InvalidateSerialKey":
+				case "ActivateSerialKey":
 					if (error.Errors.Any(v => v != null && v.code == "code.status.invalid")) {
 						resolved = new Exception.AlreadyUsedException(error);
 					}

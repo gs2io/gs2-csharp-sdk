@@ -194,6 +194,14 @@ namespace Gs2.Gs2SerialKey.Model.Cache
                         Request.IssueRequest.FromJson(requestPayload)
                     );
                     break;
+                case "invalidateIssueJob":
+                    Result.InvalidateIssueJobResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.InvalidateIssueJobRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "describeSerialKeys":
                     Result.DescribeSerialKeysResult.FromJson(resultPayload).PutCache(
                         cache,
@@ -264,6 +272,22 @@ namespace Gs2.Gs2SerialKey.Model.Cache
                         userId,
                         null,
                         Request.RevertUseByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "invalidateSerialKey":
+                    Result.InvalidateSerialKeyResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.InvalidateSerialKeyRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "activateSerialKey":
+                    Result.ActivateSerialKeyResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ActivateSerialKeyRequest.FromJson(requestPayload)
                     );
                     break;
                 case "describeCampaignModels":

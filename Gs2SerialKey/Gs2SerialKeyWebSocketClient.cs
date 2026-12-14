@@ -1523,6 +1523,107 @@ namespace Gs2.Gs2SerialKey
 #endif
 
 
+        public class InvalidateIssueJobTask : Gs2WebSocketSessionTask<Request.InvalidateIssueJobRequest, Result.InvalidateIssueJobResult>
+        {
+            public InvalidateIssueJobTask(IGs2Session session, Request.InvalidateIssueJobRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.InvalidateIssueJobRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.CampaignModelName != null)
+                {
+                    jsonWriter.WritePropertyName("campaignModelName");
+                    jsonWriter.Write(request.CampaignModelName.ToString());
+                }
+                if (request.IssueJobName != null)
+                {
+                    jsonWriter.WritePropertyName("issueJobName");
+                    jsonWriter.Write(request.IssueJobName.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "serialKey",
+                    "issueJob",
+                    "invalidateIssueJob",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator InvalidateIssueJob(
+                Request.InvalidateIssueJobRequest request,
+                UnityAction<AsyncResult<Result.InvalidateIssueJobResult>> callback
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.InvalidateIssueJobResult> InvalidateIssueJobFuture(
+                Request.InvalidateIssueJobRequest request
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.InvalidateIssueJobResult> InvalidateIssueJobAsync(
+            Request.InvalidateIssueJobRequest request
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.InvalidateIssueJobResult>();
+    #else
+        public InvalidateIssueJobTask InvalidateIssueJobAsync(
+                Request.InvalidateIssueJobRequest request
+        )
+        {
+            return new InvalidateIssueJobTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.InvalidateIssueJobResult> InvalidateIssueJobAsync(
+            Request.InvalidateIssueJobRequest request
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DownloadSerialCodesTask : Gs2WebSocketSessionTask<Request.DownloadSerialCodesRequest, Result.DownloadSerialCodesResult>
         {
             public DownloadSerialCodesTask(IGs2Session session, Request.DownloadSerialCodesRequest request) : base(session, request)
@@ -2168,6 +2269,208 @@ namespace Gs2.Gs2SerialKey
             Request.RevertUseByUserIdRequest request
         ) =>
             new RevertUseByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class InvalidateSerialKeyTask : Gs2WebSocketSessionTask<Request.InvalidateSerialKeyRequest, Result.InvalidateSerialKeyResult>
+        {
+            public InvalidateSerialKeyTask(IGs2Session session, Request.InvalidateSerialKeyRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.InvalidateSerialKeyRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.Code != null)
+                {
+                    jsonWriter.WritePropertyName("code");
+                    jsonWriter.Write(request.Code.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "serialKey",
+                    "serialKey",
+                    "invalidateSerialKey",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("InvalidateSerialKey", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator InvalidateSerialKey(
+                Request.InvalidateSerialKeyRequest request,
+                UnityAction<AsyncResult<Result.InvalidateSerialKeyResult>> callback
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.InvalidateSerialKeyResult> InvalidateSerialKeyFuture(
+                Request.InvalidateSerialKeyRequest request
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.InvalidateSerialKeyResult> InvalidateSerialKeyAsync(
+            Request.InvalidateSerialKeyRequest request
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.InvalidateSerialKeyResult>();
+    #else
+        public InvalidateSerialKeyTask InvalidateSerialKeyAsync(
+                Request.InvalidateSerialKeyRequest request
+        )
+        {
+            return new InvalidateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.InvalidateSerialKeyResult> InvalidateSerialKeyAsync(
+            Request.InvalidateSerialKeyRequest request
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class ActivateSerialKeyTask : Gs2WebSocketSessionTask<Request.ActivateSerialKeyRequest, Result.ActivateSerialKeyResult>
+        {
+            public ActivateSerialKeyTask(IGs2Session session, Request.ActivateSerialKeyRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.ActivateSerialKeyRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.Code != null)
+                {
+                    jsonWriter.WritePropertyName("code");
+                    jsonWriter.Write(request.Code.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "serialKey",
+                    "serialKey",
+                    "activateSerialKey",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("ActivateSerialKey", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator ActivateSerialKey(
+                Request.ActivateSerialKeyRequest request,
+                UnityAction<AsyncResult<Result.ActivateSerialKeyResult>> callback
+        ) =>
+            new ActivateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.ActivateSerialKeyResult> ActivateSerialKeyFuture(
+                Request.ActivateSerialKeyRequest request
+        ) =>
+            new ActivateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.ActivateSerialKeyResult> ActivateSerialKeyAsync(
+            Request.ActivateSerialKeyRequest request
+        ) =>
+            new ActivateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.ActivateSerialKeyResult>();
+    #else
+        public ActivateSerialKeyTask ActivateSerialKeyAsync(
+                Request.ActivateSerialKeyRequest request
+        )
+        {
+            return new ActivateSerialKeyTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.ActivateSerialKeyResult> ActivateSerialKeyAsync(
+            Request.ActivateSerialKeyRequest request
+        ) =>
+            new ActivateSerialKeyTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

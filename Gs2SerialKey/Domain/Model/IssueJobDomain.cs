@@ -113,6 +113,35 @@ namespace Gs2.Gs2SerialKey.Domain.Model
             return result?.Item;
         }
 
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2SerialKey.Domain.Model.IssueJobDomain> InvalidateFuture(
+            InvalidateIssueJobRequest request
+        ) => InvalidateAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2SerialKey.Domain.Model.IssueJobDomain> InvalidateAsync(
+        #else
+        public async Task<Gs2.Gs2SerialKey.Domain.Model.IssueJobDomain> InvalidateAsync(
+        #endif
+            InvalidateIssueJobRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithCampaignModelName(this.CampaignModelName)
+                .WithIssueJobName(this.IssueJobName);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                null,
+                null,
+                () => this._client.InvalidateIssueJobAsync(request)
+            );
+            var domain = this;
+
+            return domain;
+        }
+
     }
 
     public partial class IssueJobDomain {

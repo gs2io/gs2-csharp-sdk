@@ -1738,6 +1738,108 @@ namespace Gs2.Gs2SerialKey
 #endif
 
 
+        public class InvalidateIssueJobTask : Gs2RestSessionTask<InvalidateIssueJobRequest, InvalidateIssueJobResult>
+        {
+            public InvalidateIssueJobTask(IGs2Session session, RestSessionRequestFactory factory, InvalidateIssueJobRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(InvalidateIssueJobRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "serial-key")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/campaign/{campaignModelName}/issue/{issueJobName}/invalidate";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{campaignModelName}", !string.IsNullOrEmpty(request.CampaignModelName) ? request.CampaignModelName.ToString() : "null");
+                url = url.Replace("{issueJobName}", !string.IsNullOrEmpty(request.IssueJobName) ? request.IssueJobName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator InvalidateIssueJob(
+                Request.InvalidateIssueJobRequest request,
+                UnityAction<AsyncResult<Result.InvalidateIssueJobResult>> callback
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.InvalidateIssueJobResult> InvalidateIssueJobFuture(
+                Request.InvalidateIssueJobRequest request
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.InvalidateIssueJobResult> InvalidateIssueJobAsync(
+                Request.InvalidateIssueJobRequest request
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.InvalidateIssueJobResult>();
+    #else
+		public InvalidateIssueJobTask InvalidateIssueJobAsync(
+                Request.InvalidateIssueJobRequest request
+        )
+		{
+			return new InvalidateIssueJobTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.InvalidateIssueJobResult> InvalidateIssueJobAsync(
+                Request.InvalidateIssueJobRequest request
+        ) =>
+            new InvalidateIssueJobTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DescribeSerialKeysTask : Gs2RestSessionTask<DescribeSerialKeysRequest, DescribeSerialKeysResult>
         {
             public DescribeSerialKeysTask(IGs2Session session, RestSessionRequestFactory factory, DescribeSerialKeysRequest request) : base(session, factory, request)
@@ -2707,6 +2809,218 @@ namespace Gs2.Gs2SerialKey
                 Request.RevertUseByUserIdRequest request
         ) =>
             new RevertUseByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class InvalidateSerialKeyTask : Gs2RestSessionTask<InvalidateSerialKeyRequest, InvalidateSerialKeyResult>
+        {
+            public InvalidateSerialKeyTask(IGs2Session session, RestSessionRequestFactory factory, InvalidateSerialKeyRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(InvalidateSerialKeyRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "serial-key")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/serialKey/{code}/invalidate";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{code}", !string.IsNullOrEmpty(request.Code) ? request.Code.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("InvalidateSerialKey", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator InvalidateSerialKey(
+                Request.InvalidateSerialKeyRequest request,
+                UnityAction<AsyncResult<Result.InvalidateSerialKeyResult>> callback
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.InvalidateSerialKeyResult> InvalidateSerialKeyFuture(
+                Request.InvalidateSerialKeyRequest request
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.InvalidateSerialKeyResult> InvalidateSerialKeyAsync(
+                Request.InvalidateSerialKeyRequest request
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.InvalidateSerialKeyResult>();
+    #else
+		public InvalidateSerialKeyTask InvalidateSerialKeyAsync(
+                Request.InvalidateSerialKeyRequest request
+        )
+		{
+			return new InvalidateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.InvalidateSerialKeyResult> InvalidateSerialKeyAsync(
+                Request.InvalidateSerialKeyRequest request
+        ) =>
+            new InvalidateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class ActivateSerialKeyTask : Gs2RestSessionTask<ActivateSerialKeyRequest, ActivateSerialKeyResult>
+        {
+            public ActivateSerialKeyTask(IGs2Session session, RestSessionRequestFactory factory, ActivateSerialKeyRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ActivateSerialKeyRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "serial-key")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/serialKey/{code}/activate";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{code}", !string.IsNullOrEmpty(request.Code) ? request.Code.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("ActivateSerialKey", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ActivateSerialKey(
+                Request.ActivateSerialKeyRequest request,
+                UnityAction<AsyncResult<Result.ActivateSerialKeyResult>> callback
+        ) =>
+            new ActivateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ActivateSerialKeyResult> ActivateSerialKeyFuture(
+                Request.ActivateSerialKeyRequest request
+        ) =>
+            new ActivateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ActivateSerialKeyResult> ActivateSerialKeyAsync(
+                Request.ActivateSerialKeyRequest request
+        ) =>
+            new ActivateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ActivateSerialKeyResult>();
+    #else
+		public ActivateSerialKeyTask ActivateSerialKeyAsync(
+                Request.ActivateSerialKeyRequest request
+        )
+		{
+			return new ActivateSerialKeyTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ActivateSerialKeyResult> ActivateSerialKeyAsync(
+                Request.ActivateSerialKeyRequest request
+        ) =>
+            new ActivateSerialKeyTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
