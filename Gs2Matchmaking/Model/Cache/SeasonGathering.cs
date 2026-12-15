@@ -238,7 +238,7 @@ namespace Gs2.Gs2Matchmaking.Model.Cache
                 // A recreated model starts a separate revision sequence.
                 find = false;
             }
-            if (find && (value?.Revision ?? 0) > (self?.Revision ?? 0) && (self?.Revision ?? 0) > 1) {
+            if (find && (value?.Revision ?? 0) > (self?.Revision ?? 0) && (self?.Revision ?? 0) > (value?.CreatedAt != null && value.CreatedAt == self?.CreatedAt ? 0 : 1)) {
                 return;
             }
             cache.Put(

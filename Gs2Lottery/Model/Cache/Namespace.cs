@@ -177,7 +177,7 @@ namespace Gs2.Gs2Lottery.Model.Cache
                 // A recreated model starts a separate revision sequence.
                 find = false;
             }
-            if (find && (value?.Revision ?? -1) > (self?.Revision ?? -1) && (self?.Revision ?? -1) > 1) {
+            if (find && (value?.Revision ?? -1) > (self?.Revision ?? -1) && (self?.Revision ?? -1) > (value?.CreatedAt != null && value.CreatedAt == self?.CreatedAt ? 0 : 1)) {
                 return;
             }
             if (find && (value?.Revision ?? -1) == (self?.Revision ?? -1)) {

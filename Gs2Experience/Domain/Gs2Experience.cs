@@ -609,6 +609,12 @@ namespace Gs2.Gs2Experience.Domain
     #endif
 
     #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, DeleteStatusByUserIdRequest, DeleteStatusByUserIdResult> DeleteStatusByUserIdComplete = new UnityEvent<string, DeleteStatusByUserIdRequest, DeleteStatusByUserIdResult>();
+    #else
+        public static Action<string, DeleteStatusByUserIdRequest, DeleteStatusByUserIdResult> DeleteStatusByUserIdComplete;
+    #endif
+
+    #if UNITY_2017_1_OR_NEWER
         public static UnityEvent<string, SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdComplete = new UnityEvent<string, SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult>();
     #else
         public static Action<string, SubLevelSyncCapacityByUserIdRequest, SubLevelSyncCapacityByUserIdResult> SubLevelSyncCapacityByUserIdComplete;
@@ -652,6 +658,24 @@ namespace Gs2.Gs2Experience.Domain
                         );
 
                         SubRankCapByUserIdComplete?.Invoke(
+                            taskId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                    case "DeleteStatusByUserId": {
+                        var requestModel = DeleteStatusByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = DeleteStatusByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        DeleteStatusByUserIdComplete?.Invoke(
                             taskId,
                             requestModel,
                             resultModel
