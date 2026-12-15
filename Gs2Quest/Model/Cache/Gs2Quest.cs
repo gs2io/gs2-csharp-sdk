@@ -62,6 +62,29 @@ namespace Gs2.Gs2Quest.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Quest.Model.CompletedQuestList>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Quest.Model.CompletedQuestList).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Quest.Model.Progress>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Quest.Model.Progress).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

@@ -80,6 +80,49 @@ namespace Gs2.Gs2Friend.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Friend.Model.FollowUser>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Friend.Model.FollowUser).CacheParentKey(
+                    parts[1],
+                    userId,
+                    default,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Friend.Model.FriendUser>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
+                    parts[1],
+                    userId,
+                    default,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Friend.Model.ReceiveFriendRequest>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Friend.Model.ReceiveFriendRequest).CacheParentKey(
+                    parts[1],
+                    userId,
+                    default,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Friend.Model.SendFriendRequest>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Friend.Model.SendFriendRequest).CacheParentKey(
+                    parts[1],
+                    userId,
+                    default,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

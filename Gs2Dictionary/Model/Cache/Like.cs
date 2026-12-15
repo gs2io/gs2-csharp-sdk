@@ -89,7 +89,7 @@ namespace Gs2.Gs2Dictionary.Model.Cache
                             entryModelName,
                             timeOffset
                         );
-                        if (e.Errors.Length != 0 && e.Errors[0].Component == "like") {
+                        if (e.Errors.Length != 0 && (e.Errors[0].Component == "like" || e.Errors[0].Component == "entry")) {
                             self.OnComplete(default);
                             yield break;
                         }
@@ -147,7 +147,7 @@ namespace Gs2.Gs2Dictionary.Model.Cache
                     entryModelName,
                     timeOffset
                 );
-                if (e.errors.Length == 0 || e.errors[0].component != "like") {
+                if (e.errors.Length == 0 || (e.errors[0].component != "like" && e.errors[0].component != "entry")) {
                     throw;
                 }
                 return null;
@@ -165,7 +165,7 @@ namespace Gs2.Gs2Dictionary.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<Like>(
+            return cache.GetOrKnownAbsent<Like>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

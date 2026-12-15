@@ -50,6 +50,13 @@ namespace Gs2.Gs2Account.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

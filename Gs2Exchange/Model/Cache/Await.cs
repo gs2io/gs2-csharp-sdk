@@ -165,7 +165,7 @@ namespace Gs2.Gs2Exchange.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<Await>(
+            return cache.GetOrKnownAbsent<Await>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

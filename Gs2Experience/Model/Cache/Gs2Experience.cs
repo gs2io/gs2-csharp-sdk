@@ -62,6 +62,21 @@ namespace Gs2.Gs2Experience.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Experience.Model.Status>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Experience.Model.Status).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

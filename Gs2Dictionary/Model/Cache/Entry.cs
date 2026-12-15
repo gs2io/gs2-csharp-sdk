@@ -165,7 +165,7 @@ namespace Gs2.Gs2Dictionary.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<Entry>(
+            return cache.GetOrKnownAbsent<Entry>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

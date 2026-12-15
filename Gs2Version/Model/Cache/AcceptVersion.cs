@@ -165,7 +165,7 @@ namespace Gs2.Gs2Version.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<AcceptVersion>(
+            return cache.GetOrKnownAbsent<AcceptVersion>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

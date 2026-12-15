@@ -406,7 +406,7 @@ namespace Gs2.Gs2Friend.Domain.Model
 /* diff --- start
                 var (value, find) = this._gs2.Cache.Get<Gs2.Gs2Friend.Model.FriendRequest>(
  diff --- end */
-                var (value, find) = this._gs2.Cache.Get<Gs2.Gs2Friend.Model.ReceiveFriendRequest>( /* diff +++ */
+                var (value, find) = this._gs2.Cache.GetOrKnownAbsent<Gs2.Gs2Friend.Model.ReceiveFriendRequest>( /* diff +++ */
                     (null as Gs2.Gs2Friend.Model.ReceiveFriendRequest).CacheParentKey(
                         this.NamespaceName,
                         this.UserId,

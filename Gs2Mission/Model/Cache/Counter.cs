@@ -185,6 +185,9 @@ namespace Gs2.Gs2Mission.Model.Cache
             string userId,
             string counterName,
             int? timeOffset
+/* diff +++ start */
+            , bool keepCompletes = false
+/* diff +++ end */
         ) {
             if (userId == null) {
                 throw new NullReferenceException();
@@ -230,6 +233,9 @@ namespace Gs2.Gs2Mission.Model.Cache
                 UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
 /* diff +++ start */
             );
+            if (keepCompletes) {
+                return;
+            }
             cache.ClearListCache<Complete>(
                 (null as Complete).CacheParentKey(
                     namespaceName,
@@ -253,6 +259,10 @@ namespace Gs2.Gs2Mission.Model.Cache
                 userId,
                 self.Name,
                 timeOffset
+/* diff +++ start */
+                // The bulk load carries the completes as well, in either order.
+                , keepCompletes: true
+/* diff +++ end */
             );
             return self.CacheParentKey(
                 namespaceName,

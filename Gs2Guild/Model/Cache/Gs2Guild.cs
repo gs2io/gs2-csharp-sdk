@@ -62,6 +62,30 @@ namespace Gs2.Gs2Guild.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Guild.Model.JoinedGuild>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Guild.Model.JoinedGuild).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Guild.Model.SendMemberRequest>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Guild.Model.SendMemberRequest).CacheParentKey(
+                    parts[1],
+                    parts[2],
+                    userId,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

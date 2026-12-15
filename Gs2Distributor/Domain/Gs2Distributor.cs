@@ -338,6 +338,7 @@ namespace Gs2.Gs2Distributor.Domain
                 throw new ArgumentNullException(nameof(accessToken));
             }
             var loaded = 0;
+            var hasUnreadableEntry = false;
             var listCached = new HashSet<(string service, string kind, string parentKey)>();
             string pageToken = null;
             while (true) {
@@ -354,6 +355,7 @@ namespace Gs2.Gs2Distributor.Domain
                         parentKey = _gs2.PutUserData(entry.Service, entry.NamespaceName, accessToken.UserId, accessToken.TimeOffset, entry.Kind, entry.Payload);
                     }
                     catch (System.Exception) {
+                        hasUnreadableEntry = true;
                         continue;
                     }
                     if (parentKey == null) {
@@ -369,6 +371,9 @@ namespace Gs2.Gs2Distributor.Domain
             }
             foreach (var (service, kind, parentKey) in listCached) {
                 _gs2.SetListCached(service, accessToken.TimeOffset, kind, parentKey);
+            }
+            if (!hasUnreadableEntry) {
+                _gs2.SetUserDataLoaded(accessToken.UserId, accessToken.TimeOffset);
             }
             return loaded;
         }

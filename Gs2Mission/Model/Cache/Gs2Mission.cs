@@ -62,6 +62,29 @@ namespace Gs2.Gs2Mission.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Mission.Model.Complete>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Mission.Model.Complete).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Mission.Model.Counter>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Mission.Model.Counter).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

@@ -222,6 +222,17 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 if (find) {
                     return value;
                 }
+                var knownZero = (null as Gs2.Gs2Inventory.Model.SimpleItem).PutKnownZero(
+                    this._gs2,
+                    this.NamespaceName,
+                    this.UserId,
+                    this.InventoryName,
+                    this.ItemName,
+                    this.AccessToken?.TimeOffset
+                );
+                if (knownZero != null) {
+                    return knownZero;
+                }
                 return await (null as Gs2.Gs2Inventory.Model.SimpleItem).FetchAsync(
                     this._gs2.Cache,
                     this.NamespaceName,

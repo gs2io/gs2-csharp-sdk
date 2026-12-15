@@ -154,7 +154,7 @@ namespace Gs2.Gs2Quest.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<Progress>(
+            return cache.GetOrKnownAbsent<Progress>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

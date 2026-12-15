@@ -185,7 +185,7 @@ namespace Gs2.Gs2Ranking2.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<ClusterRankingReceivedReward>(
+            return cache.GetOrKnownAbsent<ClusterRankingReceivedReward>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,
@@ -196,7 +196,9 @@ namespace Gs2.Gs2Ranking2.Model.Cache
                     clusterName,
                     season,
                     userId
-                )
+                ),
+                season != null,
+                true
             );
         }
 

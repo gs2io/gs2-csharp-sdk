@@ -71,6 +71,7 @@ namespace Gs2.Gs2Distributor.Domain.Iterator
         private readonly Gs2.Core.Domain.Gs2 _gs2;
         private readonly Gs2DistributorRestClient _client;
         private readonly HashSet<(string service, string kind, string parentKey)> _listCached = new HashSet<(string service, string kind, string parentKey)>();
+        private bool _hasUnreadableEntry;
         public string UserId { get; }
         public string TimeOffsetToken { get; }
         private string _pageToken;
@@ -121,6 +122,7 @@ namespace Gs2.Gs2Distributor.Domain.Iterator
                     parentKey = this._gs2.PutUserData(entry.Service, entry.NamespaceName, this.UserId, null, entry.Kind, entry.Payload);
                 }
                 catch (System.Exception) {
+                    this._hasUnreadableEntry = true;
                     continue;
                 }
                 if (parentKey == null) {
@@ -131,6 +133,9 @@ namespace Gs2.Gs2Distributor.Domain.Iterator
             if (this._last) {
                 foreach (var (service, kind, parentKey) in this._listCached) {
                     this._gs2.SetListCached(service, null, kind, parentKey);
+                }
+                if (!this._hasUnreadableEntry) {
+                    this._gs2.SetUserDataLoaded(this.UserId, null);
                 }
             }
         }

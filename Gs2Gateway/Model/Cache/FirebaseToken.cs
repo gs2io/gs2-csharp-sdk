@@ -154,7 +154,7 @@ namespace Gs2.Gs2Gateway.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<FirebaseToken>(
+            return cache.GetOrKnownAbsent<FirebaseToken>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

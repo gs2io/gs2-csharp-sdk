@@ -62,6 +62,29 @@ namespace Gs2.Gs2Enchant.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Enchant.Model.BalanceParameterStatus>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Enchant.Model.BalanceParameterStatus).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Enchant.Model.RarityParameterStatus>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Enchant.Model.RarityParameterStatus).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

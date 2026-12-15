@@ -175,7 +175,7 @@ namespace Gs2.Gs2Friend.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<SendFriendRequest>(
+            return cache.GetOrKnownAbsent<SendFriendRequest>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

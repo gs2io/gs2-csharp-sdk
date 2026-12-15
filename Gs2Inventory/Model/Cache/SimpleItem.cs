@@ -22,6 +22,7 @@
 
 using System;
 using Gs2.Core.Domain;
+using Gs2.Core.Model; /* diff +++ */
 using Gs2.Core.Net;
 using Gs2.Core.Util;
 #if UNITY_2017_1_OR_NEWER
@@ -262,6 +263,41 @@ namespace Gs2.Gs2Inventory.Model.Cache
                 timeOffset
             );
         }
+
+/* diff +++ start */
+        // 一覧に無いと分かっていれば、GetSimpleItem と同じ 0 個の値をキャッシュに入れて返す。分からなければ null
+        internal static SimpleItem PutKnownZero(
+            this SimpleItem self,
+            Gs2.Core.Domain.Gs2 gs2,
+            string namespaceName,
+            string userId,
+            string inventoryName,
+            string itemName,
+            int? timeOffset
+        ) {
+            if (userId == null || string.IsNullOrEmpty(itemName) || string.IsNullOrEmpty(gs2.RestSession?.OwnerId)) {
+                return null;
+            }
+            var item = Gs2.Gs2Inventory.Domain.SpeculativeExecutor.SimpleItemSpeculativeState.KnownZero(
+                $"grn:gs2:{gs2.RestSession.Region.DisplayName()}:{gs2.RestSession.OwnerId}:inventory:{namespaceName}:" +
+                $"user:{userId}:simple:inventory:{inventoryName}:item:{itemName}",
+                userId,
+                itemName
+            );
+            return gs2.Cache.PutIfKnownAbsent(
+                self.CacheParentKey(
+                    namespaceName,
+                    userId,
+                    inventoryName,
+                    timeOffset
+                ),
+                self.CacheKey(
+                    itemName
+                ),
+                item
+            ) ? item : null;
+        }
+/* diff +++ end */
 
         public static void DeleteCache(
             this SimpleItem self,

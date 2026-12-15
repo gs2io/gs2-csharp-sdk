@@ -62,6 +62,23 @@ namespace Gs2.Gs2Ranking.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Ranking.Model.SubscribeUser>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 7 && parentKey == (null as Gs2.Gs2Ranking.Model.SubscribeUser).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 4],
+                    null,
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

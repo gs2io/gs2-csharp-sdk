@@ -23,6 +23,17 @@ namespace Gs2.Core.Domain
         private readonly Dictionary<Type, Dictionary<string, Dictionary<ulong, Tuple<object, Action>>>> _listCacheUpdateCallback = new Dictionary<Type, Dictionary<string, Dictionary<ulong, Tuple<object, Action>>>>();
         private readonly Dictionary<Type, HashSet<string>> _listCacheUpdateRequired = new Dictionary<Type, HashSet<string>>();
         private readonly Dictionary<Type, Dictionary<string, object>> _listCacheContexts = new Dictionary<Type, Dictionary<string, object>>();
+        private readonly Dictionary<Type, Dictionary<string, long>> _listCachedUntil = new Dictionary<Type, Dictionary<string, long>>();
+        private readonly Dictionary<Type, Dictionary<string, HashSet<string>>> _deletedFromListCache = new Dictionary<Type, Dictionary<string, HashSet<string>>>();
+        private readonly Dictionary<Type, List<CachedListGroup>> _cachedListGroups = new Dictionary<Type, List<CachedListGroup>>();
+
+        private sealed class CachedListGroup
+        {
+            internal Func<string, bool> Contains;
+            internal long Until;
+            internal readonly HashSet<string> ClearedParentKeys = new HashSet<string>();
+        }
+
         private sealed class CacheLockEntry
         {
             internal readonly SemaphoreSlim Semaphore = new SemaphoreSlim(1, 1);
@@ -52,6 +63,9 @@ namespace Gs2.Core.Domain
                 this._listCached.Clear();
                 this._listCacheContexts.Clear();
                 this._listCacheUpdateRequired.Clear();
+                this._listCachedUntil.Clear();
+                this._deletedFromListCache.Clear();
+                this._cachedListGroups.Clear();
                 callbacks = this._cacheUpdateCallback.Values
                     .SelectMany(parentCallbacks => parentCallbacks.Values)
                     .SelectMany(itemCallbacks => itemCallbacks.Values)
@@ -77,6 +91,9 @@ namespace Gs2.Core.Domain
                 this._listCached.Clear();
                 this._listCacheContexts.Clear();
                 this._listCacheUpdateRequired.Clear();
+                this._listCachedUntil.Clear();
+                this._deletedFromListCache.Clear();
+                this._cachedListGroups.Clear();
                 this._cacheUpdateCallback.Clear();
                 this._listCacheUpdateCallback.Clear();
             }
@@ -90,6 +107,8 @@ namespace Gs2.Core.Domain
             lock (_syncRoot)
             {
                 this._listCached.Ensure(typeof(TKind)).Add(parentKey);
+                this._listCachedUntil.Ensure(typeof(TKind))[parentKey] = NewExpiry();
+                this._deletedFromListCache.Get(typeof(TKind))?.Remove(parentKey);
                 this._listCacheUpdateRequired.Get(typeof(TKind))?.Remove(parentKey);
                 if (listCacheContext != null)
                 {
@@ -99,6 +118,58 @@ namespace Gs2.Core.Domain
             }
             InvokeCallbacks(callbacks, list);
             InvokeCallbacks(refetchCallbacks);
+        }
+
+        // 親キーを列挙できない一覧を、まとめて取得済みにする。1 件も届かなかった一覧も「空」と分かる
+        public void SetListGroupCached<TKind>(Func<string, bool> containsParentKey)
+        {
+            var kind = typeof(TKind);
+            lock (_syncRoot)
+            {
+                var now = UnixTime.ToUnixTime(DateTime.Now);
+                var group = new CachedListGroup { Contains = containsParentKey, Until = NewExpiry() };
+                var groups = this._cachedListGroups.Ensure(kind);
+                groups.RemoveAll(v => v.Until < now);
+                groups.Insert(0, group);
+                foreach (var parentKey in (this._listCached.Get(kind) ?? Enumerable.Empty<string>()).Where(containsParentKey))
+                {
+                    this._listCachedUntil.Ensure(kind)[parentKey] = group.Until;
+                }
+                var deleted = this._deletedFromListCache.Get(kind);
+                foreach (var parentKey in (deleted?.Keys ?? Enumerable.Empty<string>()).Where(containsParentKey).ToArray())
+                {
+                    deleted.Remove(parentKey);
+                }
+            }
+        }
+
+        private static long NewExpiry()
+        {
+            return UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.DefaultCacheMinutes;
+        }
+
+        private CachedListGroup FindCachedListGroupLocked(Type kind, string parentKey)
+        {
+            var now = UnixTime.ToUnixTime(DateTime.Now);
+            return this._cachedListGroups.Get(kind)?.FirstOrDefault(
+                v => v.Until >= now && !v.ClearedParentKeys.Contains(parentKey) && v.Contains(parentKey)
+            );
+        }
+
+        private bool IsListCachedLocked(Type kind, string parentKey)
+        {
+            if (this._listCached.Get(kind)?.Contains(parentKey) == true)
+            {
+                return true;
+            }
+            var group = FindCachedListGroupLocked(kind, parentKey);
+            if (group == null)
+            {
+                return false;
+            }
+            this._listCached.Ensure(kind).Add(parentKey);
+            this._listCachedUntil.Ensure(kind)[parentKey] = group.Until;
+            return true;
         }
 
         public void ClearListCache<TKind>(string parentKey)
@@ -126,6 +197,10 @@ namespace Gs2.Core.Domain
 
         public void ClearListCache<TKind>()
         {
+            lock (_syncRoot)
+            {
+                this._cachedListGroups.Remove(typeof(TKind));
+            }
             foreach (var parentKey in ListParentKeys<TKind>())
             {
                 ClearListCache<TKind>(parentKey);
@@ -160,6 +235,12 @@ namespace Gs2.Core.Domain
             this._listCached.Get(typeof(TKind))?.Remove(parentKey);
             this._listCacheUpdateRequired.Get(typeof(TKind))?.Remove(parentKey);
             this._listCacheContexts.Get(typeof(TKind))?.Remove(parentKey);
+            this._listCachedUntil.Get(typeof(TKind))?.Remove(parentKey);
+            this._deletedFromListCache.Get(typeof(TKind))?.Remove(parentKey);
+            foreach (var group in this._cachedListGroups.Get(typeof(TKind)) ?? Enumerable.Empty<CachedListGroup>())
+            {
+                group.ClearedParentKeys.Add(parentKey);
+            }
             return GetListRefetchCallbacksLocked<TKind>(parentKey);
         }
 
@@ -229,7 +310,7 @@ namespace Gs2.Core.Domain
             refetchCallbacks = Array.Empty<Action>();
             var callbacks = GetListUpdateCallbacksLocked<TKind>(parentKey);
             if (callbacks.Length == 0 ||
-                this._listCached.Get(typeof(TKind))?.Contains(parentKey) != true ||
+                !IsListCachedLocked(typeof(TKind), parentKey) ||
                 !TryGetListForceLocked(parentKey, out list, out refetchCallbacks))
             {
                 list = null;
@@ -262,7 +343,7 @@ namespace Gs2.Core.Domain
         {
             lock (_syncRoot)
             {
-                return this._listCached.Get(typeof(TKind))?.Contains(parentKey) == true;
+                return IsListCachedLocked(typeof(TKind), parentKey);
             }
         }
 
@@ -275,15 +356,57 @@ namespace Gs2.Core.Domain
         {
             if (ttl == 0)
             {
-                ttl = UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.DefaultCacheMinutes;
+                ttl = NewExpiry();
             }
+            PutCore(parentKey, key, obj, ttl, false);
+        }
 
+        // 一覧が取得済みで、そこに無いと分かっているときだけ入れる。期限は一覧に合わせる
+        public bool PutIfKnownAbsent<TKind>(string parentKey, string key, TKind obj)
+        {
+            return PutCore(parentKey, key, obj, 0, true);
+        }
+
+        private bool IsListCompleteLocked(Type kind, string parentKey, out long until)
+        {
+            until = 0;
+            return IsListCachedLocked(kind, parentKey) &&
+                   this._listCachedUntil.Get(kind)?.TryGetValue(parentKey, out until) == true &&
+                   until >= UnixTime.ToUnixTime(DateTime.Now) &&
+                   this._listCacheUpdateRequired.Get(kind)?.Contains(parentKey) != true;
+        }
+
+        private bool IsKnownAbsentLocked(Type kind, string parentKey, string key, out long until)
+        {
+            return IsListCompleteLocked(kind, parentKey, out until) &&
+                   this._deletedFromListCache.Get(kind)?.Get(parentKey)?.Contains(key) != true &&
+                   this._cache.Get(kind)?.Get(parentKey)?.ContainsKey(key) != true;
+        }
+
+        // keyPrefix で始まるキーが 1 件も無いと分かっているか
+        public bool IsKnownAbsentByPrefix<TKind>(string parentKey, string keyPrefix)
+        {
+            var kind = typeof(TKind);
+            lock (_syncRoot)
+            {
+                return IsListCompleteLocked(kind, parentKey, out _) &&
+                       this._deletedFromListCache.Get(kind)?.Get(parentKey)?.Any(v => v.StartsWith(keyPrefix, StringComparison.Ordinal)) != true &&
+                       this._cache.Get(kind)?.Get(parentKey)?.Keys.Any(v => v.StartsWith(keyPrefix, StringComparison.Ordinal)) != true;
+            }
+        }
+
+        private bool PutCore<TKind>(string parentKey, string key, TKind obj, long ttl, bool onlyIfKnownAbsent)
+        {
             Action<TKind>[] itemCallbacks = Array.Empty<Action<TKind>>();
             Action<TKind[]>[] listCallbacks = Array.Empty<Action<TKind[]>>();
             TKind[] list = null;
             Action[] listRefetchCallbacks = Array.Empty<Action>();
             lock (_syncRoot)
             {
+                if (onlyIfKnownAbsent && !IsKnownAbsentLocked(typeof(TKind), parentKey, key, out ttl))
+                {
+                    return false;
+                }
                 var parent = this._cache.Ensure(typeof(TKind)).Ensure(parentKey);
                 var exists = parent.ContainsKey(key);
                 var changed = !exists || parent[key].Item1 == null || !parent[key].Item1.Equals(obj);
@@ -297,6 +420,7 @@ namespace Gs2.Core.Domain
             InvokeCallbacks(itemCallbacks, obj);
             InvokeCallbacks(listCallbacks, list);
             InvokeCallbacks(listRefetchCallbacks);
+            return true;
         }
 
         public void Delete<TKind>(string parentKey, string key)
@@ -305,6 +429,10 @@ namespace Gs2.Core.Domain
             {
                 this._cache.Get(typeof(TKind))?.Get(parentKey)?.Remove(key);
                 PruneCacheLocked(typeof(TKind), parentKey);
+                if (IsListCachedLocked(typeof(TKind), parentKey))
+                {
+                    this._deletedFromListCache.Ensure(typeof(TKind)).Ensure(parentKey).Add(key);
+                }
             }
             NotifyDeleteCallbacks<TKind>(parentKey, key);
         }
@@ -451,6 +579,24 @@ namespace Gs2.Core.Domain
             return new Tuple<TKind, bool>(default, false);
         }
 
+        // 無いと分かっていれば、NotFound を覚えているときと同じ (null, true) を返す。
+        // needsFullLoad は、一覧を読んだだけでは「無い」と言えない種類（一覧 API がサーバー側で絞り込む）で true にする
+        public Tuple<TKind, bool> GetOrKnownAbsent<TKind>(string parentKey, string key, bool isKeyComplete = true, bool needsFullLoad = false)
+        {
+            var cached = Get<TKind>(parentKey, key);
+            if (cached.Item2 || !isKeyComplete)
+            {
+                return cached;
+            }
+            lock (_syncRoot)
+            {
+                return IsKnownAbsentLocked(typeof(TKind), parentKey, key, out _) &&
+                       (!needsFullLoad || FindCachedListGroupLocked(typeof(TKind), parentKey) != null)
+                    ? new Tuple<TKind, bool>(default, true)
+                    : cached;
+            }
+        }
+
         public AsyncLock GetLockObject<TKind>(string parentKey, string key)
         {
             var kind = typeof(TKind);
@@ -519,7 +665,7 @@ namespace Gs2.Core.Domain
             bool result;
             lock (_syncRoot)
             {
-                if (this._listCached.Get(typeof(TKind))?.Contains(parentKey) != true)
+                if (!IsListCachedLocked(typeof(TKind), parentKey))
                 {
                     list = null;
                     return false;
@@ -537,7 +683,7 @@ namespace Gs2.Core.Domain
             bool result;
             lock (_syncRoot)
             {
-                if (this._listCached.Get(typeof(TKind))?.Contains(parentKey) != true)
+                if (!IsListCachedLocked(typeof(TKind), parentKey))
                 {
                     list = null;
                     listCacheContext = null;
@@ -606,6 +752,12 @@ namespace Gs2.Core.Domain
             if (!this._cache.TryGetValue(typeof(TKind), out var parents) ||
                 !parents.TryGetValue(parentKey, out var entries))
             {
+                if (this._listCachedUntil.Get(typeof(TKind))?.TryGetValue(parentKey, out var until) == true && until < now)
+                {
+                    callbacks = ClearListCacheLocked<TKind>(parentKey);
+                    list = null;
+                    return false;
+                }
                 callbacks = Array.Empty<Action>();
                 list = Array.Empty<TKind>();
                 return true;

@@ -166,7 +166,7 @@ namespace Gs2.Gs2Schedule.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<Trigger>(
+            return cache.GetOrKnownAbsent<Trigger>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

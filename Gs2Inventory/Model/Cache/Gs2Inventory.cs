@@ -87,6 +87,48 @@ namespace Gs2.Gs2Inventory.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Inventory.Model.BigItem>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Inventory.Model.BigItem).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Inventory.Model.Inventory>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Inventory.Model.Inventory).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Inventory.Model.ItemSet>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Inventory.Model.ItemSet).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Inventory.Model.SimpleItem>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Inventory.Model.SimpleItem).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

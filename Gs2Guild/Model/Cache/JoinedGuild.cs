@@ -174,7 +174,7 @@ namespace Gs2.Gs2Guild.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<JoinedGuild>(
+            return cache.GetOrKnownAbsent<JoinedGuild>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

@@ -165,7 +165,7 @@ namespace Gs2.Gs2Inbox.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<Message>(
+            return cache.GetOrKnownAbsent<Message>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

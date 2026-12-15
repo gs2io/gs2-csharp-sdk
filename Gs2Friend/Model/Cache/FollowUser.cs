@@ -97,7 +97,7 @@ namespace Gs2.Gs2Friend.Model.Cache
                             targetUserId,
                             timeOffset
                         );
-                        if (e.Errors.Length != 0 && e.Errors[0].Component == "followUser") {
+                        if (e.Errors.Length != 0 && (e.Errors[0].Component == "followUser" || e.Errors[0].Component == "targetUserId")) {
                             self.OnComplete(default);
                             yield break;
                         }
@@ -159,7 +159,7 @@ namespace Gs2.Gs2Friend.Model.Cache
                     targetUserId,
                     timeOffset
                 );
-                if (e.errors.Length == 0 || e.errors[0].component != "followUser") {
+                if (e.errors.Length == 0 || (e.errors[0].component != "followUser" && e.errors[0].component != "targetUserId")) {
                     throw;
                 }
                 return null;
@@ -178,7 +178,7 @@ namespace Gs2.Gs2Friend.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<FollowUser>(
+            return cache.GetOrKnownAbsent<FollowUser>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

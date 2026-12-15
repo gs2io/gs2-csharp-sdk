@@ -338,6 +338,7 @@ namespace Gs2.Gs2Inventory.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
+/* diff --- start
             return cache.Get<ItemSet[]>(
                 self.CacheParentKey(
                     namespaceName,
@@ -349,6 +350,25 @@ namespace Gs2.Gs2Inventory.Model.Cache
                     itemName
                 )
             );
+ diff --- end */
+/* diff +++ start */
+            var parentKey = self.CacheParentKey(
+                namespaceName,
+                userId,
+                inventoryName,
+                timeOffset
+            );
+            var cached = cache.Get<ItemSet[]>(
+                parentKey,
+                self.CacheKey(
+                    itemName
+                )
+            );
+            if (cached.Item2 || !cache.IsKnownAbsentByPrefix<ItemSet>(parentKey, itemName + ":")) {
+                return cached;
+            }
+            return new Tuple<ItemSet[], bool>(Array.Empty<ItemSet>(), true);
+/* diff +++ end */
         }
 
         public static void PutCache(

@@ -176,7 +176,7 @@ namespace Gs2.Gs2Ranking2.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<GlobalRankingScore>(
+            return cache.GetOrKnownAbsent<GlobalRankingScore>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,
@@ -186,7 +186,8 @@ namespace Gs2.Gs2Ranking2.Model.Cache
                 self.CacheKey(
                     season,
                     userId
-                )
+                ),
+                season != null
             );
         }
 

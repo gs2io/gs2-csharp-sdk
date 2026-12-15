@@ -528,6 +528,64 @@ namespace Gs2.Core.Domain
             }
         }
 
+        // 一括取得を最後まで読んだあとに呼ぶ。届かなかった種類を「持っていない」と分かるようにする
+        public void SetUserDataLoaded(
+            string userId,
+            int? timeOffset
+        ) {
+            Gs2Account.Model.Cache.Gs2Account.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2AdReward.Model.Cache.Gs2AdReward.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Auth.Model.Cache.Gs2Auth.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Buff.Model.Cache.Gs2Buff.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Chat.Model.Cache.Gs2Chat.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Datastore.Model.Cache.Gs2Datastore.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Deploy.Model.Cache.Gs2Deploy.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Dictionary.Model.Cache.Gs2Dictionary.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Distributor.Model.Cache.Gs2Distributor.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Enchant.Model.Cache.Gs2Enchant.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Enhance.Model.Cache.Gs2Enhance.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Exchange.Model.Cache.Gs2Exchange.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Experience.Model.Cache.Gs2Experience.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Formation.Model.Cache.Gs2Formation.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Freeze.Model.Cache.Gs2Freeze.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Friend.Model.Cache.Gs2Friend.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Gateway.Model.Cache.Gs2Gateway.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Grade.Model.Cache.Gs2Grade.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Guard.Model.Cache.Gs2Guard.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Guild.Model.Cache.Gs2Guild.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Identifier.Model.Cache.Gs2Identifier.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Idle.Model.Cache.Gs2Idle.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Inbox.Model.Cache.Gs2Inbox.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Inventory.Model.Cache.Gs2Inventory.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2JobQueue.Model.Cache.Gs2JobQueue.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Key.Model.Cache.Gs2Key.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Limit.Model.Cache.Gs2Limit.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Lock.Model.Cache.Gs2Lock.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Log.Model.Cache.Gs2Log.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2LoginReward.Model.Cache.Gs2LoginReward.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Lottery.Model.Cache.Gs2Lottery.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Matchmaking.Model.Cache.Gs2Matchmaking.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2MegaField.Model.Cache.Gs2MegaField.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Mission.Model.Cache.Gs2Mission.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Money.Model.Cache.Gs2Money.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Money2.Model.Cache.Gs2Money2.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2News.Model.Cache.Gs2News.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Project.Model.Cache.Gs2Project.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Quest.Model.Cache.Gs2Quest.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Ranking.Model.Cache.Gs2Ranking.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Ranking2.Model.Cache.Gs2Ranking2.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Realtime.Model.Cache.Gs2Realtime.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Schedule.Model.Cache.Gs2Schedule.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Script.Model.Cache.Gs2Script.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2SeasonRating.Model.Cache.Gs2SeasonRating.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2SerialKey.Model.Cache.Gs2SerialKey.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Showcase.Model.Cache.Gs2Showcase.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2SkillTree.Model.Cache.Gs2SkillTree.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Stamina.Model.Cache.Gs2Stamina.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2StateMachine.Model.Cache.Gs2StateMachine.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2Version.Model.Cache.Gs2Version.SetUserDataLoaded(_cache, userId, timeOffset);
+        }
+
         public bool SetListCached(
             string service,
             int? timeOffset,

@@ -165,7 +165,7 @@ namespace Gs2.Gs2Datastore.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<DataObject>(
+            return cache.GetOrKnownAbsent<DataObject>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

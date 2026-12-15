@@ -68,6 +68,39 @@ namespace Gs2.Gs2Formation.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Formation.Model.Form>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Formation.Model.Form).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Formation.Model.Mold>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 5 && parentKey == (null as Gs2.Gs2Formation.Model.Mold).CacheParentKey(
+                    parts[1],
+                    userId,
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Formation.Model.PropertyForm>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

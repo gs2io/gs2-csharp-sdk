@@ -92,6 +92,67 @@ namespace Gs2.Gs2Ranking2.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+            cache.SetListGroupCached<Gs2.Gs2Ranking2.Model.ClusterRankingReceivedReward>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Ranking2.Model.ClusterRankingReceivedReward).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Ranking2.Model.ClusterRankingScore>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Ranking2.Model.ClusterRankingScore).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Ranking2.Model.GlobalRankingReceivedReward>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Ranking2.Model.GlobalRankingReceivedReward).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Ranking2.Model.GlobalRankingScore>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Ranking2.Model.GlobalRankingScore).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Ranking2.Model.SubscribeRankingScore>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Ranking2.Model.SubscribeRankingScore).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+            cache.SetListGroupCached<Gs2.Gs2Ranking2.Model.SubscribeUser>(parentKey => {
+                var parts = parentKey.Split(':');
+                return parts.Length >= 6 && parentKey == (null as Gs2.Gs2Ranking2.Model.SubscribeUser).CacheParentKey(
+                    parts[1],
+                    userId,
+                    parts[parts.Length - 3],
+                    timeOffset
+                );
+            });
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,

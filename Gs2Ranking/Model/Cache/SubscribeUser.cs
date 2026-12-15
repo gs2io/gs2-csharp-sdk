@@ -97,7 +97,7 @@ namespace Gs2.Gs2Ranking.Model.Cache
                             targetUserId,
                             timeOffset
                         );
-                        if (e.Errors.Length != 0 && e.Errors[0].Component == "subscribeUser") {
+                        if (e.Errors.Length != 0 && (e.Errors[0].Component == "subscribeUser" || e.Errors[0].Component == "subscribe")) {
                             self.OnComplete(default);
                             yield break;
                         }
@@ -163,7 +163,7 @@ namespace Gs2.Gs2Ranking.Model.Cache
                     targetUserId,
                     timeOffset
                 );
-                if (e.errors.Length == 0 || e.errors[0].component != "subscribeUser") {
+                if (e.errors.Length == 0 || (e.errors[0].component != "subscribeUser" && e.errors[0].component != "subscribe")) {
                     throw;
                 }
                 return null;
@@ -183,7 +183,7 @@ namespace Gs2.Gs2Ranking.Model.Cache
             if (userId == null) {
                 throw new NullReferenceException();
             }
-            return cache.Get<SubscribeUser>(
+            return cache.GetOrKnownAbsent<SubscribeUser>(
                 self.CacheParentKey(
                     namespaceName,
                     userId,

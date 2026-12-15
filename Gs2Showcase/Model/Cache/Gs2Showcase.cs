@@ -56,6 +56,13 @@ namespace Gs2.Gs2Showcase.Model.Cache
             return false;
         }
 
+        public static void SetUserDataLoaded(
+            CacheDatabase cache,
+            string userId,
+            int? timeOffset
+        ) {
+        }
+
         public static void PutCache(
             CacheDatabase cache,
             string userId,
