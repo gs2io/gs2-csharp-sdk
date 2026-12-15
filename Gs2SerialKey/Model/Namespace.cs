@@ -37,6 +37,7 @@ namespace Gs2.Gs2SerialKey.Model
         public string NamespaceId { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
+        public Gs2.Gs2SerialKey.Model.LockoutSetting LockoutSetting { set; get; }
         [Obsolete("This method is deprecated")]
         public Gs2.Gs2SerialKey.Model.TransactionSetting TransactionSetting { set; get; }
         public Gs2.Gs2SerialKey.Model.TransactionSettingV2 TransactionSettingV2 { set; get; }
@@ -54,6 +55,10 @@ namespace Gs2.Gs2SerialKey.Model
         }
         public Namespace WithDescription(string description) {
             this.Description = description;
+            return this;
+        }
+        public Namespace WithLockoutSetting(Gs2.Gs2SerialKey.Model.LockoutSetting lockoutSetting) {
+            this.LockoutSetting = lockoutSetting;
             return this;
         }
         [Obsolete("This method is deprecated")]
@@ -148,6 +153,7 @@ namespace Gs2.Gs2SerialKey.Model
                 .WithNamespaceId(!data.Keys.Contains("namespaceId") || data["namespaceId"] == null ? null : data["namespaceId"].ToString())
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
+                .WithLockoutSetting(!data.Keys.Contains("lockoutSetting") || data["lockoutSetting"] == null ? null : Gs2.Gs2SerialKey.Model.LockoutSetting.FromJson(data["lockoutSetting"]))
                 .WithTransactionSetting(!data.Keys.Contains("transactionSetting") || data["transactionSetting"] == null ? null : Gs2.Gs2SerialKey.Model.TransactionSetting.FromJson(data["transactionSetting"]))
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2SerialKey.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2SerialKey.Model.LogSetting.FromJson(data["logSetting"]))
@@ -162,6 +168,7 @@ namespace Gs2.Gs2SerialKey.Model
                 ["namespaceId"] = NamespaceId,
                 ["name"] = Name,
                 ["description"] = Description,
+                ["lockoutSetting"] = LockoutSetting?.ToJson(),
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
                 ["createdAt"] = CreatedAt,
@@ -184,6 +191,10 @@ namespace Gs2.Gs2SerialKey.Model
             if (Description != null) {
                 writer.WritePropertyName("description");
                 writer.Write(Description.ToString());
+            }
+            if (LockoutSetting != null) {
+                writer.WritePropertyName("lockoutSetting");
+                LockoutSetting.WriteJson(writer);
             }
             if (TransactionSetting != null) {
                 writer.WritePropertyName("transactionSetting");
@@ -235,6 +246,11 @@ namespace Gs2.Gs2SerialKey.Model
                 return diff;
             }
             diff = ModelComparer.Compare(Description, other.Description);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(LockoutSetting, other.LockoutSetting);
             if (diff != 0)
             {
                 return diff;
@@ -299,6 +315,8 @@ namespace Gs2.Gs2SerialKey.Model
             {
             }
             {
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("namespace", "serialKey.namespace.createdAt.error.invalid"),
@@ -341,6 +359,7 @@ namespace Gs2.Gs2SerialKey.Model
                 NamespaceId = NamespaceId,
                 Name = Name,
                 Description = Description,
+                LockoutSetting = LockoutSetting?.Clone() as Gs2.Gs2SerialKey.Model.LockoutSetting,
                 TransactionSetting = TransactionSetting?.Clone() as Gs2.Gs2SerialKey.Model.TransactionSetting,
                 TransactionSettingV2 = TransactionSettingV2?.Clone() as Gs2.Gs2SerialKey.Model.TransactionSettingV2,
                 LogSetting = LogSetting?.Clone() as Gs2.Gs2SerialKey.Model.LogSetting,

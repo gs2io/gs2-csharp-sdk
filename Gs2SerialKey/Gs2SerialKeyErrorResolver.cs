@@ -34,8 +34,24 @@ namespace Gs2.Gs2SerialKey
 			}
 			Gs2Exception resolved = null;
 			switch (method) {
+				case "VerifyCode":
+				case "VerifyCodeByUserId":
+					if (error.Errors.Any(v => v != null && v.code == "code.failedAttempt.locked")) {
+						resolved = new Exception.TooManyFailedAttemptsException(error);
+					}
+					break;
 				case "Use":
 				case "UseByUserId":
+					if (error.Errors.Any(v => v != null && v.code == "code.status.invalid")) {
+						resolved = new Exception.AlreadyUsedException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "code.code.notFound")) {
+						resolved = new Exception.CodeNotFoundException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "code.failedAttempt.locked")) {
+						resolved = new Exception.TooManyFailedAttemptsException(error);
+					}
+					break;
 				case "InvalidateSerialKey":
 				case "ActivateSerialKey":
 					if (error.Errors.Any(v => v != null && v.code == "code.status.invalid")) {

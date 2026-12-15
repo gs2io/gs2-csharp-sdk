@@ -188,6 +188,11 @@ namespace Gs2.Gs2SerialKey
                     jsonWriter.WritePropertyName("description");
                     jsonWriter.Write(request.Description);
                 }
+                if (request.LockoutSetting != null)
+                {
+                    jsonWriter.WritePropertyName("lockoutSetting");
+                    request.LockoutSetting.WriteJson(jsonWriter);
+                }
                 if (request.TransactionSetting != null)
                 {
                     jsonWriter.WritePropertyName("transactionSetting");
@@ -481,6 +486,11 @@ namespace Gs2.Gs2SerialKey
                 {
                     jsonWriter.WritePropertyName("description");
                     jsonWriter.Write(request.Description);
+                }
+                if (request.LockoutSetting != null)
+                {
+                    jsonWriter.WritePropertyName("lockoutSetting");
+                    request.LockoutSetting.WriteJson(jsonWriter);
                 }
                 if (request.TransactionSetting != null)
                 {
@@ -2286,6 +2296,11 @@ namespace Gs2.Gs2SerialKey
 
                 return sessionRequest;
             }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("VerifyCode", error));
+            }
         }
 
 #if UNITY_2017_1_OR_NEWER
@@ -2409,6 +2424,11 @@ namespace Gs2.Gs2SerialKey
                 );
 
                 return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("VerifyCodeByUserId", error));
             }
         }
 

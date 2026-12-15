@@ -38,6 +38,7 @@ namespace Gs2.Gs2SerialKey.Request
 	{
          public string Name { set; get; } = null!;
          public string Description { set; get; } = null!;
+         public Gs2.Gs2SerialKey.Model.LockoutSetting LockoutSetting { set; get; } = null!;
         [Obsolete("This method is deprecated")]
          public Gs2.Gs2SerialKey.Model.TransactionSetting TransactionSetting { set; get; } = null!;
          public Gs2.Gs2SerialKey.Model.TransactionSettingV2 TransactionSettingV2 { set; get; } = null!;
@@ -48,6 +49,10 @@ namespace Gs2.Gs2SerialKey.Request
         }
         public CreateNamespaceRequest WithDescription(string description) {
             this.Description = description;
+            return this;
+        }
+        public CreateNamespaceRequest WithLockoutSetting(Gs2.Gs2SerialKey.Model.LockoutSetting lockoutSetting) {
+            this.LockoutSetting = lockoutSetting;
             return this;
         }
         [Obsolete("This method is deprecated")]
@@ -75,6 +80,7 @@ namespace Gs2.Gs2SerialKey.Request
             return new CreateNamespaceRequest()
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
+                .WithLockoutSetting(!data.Keys.Contains("lockoutSetting") || data["lockoutSetting"] == null ? null : Gs2.Gs2SerialKey.Model.LockoutSetting.FromJson(data["lockoutSetting"]))
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2SerialKey.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2SerialKey.Model.LogSetting.FromJson(data["logSetting"]));
         }
@@ -84,6 +90,7 @@ namespace Gs2.Gs2SerialKey.Request
             return new JsonData {
                 ["name"] = Name,
                 ["description"] = Description,
+                ["lockoutSetting"] = LockoutSetting?.ToJson(),
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
             };
@@ -99,6 +106,9 @@ namespace Gs2.Gs2SerialKey.Request
             if (Description != null) {
                 writer.WritePropertyName("description");
                 writer.Write(Description.ToString());
+            }
+            if (LockoutSetting != null) {
+                LockoutSetting.WriteJson(writer);
             }
             if (TransactionSetting != null) {
                 TransactionSetting.WriteJson(writer);
@@ -116,6 +126,7 @@ namespace Gs2.Gs2SerialKey.Request
             var key = "";
             key += Name + ":";
             key += Description + ":";
+            key += LockoutSetting + ":";
             key += TransactionSettingV2 + ":";
             key += LogSetting + ":";
             return key;
