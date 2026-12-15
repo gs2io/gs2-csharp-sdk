@@ -37,6 +37,7 @@ namespace Gs2.Gs2Realtime.Model
         public string RoomId { set; get; }
         public string Name { set; get; }
         public string IpAddress { set; get; }
+        public string HostName { set; get; }
         public int? Port { set; get; }
         public string EncryptionKey { set; get; }
         public string[] NotificationUserIds { set; get; }
@@ -53,6 +54,10 @@ namespace Gs2.Gs2Realtime.Model
         }
         public Room WithIpAddress(string ipAddress) {
             this.IpAddress = ipAddress;
+            return this;
+        }
+        public Room WithHostName(string hostName) {
+            this.HostName = hostName;
             return this;
         }
         public Room WithPort(int? port) {
@@ -163,6 +168,7 @@ namespace Gs2.Gs2Realtime.Model
                 .WithRoomId(!data.Keys.Contains("roomId") || data["roomId"] == null ? null : data["roomId"].ToString())
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithIpAddress(!data.Keys.Contains("ipAddress") || data["ipAddress"] == null ? null : data["ipAddress"].ToString())
+                .WithHostName(!data.Keys.Contains("hostName") || data["hostName"] == null ? null : data["hostName"].ToString())
                 .WithPort(!data.Keys.Contains("port") || data["port"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["port"].ToString()))
                 .WithEncryptionKey(!data.Keys.Contains("encryptionKey") || data["encryptionKey"] == null ? null : data["encryptionKey"].ToString())
                 .WithNotificationUserIds(!data.Keys.Contains("notificationUserIds") || data["notificationUserIds"] == null || !data["notificationUserIds"].IsArray ? null : data["notificationUserIds"].Cast<JsonData>().Select(v => {
@@ -188,6 +194,7 @@ namespace Gs2.Gs2Realtime.Model
                 ["roomId"] = RoomId,
                 ["name"] = Name,
                 ["ipAddress"] = IpAddress,
+                ["hostName"] = HostName,
                 ["port"] = Port,
                 ["encryptionKey"] = EncryptionKey,
                 ["notificationUserIds"] = notificationUserIdsJsonData,
@@ -211,6 +218,10 @@ namespace Gs2.Gs2Realtime.Model
             if (IpAddress != null) {
                 writer.WritePropertyName("ipAddress");
                 writer.Write(IpAddress.ToString());
+            }
+            if (HostName != null) {
+                writer.WritePropertyName("hostName");
+                writer.Write(HostName.ToString());
             }
             if (Port != null) {
                 writer.WritePropertyName("port");
@@ -273,6 +284,11 @@ namespace Gs2.Gs2Realtime.Model
             {
                 return diff;
             }
+            diff = ModelComparer.Compare(HostName, other.HostName);
+            if (diff != 0)
+            {
+                return diff;
+            }
             diff = ModelComparer.Compare(Port, other.Port);
             if (diff != 0)
             {
@@ -325,6 +341,13 @@ namespace Gs2.Gs2Realtime.Model
                 if (IpAddress.Length > 128) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("room", "realtime.room.ipAddress.error.tooLong"),
+                    });
+                }
+            }
+            {
+                if (HostName.Length > 256) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("room", "realtime.room.hostName.error.tooLong"),
                     });
                 }
             }
@@ -397,6 +420,7 @@ namespace Gs2.Gs2Realtime.Model
                 RoomId = RoomId,
                 Name = Name,
                 IpAddress = IpAddress,
+                HostName = HostName,
                 Port = Port,
                 EncryptionKey = EncryptionKey,
                 NotificationUserIds = NotificationUserIds?.Clone() as string[],
