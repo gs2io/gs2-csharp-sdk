@@ -110,6 +110,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetRandomDisplayItemAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

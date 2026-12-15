@@ -103,6 +103,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 () => this._client.ExportMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 () => this._client.GetCurrentLotteryMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -154,6 +162,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 null,
                 () => this._client.PreUpdateCurrentLotteryMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;
@@ -183,6 +195,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 () => this._client.UpdateCurrentLotteryMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -209,6 +225,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateCurrentLotteryMasterFromGitHubAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

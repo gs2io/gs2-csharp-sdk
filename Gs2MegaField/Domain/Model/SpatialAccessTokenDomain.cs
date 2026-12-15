@@ -112,6 +112,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.PutPositionAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -141,6 +145,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.FetchPositionAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2MegaField.Domain.Model.SpatialAccessTokenDomain(
                 this._gs2,
@@ -176,6 +184,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.NearUserIdsAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2MegaField.Domain.Model.SpatialDomain[result?.Items.Length ?? 0];
             for (int i=0; i<result?.Items.Length; i++)
@@ -215,6 +227,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.ActionAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2MegaField.Domain.Model.SpatialDomain[result?.Items.Length ?? 0];
             for (int i=0; i<result?.Items.Length; i++)

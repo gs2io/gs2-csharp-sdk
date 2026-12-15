@@ -101,6 +101,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.GetHasSecurityPolicyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Identifier.Domain.Model.SecurityPolicyDomain(
                 this._gs2,
                 v?.Name
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.AttachSecurityPolicyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Identifier.Domain.Model.SecurityPolicyDomain(
                 this._gs2,
                 v?.Name
@@ -158,6 +166,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 null,
                 () => this._client.DetachSecurityPolicyAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Identifier.Domain.Model.SecurityPolicyDomain(
                 this._gs2,

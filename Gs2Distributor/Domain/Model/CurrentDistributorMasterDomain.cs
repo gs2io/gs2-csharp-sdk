@@ -103,6 +103,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.ExportMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.GetCurrentDistributorMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -154,6 +162,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 null,
                 () => this._client.PreUpdateCurrentDistributorMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;
@@ -183,6 +195,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.UpdateCurrentDistributorMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -209,6 +225,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateCurrentDistributorMasterFromGitHubAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

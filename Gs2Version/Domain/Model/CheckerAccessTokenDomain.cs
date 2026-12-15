@@ -107,6 +107,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.CheckVersionAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             this.ProjectToken = domain.ProjectToken = result?.ProjectToken;
             this.Warnings = domain.Warnings = result?.Warnings;

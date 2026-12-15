@@ -132,6 +132,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                 null,
                 () => this._client.GetJobByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -159,6 +163,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteJobByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

@@ -114,6 +114,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                 null,
                 () => this._client.GetJobResultByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

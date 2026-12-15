@@ -105,6 +105,10 @@ namespace Gs2.Gs2Buff.Domain.Model
                 null,
                 () => this._client.GetBuffEntryModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

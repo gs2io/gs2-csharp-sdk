@@ -104,6 +104,10 @@ namespace Gs2.Gs2News.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.WantGrantAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2News.Domain.Model.SetCookieRequestEntryAccessTokenDomain(
                 this._gs2,
                 request.NamespaceName,

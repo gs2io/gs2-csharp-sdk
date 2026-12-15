@@ -116,6 +116,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.GetSimpleItemByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -143,6 +147,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetSimpleItemWithSignatureByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.Body = result?.Body;
@@ -175,6 +183,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifySimpleItemByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

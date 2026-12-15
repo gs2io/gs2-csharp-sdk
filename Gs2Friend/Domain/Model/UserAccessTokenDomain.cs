@@ -105,6 +105,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyFollowAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             return domain;
         }
@@ -131,6 +135,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyFriendAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             return domain;
@@ -159,6 +167,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyFriendCountAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             return domain;
         }
@@ -185,6 +197,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SendRequestAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Friend.Domain.Model.SendFriendRequestAccessTokenDomain(
                 this._gs2,

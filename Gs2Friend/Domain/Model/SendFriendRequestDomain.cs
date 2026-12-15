@@ -137,6 +137,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.GetSendRequestByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
 /* diff --- start
             return result?.Item;
  diff --- end */
@@ -182,6 +186,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteRequestByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

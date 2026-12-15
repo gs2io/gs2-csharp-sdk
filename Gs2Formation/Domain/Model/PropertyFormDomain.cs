@@ -116,6 +116,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.GetPropertyFormByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -143,6 +147,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetPropertyFormWithSignatureByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.Body = result?.Body;
@@ -175,6 +183,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetPropertyFormByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -248,6 +260,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeletePropertyFormByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

@@ -115,6 +115,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetClusterRankingAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.ClusterRankingDataAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -152,6 +156,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PutClusterRankingScoreAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.ClusterRankingScoreAccessTokenDomain(
                 this._gs2,

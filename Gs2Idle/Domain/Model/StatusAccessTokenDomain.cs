@@ -107,6 +107,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -133,6 +137,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PredictionAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             return result?.Items;
         }
@@ -212,6 +220,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.DecreaseMaximumIdleMinutesAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

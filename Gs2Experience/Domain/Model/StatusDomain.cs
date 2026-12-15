@@ -117,6 +117,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.GetStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -144,6 +148,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetStatusWithSignatureByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.Body = result?.Body;
@@ -177,6 +185,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.AddExperienceByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -206,6 +218,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SubExperienceByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -237,6 +253,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.SetExperienceByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -266,6 +286,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AddRankCapByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -297,6 +321,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.SubRankCapByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -326,6 +354,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetRankCapByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -358,6 +390,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                     null,
                     () => this._client.DeleteStatusByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -389,6 +425,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.VerifyRankByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -418,6 +458,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyRankCapByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

@@ -112,6 +112,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetJoinedGuildAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -139,6 +143,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateMemberMetadataAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Guild.Domain.Model.GuildDomain(
                 this._gs2,
@@ -174,6 +182,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.WithdrawalAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

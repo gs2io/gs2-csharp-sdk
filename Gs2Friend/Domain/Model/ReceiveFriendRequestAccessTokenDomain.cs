@@ -135,6 +135,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetReceiveRequestAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
 /* diff --- start
             return result?.Item;
  diff --- end */
@@ -180,6 +184,12 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.AcceptRequestAsync(request)
             );
+/* diff +++ start */
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
+/* diff +++ end */
 /* diff --- start
             _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendRequest>(
                 (null as Gs2.Gs2Friend.Model.SendFriendRequest).CacheParentKey(
@@ -226,6 +236,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                     false,
                     null
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Friend.Domain.Model.FriendRequestAccessTokenDomain(
  diff --- end */
@@ -278,6 +292,12 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.RejectRequestAsync(request)
             );
+/* diff +++ start */
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
+/* diff +++ end */
 /* diff --- start
             _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendRequest>(
                 (null as Gs2.Gs2Friend.Model.SendFriendRequest).CacheParentKey(
@@ -324,6 +344,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                     false,
                     null
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Friend.Domain.Model.FriendRequestAccessTokenDomain(
  diff --- end */

@@ -105,6 +105,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 null,
                 () => this._client.GetRatingModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

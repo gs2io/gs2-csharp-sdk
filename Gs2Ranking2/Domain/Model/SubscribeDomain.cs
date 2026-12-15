@@ -121,6 +121,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.AddSubscribeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.SubscribeUserDomain(
                 this._gs2,
                 this.NamespaceName,

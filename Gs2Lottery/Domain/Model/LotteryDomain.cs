@@ -275,6 +275,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 () => this._client.PredictionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Items;
         }
 

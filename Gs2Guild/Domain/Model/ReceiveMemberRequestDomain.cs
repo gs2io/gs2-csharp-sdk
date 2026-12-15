@@ -113,6 +113,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetReceiveRequestByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -143,6 +147,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.AcceptRequestByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -172,6 +180,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.RejectRequestByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

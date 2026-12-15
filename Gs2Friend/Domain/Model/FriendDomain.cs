@@ -121,6 +121,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.AddFriendByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Friend.Domain.Model.FriendUserDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -155,6 +159,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteFriendByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

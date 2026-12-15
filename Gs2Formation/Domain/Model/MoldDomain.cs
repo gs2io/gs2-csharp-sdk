@@ -236,6 +236,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.GetMoldByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -262,6 +266,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetMoldCapacityByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -292,6 +300,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.AddMoldCapacityByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -320,6 +332,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SubMoldCapacityByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -350,6 +366,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteMoldByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

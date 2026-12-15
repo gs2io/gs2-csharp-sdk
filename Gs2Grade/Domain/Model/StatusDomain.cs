@@ -116,6 +116,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 null,
                 () => this._client.GetStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -143,6 +147,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AddGradeByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.ExperienceNamespaceName = result?.ExperienceNamespaceName;
@@ -175,6 +183,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 null,
                 () => this._client.SubGradeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.ExperienceNamespaceName = result?.ExperienceNamespaceName;
 
@@ -206,6 +218,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 null,
                 () => this._client.SetGradeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.ExperienceNamespaceName = result?.ExperienceNamespaceName;
 
@@ -236,6 +252,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ApplyRankCapByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.ExperienceNamespaceName = result?.ExperienceNamespaceName;
@@ -269,6 +289,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                     null,
                     () => this._client.DeleteStatusByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -300,6 +324,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 null,
                 () => this._client.VerifyGradeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -329,6 +357,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyGradeUpMaterialByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             return domain;

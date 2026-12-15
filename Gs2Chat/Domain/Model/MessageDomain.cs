@@ -117,6 +117,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                 null,
                 () => this._client.GetMessageByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -145,6 +149,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteMessageAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

@@ -221,6 +221,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 () => this._client.GetCampaignModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -246,6 +250,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 null,
                 () => this._client.IssueAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2SerialKey.Domain.Model.IssueJobDomain(
                 this._gs2,

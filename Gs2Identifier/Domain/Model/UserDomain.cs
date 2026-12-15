@@ -343,6 +343,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.UpdateUserAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -370,6 +374,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.GetUserAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -395,6 +403,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteUserAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -423,6 +435,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 null,
                 () => this._client.CreateIdentifierAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Identifier.Domain.Model.IdentifierDomain(
                 this._gs2,

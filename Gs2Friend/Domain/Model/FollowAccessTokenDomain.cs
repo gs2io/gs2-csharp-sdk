@@ -106,6 +106,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.FollowAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Friend.Domain.Model.FollowUserAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,

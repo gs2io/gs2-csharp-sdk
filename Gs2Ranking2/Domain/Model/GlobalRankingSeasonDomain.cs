@@ -491,6 +491,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.PutGlobalRankingScoreByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.GlobalRankingScoreDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -526,6 +530,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetGlobalRankingByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.GlobalRankingDataDomain(
                 this._gs2,

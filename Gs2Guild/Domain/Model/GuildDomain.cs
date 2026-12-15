@@ -359,6 +359,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetGuildAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -385,6 +389,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.UpdateGuildByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -416,6 +424,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                     null,
                     () => this._client.DeleteMemberByGuildNameAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -446,6 +458,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.UpdateMemberRoleByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -474,6 +490,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.BatchUpdateMemberRoleByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -505,6 +525,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                     null,
                     () => this._client.DeleteGuildByGuildNameAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -535,6 +559,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.IncreaseMaximumCurrentMaximumMemberCountByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -563,6 +591,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.DecreaseMaximumCurrentMaximumMemberCountByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -593,6 +625,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.VerifyCurrentMaximumMemberCountByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -621,6 +657,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.VerifyIncludeMemberByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -648,6 +688,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.SetMaximumCurrentMaximumMemberCountByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

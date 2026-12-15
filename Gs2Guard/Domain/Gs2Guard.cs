@@ -94,6 +94,10 @@ namespace Gs2.Gs2Guard.Domain
                 null,
                 () => this._client.CreateNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Guard.Domain.Model.NamespaceDomain(
                 this._gs2,
                 result?.Item?.Name

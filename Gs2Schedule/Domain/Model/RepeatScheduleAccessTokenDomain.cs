@@ -125,6 +125,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetEventAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.RepeatSchedule;
         }
 

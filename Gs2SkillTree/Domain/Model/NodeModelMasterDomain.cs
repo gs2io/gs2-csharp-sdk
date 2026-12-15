@@ -105,6 +105,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 null,
                 () => this._client.GetNodeModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -130,6 +134,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNodeModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -159,6 +167,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteNodeModelMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

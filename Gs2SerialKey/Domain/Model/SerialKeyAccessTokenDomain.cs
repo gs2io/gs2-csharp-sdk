@@ -113,6 +113,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.UseAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;

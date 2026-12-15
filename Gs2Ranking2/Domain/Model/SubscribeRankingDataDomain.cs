@@ -121,6 +121,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetSubscribeRankingByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
 /* diff --- start
             var domain = this;
  diff --- end */

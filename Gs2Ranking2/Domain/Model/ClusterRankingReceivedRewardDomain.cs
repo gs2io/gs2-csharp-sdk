@@ -120,6 +120,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.CreateClusterRankingReceivedRewardByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -194,6 +198,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetClusterRankingReceivedRewardByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -223,6 +231,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteClusterRankingReceivedRewardByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

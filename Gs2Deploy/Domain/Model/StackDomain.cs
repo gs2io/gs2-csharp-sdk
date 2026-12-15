@@ -429,6 +429,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 () => this._client.GetStackStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -456,6 +460,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 () => this._client.GetStackAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -480,6 +488,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateStackAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -508,6 +520,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 () => this._client.ChangeSetAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items;
             return domain;
         }
@@ -533,6 +549,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateStackFromGitHubAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -562,6 +582,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                     null,
                     () => this._client.DeleteStackAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -589,6 +613,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 null,
                 () => this._client.ForceDeleteStackAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -618,6 +646,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                     null,
                     () => this._client.DeleteStackResourcesAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -646,6 +678,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteStackEntityAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

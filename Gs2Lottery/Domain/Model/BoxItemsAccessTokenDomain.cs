@@ -106,6 +106,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetBoxAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -139,6 +143,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                     this.UserId,
                     null
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

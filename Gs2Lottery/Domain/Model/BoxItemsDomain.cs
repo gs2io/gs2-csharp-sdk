@@ -109,6 +109,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 () => this._client.GetBoxByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -142,6 +146,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                     this.UserId,
                     null
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

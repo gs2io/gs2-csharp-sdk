@@ -125,6 +125,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 null,
                 () => this._client.IncrementPurchaseCountByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Showcase.Domain.Model.RandomDisplayItemDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -168,6 +172,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 null,
                 () => this._client.DecrementPurchaseCountByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Showcase.Domain.Model.RandomDisplayItemDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -210,6 +218,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ForceReDrawByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Showcase.Domain.Model.RandomDisplayItemDomain(
                 this._gs2,

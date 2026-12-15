@@ -352,6 +352,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.AddEntriesByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Dictionary.Domain.Model.EntryDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -384,6 +388,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.ResetByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -412,6 +420,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteEntriesByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
                 items = result.Items; /* diff +++ */
             }
@@ -451,6 +463,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.VerifyEntryCountByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -477,6 +493,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AddLikesByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Dictionary.Domain.Model.LikeDomain(
                 this._gs2,
@@ -510,6 +530,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.ResetLikesByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -538,6 +562,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteLikesByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
                 items = result?.Items; /* diff +++ */
             }

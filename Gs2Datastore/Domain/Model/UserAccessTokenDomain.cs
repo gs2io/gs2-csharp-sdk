@@ -106,6 +106,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.PrepareUploadAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Datastore.Domain.Model.DataObjectAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -139,6 +143,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PrepareDownloadAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Datastore.Domain.Model.DataObjectAccessTokenDomain(
                 this._gs2,
@@ -174,6 +182,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PrepareDownloadByGenerationAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Datastore.Domain.Model.DataObjectAccessTokenDomain(
                 this._gs2,

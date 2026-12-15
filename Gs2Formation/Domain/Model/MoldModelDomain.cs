@@ -114,6 +114,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.GetMoldModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

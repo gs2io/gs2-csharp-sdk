@@ -109,6 +109,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 () => this._client.GetQuestModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

@@ -113,6 +113,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetSubscribeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -143,6 +147,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteSubscribeByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

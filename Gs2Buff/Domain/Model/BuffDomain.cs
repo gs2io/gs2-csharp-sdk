@@ -124,6 +124,10 @@ namespace Gs2.Gs2Buff.Domain.Model
                 null,
                 () => this._client.ApplyBuffByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
 /* diff --- start
             var domain = result?.Items?.Select(v => new Gs2.Gs2Buff.Domain.Model.BuffEntryModelDomain(
                 this._gs2,

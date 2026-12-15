@@ -105,6 +105,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 null,
                 () => this._client.GetStoreSubscriptionContentModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateStoreSubscriptionContentModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -159,6 +167,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteStoreSubscriptionContentModelMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

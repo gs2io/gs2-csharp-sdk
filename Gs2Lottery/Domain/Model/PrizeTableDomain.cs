@@ -221,6 +221,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 null,
                 () => this._client.GetPrizeTableAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

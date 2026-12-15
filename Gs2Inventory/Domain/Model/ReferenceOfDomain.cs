@@ -125,6 +125,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.GetReferenceOfByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -157,6 +161,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyReferenceOfByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Inventory.Domain.Model.ReferenceOfDomain(
                 this._gs2,
@@ -204,6 +212,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteReferenceOfByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

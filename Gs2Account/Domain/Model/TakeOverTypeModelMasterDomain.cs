@@ -105,6 +105,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.CreateTakeOverTypeModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -133,6 +137,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.GetTakeOverTypeModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -158,6 +166,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateTakeOverTypeModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -187,6 +199,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteTakeOverTypeModelMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

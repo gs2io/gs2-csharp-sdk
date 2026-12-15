@@ -121,6 +121,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 null,
                 () => this._client.GetShowcaseByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

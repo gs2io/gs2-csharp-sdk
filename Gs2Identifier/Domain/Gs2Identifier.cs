@@ -94,6 +94,10 @@ namespace Gs2.Gs2Identifier.Domain
                 null,
                 () => this._client.CreateUserAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Identifier.Domain.Model.UserDomain(
                 this._gs2,
                 result?.Item?.Name
@@ -119,6 +123,10 @@ namespace Gs2.Gs2Identifier.Domain
                 null,
                 null,
                 () => this._client.CreateSecurityPolicyAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Identifier.Domain.Model.SecurityPolicyDomain(
                 this._gs2,

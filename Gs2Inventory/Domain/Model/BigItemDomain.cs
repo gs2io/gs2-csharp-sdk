@@ -114,6 +114,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.GetBigItemByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -141,6 +145,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AcquireBigItemByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -172,6 +180,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.ConsumeBigItemByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -201,6 +213,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetBigItemByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -233,6 +249,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     null,
                     () => this._client.DeleteBigItemByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -263,6 +283,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyBigItemByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

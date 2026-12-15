@@ -238,6 +238,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 null,
                 () => this._client.UpdateDataObjectByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -266,6 +270,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PrepareReUploadByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.UploadUrl = result?.UploadUrl;
@@ -297,6 +305,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 null,
                 () => this._client.DoneUploadByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -326,6 +338,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteDataObjectByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -357,6 +373,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 null,
                 () => this._client.PrepareDownloadByUserIdAndDataObjectNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.FileUrl = result?.FileUrl;
             domain.ContentLength = result?.ContentLength;
@@ -387,6 +407,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PrepareDownloadByUserIdAndDataObjectNameAndGenerationAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.FileUrl = result?.FileUrl;

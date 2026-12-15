@@ -114,6 +114,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 null,
                 () => this._client.GetJoinedSeasonGatheringByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

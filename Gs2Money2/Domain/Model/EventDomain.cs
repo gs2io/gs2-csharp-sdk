@@ -109,6 +109,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 null,
                 () => this._client.GetEventByTransactionIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

@@ -102,6 +102,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.CreatePasswordAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -129,6 +133,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.GetPasswordAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -153,6 +161,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 null,
                 () => this._client.EnableMfaAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.ChallengeToken = result?.ChallengeToken;
@@ -182,6 +194,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.ChallengeMfaAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -208,6 +224,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 null,
                 () => this._client.DisableMfaAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -236,6 +256,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                     null,
                     null,
                     () => this._client.DeletePasswordAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

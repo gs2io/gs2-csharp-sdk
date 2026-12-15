@@ -119,6 +119,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.FreezeMasterDataByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -144,6 +148,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 null,
                 () => this._client.SignFreezeMasterDataTimestampAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Body = domain.Body = result?.Body;

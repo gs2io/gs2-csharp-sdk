@@ -105,6 +105,10 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
                 null,
                 () => this._client.GetSeasonModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

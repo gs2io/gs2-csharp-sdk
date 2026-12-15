@@ -608,6 +608,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 null,
                 () => this._client.CreateGatheringByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Matchmaking.Domain.Model.GatheringDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -640,6 +644,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteGatheringAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -676,6 +684,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PutResultAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Matchmaking.Domain.Model.RatingDomain(
                 this._gs2,

@@ -111,6 +111,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.CreateTakeOverAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -139,6 +143,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.CreateTakeOverOpenIdConnectAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -169,6 +177,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetTakeOverAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -195,6 +207,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateTakeOverAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -226,6 +242,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteTakeOverAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

@@ -105,6 +105,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.GetPropertyFormModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

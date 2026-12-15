@@ -122,6 +122,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
  diff --- end */
                 () => this._wsclient.SetUserIdByUserIdAsync(request) /* diff +++ */
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;

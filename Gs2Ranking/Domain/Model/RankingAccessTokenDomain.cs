@@ -117,6 +117,10 @@ namespace Gs2.Gs2Ranking.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetRankingAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

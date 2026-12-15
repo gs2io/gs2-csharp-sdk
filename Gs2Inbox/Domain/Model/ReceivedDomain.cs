@@ -105,6 +105,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                 null,
                 () => this._client.GetReceivedByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UpdateReceivedByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -159,6 +167,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteReceivedByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

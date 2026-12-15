@@ -105,6 +105,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 null,
                 () => this._client.GetNodeModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

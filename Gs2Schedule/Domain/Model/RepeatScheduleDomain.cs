@@ -128,6 +128,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 null,
                 () => this._client.GetEventByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.RepeatSchedule;
         }
     }

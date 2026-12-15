@@ -281,6 +281,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.SendInGameLogByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Log.Domain.Model.InGameLogDomain(
                 this._gs2,
                 this.NamespaceName,

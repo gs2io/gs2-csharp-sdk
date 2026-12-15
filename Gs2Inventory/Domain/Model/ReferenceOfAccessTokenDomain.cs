@@ -122,6 +122,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetReferenceOfAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -154,6 +158,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyReferenceOfAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Inventory.Domain.Model.ReferenceOfAccessTokenDomain(
                 this._gs2,
@@ -201,6 +209,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteReferenceOfAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

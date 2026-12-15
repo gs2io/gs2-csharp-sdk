@@ -365,6 +365,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.PutSubscribeRankingScoreByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.SubscribeRankingScoreDomain(
                 this._gs2,
                 this.NamespaceName,

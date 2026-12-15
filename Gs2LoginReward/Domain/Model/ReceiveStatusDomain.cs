@@ -110,6 +110,10 @@ namespace Gs2.Gs2LoginReward.Domain.Model
                 null,
                 () => this._client.GetReceiveStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -137,6 +141,10 @@ namespace Gs2.Gs2LoginReward.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteReceiveStatusByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -168,6 +176,10 @@ namespace Gs2.Gs2LoginReward.Domain.Model
                 null,
                 () => this._client.MarkReceivedByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -196,6 +208,10 @@ namespace Gs2.Gs2LoginReward.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UnmarkReceivedByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

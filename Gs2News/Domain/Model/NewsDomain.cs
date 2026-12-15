@@ -107,6 +107,10 @@ namespace Gs2.Gs2News.Domain.Model
                 null,
                 () => this._client.WantGrantByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2News.Domain.Model.SetCookieRequestEntryDomain(
                 this._gs2,
                 request.NamespaceName,

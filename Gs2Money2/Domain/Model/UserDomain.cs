@@ -489,6 +489,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 null,
                 () => this._client.VerifyReceiptByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Money2.Domain.Model.EventDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -522,6 +526,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 null,
                 () => this._client.AllocateSubscriptionStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Money2.Domain.Model.SubscriptionStatusDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -554,6 +562,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.TakeoverSubscriptionStatusByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Money2.Domain.Model.SubscriptionStatusDomain(
                 this._gs2,

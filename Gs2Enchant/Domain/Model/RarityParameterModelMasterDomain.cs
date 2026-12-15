@@ -105,6 +105,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.GetRarityParameterModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateRarityParameterModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -159,6 +167,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteRarityParameterModelMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

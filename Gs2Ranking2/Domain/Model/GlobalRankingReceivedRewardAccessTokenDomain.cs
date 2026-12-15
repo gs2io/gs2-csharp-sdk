@@ -116,6 +116,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.CreateGlobalRankingReceivedRewardAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -198,6 +202,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetGlobalRankingReceivedRewardAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             return result?.Item;
         }

@@ -105,6 +105,10 @@ namespace Gs2.Gs2LoginReward.Domain.Model
                 null,
                 () => this._client.GetBonusModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

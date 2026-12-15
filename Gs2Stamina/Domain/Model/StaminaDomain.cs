@@ -112,6 +112,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.GetStaminaByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -138,6 +142,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UpdateStaminaByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -168,6 +176,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.ConsumeStaminaByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -196,6 +208,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ApplyStaminaByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -226,6 +242,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.RecoverStaminaByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.OverflowValue = result?.OverflowValue;
 
@@ -255,6 +275,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RecoverStaminaByRateByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.RecoverValue = result?.RecoverValue;
@@ -287,6 +311,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.RaiseMaxValueByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -315,6 +343,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.DecreaseMaxValueByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -345,6 +377,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.SetMaxValueByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -374,6 +410,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.SetRecoverIntervalByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -402,6 +442,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetRecoverValueByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -433,6 +477,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                     null,
                     () => this._client.DeleteStaminaByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -463,6 +511,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.VerifyStaminaValueByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -491,6 +543,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyStaminaMaxValueByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -521,6 +577,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.VerifyStaminaRecoverIntervalMinutesByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -550,6 +610,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.VerifyStaminaRecoverValueByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -578,6 +642,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyStaminaOverflowValueByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

@@ -109,6 +109,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 null,
                 () => this._client.SetFirebaseTokenByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -137,6 +141,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 null,
                 () => this._client.GetFirebaseTokenByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -163,6 +171,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteFirebaseTokenByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -192,6 +204,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SendMobileNotificationByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             return domain;

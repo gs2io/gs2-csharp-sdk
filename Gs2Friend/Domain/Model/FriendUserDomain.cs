@@ -113,6 +113,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.GetFriendByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

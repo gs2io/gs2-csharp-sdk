@@ -234,6 +234,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.FollowByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Friend.Domain.Model.FollowUserDomain(
                 this._gs2,
                 this.NamespaceName,

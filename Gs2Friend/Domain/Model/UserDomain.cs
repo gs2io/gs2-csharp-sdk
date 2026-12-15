@@ -760,6 +760,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.VerifyFollowByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -787,6 +791,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.VerifyFriendByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -813,6 +821,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyFriendCountByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             return domain;
@@ -849,6 +861,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SendRequestByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
 /* diff --- start
             var domain = new Gs2.Gs2Friend.Domain.Model.FriendRequestDomain(

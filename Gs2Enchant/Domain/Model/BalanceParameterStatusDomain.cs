@@ -114,6 +114,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.GetBalanceParameterStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -141,6 +145,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyBalanceParameterStatusByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -173,6 +181,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                     null,
                     () => this._client.DeleteBalanceParameterStatusByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -204,6 +216,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.ReDrawBalanceParameterStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -233,6 +249,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetBalanceParameterStatusByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

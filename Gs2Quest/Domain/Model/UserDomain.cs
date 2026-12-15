@@ -342,6 +342,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 () => this._client.CreateProgressByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Quest.Domain.Model.ProgressDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -413,6 +417,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RestoreProgressByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Quest.Domain.Model.ProgressDomain(
                 this._gs2,

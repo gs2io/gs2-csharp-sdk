@@ -113,6 +113,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.GetFollowByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -139,6 +143,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UnfollowByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

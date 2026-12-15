@@ -106,6 +106,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateGatheringAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -134,6 +138,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PingAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -164,6 +172,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.CancelMatchmakingAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -193,6 +205,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.EarlyCompleteAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -220,6 +236,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetGatheringAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             return result?.Item;
         }

@@ -109,6 +109,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 () => this._client.GetMissionTaskModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateMissionTaskModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -165,6 +173,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteMissionTaskModelMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

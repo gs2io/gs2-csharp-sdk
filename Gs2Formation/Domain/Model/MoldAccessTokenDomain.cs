@@ -108,6 +108,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetMoldAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -134,6 +138,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SubMoldCapacityAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -164,6 +172,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteMoldAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

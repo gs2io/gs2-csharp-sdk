@@ -109,6 +109,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetIgnoreUserByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.AddIgnoreUserByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -165,6 +173,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                     this.GuildName,
                     null,
                     () => this._client.DeleteIgnoreUserByGuildNameAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

@@ -1080,6 +1080,69 @@ namespace Gs2.Core.Domain
             return true;
         }
 
+        // Puts into the cache what the transactions issued by scripts (and by GS2-StateMachine)
+        // during a call changed. Calls that return a transaction do this when building it,
+        // so this is for the ones that return only their own model.
+        public void UpdateCacheFromScriptTransactionResults(
+            global::Gs2.Core.Model.ResultMetadata metadata,
+            int? timeOffset
+        )
+        {
+            if (metadata?.ScriptTransactionResults == null)
+            {
+                return;
+            }
+            // The server discards every write of the call when one of these failed,
+            // so none of them is applied unless all succeeded. The model the call
+            // returned has already been cached by then, and is left as it is.
+            foreach (var scriptTransactionResult in metadata.ScriptTransactionResults)
+            {
+                var transactionId = scriptTransactionResult?.TransactionId;
+                var result = scriptTransactionResult?.TransactionResult;
+                for (var i = 0; i < (result?.VerifyResults?.Length ?? 0); i++)
+                {
+                    var verifyResult = result.VerifyResults[i];
+                    if (verifyResult.StatusCode / 100 != 2)
+                    {
+                        throw TransactionConfiguration.ExtractVerifyError(this._sheetConfiguration, this.Cache, transactionId + "[" + i + "]", timeOffset, verifyResult.Action, verifyResult.VerifyRequest, verifyResult.VerifyResult, verifyResult.StatusCode ?? 999);
+                    }
+                }
+                foreach (var consumeResult in result?.ConsumeResults ?? Array.Empty<global::Gs2.Core.Model.ConsumeActionResult>())
+                {
+                    if (consumeResult.StatusCode / 100 != 2)
+                    {
+                        throw Gs2Exception.ExtractError(consumeResult.Action, consumeResult.ConsumeResult, consumeResult.StatusCode ?? 999);
+                    }
+                }
+                foreach (var acquireResult in result?.AcquireResults ?? Array.Empty<global::Gs2.Core.Model.AcquireActionResult>())
+                {
+                    if (acquireResult.StatusCode / 100 != 2)
+                    {
+                        throw Gs2Exception.ExtractError(acquireResult.Action, acquireResult.AcquireResult, acquireResult.StatusCode ?? 999);
+                    }
+                }
+            }
+            foreach (var scriptTransactionResult in metadata.ScriptTransactionResults)
+            {
+                var transactionId = scriptTransactionResult?.TransactionId;
+                var result = scriptTransactionResult?.TransactionResult;
+                for (var i = 0; i < (result?.VerifyResults?.Length ?? 0); i++)
+                {
+                    var verifyResult = result.VerifyResults[i];
+                    this._sheetConfiguration.VerifyActionEventHandler?.Invoke(this.Cache, transactionId + "[" + i + "]", timeOffset, verifyResult.Action, verifyResult.VerifyRequest, verifyResult.VerifyResult);
+                }
+                for (var i = 0; i < (result?.ConsumeResults?.Length ?? 0); i++)
+                {
+                    var consumeResult = result.ConsumeResults[i];
+                    this._sheetConfiguration.ConsumeActionEventHandler?.Invoke(this.Cache, transactionId + "[" + i + "]", timeOffset, consumeResult.Action, consumeResult.ConsumeRequest, consumeResult.ConsumeResult);
+                }
+                foreach (var acquireResult in result?.AcquireResults ?? Array.Empty<global::Gs2.Core.Model.AcquireActionResult>())
+                {
+                    this._sheetConfiguration.AcquireActionEventHandler?.Invoke(this.Cache, transactionId, timeOffset, acquireResult.Action, acquireResult.AcquireRequest, acquireResult.AcquireResult);
+                }
+            }
+        }
+
         public void UpdateCacheFromJobResult(
             int? timeOffset,
             Job job,

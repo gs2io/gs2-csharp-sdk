@@ -105,6 +105,10 @@ namespace Gs2.Gs2Freeze.Domain.Model
                 null,
                 () => this._client.GetOutputAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

@@ -111,6 +111,10 @@ namespace Gs2.Gs2Money.Domain.Model
                 null,
                 () => this._client.GetWalletByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -137,6 +141,10 @@ namespace Gs2.Gs2Money.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.DepositByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -166,6 +174,10 @@ namespace Gs2.Gs2Money.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.WithdrawByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.Price = result?.Price;

@@ -119,6 +119,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetSendRequestByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

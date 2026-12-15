@@ -110,6 +110,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetSubscribeAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteSubscribeAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

@@ -105,6 +105,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.GetTakeOverTypeModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

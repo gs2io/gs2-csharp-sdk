@@ -383,6 +383,10 @@ namespace Gs2.Gs2Money.Domain.Model
                 null,
                 () => this._client.RecordReceiptAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Money.Domain.Model.ReceiptDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -415,6 +419,10 @@ namespace Gs2.Gs2Money.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RevertRecordReceiptAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Money.Domain.Model.ReceiptDomain(
                 this._gs2,

@@ -105,6 +105,10 @@ namespace Gs2.Gs2Limit.Domain.Model
                 null,
                 () => this._client.GetLimitModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

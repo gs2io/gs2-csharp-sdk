@@ -137,6 +137,10 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
                 null,
                 () => this._client.GetBallotByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
 /* diff --- start
             return result?.Item;
  diff --- end */

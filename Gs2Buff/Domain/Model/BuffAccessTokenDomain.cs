@@ -129,6 +129,13 @@ namespace Gs2.Gs2Buff.Domain.Model
                 () => this._client.ApplyBuffAsync(request)
             );
 /* diff --- start
+            _gs2.UpdateCacheFromScriptTransactionResults(
+ diff --- end */
+            Gs2.UpdateCacheFromScriptTransactionResults( /* diff +++ */
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
+/* diff --- start
             var domain = result?.Items?.Select(v => new Gs2.Gs2Buff.Domain.Model.BuffEntryModelAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,

@@ -225,6 +225,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 null,
                 () => this._client.RestoreStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2SkillTree.Domain.Model.StatusDomain(
                 this._gs2,
                 this.NamespaceName,

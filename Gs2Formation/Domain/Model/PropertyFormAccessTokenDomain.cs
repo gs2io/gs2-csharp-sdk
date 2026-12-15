@@ -113,6 +113,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetPropertyFormAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetPropertyFormWithSignatureAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.Body = result?.Body;
@@ -173,6 +181,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetPropertyFormAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -202,6 +214,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetPropertyFormWithSignatureAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -233,6 +249,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetPropertyFormWithVerifyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -263,6 +283,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeletePropertyFormAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

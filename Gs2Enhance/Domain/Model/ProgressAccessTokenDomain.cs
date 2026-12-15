@@ -105,6 +105,10 @@ namespace Gs2.Gs2Enhance.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetProgressAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -233,6 +237,10 @@ namespace Gs2.Gs2Enhance.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteProgressAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

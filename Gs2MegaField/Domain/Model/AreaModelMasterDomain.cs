@@ -221,6 +221,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 () => this._client.GetAreaModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -246,6 +250,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateAreaModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -276,6 +284,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                     null,
                     () => this._client.DeleteAreaModelMasterAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -304,6 +316,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 null,
                 () => this._client.CreateLayerModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2MegaField.Domain.Model.LayerModelMasterDomain(
                 this._gs2,

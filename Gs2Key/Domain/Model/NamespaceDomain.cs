@@ -334,6 +334,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.GetNamespaceStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -361,6 +365,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.GetNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -385,6 +393,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNamespaceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -414,6 +426,10 @@ namespace Gs2.Gs2Key.Domain.Model
                     null,
                     () => this._client.DeleteNamespaceAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -441,6 +457,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 null,
                 () => this._client.CreateKeyAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Key.Domain.Model.KeyDomain(
                 this._gs2,
@@ -472,6 +492,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 null,
                 () => this._client.CreateGitHubApiKeyAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Key.Domain.Model.GitHubApiKeyDomain(
                 this._gs2,

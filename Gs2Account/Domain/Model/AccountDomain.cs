@@ -371,6 +371,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.UpdateTimeOffsetAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -398,6 +402,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UpdateBannedAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -427,6 +435,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.AddBanAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -454,6 +466,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RemoveBanAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -483,6 +499,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.GetAccountAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -509,6 +529,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteAccountAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -538,6 +562,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AuthenticationAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.BanStatuses = result?.BanStatuses;
@@ -570,6 +598,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.RequestDeletionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -597,6 +629,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.CancelDeletionAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -626,6 +662,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.CancelDeletionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -654,6 +694,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.ExecuteDeletionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -681,6 +725,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.IssueTakeOverCodeByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Account.Domain.Model.TakeOverDomain(
                 this._gs2,
@@ -715,6 +763,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.CreateTakeOverOpenIdConnectAndByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Account.Domain.Model.TakeOverDomain(
                 this._gs2,
@@ -752,6 +804,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteTakeOverByUserIdentifierAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
 /* diff +++ start */
                 var domain = new Gs2.Gs2Account.Domain.Model.TakeOverDomain(
@@ -804,6 +860,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     null,
                     () => this._client.DeleteTakeOverByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
 /* diff +++ start */
                 var domain = new Gs2.Gs2Account.Domain.Model.TakeOverDomain(
                     this._gs2,
@@ -847,6 +907,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.GetAuthorizationUrlAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.AuthorizationUrl = domain.AuthorizationUrl = result?.AuthorizationUrl;
             return domain;
@@ -881,6 +945,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteDataOwnerByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
 /* diff +++ start */
                 var domain = new Gs2.Gs2Account.Domain.Model.DataOwnerDomain(
@@ -930,6 +998,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeletePlatformIdByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
 /* diff +++ start */
                 var domain = new Gs2.Gs2Account.Domain.Model.PlatformIdDomain(

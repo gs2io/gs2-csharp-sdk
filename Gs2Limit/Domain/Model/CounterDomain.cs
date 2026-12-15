@@ -114,6 +114,10 @@ namespace Gs2.Gs2Limit.Domain.Model
                 null,
                 () => this._client.GetCounterByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -141,6 +145,10 @@ namespace Gs2.Gs2Limit.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.CountUpByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -171,6 +179,10 @@ namespace Gs2.Gs2Limit.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.CountDownByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -203,6 +215,10 @@ namespace Gs2.Gs2Limit.Domain.Model
                     null,
                     () => this._client.DeleteCounterByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -233,6 +249,10 @@ namespace Gs2.Gs2Limit.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyCounterByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

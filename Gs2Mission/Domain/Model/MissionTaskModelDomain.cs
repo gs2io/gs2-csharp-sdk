@@ -109,6 +109,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 () => this._client.GetMissionTaskModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

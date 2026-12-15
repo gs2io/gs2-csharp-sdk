@@ -128,6 +128,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 () => this._client.FetchPositionFromSystemAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2MegaField.Domain.Model.SpatialDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -163,6 +167,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.NearUserIdsFromSystemAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
 /* diff --- start
             var domain = result?.Items?.Select(v => new Gs2.Gs2MegaField.Domain.Model.SpatialDomain(

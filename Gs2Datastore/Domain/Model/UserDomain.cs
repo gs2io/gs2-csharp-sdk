@@ -241,6 +241,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 null,
                 () => this._client.PrepareUploadByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Datastore.Domain.Model.DataObjectDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -274,6 +278,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PrepareDownloadByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Datastore.Domain.Model.DataObjectDomain(
                 this._gs2,
@@ -309,6 +317,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PrepareDownloadByGenerationAndUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Datastore.Domain.Model.DataObjectDomain(
                 this._gs2,

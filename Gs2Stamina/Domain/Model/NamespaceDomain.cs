@@ -718,6 +718,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.GetNamespaceStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -745,6 +749,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.GetNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -769,6 +777,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNamespaceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -798,6 +810,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                     null,
                     () => this._client.DeleteNamespaceAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -825,6 +841,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 null,
                 () => this._client.CreateMaxStaminaTableMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Stamina.Domain.Model.MaxStaminaTableMasterDomain(
                 this._gs2,
@@ -857,6 +877,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.CreateRecoverIntervalTableMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Stamina.Domain.Model.RecoverIntervalTableMasterDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -888,6 +912,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 () => this._client.CreateRecoverValueTableMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Stamina.Domain.Model.RecoverValueTableMasterDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -918,6 +946,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 null,
                 null,
                 () => this._client.CreateStaminaModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Stamina.Domain.Model.StaminaModelMasterDomain(
                 this._gs2,

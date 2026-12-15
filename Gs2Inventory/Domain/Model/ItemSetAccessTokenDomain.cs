@@ -119,6 +119,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetItemSetAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Items;
         }
 
@@ -147,6 +151,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetItemWithSignatureAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             this.Body = result?.Body;
@@ -180,6 +188,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ConsumeItemSetAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             return domain;
         }
@@ -210,6 +222,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyItemSetAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             return domain;
         }
@@ -239,6 +255,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.AddReferenceOfAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Inventory.Domain.Model.ReferenceOfAccessTokenDomain(
                 this._gs2,

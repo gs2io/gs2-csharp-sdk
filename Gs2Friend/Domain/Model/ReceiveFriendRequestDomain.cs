@@ -138,6 +138,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.GetReceiveRequestByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
 /* diff --- start
             return result?.Item;
  diff --- end */
@@ -183,6 +187,12 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.AcceptRequestByUserIdAsync(request)
             );
+/* diff +++ start */
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
+/* diff +++ end */
 /* diff --- start
             _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendRequest>(
                 (null as Gs2.Gs2Friend.Model.SendFriendRequest).CacheParentKey(
@@ -229,6 +239,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                     false,
                     null
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Friend.Domain.Model.FriendRequestDomain(
  diff --- end */
@@ -281,6 +295,12 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.RejectRequestByUserIdAsync(request)
             );
+/* diff +++ start */
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
+/* diff +++ end */
 /* diff --- start
             _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendRequest>(
                 (null as Gs2.Gs2Friend.Model.SendFriendRequest).CacheParentKey(
@@ -327,6 +347,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                     false,
                     null
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Friend.Domain.Model.FriendRequestDomain(
  diff --- end */

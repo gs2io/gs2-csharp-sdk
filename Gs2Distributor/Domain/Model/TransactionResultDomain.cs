@@ -110,6 +110,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.GetTransactionResultByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

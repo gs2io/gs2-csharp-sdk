@@ -111,6 +111,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetJobResultAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

@@ -138,6 +138,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.ApplyBlackListByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.NewContextStack = result?.NewContextStack;
             domain._newBlackList = result?.Item; /* diff +++ */
@@ -171,6 +175,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.RegisterBlackListByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.NewContextStack = result?.NewContextStack;
             domain._newBlackList = result?.Item; /* diff +++ */
@@ -200,6 +208,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UnregisterBlackListByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             domain.NewContextStack = result?.NewContextStack;

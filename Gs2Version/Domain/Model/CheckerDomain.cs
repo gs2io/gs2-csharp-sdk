@@ -110,6 +110,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 null,
                 () => this._client.CheckVersionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.ProjectToken = domain.ProjectToken = result?.ProjectToken;
             this.Warnings = domain.Warnings = result?.Warnings;

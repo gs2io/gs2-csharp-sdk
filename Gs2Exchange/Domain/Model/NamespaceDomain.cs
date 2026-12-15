@@ -596,6 +596,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 () => this._client.GetNamespaceStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -623,6 +627,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 () => this._client.GetNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -647,6 +655,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNamespaceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -676,6 +688,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                     null,
                     () => this._client.DeleteNamespaceAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -703,6 +719,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 null,
                 () => this._client.CreateRateModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Exchange.Domain.Model.RateModelMasterDomain(
                 this._gs2,
@@ -734,6 +754,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 null,
                 () => this._client.CreateIncrementalRateModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Exchange.Domain.Model.IncrementalRateModelMasterDomain(
                 this._gs2,

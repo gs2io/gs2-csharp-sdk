@@ -109,6 +109,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 null,
                 () => this._client.AcceptByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -137,6 +141,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RejectByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -167,6 +175,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 null,
                 () => this._client.GetAcceptVersionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -194,6 +206,10 @@ namespace Gs2.Gs2Version.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteAcceptVersionByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

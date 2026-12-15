@@ -105,6 +105,10 @@ namespace Gs2.Gs2Realtime.Domain.Model
                 null,
                 () => this._client.GetRoomAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -131,6 +135,10 @@ namespace Gs2.Gs2Realtime.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteRoomAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

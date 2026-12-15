@@ -221,6 +221,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.GetInventoryModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -246,6 +250,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateInventoryModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -276,6 +284,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     null,
                     () => this._client.DeleteInventoryModelMasterAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -304,6 +316,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 null,
                 () => this._client.CreateItemModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Inventory.Domain.Model.ItemModelMasterDomain(
                 this._gs2,

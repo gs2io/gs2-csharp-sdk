@@ -104,6 +104,10 @@ namespace Gs2.Gs2Auth.Domain.Model
                 null,
                 () => this._client.LoginAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Token = domain.Token = result?.Token;
             this.UserId = domain.UserId = result?.UserId;
@@ -129,6 +133,10 @@ namespace Gs2.Gs2Auth.Domain.Model
                 null,
                 null,
                 () => this._client.LoginBySignatureAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Token = domain.Token = result?.Token;
@@ -161,6 +169,10 @@ namespace Gs2.Gs2Auth.Domain.Model
                 null,
                 () => this._client.FederationAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Token = domain.Token = result?.Token;
             this.UserId = domain.UserId = result?.UserId;
@@ -191,6 +203,10 @@ namespace Gs2.Gs2Auth.Domain.Model
                 null,
                 null,
                 () => this._client.IssueTimeOffsetTokenByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Token = domain.Token = result?.Token;

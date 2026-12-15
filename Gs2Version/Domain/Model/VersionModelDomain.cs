@@ -105,6 +105,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 null,
                 () => this._client.GetVersionModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

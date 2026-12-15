@@ -110,6 +110,10 @@ namespace Gs2.Gs2Money.Domain.Model
                 null,
                 () => this._client.GetByUserIdAndTransactionIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;

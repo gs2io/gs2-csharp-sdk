@@ -110,6 +110,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 () => this._client.GetAwaitByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -260,6 +264,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 () => this._client.SkipByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -289,6 +297,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteAwaitByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

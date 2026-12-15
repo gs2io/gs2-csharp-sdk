@@ -110,6 +110,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.GetLevelSyncByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -136,6 +140,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetLevelSyncByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -166,6 +174,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.SetLevelSyncCapacityByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -194,6 +206,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AddLevelSyncCapacityByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -224,6 +240,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 null,
                 () => this._client.SubLevelSyncCapacityByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -253,6 +273,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteLevelSyncByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

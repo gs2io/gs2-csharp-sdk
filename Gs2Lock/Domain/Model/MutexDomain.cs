@@ -110,6 +110,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                 null,
                 () => this._client.LockByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -138,6 +142,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UnlockByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -168,6 +176,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                 null,
                 () => this._client.GetMutexByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -195,6 +207,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteMutexByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

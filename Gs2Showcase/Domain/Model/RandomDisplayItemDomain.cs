@@ -113,6 +113,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 null,
                 () => this._client.GetRandomDisplayItemByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

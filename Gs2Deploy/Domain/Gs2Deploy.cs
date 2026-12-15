@@ -96,6 +96,10 @@ namespace Gs2.Gs2Deploy.Domain
                 null,
                 () => this._client.PreCreateStackAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;
             this.UploadUrl = domain.UploadUrl = result?.UploadUrl;
@@ -120,6 +124,10 @@ namespace Gs2.Gs2Deploy.Domain
                 null,
                 null,
                 () => this._client.CreateStackAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Deploy.Domain.Model.StackDomain(
                 this._gs2,
@@ -147,6 +155,10 @@ namespace Gs2.Gs2Deploy.Domain
                 null,
                 () => this._client.CreateStackFromGitHubAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Deploy.Domain.Model.StackDomain(
                 this._gs2,
                 result?.Item?.Name
@@ -173,6 +185,10 @@ namespace Gs2.Gs2Deploy.Domain
                 null,
                 () => this._client.PreValidateAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;
             this.UploadUrl = domain.UploadUrl = result?.UploadUrl;
@@ -197,6 +213,10 @@ namespace Gs2.Gs2Deploy.Domain
                 null,
                 null,
                 () => this._client.ValidateAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             return domain;

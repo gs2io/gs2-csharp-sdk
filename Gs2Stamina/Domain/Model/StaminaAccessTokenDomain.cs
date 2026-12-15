@@ -109,6 +109,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetStaminaAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.ConsumeStaminaAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -165,6 +173,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ApplyStaminaAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -193,6 +205,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.DecreaseMaxValueAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -223,6 +239,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetMaxValueByStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -251,6 +271,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetRecoverIntervalByStatusAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -281,6 +305,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetRecoverValueByStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -309,6 +337,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyStaminaValueAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -339,6 +371,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyStaminaMaxValueAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -367,6 +403,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyStaminaRecoverIntervalMinutesAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -397,6 +437,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyStaminaRecoverValueAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -425,6 +469,10 @@ namespace Gs2.Gs2Stamina.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyStaminaOverflowValueAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

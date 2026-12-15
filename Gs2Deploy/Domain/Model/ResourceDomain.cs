@@ -105,6 +105,10 @@ namespace Gs2.Gs2Deploy.Domain.Model
                 null,
                 () => this._client.GetResourceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

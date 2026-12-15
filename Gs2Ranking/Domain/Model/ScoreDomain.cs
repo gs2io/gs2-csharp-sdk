@@ -121,6 +121,10 @@ namespace Gs2.Gs2Ranking.Domain.Model
                 null,
                 () => this._client.GetScoreByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

@@ -134,6 +134,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetSubscribeRankingModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

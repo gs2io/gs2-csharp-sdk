@@ -105,6 +105,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 null,
                 () => this._client.GetCategoryModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

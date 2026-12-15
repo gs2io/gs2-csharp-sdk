@@ -238,6 +238,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 null,
                 () => this._client.SendNotificationAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Protocol = domain.Protocol = result?.Protocol;
             this.SendConnectionIds = domain.SendConnectionIds = result?.SendConnectionIds;
@@ -266,6 +270,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.DisconnectByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Gateway.Domain.Model.WebSocketSessionDomain(
                 this._gs2,
@@ -296,6 +304,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.DisconnectAllAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             return domain;

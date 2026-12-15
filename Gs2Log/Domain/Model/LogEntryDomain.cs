@@ -97,6 +97,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.GetLogAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -120,6 +124,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 null,
                 () => this._client.QueryFacetsAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Log.Domain.Model.FacetDomain(
                 this._gs2
@@ -145,6 +153,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 null,
                 () => this._client.GetTraceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Parallels = domain.Parallels = result?.Parallels;

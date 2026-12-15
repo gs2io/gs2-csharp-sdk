@@ -81,6 +81,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetTransactionDefaultConfigAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var newGs2 =  new Core.Domain.Gs2(
                 this.Gs2.RestSession,
                 this.Gs2.WebSocketSession,

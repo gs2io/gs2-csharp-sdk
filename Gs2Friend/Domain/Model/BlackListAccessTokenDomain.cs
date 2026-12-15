@@ -135,6 +135,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ApplyBlackListAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             domain.NewContextStack = result?.NewContextStack;
             domain._newBlackList = result?.Item; /* diff +++ */
@@ -168,6 +172,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.RegisterBlackListAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             domain.NewContextStack = result?.NewContextStack;
             domain._newBlackList = result?.Item; /* diff +++ */
@@ -197,6 +205,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.UnregisterBlackListAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.NewContextStack = result?.NewContextStack;

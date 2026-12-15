@@ -827,6 +827,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetNamespaceStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -854,6 +858,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -878,6 +886,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNamespaceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -907,6 +919,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     null,
                     () => this._client.DeleteNamespaceAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -934,6 +950,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 null,
                 () => this._client.CreateGlobalRankingModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.GlobalRankingModelMasterDomain(
                 this._gs2,
@@ -966,6 +986,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.CreateSubscribeRankingModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.SubscribeRankingModelMasterDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -996,6 +1020,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 null,
                 () => this._client.CreateClusterRankingModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.ClusterRankingModelMasterDomain(
                 this._gs2,

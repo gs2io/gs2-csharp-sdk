@@ -110,6 +110,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 () => this._client.GetIssueJobAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -136,6 +140,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 null,
                 () => this._client.InvalidateIssueJobAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

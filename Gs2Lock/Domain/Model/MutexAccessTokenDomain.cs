@@ -107,6 +107,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.LockAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -136,6 +140,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.UnlockAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -164,6 +172,10 @@ namespace Gs2.Gs2Lock.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetMutexAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             return result?.Item;
         }

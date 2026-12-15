@@ -113,6 +113,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetGlobalRankingScoreByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -141,6 +145,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteGlobalRankingScoreByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -172,6 +180,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyGlobalRankingScoreByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

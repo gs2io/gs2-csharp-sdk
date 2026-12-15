@@ -109,6 +109,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.GetLikeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

@@ -213,6 +213,10 @@ namespace Gs2.Gs2Freeze.Domain.Model
                 null,
                 () => this._client.GetStageAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -237,6 +241,10 @@ namespace Gs2.Gs2Freeze.Domain.Model
                 null,
                 null,
                 () => this._client.PromoteStageAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -264,6 +272,10 @@ namespace Gs2.Gs2Freeze.Domain.Model
                 null,
                 null,
                 () => this._client.RollbackStageAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

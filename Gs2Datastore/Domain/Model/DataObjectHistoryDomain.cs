@@ -113,6 +113,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 null,
                 () => this._client.GetDataObjectHistoryByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

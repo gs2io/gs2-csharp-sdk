@@ -234,6 +234,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 () => this._client.GetQuestGroupModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -259,6 +263,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateQuestGroupModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -289,6 +297,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                     null,
                     () => this._client.DeleteQuestGroupModelMasterAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -317,6 +329,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 null,
                 () => this._client.CreateQuestModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Quest.Domain.Model.QuestModelMasterDomain(
                 this._gs2,

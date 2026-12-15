@@ -105,6 +105,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 null,
                 () => this._client.GetRandomShowcaseMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateRandomShowcaseMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -159,6 +167,10 @@ namespace Gs2.Gs2Showcase.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteRandomShowcaseMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

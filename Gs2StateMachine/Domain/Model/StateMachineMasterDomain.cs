@@ -105,6 +105,10 @@ namespace Gs2.Gs2StateMachine.Domain.Model
                 null,
                 () => this._client.GetStateMachineMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -131,6 +135,10 @@ namespace Gs2.Gs2StateMachine.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteStateMachineMasterAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

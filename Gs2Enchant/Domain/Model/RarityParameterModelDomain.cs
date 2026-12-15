@@ -105,6 +105,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.GetRarityParameterModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

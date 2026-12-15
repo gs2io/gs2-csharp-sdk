@@ -106,6 +106,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetSubscriptionStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

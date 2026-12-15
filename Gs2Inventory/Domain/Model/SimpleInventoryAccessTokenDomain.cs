@@ -108,6 +108,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ConsumeSimpleItemsAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Inventory.Domain.Model.SimpleItemAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,

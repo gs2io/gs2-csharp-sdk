@@ -113,6 +113,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.RequestDeletionAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.IssueTakeOverCodeAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain(
                 this._gs2,
@@ -177,6 +185,10 @@ namespace Gs2.Gs2Account.Domain.Model
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteTakeOverAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
+                );
             }
             catch (NotFoundException e) {}
  diff --- end */
@@ -190,6 +202,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.DeleteTakeOverAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
 /* diff +++ end */
             var domain = new Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain(

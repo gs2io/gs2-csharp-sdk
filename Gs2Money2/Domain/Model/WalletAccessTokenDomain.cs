@@ -109,6 +109,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetWalletAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.WithdrawAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             this.WithdrawTransactions = result.WithdrawTransactions; /* diff +++ */
             var domain = this;

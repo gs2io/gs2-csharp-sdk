@@ -106,6 +106,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetFirebaseTokenAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -134,6 +138,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetFirebaseTokenAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -160,6 +168,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteFirebaseTokenAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

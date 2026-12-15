@@ -116,6 +116,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._wsclient.SetUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;

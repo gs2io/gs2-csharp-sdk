@@ -393,6 +393,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.GetNamespaceStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -420,6 +424,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.GetNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -444,6 +452,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNamespaceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -472,6 +484,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteNamespaceAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -513,6 +529,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
  diff --- end */
                 () => this._client.SetTransactionDefaultConfigAsync(request) /* diff +++ */
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.NewContextStack = result.NewContextStack; /* diff +++ */
             return domain;
@@ -536,6 +556,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 null,
                 () => this._client.BatchExecuteApiAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Results = domain.Results = result?.Results;
@@ -563,6 +587,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 null,
                 () => this._client.CreateDistributorModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Distributor.Domain.Model.DistributorModelMasterDomain(
                 this._gs2,

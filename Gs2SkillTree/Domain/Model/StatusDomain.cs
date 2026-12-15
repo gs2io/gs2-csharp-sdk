@@ -111,6 +111,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 null,
                 () => this._client.MarkReleaseByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -181,6 +185,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 null,
                 () => this._client.GetStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -207,6 +215,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyStatusByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -277,6 +289,10 @@ namespace Gs2.Gs2SkillTree.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.MarkResetByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

@@ -106,6 +106,10 @@ namespace Gs2.Gs2StateMachine.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -132,6 +136,10 @@ namespace Gs2.Gs2StateMachine.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.EmitAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -162,6 +170,10 @@ namespace Gs2.Gs2StateMachine.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ReportAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -190,6 +202,10 @@ namespace Gs2.Gs2StateMachine.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.ExitStateMachineAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

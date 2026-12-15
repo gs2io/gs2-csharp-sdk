@@ -106,6 +106,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetLikeAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

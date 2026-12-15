@@ -107,6 +107,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetTransactionResultAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

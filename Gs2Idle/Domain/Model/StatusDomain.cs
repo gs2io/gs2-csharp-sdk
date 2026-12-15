@@ -110,6 +110,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 null,
                 () => this._client.GetStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -136,6 +140,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PredictionByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             return result?.Items;
         }
@@ -205,6 +213,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 null,
                 () => this._client.IncreaseMaximumIdleMinutesByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -234,6 +246,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 null,
                 () => this._client.DecreaseMaximumIdleMinutesByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -262,6 +278,10 @@ namespace Gs2.Gs2Idle.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetMaximumIdleMinutesByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

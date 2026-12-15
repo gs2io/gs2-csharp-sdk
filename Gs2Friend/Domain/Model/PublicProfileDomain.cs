@@ -105,6 +105,10 @@ namespace Gs2.Gs2Friend.Domain.Model
                 null,
                 () => this._client.GetPublicProfileAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

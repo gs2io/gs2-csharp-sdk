@@ -103,6 +103,10 @@ namespace Gs2.Gs2News.Domain.Model
                 null,
                 () => this._client.PrepareUpdateCurrentNewsMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;
             this.TemplateUploadUrl = domain.TemplateUploadUrl = result?.TemplateUploadUrl;
@@ -131,6 +135,10 @@ namespace Gs2.Gs2News.Domain.Model
                 null,
                 () => this._client.UpdateCurrentNewsMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -156,6 +164,10 @@ namespace Gs2.Gs2News.Domain.Model
                 null,
                 null,
                 () => this._client.PrepareUpdateCurrentNewsMasterFromGitHubAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;

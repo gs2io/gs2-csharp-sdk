@@ -236,6 +236,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.AcquireSimpleItemsByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Inventory.Domain.Model.SimpleItemDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -269,6 +273,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ConsumeSimpleItemsByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Inventory.Domain.Model.SimpleItemDomain(
                 this._gs2,
@@ -305,6 +313,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.SetSimpleItemsByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Inventory.Domain.Model.SimpleItemDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -339,6 +351,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteSimpleItemsByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

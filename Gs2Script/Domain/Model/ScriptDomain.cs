@@ -110,6 +110,10 @@ namespace Gs2.Gs2Script.Domain.Model
                 null,
                 () => this._client.GetScriptAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Script.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateScriptAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -164,6 +172,10 @@ namespace Gs2.Gs2Script.Domain.Model
                 null,
                 () => this._client.UpdateScriptFromGitHubAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -192,6 +204,10 @@ namespace Gs2.Gs2Script.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteScriptAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

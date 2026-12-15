@@ -174,6 +174,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.GetItemSetByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Items;
         }
 
@@ -202,6 +206,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetItemWithSignatureByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Body = result?.Body;
@@ -235,6 +243,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.AcquireItemSetByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.OverflowCount = result?.OverflowCount;
             return domain;
@@ -265,6 +277,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ConsumeItemSetByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.RevertAcquireActions = result?.RevertAcquireActions;
@@ -298,6 +314,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     null,
                     () => this._client.DeleteItemSetByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -330,6 +350,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 null,
                 () => this._client.VerifyItemSetByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -359,6 +383,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AddReferenceOfByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Inventory.Domain.Model.ReferenceOfDomain(
                 this._gs2,

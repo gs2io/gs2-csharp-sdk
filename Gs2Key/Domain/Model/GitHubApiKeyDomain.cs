@@ -106,6 +106,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.UpdateGitHubApiKeyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -134,6 +138,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.GetGitHubApiKeyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -160,6 +168,10 @@ namespace Gs2.Gs2Key.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteGitHubApiKeyAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

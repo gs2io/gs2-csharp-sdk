@@ -105,6 +105,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.GetInsightAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -131,6 +135,10 @@ namespace Gs2.Gs2Log.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteInsightAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

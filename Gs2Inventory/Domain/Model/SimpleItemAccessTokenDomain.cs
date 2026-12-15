@@ -113,6 +113,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetSimpleItemAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetSimpleItemWithSignatureAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.Body = result?.Body;
@@ -172,6 +180,10 @@ namespace Gs2.Gs2Inventory.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifySimpleItemAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

@@ -114,6 +114,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetJoinedGuildByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -141,6 +145,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.UpdateMemberMetadataByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Guild.Domain.Model.GuildDomain(
                 this._gs2,
@@ -180,6 +188,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.WithdrawalByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

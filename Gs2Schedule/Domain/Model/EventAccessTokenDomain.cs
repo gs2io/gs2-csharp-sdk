@@ -126,6 +126,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetEventAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
 /* diff +++ start */
             InSchedule = result?.InSchedule;
             ScheduleStartAt = result?.ScheduleStartAt;
@@ -158,6 +162,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyEventAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.InSchedule = result?.InSchedule;

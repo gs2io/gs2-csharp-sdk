@@ -106,6 +106,10 @@ namespace Gs2.Gs2Lottery.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.PredictionAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Items;
         }
         #if UNITY_2017_1_OR_NEWER

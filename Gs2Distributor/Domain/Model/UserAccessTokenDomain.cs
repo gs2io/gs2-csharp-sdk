@@ -145,6 +145,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.FreezeMasterDataAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             var newGs2 =  new Core.Domain.Gs2(
                 this._gs2.RestSession,
@@ -177,6 +181,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 this.AccessToken?.TimeOffset,
                 () => this._client.FreezeMasterDataBySignedTimestampAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             var newGs2 =  new Core.Domain.Gs2(

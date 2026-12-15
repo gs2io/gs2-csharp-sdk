@@ -110,6 +110,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateDataObjectAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -138,6 +142,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PrepareReUploadAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.UploadUrl = result?.UploadUrl;
@@ -169,6 +177,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.DoneUploadAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -198,6 +210,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteDataObjectAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}
@@ -229,6 +245,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.PrepareDownloadOwnDataAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             domain.FileUrl = result?.FileUrl;
             domain.ContentLength = result?.ContentLength;
@@ -259,6 +279,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PrepareDownloadOwnDataByGenerationAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.FileUrl = result?.FileUrl;

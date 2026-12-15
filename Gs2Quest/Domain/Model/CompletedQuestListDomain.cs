@@ -109,6 +109,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 () => this._client.GetCompletedQuestListByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyCompletedQuestListByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -165,6 +173,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteCompletedQuestListByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

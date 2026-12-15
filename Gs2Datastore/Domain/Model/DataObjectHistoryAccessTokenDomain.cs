@@ -110,6 +110,10 @@ namespace Gs2.Gs2Datastore.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetDataObjectHistoryAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 

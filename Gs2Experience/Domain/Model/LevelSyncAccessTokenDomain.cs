@@ -107,6 +107,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetLevelSyncAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -133,6 +137,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SetLevelSyncAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -162,6 +170,10 @@ namespace Gs2.Gs2Experience.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SubLevelSyncCapacityAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 

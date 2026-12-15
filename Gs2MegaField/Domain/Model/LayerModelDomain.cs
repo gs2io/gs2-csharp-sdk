@@ -109,6 +109,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 () => this._client.GetLayerModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

@@ -123,6 +123,10 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyIncludeParticipantAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -156,6 +160,13 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
  diff --- end */
                 this.AccessToken?.TimeOffset, /* diff +++ */
                 () => this._client.GetSeasonGatheringAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+/* diff --- start
+                null
+ diff --- end */
+                this.AccessToken?.TimeOffset /* diff +++ */
             );
             return result?.Item;
         }

@@ -111,6 +111,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateRoomAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteRoomAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}
@@ -171,6 +179,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PostAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Chat.Domain.Model.MessageAccessTokenDomain(
                 this._gs2,
@@ -206,6 +218,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.GetRoomAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             return result?.Item;
         }

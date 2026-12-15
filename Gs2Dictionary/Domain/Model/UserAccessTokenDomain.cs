@@ -106,6 +106,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteEntriesAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
+                );
 /* diff +++ start */
                 var domain = result?.Items?.Select(v => new Gs2.Gs2Dictionary.Domain.Model.EntryAccessTokenDomain(
                     this._gs2,
@@ -152,6 +156,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyEntryCountAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             return domain;
         }
@@ -178,6 +186,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.AddLikesAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2Dictionary.Domain.Model.LikeAccessTokenDomain(
                 this._gs2,
@@ -211,6 +223,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ResetLikesAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             return domain;
         }
@@ -238,6 +254,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                     this.UserId,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteLikesAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
 /* diff +++ start */
                 var domain = result?.Items?.Select(v => new Gs2.Gs2Dictionary.Domain.Model.LikeAccessTokenDomain(

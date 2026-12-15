@@ -159,6 +159,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 null,
                 () => this._client.FreezeMasterDataByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             var newGs2 =  new Core.Domain.Gs2(
                 this._gs2.RestSession,
@@ -192,6 +196,10 @@ namespace Gs2.Gs2Distributor.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RunTransactionAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Distributor.Domain.Model.TransactionResultDomain(
                 this._gs2,

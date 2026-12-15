@@ -235,6 +235,10 @@ namespace Gs2.Gs2Version.Domain.Model
                 null,
                 () => this._client.CalculateSignatureAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Body = domain.Body = result?.Body;
             this.Signature = domain.Signature = result?.Signature;

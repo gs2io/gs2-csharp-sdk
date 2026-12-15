@@ -106,6 +106,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.UpdateKeyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -134,6 +138,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.GetKeyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -160,6 +168,10 @@ namespace Gs2.Gs2Key.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteKeyAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -190,6 +202,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 () => this._client.EncryptAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Data = domain.Data = result?.Data;
             return domain;
@@ -217,6 +233,10 @@ namespace Gs2.Gs2Key.Domain.Model
                 null,
                 null,
                 () => this._client.DecryptAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Data = domain.Data = result?.Data;

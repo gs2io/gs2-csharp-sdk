@@ -117,6 +117,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.GetEntryByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -148,6 +152,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 null,
                 () => this._client.GetEntryWithSignatureByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             domain.Body = result?.Body;
             domain.Signature = result?.Signature;
@@ -178,6 +186,10 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyEntryByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             return domain;

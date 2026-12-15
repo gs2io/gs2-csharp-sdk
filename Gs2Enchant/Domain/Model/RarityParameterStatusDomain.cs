@@ -114,6 +114,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.GetRarityParameterStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -142,6 +146,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteRarityParameterStatusByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}
@@ -174,6 +182,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.ReDrawRarityParameterStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -203,6 +215,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AddRarityParameterStatusByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -234,6 +250,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 null,
                 () => this._client.VerifyRarityParameterStatusByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -263,6 +283,10 @@ namespace Gs2.Gs2Enchant.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetRarityParameterStatusByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

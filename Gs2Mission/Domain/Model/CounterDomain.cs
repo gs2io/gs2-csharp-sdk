@@ -112,6 +112,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 () => this._client.IncreaseCounterByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.SetCounterByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -170,6 +178,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 () => this._client.DecreaseCounterByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -199,6 +211,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 () => this._client.GetCounterByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -225,6 +241,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyCounterValueByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -255,6 +275,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                 null,
                 () => this._client.ResetCounterByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -284,6 +308,10 @@ namespace Gs2.Gs2Mission.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteCounterByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

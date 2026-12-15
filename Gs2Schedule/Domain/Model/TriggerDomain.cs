@@ -110,6 +110,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 null,
                 () => this._client.GetTriggerByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -136,6 +140,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.TriggerByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -165,6 +173,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ExtendTriggerByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -196,6 +208,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                     null,
                     () => this._client.DeleteTriggerByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -225,6 +241,10 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyTriggerByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

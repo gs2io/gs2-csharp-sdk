@@ -134,6 +134,10 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetBallotAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
 /* diff --- start
             return result?.Item;
  diff --- end */

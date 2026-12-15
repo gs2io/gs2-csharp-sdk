@@ -243,6 +243,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 () => this._client.DownloadSerialCodesAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Url = domain.Url = result?.Url;
             return domain;
@@ -269,6 +273,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.IssueOnceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
                 this._gs2,
@@ -303,6 +311,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 () => this._client.VerifyCodeByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -336,6 +348,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 () => this._client.RevertUseByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -368,6 +384,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 null,
                 () => this._client.InvalidateSerialKeyAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -399,6 +419,10 @@ namespace Gs2.Gs2SerialKey.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ActivateSerialKeyAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain(
                 this._gs2,

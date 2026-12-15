@@ -113,6 +113,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 () => this._client.PutPositionByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -142,6 +146,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.ActionByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Items?.Select(v => new Gs2.Gs2MegaField.Domain.Model.SpatialDomain(
                 this._gs2,

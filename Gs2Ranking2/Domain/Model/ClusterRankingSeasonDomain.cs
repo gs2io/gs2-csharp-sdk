@@ -510,6 +510,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 null,
                 () => this._client.GetClusterRankingByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.ClusterRankingDataDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -547,6 +551,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.PutClusterRankingScoreByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Ranking2.Domain.Model.ClusterRankingScoreDomain(
                 this._gs2,

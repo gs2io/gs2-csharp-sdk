@@ -106,6 +106,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetIgnoreUserAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -133,6 +137,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                     this.GuildName,
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteIgnoreUserAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
                 );
             }
             catch (NotFoundException e) {}

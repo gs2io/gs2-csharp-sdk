@@ -109,6 +109,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetLastGuildMasterActivityByGuildNameAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -135,6 +139,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 null,
                 () => this._client.PromoteSeniorMemberByGuildNameAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 

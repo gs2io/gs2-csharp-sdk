@@ -118,6 +118,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetGuildAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -144,6 +148,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateGuildAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -175,6 +183,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteMemberAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -205,6 +217,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.UpdateMemberRoleAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -234,6 +250,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 this.AccessToken?.TimeOffset,
                 () => this._client.BatchUpdateMemberRoleAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -266,6 +286,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                     this.AccessToken?.TimeOffset,
                     () => this._client.DeleteGuildAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -296,6 +320,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyIncludeMemberAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
 
@@ -330,6 +358,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.AddIgnoreUserAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Guild.Domain.Model.IgnoreUserAccessTokenDomain(
                 this._gs2,
                 request.NamespaceName,
@@ -363,6 +395,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 this.GuildName,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PromoteSeniorMemberAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Guild.Domain.Model.LastGuildMasterActivityAccessTokenDomain(
                 this._gs2,

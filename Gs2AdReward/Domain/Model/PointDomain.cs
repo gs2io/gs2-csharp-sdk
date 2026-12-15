@@ -106,6 +106,10 @@ namespace Gs2.Gs2AdReward.Domain.Model
                 null,
                 () => this._client.GetPointByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -131,6 +135,10 @@ namespace Gs2.Gs2AdReward.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.AcquirePointByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -160,6 +168,10 @@ namespace Gs2.Gs2AdReward.Domain.Model
                 null,
                 () => this._client.ConsumePointByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -187,6 +199,10 @@ namespace Gs2.Gs2AdReward.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.VerifyPointByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -216,6 +232,10 @@ namespace Gs2.Gs2AdReward.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeletePointByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

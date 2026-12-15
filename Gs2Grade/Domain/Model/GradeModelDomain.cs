@@ -105,6 +105,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 null,
                 () => this._client.GetGradeModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

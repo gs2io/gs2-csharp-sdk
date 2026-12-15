@@ -105,6 +105,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.GetDashboardAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -130,6 +134,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateDashboardAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -159,6 +167,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.DuplicateDashboardAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -187,6 +199,10 @@ namespace Gs2.Gs2Log.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteDashboardAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

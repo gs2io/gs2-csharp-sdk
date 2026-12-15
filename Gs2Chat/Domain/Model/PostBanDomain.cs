@@ -110,6 +110,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                     null,
                     () => this._client.DeletePostBanByUserIdAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;

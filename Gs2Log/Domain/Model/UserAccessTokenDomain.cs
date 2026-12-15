@@ -105,6 +105,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SendInGameLogAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Log.Domain.Model.InGameLogAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,

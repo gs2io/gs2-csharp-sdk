@@ -221,6 +221,10 @@ namespace Gs2.Gs2News.Domain.Model
                 null,
                 () => this._client.GetProgressAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

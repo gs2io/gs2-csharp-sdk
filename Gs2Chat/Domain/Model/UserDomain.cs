@@ -600,6 +600,10 @@ namespace Gs2.Gs2Chat.Domain.Model
                 null,
                 () => this._client.AddPostBanByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Chat.Domain.Model.PostBanDomain(
                 this._gs2,
                 this.NamespaceName,

@@ -107,6 +107,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                 null,
                 () => this._client.GetProgressByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -173,6 +177,10 @@ namespace Gs2.Gs2Quest.Domain.Model
                     this.UserId,
                     null,
                     () => this._client.DeleteProgressByUserIdAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

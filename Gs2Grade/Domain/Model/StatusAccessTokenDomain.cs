@@ -113,6 +113,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.GetStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             return result?.Item;
         }
 
@@ -140,6 +144,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.SubGradeAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             domain.ExperienceNamespaceName = result?.ExperienceNamespaceName;
@@ -172,6 +180,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.ApplyRankCapAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
             domain.ExperienceNamespaceName = result?.ExperienceNamespaceName;
 
@@ -203,6 +215,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyGradeAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = this;
 
             return domain;
@@ -232,6 +248,10 @@ namespace Gs2.Gs2Grade.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyGradeUpMaterialAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = this;
             return domain;

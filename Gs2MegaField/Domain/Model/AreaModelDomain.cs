@@ -220,6 +220,10 @@ namespace Gs2.Gs2MegaField.Domain.Model
                 null,
                 () => this._client.GetAreaModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

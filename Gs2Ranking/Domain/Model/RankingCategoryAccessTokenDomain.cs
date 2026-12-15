@@ -112,6 +112,10 @@ namespace Gs2.Gs2Ranking.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.SubscribeAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Ranking.Domain.Model.SubscribeUserAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -147,6 +151,10 @@ namespace Gs2.Gs2Ranking.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.PutScoreAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Ranking.Domain.Model.ScoreAccessTokenDomain(
                 this._gs2,

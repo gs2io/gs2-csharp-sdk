@@ -718,6 +718,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.GetNamespaceStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             this.Status = domain.Status = result?.Status;
             return domain;
@@ -745,6 +749,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.GetNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -769,6 +777,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateNamespaceAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -798,6 +810,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                     null,
                     () => this._client.DeleteNamespaceAsync(request)
                 );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
+                );
             }
             catch (NotFoundException e) {}
             var domain = this;
@@ -825,6 +841,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 null,
                 () => this._client.CreatePropertyFormModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Formation.Domain.Model.PropertyFormModelMasterDomain(
                 this._gs2,
@@ -857,6 +877,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 () => this._client.CreateFormModelMasterAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Formation.Domain.Model.FormModelMasterDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -887,6 +911,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 null,
                 null,
                 () => this._client.CreateMoldModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Formation.Domain.Model.MoldModelMasterDomain(
                 this._gs2,

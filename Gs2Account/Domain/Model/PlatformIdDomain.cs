@@ -111,6 +111,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 null,
                 () => this._client.GetPlatformIdByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
 
             return result.Item;
         }
@@ -138,6 +142,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.CreatePlatformIdByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -167,6 +175,10 @@ namespace Gs2.Gs2Account.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.FindPlatformIdByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
 
             return result.Item;

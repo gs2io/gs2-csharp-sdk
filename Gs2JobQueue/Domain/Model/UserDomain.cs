@@ -231,6 +231,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                 null,
                 () => this._client.PushByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = result?.Items?.Select(v => new Gs2.Gs2JobQueue.Domain.Model.JobDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -270,6 +274,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RunByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             if (result?.Item != null) {
                 this._gs2.UpdateCacheFromJobResult(

@@ -99,6 +99,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 () => this._client.CreateNamespaceAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Mission.Domain.Model.NamespaceDomain(
                 this._gs2,
                 result?.Item?.Name
@@ -125,6 +129,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 () => this._client.DumpUserDataByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -147,6 +155,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 null,
                 () => this._client.CheckDumpUserDataByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Url = domain.Url = result?.Url;
@@ -172,6 +184,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 () => this._client.CleanUserDataByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -195,6 +211,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 () => this._client.CheckCleanUserDataByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -217,6 +237,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 null,
                 () => this._client.PrepareImportUserDataByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.UploadToken = domain.UploadToken = result?.UploadToken;
@@ -243,6 +267,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 () => this._client.ImportUserDataByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
             return domain;
         }
@@ -265,6 +293,10 @@ namespace Gs2.Gs2Mission.Domain
                 null,
                 null,
                 () => this._client.CheckImportUserDataByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
             this.Url = domain.Url = result?.Url;

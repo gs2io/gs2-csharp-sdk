@@ -105,6 +105,10 @@ namespace Gs2.Gs2Exchange.Domain.Model
                 null,
                 () => this._client.GetIncrementalRateModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

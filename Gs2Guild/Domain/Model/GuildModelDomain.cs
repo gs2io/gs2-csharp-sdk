@@ -105,6 +105,10 @@ namespace Gs2.Gs2Guild.Domain.Model
                 null,
                 () => this._client.GetGuildModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 

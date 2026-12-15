@@ -104,6 +104,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.VerifyReceiptAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Money2.Domain.Model.EventAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -137,6 +141,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.AccessToken?.TimeOffset,
                 () => this._client.AllocateSubscriptionStatusAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = new Gs2.Gs2Money2.Domain.Model.SubscriptionStatusAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -169,6 +177,10 @@ namespace Gs2.Gs2Money2.Domain.Model
                 this.UserId,
                 this.AccessToken?.TimeOffset,
                 () => this._client.TakeoverSubscriptionStatusAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
             );
             var domain = new Gs2.Gs2Money2.Domain.Model.SubscriptionStatusAccessTokenDomain(
                 this._gs2,

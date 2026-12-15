@@ -105,6 +105,10 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
                 null,
                 () => this._client.GetMatchSessionAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -131,6 +135,10 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteMatchSessionAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

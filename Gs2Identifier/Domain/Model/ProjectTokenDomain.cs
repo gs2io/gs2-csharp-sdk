@@ -126,6 +126,10 @@ namespace Gs2.Gs2Identifier.Domain.Model
                 null,
                 () => this._client.LoginByUserAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;

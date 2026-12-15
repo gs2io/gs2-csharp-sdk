@@ -105,6 +105,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.CreateFacetModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = this;
 
             return domain;
@@ -133,6 +137,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 () => this._client.GetFacetModelAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             return result?.Item;
         }
 
@@ -158,6 +166,10 @@ namespace Gs2.Gs2Log.Domain.Model
                 null,
                 null,
                 () => this._client.UpdateFacetModelAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = this;
 
@@ -187,6 +199,10 @@ namespace Gs2.Gs2Log.Domain.Model
                     null,
                     null,
                     () => this._client.DeleteFacetModelAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    null
                 );
             }
             catch (NotFoundException e) {}

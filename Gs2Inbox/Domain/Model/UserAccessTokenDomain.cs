@@ -120,6 +120,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                 (null as Gs2.Gs2Inbox.Model.Received).CacheKey(
                 )
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
             var domain = result?.Item?.Select(v => new Gs2.Gs2Inbox.Domain.Model.MessageAccessTokenDomain(
                 this._gs2,
                 this.NamespaceName,

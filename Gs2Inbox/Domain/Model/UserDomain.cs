@@ -247,6 +247,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                 null,
                 () => this._client.SendMessageByUserIdAsync(request)
             );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
             var domain = new Gs2.Gs2Inbox.Domain.Model.MessageDomain(
                 this._gs2,
                 this.NamespaceName,
@@ -295,6 +299,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                 ),
                 (null as Gs2.Gs2Inbox.Model.Received).CacheKey(
                 )
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = result?.Item?.Select(v => new Gs2.Gs2Inbox.Domain.Model.MessageDomain(
                 this._gs2,
@@ -367,6 +375,10 @@ namespace Gs2.Gs2Inbox.Domain.Model
                 this.UserId,
                 null,
                 () => this._client.RestoreMessageByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
             );
             var domain = new Gs2.Gs2Inbox.Domain.Model.MessageDomain(
                 this._gs2,
