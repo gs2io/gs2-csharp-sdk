@@ -84,7 +84,7 @@ namespace Gs2.Gs2Friend.Model.Cache
                 timeOffset
             );
 
-            foreach (var withProfile in new bool?[] {false, true, null}) {
+            foreach (var withProfile in new bool?[] {false, true}) {
                 // 送信したユーザー側のフレンドリストのキャッシュを削除
                 cache.ClearListCache<FriendUser>(
                     (null as FriendUser).CacheParentKey(

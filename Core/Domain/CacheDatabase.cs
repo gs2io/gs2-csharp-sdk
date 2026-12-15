@@ -124,6 +124,35 @@ namespace Gs2.Core.Domain
             InvokeCallbacks(callbacks);
         }
 
+        public void ClearListCache<TKind>()
+        {
+            foreach (var parentKey in ListParentKeys<TKind>())
+            {
+                ClearListCache<TKind>(parentKey);
+            }
+        }
+
+        public void RequireListCacheUpdate<TKind>()
+        {
+            foreach (var parentKey in ListParentKeys<TKind>())
+            {
+                RequireListCacheUpdate<TKind>(parentKey);
+            }
+        }
+
+        private string[] ListParentKeys<TKind>()
+        {
+            var kind = typeof(TKind);
+            lock (_syncRoot)
+            {
+                return (this._cache.Get(kind)?.Keys ?? Enumerable.Empty<string>())
+                    .Concat(this._listCached.Get(kind) ?? Enumerable.Empty<string>())
+                    .Concat(this._listCacheUpdateCallback.Get(kind)?.Keys ?? Enumerable.Empty<string>())
+                    .Distinct()
+                    .ToArray();
+            }
+        }
+
         private Action[] ClearListCacheLocked<TKind>(string parentKey)
         {
             this._cache.Get(typeof(TKind))?.Get(parentKey)?.Clear();

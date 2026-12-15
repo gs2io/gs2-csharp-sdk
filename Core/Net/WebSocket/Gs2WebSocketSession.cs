@@ -47,6 +47,11 @@ namespace Gs2.Core.Net
         private long _disconnectPendingGeneration;
         private long _disconnectNotifiedGeneration;
 
+        // 通知の宛先に登録したユーザーと、登録したときの接続
+        private readonly Dictionary<string, long> _notificationUsers = new Dictionary<string, long>();
+        private bool _notificationMissed;
+        internal event Action OnSdkNotificationMissed;
+
         // ReSharper disable once MemberCanBePrivate.Global
         public volatile State State;
         private readonly object _stateLock = new object();
@@ -710,6 +715,46 @@ namespace Gs2.Core.Net
         
         public Gs2Future CloseFuture() => CloseAsync().ToGs2Future();
         
+        // Notification registration
+
+        /// <summary>
+        /// この接続をユーザーの通知の宛先に登録できたことを記録する。
+        /// 前に別の接続で登録していたユーザーなら、切れているあいだの通知を取りこぼしている。
+        /// </summary>
+        public void NotificationUserRegistered(string userId)
+        {
+            if (userId == null)
+            {
+                return;
+            }
+            lock (this._stateLock)
+            {
+                if (this._notificationUsers.TryGetValue(userId, out var generation) &&
+                    generation != this._sessionGeneration)
+                {
+                    this._notificationMissed = true;
+                }
+                this._notificationUsers[userId] = this._sessionGeneration;
+            }
+        }
+
+        /// <summary>
+        /// 通知を取りこぼしていたら、通知で更新される一覧のキャッシュを無効にする。
+        /// 購読している一覧はここで読み直しが始まるので、アクセストークンを新しくしてから呼ぶ。
+        /// </summary>
+        public void InvalidateListsIfNotificationMissed()
+        {
+            lock (this._stateLock)
+            {
+                if (!this._notificationMissed)
+                {
+                    return;
+                }
+                this._notificationMissed = false;
+            }
+            OnSdkNotificationMissed?.Invoke();
+        }
+
         // Send
         
         private void SendImpl(IGs2SessionRequest request, bool isLoginRequest = false) {

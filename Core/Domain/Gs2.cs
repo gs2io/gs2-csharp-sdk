@@ -347,7 +347,35 @@ namespace Gs2.Core.Domain
                     }
                 };
                 wssession.OnSdkNotificationMessage += notificationHandler;
+
+                Action notificationMissedHandler = null;
+                notificationMissedHandler = () =>
+                {
+                    var target = weakSelf.Target as Gs2;
+                    if (target == null)
+                    {
+                        wssession.OnSdkNotificationMissed -= notificationMissedHandler;
+                        return;
+                    }
+                    target.InvalidateListsUpdatedByNotification();
+                };
+                wssession.OnSdkNotificationMissed += notificationMissedHandler;
             }
+        }
+
+        // 各サービスの HandleNotification が無効にする一覧。通知に一覧の更新を足したら、ここにも足す
+        private void InvalidateListsUpdatedByNotification()
+        {
+            this._cache.RequireListCacheUpdate<Gs2Chat.Model.Message>();
+            this._cache.ClearListCache<Gs2Friend.Model.FriendUser>();
+            this._cache.ClearListCache<Gs2Friend.Model.SendFriendRequest>();
+            this._cache.ClearListCache<Gs2Friend.Model.ReceiveFriendRequest>();
+            this._cache.ClearListCache<Gs2Guild.Model.JoinedGuild>();
+            this._cache.ClearListCache<Gs2Guild.Model.SendMemberRequest>();
+            this._cache.ClearListCache<Gs2Guild.Model.ReceiveMemberRequest>();
+            this._cache.ClearListCache<Gs2Inbox.Model.Message>();
+            this._cache.ClearListCache<Gs2Matchmaking.Model.Rating>();
+            this._cache.ClearListCache<Gs2Money2.Model.SubscriptionStatus>();
         }
 
         public void ClearCache()

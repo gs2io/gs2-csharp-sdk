@@ -629,14 +629,6 @@ namespace Gs2.Gs2Friend.Domain
                     _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
                         (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
                             notification.NamespaceName,
-                            notification.UserId,
-                            null,
-                            null
-                        )
-                    );
-                    _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
-                        (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
-                            notification.NamespaceName,
                             notification.TargetUserId,
                             false,
                             null
@@ -647,14 +639,6 @@ namespace Gs2.Gs2Friend.Domain
                             notification.NamespaceName,
                             notification.TargetUserId,
                             true,
-                            null
-                        )
-                    );
-                    _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
-                        (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
-                            notification.NamespaceName,
-                            notification.TargetUserId,
-                            null,
 /* diff +++ end */
                             null
                         )
@@ -712,14 +696,6 @@ namespace Gs2.Gs2Friend.Domain
                     _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
                         (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
                             notification.NamespaceName,
-                            notification.UserId,
-                            null,
-                            null
-                        )
-                    );
-                    _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
-                        (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
-                            notification.NamespaceName,
                             notification.TargetUserId,
                             false,
                             null
@@ -730,14 +706,6 @@ namespace Gs2.Gs2Friend.Domain
                             notification.NamespaceName,
                             notification.TargetUserId,
                             true,
-                            null
-                        )
-                    );
-                    _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
-                        (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
-                            notification.NamespaceName,
-                            notification.TargetUserId,
-                            null,
 /* diff +++ end */
                             null
                         )
@@ -781,14 +749,6 @@ namespace Gs2.Gs2Friend.Domain
                     _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
                         (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
                             notification.NamespaceName,
-                            notification.UserId,
-                            null,
-                            null
-                        )
-                    );
-                    _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
-                        (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
-                            notification.NamespaceName,
                             notification.FromUserId,
                             false,
                             null
@@ -802,14 +762,6 @@ namespace Gs2.Gs2Friend.Domain
                             null
                         )
                     );
-                    _gs2.Cache.ClearListCache<Gs2.Gs2Friend.Model.FriendUser>(
-                        (null as Gs2.Gs2Friend.Model.FriendUser).CacheParentKey(
-                            notification.NamespaceName,
-                            notification.FromUserId,
-                            null,
-                            null
-                        )
-                    );
     #if UNITY_2017_1_OR_NEWER
                     onReceiveRequestNotification.Invoke(notification);
 /* diff +++ end */
@@ -818,7 +770,7 @@ namespace Gs2.Gs2Friend.Domain
                 }
                 case "DeleteFriendNotification": {
                     var notification = NotificationPayload.Parse(payload, DeleteFriendNotification.FromJson, DeleteFriendNotification.IntegerFields);
-                    foreach (var withProfile in new bool?[] {false, true, null}) {
+                    foreach (var withProfile in new bool?[] {false, true}) {
                         (null as Gs2.Gs2Friend.Model.FriendUser).DeleteCache(
                             _gs2.Cache,
                             notification.NamespaceName,

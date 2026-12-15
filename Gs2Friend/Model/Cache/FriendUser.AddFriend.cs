@@ -70,16 +70,6 @@ namespace Gs2.Gs2Friend.Model.Cache
                     request.TargetUserId,
                     timeOffset
                 );
-                new FriendUser {
-                    UserId = request.TargetUserId,
-                }.PutCache(
-                    cache,
-                    request.NamespaceName,
-                    userId,
-                    null,
-                    request.TargetUserId,
-                    timeOffset
-                );
             }
 /* diff +++ end */
         }

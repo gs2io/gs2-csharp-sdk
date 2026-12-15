@@ -65,14 +65,6 @@ namespace Gs2.Gs2Friend.Model.Cache
                 request.NamespaceName,
                 userId,
                 false,
-                request.TargetUserId,
-                timeOffset
-            );
-            (null as FriendUser).DeleteCache(
-                cache,
-                request.NamespaceName,
-                userId,
-                null,
 /* diff +++ end */
                 request.TargetUserId,
                 timeOffset

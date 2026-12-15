@@ -81,16 +81,6 @@ namespace Gs2.Gs2Friend.Model.Cache
                     timeOffset
                 );
 /* diff +++ start */
-                new FollowUser {
-                    UserId = item.UserId,
-                }.PutCache(
-                    cache,
-                    request.NamespaceName,
-                    userId,
-                    null,
-                    item.UserId,
-                    timeOffset
-                );
                 if (request.WithProfile ?? false) {
                     new PublicProfile {
                         UserId = item.UserId,

@@ -120,6 +120,10 @@ namespace Gs2.Gs2Gateway.Domain.Model
                 result?.Metadata,
                 this.AccessToken?.TimeOffset
             );
+/* diff +++ start */
+            _gs2.WebSocketSession?.NotificationUserRegistered(this.UserId);
+            _gs2.WebSocketSession?.InvalidateListsIfNotificationMissed();
+/* diff +++ end */
             var domain = this;
 
             return domain;

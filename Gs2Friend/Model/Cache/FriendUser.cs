@@ -51,7 +51,10 @@ namespace Gs2.Gs2Friend.Model.Cache
                 "friend",
                 namespaceName,
                 userId,
+/* diff --- start
                 withProfile.ToString(),
+ diff --- end */
+                (withProfile ?? false).ToString(), /* diff +++ */
                 timeOffset?.ToString() ?? "0",
                 "FriendUser"
             );
