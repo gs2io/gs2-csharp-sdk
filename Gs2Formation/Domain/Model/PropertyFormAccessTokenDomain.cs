@@ -308,10 +308,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                         (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                             this.NamespaceName,
                             this.UserId,
+                            this.PropertyFormModelName,
                             this.AccessToken?.TimeOffset
                         ),
                         (null as Gs2.Gs2Formation.Model.PropertyForm).CacheKey(
-                            this.PropertyFormModelName,
                             this.PropertyId
                         )
                     ).LockAsync()) {
@@ -372,10 +372,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                     this.NamespaceName,
                     this.UserId,
+                    this.PropertyFormModelName,
                     this.AccessToken?.TimeOffset
                 ),
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheKey(
-                    this.PropertyFormModelName,
                     this.PropertyId
                 ),
                 callback,
@@ -404,10 +404,10 @@ namespace Gs2.Gs2Formation.Domain.Model
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                     this.NamespaceName,
                     this.UserId,
+                    this.PropertyFormModelName,
                     this.AccessToken?.TimeOffset
                 ),
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheKey(
-                    this.PropertyFormModelName,
                     this.PropertyId
                 ),
                 callbackId

@@ -111,6 +111,7 @@ namespace Gs2.Gs2Formation.Domain.Iterator
                     (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                         NamespaceName,
                         AccessToken?.UserId,
+                        PropertyFormModelName,
                         this.AccessToken?.TimeOffset
                     ),
                     out var list
@@ -149,6 +150,7 @@ namespace Gs2.Gs2Formation.Domain.Iterator
                         (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                             NamespaceName,
                             AccessToken?.UserId,
+                            PropertyFormModelName,
                             this.AccessToken?.TimeOffset
                         )
                     );
@@ -218,6 +220,7 @@ namespace Gs2.Gs2Formation.Domain.Iterator
                             (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                         NamespaceName,
                         AccessToken?.UserId,
+                        PropertyFormModelName,
                         this.AccessToken?.TimeOffset
                    ),
                    "ListPropertyForm"

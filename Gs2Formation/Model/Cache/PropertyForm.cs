@@ -42,6 +42,7 @@ namespace Gs2.Gs2Formation.Model.Cache
             this PropertyForm self,
             string namespaceName,
             string userId,
+            string propertyFormModelName,
             int? timeOffset
         ) {
             return string.Join(
@@ -49,6 +50,7 @@ namespace Gs2.Gs2Formation.Model.Cache
                 "formation",
                 namespaceName,
                 userId,
+                propertyFormModelName,
                 timeOffset?.ToString() ?? "0",
                 "PropertyForm"
             );
@@ -56,12 +58,10 @@ namespace Gs2.Gs2Formation.Model.Cache
 
         public static string CacheKey(
             this PropertyForm self,
-            string propertyFormModelName,
             string propertyId
         ) {
             return string.Join(
                 ":",
-                propertyFormModelName,
                 propertyId
             );
         }
@@ -178,10 +178,10 @@ namespace Gs2.Gs2Formation.Model.Cache
                 self.CacheParentKey(
                     namespaceName,
                     userId,
+                    propertyFormModelName,
                     timeOffset
                 ),
                 self.CacheKey(
-                    propertyFormModelName,
                     propertyId
                 )
             );
@@ -203,10 +203,10 @@ namespace Gs2.Gs2Formation.Model.Cache
                 self.CacheParentKey(
                     namespaceName,
                     userId,
+                    propertyFormModelName,
                     timeOffset
                 ),
                 self.CacheKey(
-                    propertyFormModelName,
                     propertyId
                 )
             );
@@ -229,10 +229,10 @@ namespace Gs2.Gs2Formation.Model.Cache
                 self.CacheParentKey(
                     namespaceName,
                     userId,
+                    propertyFormModelName,
                     timeOffset
                 ),
                 self.CacheKey(
-                    propertyFormModelName,
                     propertyId
                 ),
                 self,
@@ -258,6 +258,7 @@ namespace Gs2.Gs2Formation.Model.Cache
             return self.CacheParentKey(
                 namespaceName,
                 userId,
+                self.Name,
                 timeOffset
             );
         }
@@ -278,10 +279,10 @@ namespace Gs2.Gs2Formation.Model.Cache
                 self.CacheParentKey(
                     namespaceName,
                     userId,
+                    propertyFormModelName,
                     timeOffset
                 ),
                 self.CacheKey(
-                    propertyFormModelName,
                     propertyId
                 )
             );
@@ -292,6 +293,7 @@ namespace Gs2.Gs2Formation.Model.Cache
             CacheDatabase cache,
             string namespaceName,
             string userId,
+            string propertyFormModelName,
             int? timeOffset,
             Action<PropertyForm[]> callback
         ) {
@@ -299,6 +301,7 @@ namespace Gs2.Gs2Formation.Model.Cache
                 self.CacheParentKey(
                     namespaceName,
                     userId,
+                    propertyFormModelName,
                     timeOffset
                 ),
                 callback,
@@ -311,6 +314,7 @@ namespace Gs2.Gs2Formation.Model.Cache
             CacheDatabase cache,
             string namespaceName,
             string userId,
+            string propertyFormModelName,
             int? timeOffset,
             ulong callbackId
         ) {
@@ -318,6 +322,7 @@ namespace Gs2.Gs2Formation.Model.Cache
                 self.CacheParentKey(
                     namespaceName,
                     userId,
+                    propertyFormModelName,
                     timeOffset
                 ),
                 callbackId

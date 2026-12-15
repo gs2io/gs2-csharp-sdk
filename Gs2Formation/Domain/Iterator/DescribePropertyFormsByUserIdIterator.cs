@@ -113,6 +113,7 @@ namespace Gs2.Gs2Formation.Domain.Iterator
                     (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                         NamespaceName,
                         UserId,
+                        PropertyFormModelName,
                         null
                     ),
                     out var list
@@ -151,6 +152,7 @@ namespace Gs2.Gs2Formation.Domain.Iterator
                         (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                             NamespaceName,
                             UserId,
+                            PropertyFormModelName,
                             null
                         )
                     );
@@ -220,6 +222,7 @@ namespace Gs2.Gs2Formation.Domain.Iterator
                             (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                         NamespaceName,
                         UserId,
+                        PropertyFormModelName,
                         null
                    ),
                    "ListPropertyForm"

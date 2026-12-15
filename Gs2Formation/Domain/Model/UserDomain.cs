@@ -242,6 +242,7 @@ namespace Gs2.Gs2Formation.Domain.Model
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                     this.NamespaceName,
                     this.UserId,
+                    propertyFormModelName,
                     null
                 ),
                 items => callback.Invoke(items
@@ -300,6 +301,7 @@ namespace Gs2.Gs2Formation.Domain.Model
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                     this.NamespaceName,
                     this.UserId,
+                    propertyFormModelName,
                     null
                 ),
                 callbackId
@@ -314,6 +316,7 @@ namespace Gs2.Gs2Formation.Domain.Model
                 (null as Gs2.Gs2Formation.Model.PropertyForm).CacheParentKey(
                     this.NamespaceName,
                     this.UserId,
+                    propertyFormModelName,
                     null
                 )
             );
