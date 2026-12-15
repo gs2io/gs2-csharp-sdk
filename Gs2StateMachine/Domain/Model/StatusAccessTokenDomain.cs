@@ -180,6 +180,41 @@ namespace Gs2.Gs2StateMachine.Domain.Model
         }
 
         #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2StateMachine.Domain.Model.StatusAccessTokenDomain> DeleteFuture(
+            DeleteStatusRequest request
+        ) => DeleteAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2StateMachine.Domain.Model.StatusAccessTokenDomain> DeleteAsync(
+        #else
+        public async Task<Gs2.Gs2StateMachine.Domain.Model.StatusAccessTokenDomain> DeleteAsync(
+        #endif
+            DeleteStatusRequest request
+        ) {
+            try {
+                request = request
+                    .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                    .WithNamespaceName(this.NamespaceName)
+                    .WithAccessToken(this.AccessToken?.Token)
+                    .WithStatusName(this.StatusName);
+                var result = await request.InvokeAsync(
+                    _gs2.Cache,
+                    this.UserId,
+                    this.AccessToken?.TimeOffset,
+                    () => this._client.DeleteStatusAsync(request)
+                );
+                _gs2.UpdateCacheFromScriptTransactionResults(
+                    result?.Metadata,
+                    this.AccessToken?.TimeOffset
+                );
+            }
+            catch (NotFoundException e) {}
+            var domain = this;
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Gs2StateMachine.Domain.Model.StatusAccessTokenDomain> ExitStateMachineFuture(
             ExitStateMachineRequest request
         ) => ExitStateMachineAsync(request).ToGs2Future();

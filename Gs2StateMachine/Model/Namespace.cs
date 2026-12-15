@@ -45,6 +45,7 @@ namespace Gs2.Gs2StateMachine.Model
         public Gs2.Gs2StateMachine.Model.ScriptSetting PassScript { set; get; }
         public Gs2.Gs2StateMachine.Model.ScriptSetting ErrorScript { set; get; }
         public long? LowestStateMachineVersion { set; get; }
+        public bool? AllowDeleteStatus { set; get; }
         public Gs2.Gs2StateMachine.Model.LogSetting LogSetting { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
@@ -88,6 +89,10 @@ namespace Gs2.Gs2StateMachine.Model
         }
         public Namespace WithLowestStateMachineVersion(long? lowestStateMachineVersion) {
             this.LowestStateMachineVersion = lowestStateMachineVersion;
+            return this;
+        }
+        public Namespace WithAllowDeleteStatus(bool? allowDeleteStatus) {
+            this.AllowDeleteStatus = allowDeleteStatus;
             return this;
         }
         public Namespace WithLogSetting(Gs2.Gs2StateMachine.Model.LogSetting logSetting) {
@@ -180,6 +185,7 @@ namespace Gs2.Gs2StateMachine.Model
                 .WithPassScript(!data.Keys.Contains("passScript") || data["passScript"] == null ? null : Gs2.Gs2StateMachine.Model.ScriptSetting.FromJson(data["passScript"]))
                 .WithErrorScript(!data.Keys.Contains("errorScript") || data["errorScript"] == null ? null : Gs2.Gs2StateMachine.Model.ScriptSetting.FromJson(data["errorScript"]))
                 .WithLowestStateMachineVersion(!data.Keys.Contains("lowestStateMachineVersion") || data["lowestStateMachineVersion"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lowestStateMachineVersion"].ToString()))
+                .WithAllowDeleteStatus(!data.Keys.Contains("allowDeleteStatus") || data["allowDeleteStatus"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowDeleteStatus"].ToString()))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2StateMachine.Model.LogSetting.FromJson(data["logSetting"]))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
@@ -198,6 +204,7 @@ namespace Gs2.Gs2StateMachine.Model
                 ["passScript"] = PassScript?.ToJson(),
                 ["errorScript"] = ErrorScript?.ToJson(),
                 ["lowestStateMachineVersion"] = LowestStateMachineVersion,
+                ["allowDeleteStatus"] = AllowDeleteStatus,
                 ["logSetting"] = LogSetting?.ToJson(),
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
@@ -247,6 +254,10 @@ namespace Gs2.Gs2StateMachine.Model
             if (LowestStateMachineVersion != null) {
                 writer.WritePropertyName("lowestStateMachineVersion");
                 writer.Write((LowestStateMachineVersion.ToString().Contains(".") ? (long)double.Parse(LowestStateMachineVersion.ToString()) : long.Parse(LowestStateMachineVersion.ToString())));
+            }
+            if (AllowDeleteStatus != null) {
+                writer.WritePropertyName("allowDeleteStatus");
+                writer.Write(bool.Parse(AllowDeleteStatus.ToString()));
             }
             if (LogSetting != null) {
                 writer.WritePropertyName("logSetting");
@@ -325,6 +336,11 @@ namespace Gs2.Gs2StateMachine.Model
                 return diff;
             }
             diff = ModelComparer.Compare(LowestStateMachineVersion, other.LowestStateMachineVersion);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(AllowDeleteStatus, other.AllowDeleteStatus);
             if (diff != 0)
             {
                 return diff;
@@ -408,6 +424,8 @@ namespace Gs2.Gs2StateMachine.Model
             {
             }
             {
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("namespace", "stateMachine.namespace.createdAt.error.invalid"),
@@ -457,6 +475,7 @@ namespace Gs2.Gs2StateMachine.Model
                 PassScript = PassScript?.Clone() as Gs2.Gs2StateMachine.Model.ScriptSetting,
                 ErrorScript = ErrorScript?.Clone() as Gs2.Gs2StateMachine.Model.ScriptSetting,
                 LowestStateMachineVersion = LowestStateMachineVersion,
+                AllowDeleteStatus = AllowDeleteStatus,
                 LogSetting = LogSetting?.Clone() as Gs2.Gs2StateMachine.Model.LogSetting,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,

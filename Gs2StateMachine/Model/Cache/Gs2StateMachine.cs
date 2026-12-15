@@ -280,6 +280,14 @@ namespace Gs2.Gs2StateMachine.Model.Cache
                         Request.ReportByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "deleteStatus":
+                    Result.DeleteStatusResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DeleteStatusRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "deleteStatusByUserId":
                     Result.DeleteStatusByUserIdResult.FromJson(resultPayload).PutCache(
                         cache,

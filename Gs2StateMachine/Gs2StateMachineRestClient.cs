@@ -223,6 +223,11 @@ namespace Gs2.Gs2StateMachine
                     jsonWriter.WritePropertyName("lowestStateMachineVersion");
                     jsonWriter.Write(request.LowestStateMachineVersion.ToString());
                 }
+                if (request.AllowDeleteStatus != null)
+                {
+                    jsonWriter.WritePropertyName("allowDeleteStatus");
+                    jsonWriter.Write(request.AllowDeleteStatus.ToString());
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -541,6 +546,11 @@ namespace Gs2.Gs2StateMachine
                 {
                     jsonWriter.WritePropertyName("lowestStateMachineVersion");
                     jsonWriter.Write(request.LowestStateMachineVersion.ToString());
+                }
+                if (request.AllowDeleteStatus != null)
+                {
+                    jsonWriter.WritePropertyName("allowDeleteStatus");
+                    jsonWriter.Write(request.AllowDeleteStatus.ToString());
                 }
                 if (request.LogSetting != null)
                 {
@@ -2962,6 +2972,102 @@ namespace Gs2.Gs2StateMachine
                 Request.ReportByUserIdRequest request
         ) =>
             new ReportByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteStatusTask : Gs2RestSessionTask<DeleteStatusRequest, DeleteStatusResult>
+        {
+            public DeleteStatusTask(IGs2Session session, RestSessionRequestFactory factory, DeleteStatusRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteStatusRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "state-machine")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/status/{statusName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{statusName}", !string.IsNullOrEmpty(request.StatusName) ? request.StatusName.ToString() : "null");
+
+                var sessionRequest = Factory.Delete(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteStatus(
+                Request.DeleteStatusRequest request,
+                UnityAction<AsyncResult<Result.DeleteStatusResult>> callback
+        ) =>
+            new DeleteStatusTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteStatusResult> DeleteStatusFuture(
+                Request.DeleteStatusRequest request
+        ) =>
+            new DeleteStatusTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteStatusResult> DeleteStatusAsync(
+                Request.DeleteStatusRequest request
+        ) =>
+            new DeleteStatusTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteStatusResult>();
+    #else
+		public DeleteStatusTask DeleteStatusAsync(
+                Request.DeleteStatusRequest request
+        )
+		{
+			return new DeleteStatusTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteStatusResult> DeleteStatusAsync(
+                Request.DeleteStatusRequest request
+        ) =>
+            new DeleteStatusTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

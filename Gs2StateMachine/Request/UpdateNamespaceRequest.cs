@@ -46,6 +46,7 @@ namespace Gs2.Gs2StateMachine.Request
          public Gs2.Gs2StateMachine.Model.ScriptSetting PassScript { set; get; } = null!;
          public Gs2.Gs2StateMachine.Model.ScriptSetting ErrorScript { set; get; } = null!;
          public long? LowestStateMachineVersion { set; get; } = null!;
+         public bool? AllowDeleteStatus { set; get; } = null!;
          public Gs2.Gs2StateMachine.Model.LogSetting LogSetting { set; get; } = null!;
         public UpdateNamespaceRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -84,6 +85,10 @@ namespace Gs2.Gs2StateMachine.Request
             this.LowestStateMachineVersion = lowestStateMachineVersion;
             return this;
         }
+        public UpdateNamespaceRequest WithAllowDeleteStatus(bool? allowDeleteStatus) {
+            this.AllowDeleteStatus = allowDeleteStatus;
+            return this;
+        }
         public UpdateNamespaceRequest WithLogSetting(Gs2.Gs2StateMachine.Model.LogSetting logSetting) {
             this.LogSetting = logSetting;
             return this;
@@ -106,6 +111,7 @@ namespace Gs2.Gs2StateMachine.Request
                 .WithPassScript(!data.Keys.Contains("passScript") || data["passScript"] == null ? null : Gs2.Gs2StateMachine.Model.ScriptSetting.FromJson(data["passScript"]))
                 .WithErrorScript(!data.Keys.Contains("errorScript") || data["errorScript"] == null ? null : Gs2.Gs2StateMachine.Model.ScriptSetting.FromJson(data["errorScript"]))
                 .WithLowestStateMachineVersion(!data.Keys.Contains("lowestStateMachineVersion") || data["lowestStateMachineVersion"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lowestStateMachineVersion"].ToString()))
+                .WithAllowDeleteStatus(!data.Keys.Contains("allowDeleteStatus") || data["allowDeleteStatus"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowDeleteStatus"].ToString()))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2StateMachine.Model.LogSetting.FromJson(data["logSetting"]));
         }
 
@@ -120,6 +126,7 @@ namespace Gs2.Gs2StateMachine.Request
                 ["passScript"] = PassScript?.ToJson(),
                 ["errorScript"] = ErrorScript?.ToJson(),
                 ["lowestStateMachineVersion"] = LowestStateMachineVersion,
+                ["allowDeleteStatus"] = AllowDeleteStatus,
                 ["logSetting"] = LogSetting?.ToJson(),
             };
         }
@@ -158,6 +165,10 @@ namespace Gs2.Gs2StateMachine.Request
                 writer.WritePropertyName("lowestStateMachineVersion");
                 writer.Write((LowestStateMachineVersion.ToString().Contains(".") ? (long)double.Parse(LowestStateMachineVersion.ToString()) : long.Parse(LowestStateMachineVersion.ToString())));
             }
+            if (AllowDeleteStatus != null) {
+                writer.WritePropertyName("allowDeleteStatus");
+                writer.Write(bool.Parse(AllowDeleteStatus.ToString()));
+            }
             if (LogSetting != null) {
                 LogSetting.WriteJson(writer);
             }
@@ -174,6 +185,7 @@ namespace Gs2.Gs2StateMachine.Request
             key += PassScript + ":";
             key += ErrorScript + ":";
             key += LowestStateMachineVersion + ":";
+            key += AllowDeleteStatus + ":";
             key += LogSetting + ":";
             return key;
         }
