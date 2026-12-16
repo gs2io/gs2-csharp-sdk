@@ -18,6 +18,8 @@
 
 #pragma warning disable CS1522 // Empty switch block
 
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Gs2.Core.Domain;
 using Gs2.Util.LitJson;
@@ -127,6 +129,178 @@ namespace Gs2.Gs2Inventory.Model.Cache
                     timeOffset
                 );
             });
+        }
+
+        // ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数。
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように入れず、今までどおり問い合わせさせる。
+        // 購読者への通知は callbacks に足すので、全部入れ替えてから呼ぶ
+        public static int ReplaceMasterData(
+            CacheDatabase cache,
+            string namespaceName,
+            (string kind, string payload)[] entries,
+            List<Action> callbacks
+        ) {
+            var loaded = 0;
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Inventory.Model.InventoryModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "inventoryModel").Select(v => {
+                        var item = Gs2.Gs2Inventory.Model.InventoryModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("inventory:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Inventory.Model.ItemModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "itemModel").Select(v => {
+                        var item = Gs2.Gs2Inventory.Model.ItemModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                ItemModel.GetInventoryNameFromGrn(item.ItemModelId),
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("inventory:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Inventory.Model.SimpleInventoryModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "simpleInventoryModel").Select(v => {
+                        var item = Gs2.Gs2Inventory.Model.SimpleInventoryModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("inventory:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Inventory.Model.SimpleItemModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "simpleItemModel").Select(v => {
+                        var item = Gs2.Gs2Inventory.Model.SimpleItemModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                SimpleItemModel.GetInventoryNameFromGrn(item.ItemModelId),
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("inventory:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Inventory.Model.BigInventoryModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "bigInventoryModel").Select(v => {
+                        var item = Gs2.Gs2Inventory.Model.BigInventoryModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("inventory:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Inventory.Model.BigItemModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "bigItemModel").Select(v => {
+                        var item = Gs2.Gs2Inventory.Model.BigItemModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                BigItemModel.GetInventoryNameFromGrn(item.ItemModelId),
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("inventory:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            return loaded;
         }
 
         public static void PutCache(

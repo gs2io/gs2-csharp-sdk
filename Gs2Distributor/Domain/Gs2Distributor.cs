@@ -378,6 +378,61 @@ namespace Gs2.Gs2Distributor.Domain
             return loaded;
         }
 
+    #if UNITY_2017_1_OR_NEWER
+        public Gs2Future<int> LoadMasterDataFuture(
+            MasterDataTarget[] targets
+        ) => LoadMasterDataAsync(targets).ToGs2Future();
+    #endif
+
+        /// <summary>
+        /// 指定したネームスペースのマスターデータをまとめて読み、キャッシュへ入れる。戻り値はキャッシュへ入れた件数。
+        /// 入れたモデルは期限で消えない。マスターデータを更新したときは、もう一度呼ぶと丸ごと入れ替わる。
+        /// </summary>
+    #if GS2_ENABLE_UNITASK
+        public async UniTask<int> LoadMasterDataAsync(
+    #else
+        public async Task<int> LoadMasterDataAsync(
+    #endif
+            MasterDataTarget[] targets
+        )
+        {
+            if (targets == null) {
+                throw new ArgumentNullException(nameof(targets));
+            }
+            if (targets.Length == 0) {
+                return 0;
+            }
+            var entries = new List<MasterDataEntry>();
+            string pageToken = null;
+            while (true) {
+                var result = await _client.DescribeMasterDataAsync(
+                    new DescribeMasterDataRequest()
+                        .WithContextStack(_gs2.DefaultContextStack)
+                        .WithTargets(targets)
+                        .WithPageToken(pageToken)
+                );
+                entries.AddRange(result.Items ?? Array.Empty<MasterDataEntry>());
+                pageToken = result.NextPageToken;
+                if (string.IsNullOrEmpty(pageToken)) {
+                    break;
+                }
+            }
+            // 途中のページで失敗したら前のキャッシュを残すように、全部届いてから入れ替える
+            var loaded = 0;
+            var callbacks = new List<Action>();
+            foreach (var target in targets.Select(v => (v.Service, v.NamespaceName)).Distinct()) {
+                loaded += _gs2.ReplaceMasterData(
+                    target.Service,
+                    target.NamespaceName,
+                    entries.Where(v => v.Service == target.Service && v.NamespaceName == target.NamespaceName)
+                        .Select(v => (v.Kind, v.Payload)).ToArray(),
+                    callbacks
+                );
+            }
+            CacheDatabase.InvokeCallbacks(callbacks);
+            return loaded;
+        }
+
 /* diff +++ end */
     #if UNITY_2017_1_OR_NEWER
         public Gs2Future DispatchFuture(

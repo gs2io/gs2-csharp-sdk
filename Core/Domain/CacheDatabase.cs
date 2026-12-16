@@ -106,6 +106,10 @@ namespace Gs2.Core.Domain
             Action[] refetchCallbacks;
             lock (_syncRoot)
             {
+                if (IsListPinnedLocked(typeof(TKind), parentKey))
+                {
+                    return;
+                }
                 this._listCached.Ensure(typeof(TKind)).Add(parentKey);
                 this._listCachedUntil.Ensure(typeof(TKind))[parentKey] = NewExpiry();
                 this._deletedFromListCache.Get(typeof(TKind))?.Remove(parentKey);
@@ -141,6 +145,69 @@ namespace Gs2.Core.Domain
                     deleted.Remove(parentKey);
                 }
             }
+        }
+
+        // containsParentKey に当たる一覧を items で丸ごと入れ替え、明示的に消すまで残す。
+        // items に無い一覧は、0 件なのか読めなかったのかを呼び手も区別できないので、未取得に戻す。
+        // 同じキーは後のものを採る。戻り値は残した件数。
+        // 入れ替えの途中の姿を見せないように、通知は callbacks に足すだけで、呼び手がまとめて InvokeCallbacks に渡す
+        internal int ReplaceLists<TKind>(Func<string, bool> containsParentKey, IEnumerable<(string parentKey, string key, TKind obj)> items, List<Action> callbacks)
+        {
+            var kind = typeof(TKind);
+            var count = 0;
+            lock (_syncRoot)
+            {
+                var lists = items.GroupBy(v => v.parentKey).ToDictionary(v => v.Key, v => v.ToArray());
+                foreach (var parentKey in ListParentKeysLocked(kind).Where(v => containsParentKey(v) && !lists.ContainsKey(v)))
+                {
+                    foreach (var key in this._cache.Get(kind)?.Get(parentKey)?.Keys ?? Enumerable.Empty<string>())
+                    {
+                        callbacks.AddRange(GetItemRefetchCallbacksLocked<TKind>(parentKey, key));
+                    }
+                    callbacks.AddRange(ClearListCacheLocked<TKind>(parentKey));
+                }
+                foreach (var pair in lists)
+                {
+                    var parentKey = pair.Key;
+                    var before = this._cache.Get(kind)?.Get(parentKey) ?? new Dictionary<string, Tuple<object, long>>();
+                    var after = new Dictionary<string, Tuple<object, long>>();
+                    foreach (var (_, key, obj) in pair.Value)
+                    {
+                        after[key] = new Tuple<object, long>(obj, long.MaxValue);
+                    }
+                    count += after.Count;
+                    this._cache.Ensure(kind)[parentKey] = after;
+                    this._listCached.Ensure(kind).Add(parentKey);
+                    this._listCachedUntil.Ensure(kind)[parentKey] = long.MaxValue;
+                    this._deletedFromListCache.Get(kind)?.Remove(parentKey);
+                    this._listCacheUpdateRequired.Get(kind)?.Remove(parentKey);
+
+                    var changed = after.Where(v => !before.TryGetValue(v.Key, out var old) || old.Item1 == null || !old.Item1.Equals(v.Value.Item1)).ToArray();
+                    var removed = before.Keys.Where(v => !after.ContainsKey(v)).ToArray();
+                    foreach (var item in changed)
+                    {
+                        var value = (TKind)item.Value.Item1;
+                        callbacks.AddRange(GetItemUpdateCallbacksLocked<TKind>(parentKey, item.Key).Select(callback => (Action)(() => callback(value))));
+                    }
+                    foreach (var key in removed)
+                    {
+                        callbacks.AddRange(GetItemRefetchCallbacksLocked<TKind>(parentKey, key));
+                    }
+                    if (changed.Length > 0 || removed.Length > 0)
+                    {
+                        var list = after.Values.Select(v => (TKind)v.Item1).ToArray();
+                        callbacks.AddRange(GetListUpdateCallbacksLocked<TKind>(parentKey).Select(callback => (Action)(() => callback(list))));
+                    }
+                }
+            }
+            return count;
+        }
+
+        // ReplaceLists で入れた一覧か。全件がそろっていて期限も無いので、ほかの応答に付いてきたモデルや、
+        // 先に始まっていた一覧の取得では書き換えない。書き換えると、その 1 件の期限で一覧ごと消える
+        private bool IsListPinnedLocked(Type kind, string parentKey)
+        {
+            return this._listCachedUntil.Get(kind)?.TryGetValue(parentKey, out var until) == true && until == long.MaxValue;
         }
 
         private static long NewExpiry()
@@ -212,15 +279,19 @@ namespace Gs2.Core.Domain
 
         private string[] ListParentKeys<TKind>()
         {
-            var kind = typeof(TKind);
             lock (_syncRoot)
             {
-                return (this._cache.Get(kind)?.Keys ?? Enumerable.Empty<string>())
-                    .Concat(this._listCached.Get(kind) ?? Enumerable.Empty<string>())
-                    .Concat(this._listCacheUpdateCallback.Get(kind)?.Keys ?? Enumerable.Empty<string>())
-                    .Distinct()
-                    .ToArray();
+                return ListParentKeysLocked(typeof(TKind));
             }
+        }
+
+        private string[] ListParentKeysLocked(Type kind)
+        {
+            return (this._cache.Get(kind)?.Keys ?? Enumerable.Empty<string>())
+                .Concat(this._listCached.Get(kind) ?? Enumerable.Empty<string>())
+                .Concat(this._listCacheUpdateCallback.Get(kind)?.Keys ?? Enumerable.Empty<string>())
+                .Distinct()
+                .ToArray();
         }
 
         private Action[] ClearListCacheLocked<TKind>(string parentKey)
@@ -402,6 +473,10 @@ namespace Gs2.Core.Domain
                 {
                     return false;
                 }
+                if (IsListPinnedLocked(typeof(TKind), parentKey))
+                {
+                    return false;
+                }
                 var parent = this._cache.Ensure(typeof(TKind)).Ensure(parentKey);
                 var exists = parent.ContainsKey(key);
                 var changed = !exists || parent[key].Item1 == null || !parent[key].Item1.Equals(obj);
@@ -420,8 +495,14 @@ namespace Gs2.Core.Domain
 
         public void Delete<TKind>(string parentKey, string key)
         {
+            var listRefetchCallbacks = Array.Empty<Action>();
             lock (_syncRoot)
             {
+                if (IsListPinnedLocked(typeof(TKind), parentKey))
+                {
+                    // 1 件だけ消すと、欠けた一覧が期限なしで残る。一覧ごと取り直させる
+                    listRefetchCallbacks = ClearListCacheLocked<TKind>(parentKey);
+                }
                 this._cache.Get(typeof(TKind))?.Get(parentKey)?.Remove(key);
                 PruneCacheLocked(typeof(TKind), parentKey);
                 if (IsListCachedLocked(typeof(TKind), parentKey))
@@ -429,6 +510,7 @@ namespace Gs2.Core.Domain
                     this._deletedFromListCache.Ensure(typeof(TKind)).Ensure(parentKey).Add(key);
                 }
             }
+            InvokeCallbacks(listRefetchCallbacks);
             NotifyDeleteCallbacks<TKind>(parentKey, key);
         }
 
@@ -562,6 +644,10 @@ namespace Gs2.Core.Domain
 
                     expired = true;
                     listRefetchCallbacks = ClearListCacheLocked<TKind>(parentKey);
+                }
+                else if (IsListPinnedLocked(typeof(TKind), parentKey))
+                {
+                    return new Tuple<TKind, bool>(default, true);
                 }
             }
 
@@ -709,7 +795,7 @@ namespace Gs2.Core.Domain
             return result;
         }
 
-        private static void InvokeCallbacks(IEnumerable<Action> callbacks)
+        internal static void InvokeCallbacks(IEnumerable<Action> callbacks)
         {
             foreach (var callback in callbacks)
             {

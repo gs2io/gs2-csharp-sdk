@@ -18,6 +18,8 @@
 
 #pragma warning disable CS1522 // Empty switch block
 
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Gs2.Core.Domain;
 using Gs2.Util.LitJson;
@@ -69,6 +71,71 @@ namespace Gs2.Gs2Exchange.Model.Cache
                     timeOffset
                 );
             });
+        }
+
+        // ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数。
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように入れず、今までどおり問い合わせさせる。
+        // 購読者への通知は callbacks に足すので、全部入れ替えてから呼ぶ
+        public static int ReplaceMasterData(
+            CacheDatabase cache,
+            string namespaceName,
+            (string kind, string payload)[] entries,
+            List<Action> callbacks
+        ) {
+            var loaded = 0;
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Exchange.Model.RateModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "rateModel").Select(v => {
+                        var item = Gs2.Gs2Exchange.Model.RateModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("exchange:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2Exchange.Model.IncrementalRateModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "incrementalRateModel").Select(v => {
+                        var item = Gs2.Gs2Exchange.Model.IncrementalRateModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("exchange:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            return loaded;
         }
 
         public static void PutCache(

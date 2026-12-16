@@ -18,6 +18,8 @@
 
 #pragma warning disable CS1522 // Empty switch block
 
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Gs2.Core.Domain;
 using Gs2.Util.LitJson;
@@ -55,6 +57,72 @@ namespace Gs2.Gs2MegaField.Model.Cache
             string userId,
             int? timeOffset
         ) {
+        }
+
+        // ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数。
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように入れず、今までどおり問い合わせさせる。
+        // 購読者への通知は callbacks に足すので、全部入れ替えてから呼ぶ
+        public static int ReplaceMasterData(
+            CacheDatabase cache,
+            string namespaceName,
+            (string kind, string payload)[] entries,
+            List<Action> callbacks
+        ) {
+            var loaded = 0;
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2MegaField.Model.AreaModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "areaModel").Select(v => {
+                        var item = Gs2.Gs2MegaField.Model.AreaModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("megaField:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            {
+                var items = Array.Empty<(string, string, Gs2.Gs2MegaField.Model.LayerModel)>();
+                try {
+                    items = entries.Where(v => v.kind == "layerModel").Select(v => {
+                        var item = Gs2.Gs2MegaField.Model.LayerModel.FromJson(JsonMapper.ToObject(v.payload));
+                        return (
+                            item.CacheParentKey(
+                                namespaceName,
+                                LayerModel.GetAreaModelNameFromGrn(item.LayerModelId),
+                                null
+                            ),
+                            item.CacheKey(
+                                item.Name
+                            ),
+                            item
+                        );
+                    }).ToArray();
+                }
+                catch (System.Exception) {
+                    // 下の ReplaceLists が未取得に戻す
+                }
+                loaded += cache.ReplaceLists(
+                    parentKey => parentKey.StartsWith("megaField:" + namespaceName + ":", StringComparison.Ordinal),
+                    items,
+                    callbacks
+                );
+            }
+            return loaded;
         }
 
         public static void PutCache(

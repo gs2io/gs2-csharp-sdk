@@ -5152,6 +5152,119 @@ namespace Gs2.Gs2Distributor
 #endif
 
 
+        public class DescribeMasterDataTask : Gs2RestSessionTask<DescribeMasterDataRequest, DescribeMasterDataResult>
+        {
+            public DescribeMasterDataTask(IGs2Session session, RestSessionRequestFactory factory, DescribeMasterDataRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeMasterDataRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "distributor")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/masterdata/describe";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Targets != null)
+                {
+                    jsonWriter.WritePropertyName("targets");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Targets)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.PageToken != null)
+                {
+                    jsonWriter.WritePropertyName("pageToken");
+                    jsonWriter.Write(request.PageToken);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeMasterData(
+                Request.DescribeMasterDataRequest request,
+                UnityAction<AsyncResult<Result.DescribeMasterDataResult>> callback
+        ) =>
+            new DescribeMasterDataTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeMasterDataResult> DescribeMasterDataFuture(
+                Request.DescribeMasterDataRequest request
+        ) =>
+            new DescribeMasterDataTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeMasterDataResult> DescribeMasterDataAsync(
+                Request.DescribeMasterDataRequest request
+        ) =>
+            new DescribeMasterDataTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeMasterDataResult>();
+    #else
+		public DescribeMasterDataTask DescribeMasterDataAsync(
+                Request.DescribeMasterDataRequest request
+        )
+		{
+			return new DescribeMasterDataTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeMasterDataResult> DescribeMasterDataAsync(
+                Request.DescribeMasterDataRequest request
+        ) =>
+            new DescribeMasterDataTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class RunTransactionTask : Gs2RestSessionTask<RunTransactionRequest, RunTransactionResult>
         {
             public RunTransactionTask(IGs2Session session, RestSessionRequestFactory factory, RunTransactionRequest request) : base(session, factory, request)

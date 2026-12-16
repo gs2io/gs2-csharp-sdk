@@ -36,7 +36,7 @@ namespace Gs2.Core.Domain
             "ad_reward",
         };
 
-        public static int DefaultCacheMinutes = 15;
+        public static int DefaultCacheMinutes = 60;
         private DateTime _lastPingAt = DateTime.Now;
 
         private readonly CacheDatabase _cache;
@@ -419,6 +419,88 @@ namespace Gs2.Core.Domain
         )
         {
             return await Distributor.LoadUserDataAsync(accessToken);
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public Gs2Future<int> LoadMasterDataFuture(
+            Gs2Distributor.Model.MasterDataTarget[] targets
+        ) => LoadMasterDataAsync(targets).ToGs2Future();
+#endif
+
+#if GS2_ENABLE_UNITASK
+        public async UniTask<int> LoadMasterDataAsync(
+#else
+        public async Task<int> LoadMasterDataAsync(
+#endif
+            Gs2Distributor.Model.MasterDataTarget[] targets
+        )
+        {
+            return await Distributor.LoadMasterDataAsync(targets);
+        }
+
+        internal int ReplaceMasterData(
+            string service,
+            string namespaceName,
+            (string kind, string payload)[] entries,
+            List<Action> callbacks
+        ) {
+            switch (service) {
+                case "buff":
+                    return Gs2Buff.Model.Cache.Gs2Buff.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "chat":
+                    return Gs2Chat.Model.Cache.Gs2Chat.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "dictionary":
+                    return Gs2Dictionary.Model.Cache.Gs2Dictionary.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "distributor":
+                    return Gs2Distributor.Model.Cache.Gs2Distributor.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "enchant":
+                    return Gs2Enchant.Model.Cache.Gs2Enchant.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "enhance":
+                    return Gs2Enhance.Model.Cache.Gs2Enhance.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "exchange":
+                    return Gs2Exchange.Model.Cache.Gs2Exchange.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "experience":
+                    return Gs2Experience.Model.Cache.Gs2Experience.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "formation":
+                    return Gs2Formation.Model.Cache.Gs2Formation.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "grade":
+                    return Gs2Grade.Model.Cache.Gs2Grade.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "guild":
+                    return Gs2Guild.Model.Cache.Gs2Guild.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "idle":
+                    return Gs2Idle.Model.Cache.Gs2Idle.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "inventory":
+                    return Gs2Inventory.Model.Cache.Gs2Inventory.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "limit":
+                    return Gs2Limit.Model.Cache.Gs2Limit.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "login_reward":
+                    return Gs2LoginReward.Model.Cache.Gs2LoginReward.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "lottery":
+                    return Gs2Lottery.Model.Cache.Gs2Lottery.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "matchmaking":
+                    return Gs2Matchmaking.Model.Cache.Gs2Matchmaking.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "mega_field":
+                    return Gs2MegaField.Model.Cache.Gs2MegaField.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "mission":
+                    return Gs2Mission.Model.Cache.Gs2Mission.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "money2":
+                    return Gs2Money2.Model.Cache.Gs2Money2.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "quest":
+                    return Gs2Quest.Model.Cache.Gs2Quest.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "ranking":
+                    return Gs2Ranking.Model.Cache.Gs2Ranking.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "ranking2":
+                    return Gs2Ranking2.Model.Cache.Gs2Ranking2.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "season_rating":
+                    return Gs2SeasonRating.Model.Cache.Gs2SeasonRating.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "skill_tree":
+                    return Gs2SkillTree.Model.Cache.Gs2SkillTree.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "stamina":
+                    return Gs2Stamina.Model.Cache.Gs2Stamina.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "version":
+                    return Gs2Version.Model.Cache.Gs2Version.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+            }
+            return 0;
         }
 
         public string PutUserData(
