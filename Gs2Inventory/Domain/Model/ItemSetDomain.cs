@@ -493,6 +493,16 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public void Invalidate()
         {
             if (this.ItemSetName == null) {
+                (null as Gs2.Gs2Inventory.Model.ItemSet[]).DeleteCache(
+                    this._gs2.Cache,
+                    this.NamespaceName,
+                    this.UserId,
+                    this.InventoryName,
+                    this.ItemName,
+                    null
+                );
+            }
+            else {
                 (null as Gs2.Gs2Inventory.Model.ItemSet).DeleteCache(
                     this._gs2.Cache,
                     this.NamespaceName,
@@ -500,16 +510,6 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     this.InventoryName,
                     this.ItemName,
                     this.ItemSetName,
-                    null
-                );
-            }
-            else {
-                (null as Gs2.Gs2Inventory.Model.ItemSet[]).DeleteCache(
-                    this._gs2.Cache,
-                    this.NamespaceName,
-                    this.UserId,
-                    this.InventoryName,
-                    this.ItemName,
                     null
                 );
             }

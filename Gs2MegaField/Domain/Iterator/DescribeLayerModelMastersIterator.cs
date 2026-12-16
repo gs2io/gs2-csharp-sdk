@@ -165,7 +165,7 @@ namespace Gs2.Gs2MegaField.Domain.Iterator
             Action<AsyncResult<Gs2.Gs2MegaField.Model.LayerModelMaster>> callback
         )
         {
-            if (this._result.Length == 0 && !this._last) {
+            while (this._result.Length == 0 && !this._last) {
                 var future = this._load().ToGs2Future();
                 yield return future;
                 if (future.Error != null)
@@ -217,7 +217,7 @@ namespace Gs2.Gs2MegaField.Domain.Iterator
                ).LockAsync()) {
                 while(this._hasNext()) {
                     cancellationToken.ThrowIfCancellationRequested();
-                    if (this._result.Length == 0 && !this._last) {
+                    while (this._result.Length == 0 && !this._last) {
                         await this._load();
                     }
                     if (this._result.Length == 0) {

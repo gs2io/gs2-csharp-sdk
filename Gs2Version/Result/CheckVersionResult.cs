@@ -36,6 +36,7 @@ namespace Gs2.Gs2Version.Result
         public string ProjectToken { set; get; }
         public Gs2.Gs2Version.Model.Status[] Warnings { set; get; }
         public Gs2.Gs2Version.Model.Status[] Errors { set; get; }
+        public string NewContextStack { set; get; }
         public ResultMetadata Metadata { set; get; }
 
         public CheckVersionResult WithProjectToken(string projectToken) {
@@ -50,6 +51,11 @@ namespace Gs2.Gs2Version.Result
 
         public CheckVersionResult WithErrors(Gs2.Gs2Version.Model.Status[] errors) {
             this.Errors = errors;
+            return this;
+        }
+
+        public CheckVersionResult WithNewContextStack(string newContextStack) {
+            this.NewContextStack = newContextStack;
             return this;
         }
 
@@ -74,6 +80,7 @@ namespace Gs2.Gs2Version.Result
                 .WithErrors(!data.Keys.Contains("errors") || data["errors"] == null || !data["errors"].IsArray ? null : data["errors"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Version.Model.Status.FromJson(v);
                 }).ToArray())
+                .WithNewContextStack(!data.Keys.Contains("newContextStack") || data["newContextStack"] == null ? null : data["newContextStack"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 
@@ -101,6 +108,7 @@ namespace Gs2.Gs2Version.Result
                 ["projectToken"] = ProjectToken,
                 ["warnings"] = warningsJsonData,
                 ["errors"] = errorsJsonData,
+                ["newContextStack"] = NewContextStack,
                 ["metadata"] = Metadata?.ToJson(),
             };
         }
@@ -133,6 +141,10 @@ namespace Gs2.Gs2Version.Result
                     }
                 }
                 writer.WriteArrayEnd();
+            }
+            if (NewContextStack != null) {
+                writer.WritePropertyName("newContextStack");
+                writer.Write(NewContextStack.ToString());
             }
             if (Metadata != null) {
                 writer.WritePropertyName("metadata");

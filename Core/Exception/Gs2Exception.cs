@@ -144,6 +144,8 @@ namespace Gs2.Core.Exception
 					return new NotFoundException(errors);
 				case 409:
 					return new ConflictException(errors);
+				case 426:
+					return new UpgradeRequiredException(errors);
 				case 500:
 					return new InternalServerErrorException(errors);
 				case 502:
@@ -173,6 +175,8 @@ namespace Gs2.Core.Exception
 					return new NotFoundException(message);
 				case 409:
 					return new ConflictException(message);
+				case 426:
+					return new UpgradeRequiredException(message);
 				case 500:
 					return new InternalServerErrorException(message);
 				case 502:

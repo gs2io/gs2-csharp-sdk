@@ -105,7 +105,16 @@ namespace Gs2.Core.Domain
         public readonly Gs2Version.Domain.Gs2Version Version;
 
         public string DistributorNamespaceName => this._sheetConfiguration.NamespaceName;
-        public string DefaultContextStack { get; set; }
+        private string _defaultContextStack;
+
+        /// <summary>
+        /// The context stack domain requests send. Falls back to the session's (where the account authenticator puts
+        /// the GS2-Version proof) while this Gs2 has none of its own.
+        /// </summary>
+        public string DefaultContextStack {
+            get => string.IsNullOrEmpty(this._defaultContextStack) ? this._restSession?.DefaultContextStack : this._defaultContextStack;
+            set => this._defaultContextStack = value;
+        }
 
         public Gs2(
             Gs2RestSession session,

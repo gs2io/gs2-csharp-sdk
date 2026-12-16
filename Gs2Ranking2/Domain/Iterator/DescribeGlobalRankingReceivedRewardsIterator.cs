@@ -127,6 +127,7 @@ namespace Gs2.Gs2Ranking2.Domain.Iterator
                     out var list
             )) {
                 this._result = list
+                    .Where(item => this.Season == null || item.Season == this.Season)
                     .ToArray();
                 this._pageToken = null;
                 this._last = true;
@@ -137,13 +138,13 @@ namespace Gs2.Gs2Ranking2.Domain.Iterator
                     .WithNamespaceName(this.NamespaceName)
                     .WithAccessToken(this.AccessToken != null ? this.AccessToken.Token : null)
                     .WithRankingName(this.RankingName)
-                    .WithSeason(this.Season)
                     .WithPageToken(this._pageToken)
                     .WithLimit(fetchSize);
                 var r = await this._client.DescribeGlobalRankingReceivedRewardsAsync(
                     request
                 );
                 this._result = r.Items
+                    .Where(item => this.Season == null || item.Season == this.Season)
                     .ToArray();
                 this._pageToken = r.NextPageToken;
                 this._last = this._pageToken == null;
@@ -189,7 +190,7 @@ namespace Gs2.Gs2Ranking2.Domain.Iterator
             Action<AsyncResult<Gs2.Gs2Ranking2.Model.GlobalRankingReceivedReward>> callback
         )
         {
-            if (this._result.Length == 0 && !this._last) {
+            while (this._result.Length == 0 && !this._last) {
                 var future = this._load().ToGs2Future();
                 yield return future;
                 if (future.Error != null)
@@ -255,7 +256,7 @@ namespace Gs2.Gs2Ranking2.Domain.Iterator
 /* diff +++ end */
                 while(this._hasNext()) {
                     cancellationToken.ThrowIfCancellationRequested();
-                    if (this._result.Length == 0 && !this._last) {
+                    while (this._result.Length == 0 && !this._last) {
                         await this._load();
                     }
                     if (this._result.Length == 0) {

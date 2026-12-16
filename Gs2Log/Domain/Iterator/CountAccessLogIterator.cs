@@ -181,7 +181,7 @@ namespace Gs2.Gs2Log.Domain.Iterator
             Action<AsyncResult<Gs2.Gs2Log.Model.AccessLogCount>> callback
         )
         {
-            if (this._result.Length == 0 && !this._last) {
+            while (this._result.Length == 0 && !this._last) {
                 var future = this._load().ToGs2Future();
                 yield return future;
                 if (future.Error != null)
@@ -233,7 +233,7 @@ namespace Gs2.Gs2Log.Domain.Iterator
                ).LockAsync()) {
                 while(this._hasNext()) {
                     cancellationToken.ThrowIfCancellationRequested();
-                    if (this._result.Length == 0 && !this._last) {
+                    while (this._result.Length == 0 && !this._last) {
                         await this._load();
                     }
                     if (this._result.Length == 0) {
@@ -249,7 +249,7 @@ namespace Gs2.Gs2Log.Domain.Iterator
  diff --- end */
 /* diff +++ start */
             while(this._hasNext()) {
-                if (this._result.Length == 0 && !this._last) {
+                while (this._result.Length == 0 && !this._last) {
                     await this._load();
 /* diff +++ end */
                 }

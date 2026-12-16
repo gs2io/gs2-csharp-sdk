@@ -12,6 +12,7 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ * deny overwrite
  */
 // ReSharper disable RedundantNameQualifier
 // ReSharper disable RedundantUsingDirective
@@ -115,6 +116,13 @@ namespace Gs2.Gs2Version.Domain.Model
             this.ProjectToken = domain.ProjectToken = result?.ProjectToken;
             this.Warnings = domain.Warnings = result?.Warnings;
             this.Errors = domain.Errors = result?.Errors;
+/* diff +++ start */
+            // When the namespace enforces the version check on all APIs, the result carries the proof in its
+            // context stack. Make it the default so every later request carries it.
+            if (!string.IsNullOrEmpty(result?.NewContextStack)) {
+                this._gs2.DefaultContextStack = result.NewContextStack;
+            }
+/* diff +++ end */
             return domain;
         }
 

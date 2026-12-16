@@ -49,9 +49,6 @@ namespace Gs2.Gs2Lottery.Model.Cache
             string parentKey
         ) {
             switch (kind) {
-                case "boxItems":
-                    cache.SetListCached<Gs2.Gs2Lottery.Model.BoxItems>(parentKey);
-                    return true;
             }
             return false;
         }

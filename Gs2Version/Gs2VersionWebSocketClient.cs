@@ -91,6 +91,16 @@ namespace Gs2.Gs2Version
                     jsonWriter.WritePropertyName("assumeUserId");
                     jsonWriter.Write(request.AssumeUserId.ToString());
                 }
+                if (request.EnforceOnAllRequests != null)
+                {
+                    jsonWriter.WritePropertyName("enforceOnAllRequests");
+                    jsonWriter.Write(request.EnforceOnAllRequests.ToString());
+                }
+                if (request.EnforcementExemptSecurityPolicyId != null)
+                {
+                    jsonWriter.WritePropertyName("enforcementExemptSecurityPolicyId");
+                    jsonWriter.Write(request.EnforcementExemptSecurityPolicyId.ToString());
+                }
                 if (request.AcceptVersionScript != null)
                 {
                     jsonWriter.WritePropertyName("acceptVersionScript");
@@ -398,6 +408,16 @@ namespace Gs2.Gs2Version
                 {
                     jsonWriter.WritePropertyName("assumeUserId");
                     jsonWriter.Write(request.AssumeUserId.ToString());
+                }
+                if (request.EnforceOnAllRequests != null)
+                {
+                    jsonWriter.WritePropertyName("enforceOnAllRequests");
+                    jsonWriter.Write(request.EnforceOnAllRequests.ToString());
+                }
+                if (request.EnforcementExemptSecurityPolicyId != null)
+                {
+                    jsonWriter.WritePropertyName("enforcementExemptSecurityPolicyId");
+                    jsonWriter.Write(request.EnforcementExemptSecurityPolicyId.ToString());
                 }
                 if (request.AcceptVersionScript != null)
                 {

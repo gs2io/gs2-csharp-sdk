@@ -42,6 +42,8 @@ namespace Gs2.Gs2Version.Request
          public Gs2.Gs2Version.Model.TransactionSetting TransactionSetting { set; get; } = null!;
          public Gs2.Gs2Version.Model.TransactionSettingV2 TransactionSettingV2 { set; get; } = null!;
          public string AssumeUserId { set; get; } = null!;
+         public bool? EnforceOnAllRequests { set; get; } = null!;
+         public string EnforcementExemptSecurityPolicyId { set; get; } = null!;
          public Gs2.Gs2Version.Model.ScriptSetting AcceptVersionScript { set; get; } = null!;
          public string CheckVersionTriggerScriptId { set; get; } = null!;
          public Gs2.Gs2Version.Model.LogSetting LogSetting { set; get; } = null!;
@@ -64,6 +66,14 @@ namespace Gs2.Gs2Version.Request
         }
         public CreateNamespaceRequest WithAssumeUserId(string assumeUserId) {
             this.AssumeUserId = assumeUserId;
+            return this;
+        }
+        public CreateNamespaceRequest WithEnforceOnAllRequests(bool? enforceOnAllRequests) {
+            this.EnforceOnAllRequests = enforceOnAllRequests;
+            return this;
+        }
+        public CreateNamespaceRequest WithEnforcementExemptSecurityPolicyId(string enforcementExemptSecurityPolicyId) {
+            this.EnforcementExemptSecurityPolicyId = enforcementExemptSecurityPolicyId;
             return this;
         }
         public CreateNamespaceRequest WithAcceptVersionScript(Gs2.Gs2Version.Model.ScriptSetting acceptVersionScript) {
@@ -92,6 +102,8 @@ namespace Gs2.Gs2Version.Request
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2Version.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
                 .WithAssumeUserId(!data.Keys.Contains("assumeUserId") || data["assumeUserId"] == null ? null : data["assumeUserId"].ToString())
+                .WithEnforceOnAllRequests(!data.Keys.Contains("enforceOnAllRequests") || data["enforceOnAllRequests"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enforceOnAllRequests"].ToString()))
+                .WithEnforcementExemptSecurityPolicyId(!data.Keys.Contains("enforcementExemptSecurityPolicyId") || data["enforcementExemptSecurityPolicyId"] == null ? null : data["enforcementExemptSecurityPolicyId"].ToString())
                 .WithAcceptVersionScript(!data.Keys.Contains("acceptVersionScript") || data["acceptVersionScript"] == null ? null : Gs2.Gs2Version.Model.ScriptSetting.FromJson(data["acceptVersionScript"]))
                 .WithCheckVersionTriggerScriptId(!data.Keys.Contains("checkVersionTriggerScriptId") || data["checkVersionTriggerScriptId"] == null ? null : data["checkVersionTriggerScriptId"].ToString())
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Version.Model.LogSetting.FromJson(data["logSetting"]));
@@ -104,6 +116,8 @@ namespace Gs2.Gs2Version.Request
                 ["description"] = Description,
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
                 ["assumeUserId"] = AssumeUserId,
+                ["enforceOnAllRequests"] = EnforceOnAllRequests,
+                ["enforcementExemptSecurityPolicyId"] = EnforcementExemptSecurityPolicyId,
                 ["acceptVersionScript"] = AcceptVersionScript?.ToJson(),
                 ["checkVersionTriggerScriptId"] = CheckVersionTriggerScriptId,
                 ["logSetting"] = LogSetting?.ToJson(),
@@ -131,6 +145,14 @@ namespace Gs2.Gs2Version.Request
                 writer.WritePropertyName("assumeUserId");
                 writer.Write(AssumeUserId.ToString());
             }
+            if (EnforceOnAllRequests != null) {
+                writer.WritePropertyName("enforceOnAllRequests");
+                writer.Write(bool.Parse(EnforceOnAllRequests.ToString()));
+            }
+            if (EnforcementExemptSecurityPolicyId != null) {
+                writer.WritePropertyName("enforcementExemptSecurityPolicyId");
+                writer.Write(EnforcementExemptSecurityPolicyId.ToString());
+            }
             if (AcceptVersionScript != null) {
                 AcceptVersionScript.WriteJson(writer);
             }
@@ -150,6 +172,8 @@ namespace Gs2.Gs2Version.Request
             key += Description + ":";
             key += TransactionSettingV2 + ":";
             key += AssumeUserId + ":";
+            key += EnforceOnAllRequests + ":";
+            key += EnforcementExemptSecurityPolicyId + ":";
             key += AcceptVersionScript + ":";
             key += CheckVersionTriggerScriptId + ":";
             key += LogSetting + ":";

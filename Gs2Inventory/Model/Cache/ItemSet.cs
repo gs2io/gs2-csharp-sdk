@@ -509,6 +509,21 @@ namespace Gs2.Gs2Inventory.Model.Cache
                     itemName
                 )
             );
+/* diff +++ start */
+            // 一覧から「持っていない」と分かっていても、次は問い合わせる（GetCache）
+            cache.Delete<ItemSet>(
+                self.CacheParentKey(
+                    namespaceName,
+                    userId,
+                    inventoryName,
+                    timeOffset
+                ),
+                (null as ItemSet).CacheKey(
+                    itemName,
+                    null
+                )
+            );
+/* diff +++ end */
         }
 
         public static void ListSubscribe(

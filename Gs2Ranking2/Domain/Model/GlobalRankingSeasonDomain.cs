@@ -383,7 +383,9 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.RankingName,
                     null
                 ),
-                callback,
+                items => callback.Invoke(items
+                    .Where(item => this.Season == null || item.Season == this.Season)
+                    .ToArray()),
                 () =>
                 {
         #if GS2_ENABLE_UNITASK

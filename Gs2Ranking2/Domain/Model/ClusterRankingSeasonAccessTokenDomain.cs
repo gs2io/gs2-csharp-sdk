@@ -347,7 +347,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.RankingName,
                     this.AccessToken?.TimeOffset
                 ),
-                callback,
+                items => callback.Invoke(items
+                    .Where(item => this.ClusterName == null || item.ClusterName == this._gs2.RestSession.NormalizeGrn(this.ClusterName))
+                    .Where(item => this.Season == null || item.Season == this.Season)
+                    .ToArray()),
                 () =>
                 {
         #if GS2_ENABLE_UNITASK
@@ -472,7 +475,10 @@ namespace Gs2.Gs2Ranking2.Domain.Model
                     this.RankingName,
                     this.AccessToken?.TimeOffset
                 ),
-                callback,
+                items => callback.Invoke(items
+                    .Where(item => this.ClusterName == null || item.ClusterName == this._gs2.RestSession.NormalizeGrn(this.ClusterName))
+                    .Where(item => this.Season == null || item.Season == this.Season)
+                    .ToArray()),
                 () =>
                 {
         #if GS2_ENABLE_UNITASK

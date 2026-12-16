@@ -163,7 +163,7 @@ namespace Gs2.Gs2Schedule.Domain.Iterator
             Action<AsyncResult<Gs2.Gs2Schedule.Model.Event>> callback
         )
         {
-            if (this._result.Length == 0 && !this._last) {
+            while (this._result.Length == 0 && !this._last) {
                 var future = this._load().ToGs2Future();
                 yield return future;
                 if (future.Error != null)
@@ -228,7 +228,7 @@ namespace Gs2.Gs2Schedule.Domain.Iterator
 /* diff +++ end */
                 while(this._hasNext()) {
                     cancellationToken.ThrowIfCancellationRequested();
-                    if (this._result.Length == 0 && !this._last) {
+                    while (this._result.Length == 0 && !this._last) {
                         await this._load();
                     }
                     if (this._result.Length == 0) {

@@ -148,21 +148,16 @@ namespace Gs2.Core.Domain
             return UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.DefaultCacheMinutes;
         }
 
-        private CachedListGroup FindCachedListGroupLocked(Type kind, string parentKey)
-        {
-            var now = UnixTime.ToUnixTime(DateTime.Now);
-            return this._cachedListGroups.Get(kind)?.FirstOrDefault(
-                v => v.Until >= now && !v.ClearedParentKeys.Contains(parentKey) && v.Contains(parentKey)
-            );
-        }
-
         private bool IsListCachedLocked(Type kind, string parentKey)
         {
             if (this._listCached.Get(kind)?.Contains(parentKey) == true)
             {
                 return true;
             }
-            var group = FindCachedListGroupLocked(kind, parentKey);
+            var now = UnixTime.ToUnixTime(DateTime.Now);
+            var group = this._cachedListGroups.Get(kind)?.FirstOrDefault(
+                v => v.Until >= now && !v.ClearedParentKeys.Contains(parentKey) && v.Contains(parentKey)
+            );
             if (group == null)
             {
                 return false;
@@ -580,8 +575,7 @@ namespace Gs2.Core.Domain
         }
 
         // 無いと分かっていれば、NotFound を覚えているときと同じ (null, true) を返す。
-        // needsFullLoad は、一覧を読んだだけでは「無い」と言えない種類（一覧 API がサーバー側で絞り込む）で true にする
-        public Tuple<TKind, bool> GetOrKnownAbsent<TKind>(string parentKey, string key, bool isKeyComplete = true, bool needsFullLoad = false)
+        public Tuple<TKind, bool> GetOrKnownAbsent<TKind>(string parentKey, string key, bool isKeyComplete = true)
         {
             var cached = Get<TKind>(parentKey, key);
             if (cached.Item2 || !isKeyComplete)
@@ -590,8 +584,7 @@ namespace Gs2.Core.Domain
             }
             lock (_syncRoot)
             {
-                return IsKnownAbsentLocked(typeof(TKind), parentKey, key, out _) &&
-                       (!needsFullLoad || FindCachedListGroupLocked(typeof(TKind), parentKey) != null)
+                return IsKnownAbsentLocked(typeof(TKind), parentKey, key, out _)
                     ? new Tuple<TKind, bool>(default, true)
                     : cached;
             }

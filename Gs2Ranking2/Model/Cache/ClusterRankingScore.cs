@@ -197,8 +197,7 @@ namespace Gs2.Gs2Ranking2.Model.Cache
                     season,
                     userId
                 ),
-                season != null,
-                true
+                season != null && clusterName?.Contains("{") != true
             );
         }
 

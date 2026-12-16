@@ -55,7 +55,19 @@ namespace Gs2.Core.Net
 
         public IGs2Credential Credential { get; }
         public Region Region { get; }
+
+        /// <summary>
+        /// The context stack domain requests send when their Gs2 has no default context stack of its own.
+        /// The account authenticator runs GS2-Version's CheckVersion outside the domains (on every authentication)
+        /// and puts the version proof it returns here, so a project that enforces the version check on all APIs
+        /// lets the player through.
+        /// </summary>
+        public string DefaultContextStack { get; set; }
         public string OwnerId { get; private set; }
+
+        // サーバーと同じく、GRN の {region} と {ownerId} を置き換える
+        internal string NormalizeGrn(string grn) =>
+            grn?.Replace("{region}", Region.DisplayName()).Replace("{ownerId}", OwnerId ?? "");
 
         private readonly bool _checkCertificateRevocation;
         public bool EnableRequestCompression { get; set; } = true;

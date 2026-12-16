@@ -202,7 +202,7 @@ namespace Gs2.Gs2Chat.Domain.Iterator
             Action<AsyncResult<Gs2.Gs2Chat.Model.Message>> callback
         )
         {
-            if (this._result.Length == 0 && !this._last) {
+            while (this._result.Length == 0 && !this._last) {
                 var future = this._load().ToGs2Future();
                 yield return future;
                 if (future.Error != null)
@@ -255,7 +255,7 @@ namespace Gs2.Gs2Chat.Domain.Iterator
                ).LockAsync()) {
                 while(this._hasNext()) {
                     cancellationToken.ThrowIfCancellationRequested();
-                    if (this._result.Length == 0 && !this._last) {
+                    while (this._result.Length == 0 && !this._last) {
                         await this._load();
                     }
                     if (this._result.Length == 0) {
