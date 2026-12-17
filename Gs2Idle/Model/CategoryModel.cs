@@ -329,7 +329,7 @@ namespace Gs2.Gs2Idle.Model
                 }
             }
             {
-                if (RewardIntervalMinutes < 0) {
+                if (RewardIntervalMinutes < 1) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("categoryModel", "idle.categoryModel.rewardIntervalMinutes.error.invalid"),
                     });
