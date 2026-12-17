@@ -2267,6 +2267,719 @@ namespace Gs2.Gs2Version
 #endif
 
 
+        public class DescribeMaintenanceModelMastersTask : Gs2RestSessionTask<DescribeMaintenanceModelMastersRequest, DescribeMaintenanceModelMastersResult>
+        {
+            public DescribeMaintenanceModelMastersTask(IGs2Session session, RestSessionRequestFactory factory, DescribeMaintenanceModelMastersRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeMaintenanceModelMastersRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/master/maintenance";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.NamePrefix != null) {
+                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeMaintenanceModelMasters(
+                Request.DescribeMaintenanceModelMastersRequest request,
+                UnityAction<AsyncResult<Result.DescribeMaintenanceModelMastersResult>> callback
+        ) =>
+            new DescribeMaintenanceModelMastersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeMaintenanceModelMastersResult> DescribeMaintenanceModelMastersFuture(
+                Request.DescribeMaintenanceModelMastersRequest request
+        ) =>
+            new DescribeMaintenanceModelMastersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeMaintenanceModelMastersResult> DescribeMaintenanceModelMastersAsync(
+                Request.DescribeMaintenanceModelMastersRequest request
+        ) =>
+            new DescribeMaintenanceModelMastersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeMaintenanceModelMastersResult>();
+    #else
+		public DescribeMaintenanceModelMastersTask DescribeMaintenanceModelMastersAsync(
+                Request.DescribeMaintenanceModelMastersRequest request
+        )
+		{
+			return new DescribeMaintenanceModelMastersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeMaintenanceModelMastersResult> DescribeMaintenanceModelMastersAsync(
+                Request.DescribeMaintenanceModelMastersRequest request
+        ) =>
+            new DescribeMaintenanceModelMastersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class CreateMaintenanceModelMasterTask : Gs2RestSessionTask<CreateMaintenanceModelMasterRequest, CreateMaintenanceModelMasterResult>
+        {
+            public CreateMaintenanceModelMasterTask(IGs2Session session, RestSessionRequestFactory factory, CreateMaintenanceModelMasterRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(CreateMaintenanceModelMasterRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/master/maintenance";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Name != null)
+                {
+                    jsonWriter.WritePropertyName("name");
+                    jsonWriter.Write(request.Name);
+                }
+                if (request.Description != null)
+                {
+                    jsonWriter.WritePropertyName("description");
+                    jsonWriter.Write(request.Description);
+                }
+                if (request.Metadata != null)
+                {
+                    jsonWriter.WritePropertyName("metadata");
+                    jsonWriter.Write(request.Metadata);
+                }
+                if (request.ScheduleEventId != null)
+                {
+                    jsonWriter.WritePropertyName("scheduleEventId");
+                    jsonWriter.Write(request.ScheduleEventId);
+                }
+                if (request.DenySecurityPolicyId != null)
+                {
+                    jsonWriter.WritePropertyName("denySecurityPolicyId");
+                    jsonWriter.Write(request.DenySecurityPolicyId);
+                }
+                if (request.AllowUserIds != null)
+                {
+                    jsonWriter.WritePropertyName("allowUserIds");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.AllowUserIds)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator CreateMaintenanceModelMaster(
+                Request.CreateMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.CreateMaintenanceModelMasterResult>> callback
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.CreateMaintenanceModelMasterResult> CreateMaintenanceModelMasterFuture(
+                Request.CreateMaintenanceModelMasterRequest request
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.CreateMaintenanceModelMasterResult> CreateMaintenanceModelMasterAsync(
+                Request.CreateMaintenanceModelMasterRequest request
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.CreateMaintenanceModelMasterResult>();
+    #else
+		public CreateMaintenanceModelMasterTask CreateMaintenanceModelMasterAsync(
+                Request.CreateMaintenanceModelMasterRequest request
+        )
+		{
+			return new CreateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.CreateMaintenanceModelMasterResult> CreateMaintenanceModelMasterAsync(
+                Request.CreateMaintenanceModelMasterRequest request
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetMaintenanceModelMasterTask : Gs2RestSessionTask<GetMaintenanceModelMasterRequest, GetMaintenanceModelMasterResult>
+        {
+            public GetMaintenanceModelMasterTask(IGs2Session session, RestSessionRequestFactory factory, GetMaintenanceModelMasterRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetMaintenanceModelMasterRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/master/maintenance/{maintenanceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{maintenanceName}", !string.IsNullOrEmpty(request.MaintenanceName) ? request.MaintenanceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetMaintenanceModelMaster(
+                Request.GetMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.GetMaintenanceModelMasterResult>> callback
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetMaintenanceModelMasterResult> GetMaintenanceModelMasterFuture(
+                Request.GetMaintenanceModelMasterRequest request
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetMaintenanceModelMasterResult> GetMaintenanceModelMasterAsync(
+                Request.GetMaintenanceModelMasterRequest request
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetMaintenanceModelMasterResult>();
+    #else
+		public GetMaintenanceModelMasterTask GetMaintenanceModelMasterAsync(
+                Request.GetMaintenanceModelMasterRequest request
+        )
+		{
+			return new GetMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetMaintenanceModelMasterResult> GetMaintenanceModelMasterAsync(
+                Request.GetMaintenanceModelMasterRequest request
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class UpdateMaintenanceModelMasterTask : Gs2RestSessionTask<UpdateMaintenanceModelMasterRequest, UpdateMaintenanceModelMasterResult>
+        {
+            public UpdateMaintenanceModelMasterTask(IGs2Session session, RestSessionRequestFactory factory, UpdateMaintenanceModelMasterRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(UpdateMaintenanceModelMasterRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/master/maintenance/{maintenanceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{maintenanceName}", !string.IsNullOrEmpty(request.MaintenanceName) ? request.MaintenanceName.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Description != null)
+                {
+                    jsonWriter.WritePropertyName("description");
+                    jsonWriter.Write(request.Description);
+                }
+                if (request.Metadata != null)
+                {
+                    jsonWriter.WritePropertyName("metadata");
+                    jsonWriter.Write(request.Metadata);
+                }
+                if (request.ScheduleEventId != null)
+                {
+                    jsonWriter.WritePropertyName("scheduleEventId");
+                    jsonWriter.Write(request.ScheduleEventId);
+                }
+                if (request.DenySecurityPolicyId != null)
+                {
+                    jsonWriter.WritePropertyName("denySecurityPolicyId");
+                    jsonWriter.Write(request.DenySecurityPolicyId);
+                }
+                if (request.AllowUserIds != null)
+                {
+                    jsonWriter.WritePropertyName("allowUserIds");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.AllowUserIds)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator UpdateMaintenanceModelMaster(
+                Request.UpdateMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.UpdateMaintenanceModelMasterResult>> callback
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.UpdateMaintenanceModelMasterResult> UpdateMaintenanceModelMasterFuture(
+                Request.UpdateMaintenanceModelMasterRequest request
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.UpdateMaintenanceModelMasterResult> UpdateMaintenanceModelMasterAsync(
+                Request.UpdateMaintenanceModelMasterRequest request
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.UpdateMaintenanceModelMasterResult>();
+    #else
+		public UpdateMaintenanceModelMasterTask UpdateMaintenanceModelMasterAsync(
+                Request.UpdateMaintenanceModelMasterRequest request
+        )
+		{
+			return new UpdateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.UpdateMaintenanceModelMasterResult> UpdateMaintenanceModelMasterAsync(
+                Request.UpdateMaintenanceModelMasterRequest request
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteMaintenanceModelMasterTask : Gs2RestSessionTask<DeleteMaintenanceModelMasterRequest, DeleteMaintenanceModelMasterResult>
+        {
+            public DeleteMaintenanceModelMasterTask(IGs2Session session, RestSessionRequestFactory factory, DeleteMaintenanceModelMasterRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteMaintenanceModelMasterRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/master/maintenance/{maintenanceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{maintenanceName}", !string.IsNullOrEmpty(request.MaintenanceName) ? request.MaintenanceName.ToString() : "null");
+
+                var sessionRequest = Factory.Delete(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteMaintenanceModelMaster(
+                Request.DeleteMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.DeleteMaintenanceModelMasterResult>> callback
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteMaintenanceModelMasterResult> DeleteMaintenanceModelMasterFuture(
+                Request.DeleteMaintenanceModelMasterRequest request
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteMaintenanceModelMasterResult> DeleteMaintenanceModelMasterAsync(
+                Request.DeleteMaintenanceModelMasterRequest request
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteMaintenanceModelMasterResult>();
+    #else
+		public DeleteMaintenanceModelMasterTask DeleteMaintenanceModelMasterAsync(
+                Request.DeleteMaintenanceModelMasterRequest request
+        )
+		{
+			return new DeleteMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteMaintenanceModelMasterResult> DeleteMaintenanceModelMasterAsync(
+                Request.DeleteMaintenanceModelMasterRequest request
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeMaintenanceModelsTask : Gs2RestSessionTask<DescribeMaintenanceModelsRequest, DescribeMaintenanceModelsResult>
+        {
+            public DescribeMaintenanceModelsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeMaintenanceModelsRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeMaintenanceModelsRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/maintenance";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeMaintenanceModels(
+                Request.DescribeMaintenanceModelsRequest request,
+                UnityAction<AsyncResult<Result.DescribeMaintenanceModelsResult>> callback
+        ) =>
+            new DescribeMaintenanceModelsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeMaintenanceModelsResult> DescribeMaintenanceModelsFuture(
+                Request.DescribeMaintenanceModelsRequest request
+        ) =>
+            new DescribeMaintenanceModelsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeMaintenanceModelsResult> DescribeMaintenanceModelsAsync(
+                Request.DescribeMaintenanceModelsRequest request
+        ) =>
+            new DescribeMaintenanceModelsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeMaintenanceModelsResult>();
+    #else
+		public DescribeMaintenanceModelsTask DescribeMaintenanceModelsAsync(
+                Request.DescribeMaintenanceModelsRequest request
+        )
+		{
+			return new DescribeMaintenanceModelsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeMaintenanceModelsResult> DescribeMaintenanceModelsAsync(
+                Request.DescribeMaintenanceModelsRequest request
+        ) =>
+            new DescribeMaintenanceModelsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetMaintenanceModelTask : Gs2RestSessionTask<GetMaintenanceModelRequest, GetMaintenanceModelResult>
+        {
+            public GetMaintenanceModelTask(IGs2Session session, RestSessionRequestFactory factory, GetMaintenanceModelRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetMaintenanceModelRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "version")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/maintenance/{maintenanceName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{maintenanceName}", !string.IsNullOrEmpty(request.MaintenanceName) ? request.MaintenanceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetMaintenanceModel(
+                Request.GetMaintenanceModelRequest request,
+                UnityAction<AsyncResult<Result.GetMaintenanceModelResult>> callback
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetMaintenanceModelResult> GetMaintenanceModelFuture(
+                Request.GetMaintenanceModelRequest request
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetMaintenanceModelResult> GetMaintenanceModelAsync(
+                Request.GetMaintenanceModelRequest request
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetMaintenanceModelResult>();
+    #else
+		public GetMaintenanceModelTask GetMaintenanceModelAsync(
+                Request.GetMaintenanceModelRequest request
+        )
+		{
+			return new GetMaintenanceModelTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetMaintenanceModelResult> GetMaintenanceModelAsync(
+                Request.GetMaintenanceModelRequest request
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DescribeAcceptVersionsTask : Gs2RestSessionTask<DescribeAcceptVersionsRequest, DescribeAcceptVersionsResult>
         {
             public DescribeAcceptVersionsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeAcceptVersionsRequest request) : base(session, factory, request)

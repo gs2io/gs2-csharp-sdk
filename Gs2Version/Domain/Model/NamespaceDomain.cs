@@ -217,6 +217,237 @@ namespace Gs2.Gs2Version.Domain.Model
             );
         }
         #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2Version.Model.MaintenanceModel> MaintenanceModels(
+        )
+        {
+            return new DescribeMaintenanceModelsIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2Version.Model.MaintenanceModel> MaintenanceModelsAsync(
+        #else
+        public DescribeMaintenanceModelsIterator MaintenanceModelsAsync(
+        #endif
+        )
+        {
+            return new DescribeMaintenanceModelsIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName
+            );
+        }
+
+        public ulong SubscribeMaintenanceModels(
+            Action<Gs2.Gs2Version.Model.MaintenanceModel[]> callback
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2Version.Model.MaintenanceModel>(
+                (null as Gs2.Gs2Version.Model.MaintenanceModel).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callback,
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await MaintenanceModelsAsync(
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribeMaintenanceModelsWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribeMaintenanceModelsWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2Version.Model.MaintenanceModel[]> callback
+        )
+        {
+            var items = await MaintenanceModelsAsync(
+            ).ToArrayAsync();
+            var callbackId = SubscribeMaintenanceModels(
+                callback
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribeMaintenanceModels(
+            ulong callbackId
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2Version.Model.MaintenanceModel>(
+                (null as Gs2.Gs2Version.Model.MaintenanceModel).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidateMaintenanceModels(
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2Version.Model.MaintenanceModel>(
+                (null as Gs2.Gs2Version.Model.MaintenanceModel).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2Version.Domain.Model.MaintenanceModelDomain MaintenanceModel(
+            string maintenanceName
+        ) {
+            return new Gs2.Gs2Version.Domain.Model.MaintenanceModelDomain(
+                this._gs2,
+                this.NamespaceName,
+                maintenanceName
+            );
+        }
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2Version.Model.MaintenanceModelMaster> MaintenanceModelMasters(
+            string namePrefix = null
+        )
+        {
+            return new DescribeMaintenanceModelMastersIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                namePrefix
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2Version.Model.MaintenanceModelMaster> MaintenanceModelMastersAsync(
+        #else
+        public DescribeMaintenanceModelMastersIterator MaintenanceModelMastersAsync(
+        #endif
+            string namePrefix = null
+        )
+        {
+            return new DescribeMaintenanceModelMastersIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                namePrefix
+            );
+        }
+
+        public ulong SubscribeMaintenanceModelMasters(
+            Action<Gs2.Gs2Version.Model.MaintenanceModelMaster[]> callback,
+            string namePrefix = null
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2Version.Model.MaintenanceModelMaster>(
+                (null as Gs2.Gs2Version.Model.MaintenanceModelMaster).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                items => callback.Invoke(items
+                    .Where(item => namePrefix == null || item.Name.StartsWith(namePrefix))
+                    .ToArray()),
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await MaintenanceModelMastersAsync(
+                                namePrefix
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribeMaintenanceModelMastersWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribeMaintenanceModelMastersWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2Version.Model.MaintenanceModelMaster[]> callback,
+            string namePrefix = null
+        )
+        {
+            var items = await MaintenanceModelMastersAsync(
+                namePrefix
+            ).ToArrayAsync();
+            var callbackId = SubscribeMaintenanceModelMasters(
+                callback,
+                namePrefix
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribeMaintenanceModelMasters(
+            ulong callbackId,
+            string namePrefix = null
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2Version.Model.MaintenanceModelMaster>(
+                (null as Gs2.Gs2Version.Model.MaintenanceModelMaster).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidateMaintenanceModelMasters(
+            string namePrefix = null
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2Version.Model.MaintenanceModelMaster>(
+                (null as Gs2.Gs2Version.Model.MaintenanceModelMaster).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2Version.Domain.Model.MaintenanceModelMasterDomain MaintenanceModelMaster(
+            string maintenanceName
+        ) {
+            return new Gs2.Gs2Version.Domain.Model.MaintenanceModelMasterDomain(
+                this._gs2,
+                this.NamespaceName,
+                maintenanceName
+            );
+        }
+        #if UNITY_2017_1_OR_NEWER
         public Gs2Iterator<Gs2.Gs2Version.Model.VersionModelMaster> VersionModelMasters(
             string namePrefix = null
         )
@@ -464,6 +695,41 @@ namespace Gs2.Gs2Version.Domain.Model
             }
             catch (NotFoundException e) {}
             var domain = this;
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Version.Domain.Model.MaintenanceModelMasterDomain> CreateMaintenanceModelMasterFuture(
+            CreateMaintenanceModelMasterRequest request
+        ) => CreateMaintenanceModelMasterAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Version.Domain.Model.MaintenanceModelMasterDomain> CreateMaintenanceModelMasterAsync(
+        #else
+        public async Task<Gs2.Gs2Version.Domain.Model.MaintenanceModelMasterDomain> CreateMaintenanceModelMasterAsync(
+        #endif
+            CreateMaintenanceModelMasterRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                null,
+                null,
+                () => this._client.CreateMaintenanceModelMasterAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
+            var domain = new Gs2.Gs2Version.Domain.Model.MaintenanceModelMasterDomain(
+                this._gs2,
+                this.NamespaceName,
+                result?.Item?.Name
+            );
+
             return domain;
         }
 

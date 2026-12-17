@@ -288,6 +288,62 @@ namespace Gs2.Gs2Version.Model.Cache
                         Request.GetVersionModelRequest.FromJson(requestPayload)
                     );
                     break;
+                case "describeMaintenanceModelMasters":
+                    Result.DescribeMaintenanceModelMastersResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeMaintenanceModelMastersRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "createMaintenanceModelMaster":
+                    Result.CreateMaintenanceModelMasterResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.CreateMaintenanceModelMasterRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getMaintenanceModelMaster":
+                    Result.GetMaintenanceModelMasterResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetMaintenanceModelMasterRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "updateMaintenanceModelMaster":
+                    Result.UpdateMaintenanceModelMasterResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.UpdateMaintenanceModelMasterRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "deleteMaintenanceModelMaster":
+                    Result.DeleteMaintenanceModelMasterResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DeleteMaintenanceModelMasterRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeMaintenanceModels":
+                    Result.DescribeMaintenanceModelsResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeMaintenanceModelsRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getMaintenanceModel":
+                    Result.GetMaintenanceModelResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetMaintenanceModelRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "describeAcceptVersions":
                     Result.DescribeAcceptVersionsResult.FromJson(resultPayload).PutCache(
                         cache,

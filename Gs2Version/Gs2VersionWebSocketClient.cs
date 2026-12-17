@@ -1966,6 +1966,546 @@ namespace Gs2.Gs2Version
 #endif
 
 
+        public class CreateMaintenanceModelMasterTask : Gs2WebSocketSessionTask<Request.CreateMaintenanceModelMasterRequest, Result.CreateMaintenanceModelMasterResult>
+        {
+            public CreateMaintenanceModelMasterTask(IGs2Session session, Request.CreateMaintenanceModelMasterRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.CreateMaintenanceModelMasterRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.Name != null)
+                {
+                    jsonWriter.WritePropertyName("name");
+                    jsonWriter.Write(request.Name.ToString());
+                }
+                if (request.Description != null)
+                {
+                    jsonWriter.WritePropertyName("description");
+                    jsonWriter.Write(request.Description.ToString());
+                }
+                if (request.Metadata != null)
+                {
+                    jsonWriter.WritePropertyName("metadata");
+                    jsonWriter.Write(request.Metadata.ToString());
+                }
+                if (request.ScheduleEventId != null)
+                {
+                    jsonWriter.WritePropertyName("scheduleEventId");
+                    jsonWriter.Write(request.ScheduleEventId.ToString());
+                }
+                if (request.DenySecurityPolicyId != null)
+                {
+                    jsonWriter.WritePropertyName("denySecurityPolicyId");
+                    jsonWriter.Write(request.DenySecurityPolicyId.ToString());
+                }
+                if (request.AllowUserIds != null)
+                {
+                    jsonWriter.WritePropertyName("allowUserIds");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.AllowUserIds)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "version",
+                    "maintenanceModelMaster",
+                    "createMaintenanceModelMaster",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator CreateMaintenanceModelMaster(
+                Request.CreateMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.CreateMaintenanceModelMasterResult>> callback
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.CreateMaintenanceModelMasterResult> CreateMaintenanceModelMasterFuture(
+                Request.CreateMaintenanceModelMasterRequest request
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.CreateMaintenanceModelMasterResult> CreateMaintenanceModelMasterAsync(
+            Request.CreateMaintenanceModelMasterRequest request
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.CreateMaintenanceModelMasterResult>();
+    #else
+        public CreateMaintenanceModelMasterTask CreateMaintenanceModelMasterAsync(
+                Request.CreateMaintenanceModelMasterRequest request
+        )
+        {
+            return new CreateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.CreateMaintenanceModelMasterResult> CreateMaintenanceModelMasterAsync(
+            Request.CreateMaintenanceModelMasterRequest request
+        ) =>
+            new CreateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetMaintenanceModelMasterTask : Gs2WebSocketSessionTask<Request.GetMaintenanceModelMasterRequest, Result.GetMaintenanceModelMasterResult>
+        {
+            public GetMaintenanceModelMasterTask(IGs2Session session, Request.GetMaintenanceModelMasterRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetMaintenanceModelMasterRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.MaintenanceName != null)
+                {
+                    jsonWriter.WritePropertyName("maintenanceName");
+                    jsonWriter.Write(request.MaintenanceName.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "version",
+                    "maintenanceModelMaster",
+                    "getMaintenanceModelMaster",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetMaintenanceModelMaster(
+                Request.GetMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.GetMaintenanceModelMasterResult>> callback
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetMaintenanceModelMasterResult> GetMaintenanceModelMasterFuture(
+                Request.GetMaintenanceModelMasterRequest request
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetMaintenanceModelMasterResult> GetMaintenanceModelMasterAsync(
+            Request.GetMaintenanceModelMasterRequest request
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetMaintenanceModelMasterResult>();
+    #else
+        public GetMaintenanceModelMasterTask GetMaintenanceModelMasterAsync(
+                Request.GetMaintenanceModelMasterRequest request
+        )
+        {
+            return new GetMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetMaintenanceModelMasterResult> GetMaintenanceModelMasterAsync(
+            Request.GetMaintenanceModelMasterRequest request
+        ) =>
+            new GetMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class UpdateMaintenanceModelMasterTask : Gs2WebSocketSessionTask<Request.UpdateMaintenanceModelMasterRequest, Result.UpdateMaintenanceModelMasterResult>
+        {
+            public UpdateMaintenanceModelMasterTask(IGs2Session session, Request.UpdateMaintenanceModelMasterRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.UpdateMaintenanceModelMasterRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.MaintenanceName != null)
+                {
+                    jsonWriter.WritePropertyName("maintenanceName");
+                    jsonWriter.Write(request.MaintenanceName.ToString());
+                }
+                if (request.Description != null)
+                {
+                    jsonWriter.WritePropertyName("description");
+                    jsonWriter.Write(request.Description.ToString());
+                }
+                if (request.Metadata != null)
+                {
+                    jsonWriter.WritePropertyName("metadata");
+                    jsonWriter.Write(request.Metadata.ToString());
+                }
+                if (request.ScheduleEventId != null)
+                {
+                    jsonWriter.WritePropertyName("scheduleEventId");
+                    jsonWriter.Write(request.ScheduleEventId.ToString());
+                }
+                if (request.DenySecurityPolicyId != null)
+                {
+                    jsonWriter.WritePropertyName("denySecurityPolicyId");
+                    jsonWriter.Write(request.DenySecurityPolicyId.ToString());
+                }
+                if (request.AllowUserIds != null)
+                {
+                    jsonWriter.WritePropertyName("allowUserIds");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.AllowUserIds)
+                    {
+                        jsonWriter.Write(item);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "version",
+                    "maintenanceModelMaster",
+                    "updateMaintenanceModelMaster",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator UpdateMaintenanceModelMaster(
+                Request.UpdateMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.UpdateMaintenanceModelMasterResult>> callback
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.UpdateMaintenanceModelMasterResult> UpdateMaintenanceModelMasterFuture(
+                Request.UpdateMaintenanceModelMasterRequest request
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.UpdateMaintenanceModelMasterResult> UpdateMaintenanceModelMasterAsync(
+            Request.UpdateMaintenanceModelMasterRequest request
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.UpdateMaintenanceModelMasterResult>();
+    #else
+        public UpdateMaintenanceModelMasterTask UpdateMaintenanceModelMasterAsync(
+                Request.UpdateMaintenanceModelMasterRequest request
+        )
+        {
+            return new UpdateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.UpdateMaintenanceModelMasterResult> UpdateMaintenanceModelMasterAsync(
+            Request.UpdateMaintenanceModelMasterRequest request
+        ) =>
+            new UpdateMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteMaintenanceModelMasterTask : Gs2WebSocketSessionTask<Request.DeleteMaintenanceModelMasterRequest, Result.DeleteMaintenanceModelMasterResult>
+        {
+            public DeleteMaintenanceModelMasterTask(IGs2Session session, Request.DeleteMaintenanceModelMasterRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.DeleteMaintenanceModelMasterRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.MaintenanceName != null)
+                {
+                    jsonWriter.WritePropertyName("maintenanceName");
+                    jsonWriter.Write(request.MaintenanceName.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "version",
+                    "maintenanceModelMaster",
+                    "deleteMaintenanceModelMaster",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator DeleteMaintenanceModelMaster(
+                Request.DeleteMaintenanceModelMasterRequest request,
+                UnityAction<AsyncResult<Result.DeleteMaintenanceModelMasterResult>> callback
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.DeleteMaintenanceModelMasterResult> DeleteMaintenanceModelMasterFuture(
+                Request.DeleteMaintenanceModelMasterRequest request
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.DeleteMaintenanceModelMasterResult> DeleteMaintenanceModelMasterAsync(
+            Request.DeleteMaintenanceModelMasterRequest request
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.DeleteMaintenanceModelMasterResult>();
+    #else
+        public DeleteMaintenanceModelMasterTask DeleteMaintenanceModelMasterAsync(
+                Request.DeleteMaintenanceModelMasterRequest request
+        )
+        {
+            return new DeleteMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.DeleteMaintenanceModelMasterResult> DeleteMaintenanceModelMasterAsync(
+            Request.DeleteMaintenanceModelMasterRequest request
+        ) =>
+            new DeleteMaintenanceModelMasterTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetMaintenanceModelTask : Gs2WebSocketSessionTask<Request.GetMaintenanceModelRequest, Result.GetMaintenanceModelResult>
+        {
+            public GetMaintenanceModelTask(IGs2Session session, Request.GetMaintenanceModelRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetMaintenanceModelRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.MaintenanceName != null)
+                {
+                    jsonWriter.WritePropertyName("maintenanceName");
+                    jsonWriter.Write(request.MaintenanceName.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "version",
+                    "maintenanceModel",
+                    "getMaintenanceModel",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetMaintenanceModel(
+                Request.GetMaintenanceModelRequest request,
+                UnityAction<AsyncResult<Result.GetMaintenanceModelResult>> callback
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetMaintenanceModelResult> GetMaintenanceModelFuture(
+                Request.GetMaintenanceModelRequest request
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetMaintenanceModelResult> GetMaintenanceModelAsync(
+            Request.GetMaintenanceModelRequest request
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetMaintenanceModelResult>();
+    #else
+        public GetMaintenanceModelTask GetMaintenanceModelAsync(
+                Request.GetMaintenanceModelRequest request
+        )
+        {
+            return new GetMaintenanceModelTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetMaintenanceModelResult> GetMaintenanceModelAsync(
+            Request.GetMaintenanceModelRequest request
+        ) =>
+            new GetMaintenanceModelTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class AcceptTask : Gs2WebSocketSessionTask<Request.AcceptRequest, Result.AcceptResult>
         {
             public AcceptTask(IGs2Session session, Request.AcceptRequest request) : base(session, request)

@@ -145,6 +145,9 @@ namespace Gs2.Core.Exception
 				case 409:
 					return new ConflictException(errors);
 				case 426:
+					if (MaintenanceException.IsMaintenance(errors)) {
+						return new MaintenanceException(errors);
+					}
 					return new UpgradeRequiredException(errors);
 				case 500:
 					return new InternalServerErrorException(errors);

@@ -67,6 +67,7 @@ namespace Gs2.Gs2Version.Domain.Model
         public string ProjectToken { get; set; } = null!;
         public Gs2.Gs2Version.Model.Status[] Warnings { get; set; } = null!;
         public Gs2.Gs2Version.Model.Status[] Errors { get; set; } = null!;
+        public Gs2.Gs2Version.Model.Maintenance[] Maintenances { get; set; } = null!;
         public string Body { get; set; } = null!;
         public string Signature { get; set; } = null!;
 
@@ -118,6 +119,7 @@ namespace Gs2.Gs2Version.Domain.Model
             this.ProjectToken = domain.ProjectToken = result?.ProjectToken;
             this.Warnings = domain.Warnings = result?.Warnings;
             this.Errors = domain.Errors = result?.Errors;
+            this.Maintenances = domain.Maintenances = result?.Maintenances;
             return domain;
         }
 

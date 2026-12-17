@@ -215,6 +215,9 @@ namespace Gs2.Gs2Version.Model
             if (data == null) {
                 return null;
             }
+            if (data.IsString) {
+                data = JsonMapper.ToObject(data.ToString());
+            }
             return new VersionModelMaster()
                 .WithVersionModelId(!data.Keys.Contains("versionModelId") || data["versionModelId"] == null ? null : data["versionModelId"].ToString())
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())

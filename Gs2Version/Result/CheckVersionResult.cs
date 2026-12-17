@@ -36,6 +36,7 @@ namespace Gs2.Gs2Version.Result
         public string ProjectToken { set; get; }
         public Gs2.Gs2Version.Model.Status[] Warnings { set; get; }
         public Gs2.Gs2Version.Model.Status[] Errors { set; get; }
+        public Gs2.Gs2Version.Model.Maintenance[] Maintenances { set; get; }
         public string NewContextStack { set; get; }
         public ResultMetadata Metadata { set; get; }
 
@@ -51,6 +52,11 @@ namespace Gs2.Gs2Version.Result
 
         public CheckVersionResult WithErrors(Gs2.Gs2Version.Model.Status[] errors) {
             this.Errors = errors;
+            return this;
+        }
+
+        public CheckVersionResult WithMaintenances(Gs2.Gs2Version.Model.Maintenance[] maintenances) {
+            this.Maintenances = maintenances;
             return this;
         }
 
@@ -80,6 +86,9 @@ namespace Gs2.Gs2Version.Result
                 .WithErrors(!data.Keys.Contains("errors") || data["errors"] == null || !data["errors"].IsArray ? null : data["errors"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Version.Model.Status.FromJson(v);
                 }).ToArray())
+                .WithMaintenances(!data.Keys.Contains("maintenances") || data["maintenances"] == null || !data["maintenances"].IsArray ? null : data["maintenances"].Cast<JsonData>().Select(v => {
+                    return Gs2.Gs2Version.Model.Maintenance.FromJson(v);
+                }).ToArray())
                 .WithNewContextStack(!data.Keys.Contains("newContextStack") || data["newContextStack"] == null ? null : data["newContextStack"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
@@ -104,10 +113,20 @@ namespace Gs2.Gs2Version.Result
                     errorsJsonData.Add(error.ToJson());
                 }
             }
+            JsonData maintenancesJsonData = null;
+            if (Maintenances != null && Maintenances.Length > 0)
+            {
+                maintenancesJsonData = new JsonData();
+                foreach (var maintenance in Maintenances)
+                {
+                    maintenancesJsonData.Add(maintenance.ToJson());
+                }
+            }
             return new JsonData {
                 ["projectToken"] = ProjectToken,
                 ["warnings"] = warningsJsonData,
                 ["errors"] = errorsJsonData,
+                ["maintenances"] = maintenancesJsonData,
                 ["newContextStack"] = NewContextStack,
                 ["metadata"] = Metadata?.ToJson(),
             };
@@ -138,6 +157,17 @@ namespace Gs2.Gs2Version.Result
                 {
                     if (error != null) {
                         error.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
+            if (Maintenances != null) {
+                writer.WritePropertyName("maintenances");
+                writer.WriteArrayStart();
+                foreach (var maintenance in Maintenances)
+                {
+                    if (maintenance != null) {
+                        maintenance.WriteJson(writer);
                     }
                 }
                 writer.WriteArrayEnd();
