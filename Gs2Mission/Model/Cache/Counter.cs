@@ -184,10 +184,8 @@ namespace Gs2.Gs2Mission.Model.Cache
             string namespaceName,
             string userId,
             string counterName,
-            int? timeOffset
-/* diff +++ start */
-            , bool keepCompletes = false
-/* diff +++ end */
+            int? timeOffset,
+            bool keepCompletes = false
         ) {
             if (userId == null) {
                 throw new NullReferenceException();
@@ -231,19 +229,11 @@ namespace Gs2.Gs2Mission.Model.Cache
                 ),
                 self,
                 UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
-/* diff +++ start */
             );
-            if (keepCompletes) {
-                return;
+            // A standalone counter cannot say which groups changed.
+            if (!keepCompletes) {
+                cache.ClearListCache<Complete>((null as Complete).CacheParentKey(namespaceName, userId, timeOffset));
             }
-            cache.ClearListCache<Complete>(
-                (null as Complete).CacheParentKey(
-                    namespaceName,
-                    userId,
-                    timeOffset
-                )
-/* diff +++ end */
-            );
         }
 
         public static string PutUserData(
@@ -258,11 +248,8 @@ namespace Gs2.Gs2Mission.Model.Cache
                 namespaceName,
                 userId,
                 self.Name,
-                timeOffset
-/* diff +++ start */
-                // The bulk load carries the completes as well, in either order.
-                , keepCompletes: true
-/* diff +++ end */
+                timeOffset,
+                keepCompletes: true
             );
             return self.CacheParentKey(
                 namespaceName,

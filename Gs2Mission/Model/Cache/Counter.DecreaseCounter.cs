@@ -51,7 +51,8 @@ namespace Gs2.Gs2Mission.Model.Cache
                 request.NamespaceName,
                 userId,
                 request.CounterName,
-                timeOffset
+                timeOffset,
+                keepCompletes: true
             );
             foreach (var item in self.ChangedCompletes ?? Array.Empty<Complete>())
             {

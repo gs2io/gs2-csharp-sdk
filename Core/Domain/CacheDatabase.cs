@@ -493,11 +493,19 @@ namespace Gs2.Core.Domain
             return true;
         }
 
-        public void Delete<TKind>(string parentKey, string key)
+        public void Delete<TKind>(string parentKey, string key) => DeleteUnless<TKind>(parentKey, key, null);
+
+        // Check and delete under one lock. Get() would itself trigger a refetch on expiry.
+        internal void DeleteUnless<TKind>(string parentKey, string key, Func<TKind, bool> keep)
         {
             var listRefetchCallbacks = Array.Empty<Action>();
             lock (_syncRoot)
             {
+                if (keep != null && _cache.Get(typeof(TKind))?.Get(parentKey)?.TryGetValue(key, out var entry) == true &&
+                    entry.Item2 >= UnixTime.ToUnixTime(DateTime.Now) && entry.Item1 is TKind item && keep(item))
+                {
+                    return;
+                }
                 if (IsListPinnedLocked(typeof(TKind), parentKey))
                 {
                     // 1 件だけ消すと、欠けた一覧が期限なしで残る。一覧ごと取り直させる

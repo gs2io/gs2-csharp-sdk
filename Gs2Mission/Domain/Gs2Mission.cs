@@ -708,15 +708,12 @@ namespace Gs2.Gs2Mission.Domain
             switch (action) {
                 case "Complete": {
                     var notification = NotificationPayload.Parse(payload, CompleteNotification.FromJson, CompleteNotification.IntegerFields);
-                    _gs2.Cache.Delete<Gs2.Gs2Mission.Model.Complete>(
-                        (null as Gs2.Gs2Mission.Model.Complete).CacheParentKey(
-                            notification.NamespaceName,
-                            notification.UserId,
-                            null
-                        ),
-                        (null as Gs2.Gs2Mission.Model.Complete).CacheKey(
-                            notification.GroupName
-                        )
+                    _gs2.Cache.DeleteUnless<Gs2.Gs2Mission.Model.Complete>(
+                        (null as Gs2.Gs2Mission.Model.Complete).CacheParentKey(notification.NamespaceName, notification.UserId, null),
+                        (null as Gs2.Gs2Mission.Model.Complete).CacheKey(notification.GroupName),
+                        complete => !string.IsNullOrEmpty(notification.TaskName) &&
+                            (complete.NextResetAt == null || complete.NextResetAt > UnixTime.ToUnixTime(DateTime.UtcNow)) &&
+                            complete.CompletedMissionTaskNames?.Contains(notification.TaskName) == true
                     );
     #if UNITY_2017_1_OR_NEWER
                     onCompleteNotification.Invoke(notification);
