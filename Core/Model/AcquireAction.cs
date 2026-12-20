@@ -88,6 +88,9 @@ namespace Gs2.Core.Model
             if (Action.StartsWith("Gs2Gateway:")) {
                 return Gs2.Gs2Gateway.Model.StampAction.ToRequest(this);
             }
+            if (Action.StartsWith("Gs2GlobalCounter:")) {
+                return Gs2.Gs2GlobalCounter.Model.StampAction.ToRequest(this);
+            }
             if (Action.StartsWith("Gs2Grade:")) {
                 return Gs2.Gs2Grade.Model.StampAction.ToRequest(this);
             }

@@ -311,6 +311,14 @@ namespace Gs2.Gs2StateMachine.Model.Cache
                         Request.DeleteStatusByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "restoreStatusByUserId":
+                    Result.RestoreStatusByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.RestoreStatusByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "exitStateMachine":
                     Result.ExitStateMachineResult.FromJson(resultPayload).PutCache(
                         cache,

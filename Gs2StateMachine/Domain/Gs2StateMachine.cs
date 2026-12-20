@@ -423,6 +423,12 @@ namespace Gs2.Gs2StateMachine.Domain
         public static Action<string, StartStateMachineByUserIdRequest, StartStateMachineByUserIdResult> StartStateMachineByUserIdComplete;
     #endif
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult> RestoreStatusByUserIdComplete = new UnityEvent<string, RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult>();
+    #else
+        public static Action<string, RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult> RestoreStatusByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampSheet(
                 string transactionId,
                 int? timeOffset,
@@ -449,8 +455,32 @@ namespace Gs2.Gs2StateMachine.Domain
                         );
                         break;
                     }
+                    case "RestoreStatusByUserId": {
+                        var requestModel = RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = RestoreStatusByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        RestoreStatusByUserIdComplete?.Invoke(
+                            transactionId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
                 }
         }
+
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, DeleteStatusByUserIdRequest, DeleteStatusByUserIdResult> DeleteStatusByUserIdComplete = new UnityEvent<string, DeleteStatusByUserIdRequest, DeleteStatusByUserIdResult>();
+    #else
+        public static Action<string, DeleteStatusByUserIdRequest, DeleteStatusByUserIdResult> DeleteStatusByUserIdComplete;
+    #endif
 
         public void UpdateCacheFromStampTask(
                 string taskId,
@@ -459,6 +489,26 @@ namespace Gs2.Gs2StateMachine.Domain
                 string request,
                 string result
         ) {
+                switch (method) {
+                    case "DeleteStatusByUserId": {
+                        var requestModel = DeleteStatusByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = DeleteStatusByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        DeleteStatusByUserIdComplete?.Invoke(
+                            taskId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                }
         }
 
         public void UpdateCacheFromJobResult(
@@ -480,6 +530,24 @@ namespace Gs2.Gs2StateMachine.Domain
                     );
 
                     StartStateMachineByUserIdComplete?.Invoke(
+                        job.JobId,
+                        requestModel,
+                        resultModel
+                    );
+                    break;
+                }
+                case "restore_status_by_user_id": {
+                    var requestModel = RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(job.Args));
+                    var resultModel = RestoreStatusByUserIdResult.FromJson(JsonMapper.ToObject(result.Result));
+
+                    resultModel.PutCache(
+                        _gs2.Cache,
+                        requestModel.UserId,
+                        timeOffset,
+                        requestModel
+                    );
+
+                    RestoreStatusByUserIdComplete?.Invoke(
                         job.JobId,
                         requestModel,
                         resultModel

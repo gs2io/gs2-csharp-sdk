@@ -93,6 +93,7 @@ namespace Gs2.Core.Exception
 			{ "Gs2Freeze", global::Gs2.Gs2Freeze.Gs2FreezeErrorResolver.Resolve },
 			{ "Gs2Friend", global::Gs2.Gs2Friend.Gs2FriendErrorResolver.Resolve },
 			{ "Gs2Gateway", global::Gs2.Gs2Gateway.Gs2GatewayErrorResolver.Resolve },
+			{ "Gs2GlobalCounter", global::Gs2.Gs2GlobalCounter.Gs2GlobalCounterErrorResolver.Resolve },
 			{ "Gs2Grade", global::Gs2.Gs2Grade.Gs2GradeErrorResolver.Resolve },
 			{ "Gs2Guard", global::Gs2.Gs2Guard.Gs2GuardErrorResolver.Resolve },
 			{ "Gs2Guild", global::Gs2.Gs2Guild.Gs2GuildErrorResolver.Resolve },

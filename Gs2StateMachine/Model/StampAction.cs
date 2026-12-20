@@ -30,6 +30,8 @@ namespace Gs2.Gs2StateMachine.Model
     {
         public static Gs2Request ToRequest(Gs2.Core.Model.ConsumeAction action) {
             switch (action.Action) {
+                case "Gs2StateMachine:DeleteStatusByUserId":
+                    return DeleteStatusByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }
@@ -44,6 +46,8 @@ namespace Gs2.Gs2StateMachine.Model
             switch (action.Action) {
                 case "Gs2StateMachine:StartStateMachineByUserId":
                     return StartStateMachineByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2StateMachine:RestoreStatusByUserId":
+                    return RestoreStatusByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

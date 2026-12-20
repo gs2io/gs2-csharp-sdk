@@ -183,6 +183,15 @@ namespace Gs2.Gs2Distributor.Model.Cache
                             res.ResultPayload
                         );
                         break;
+                    case "globalCounter":
+                        Gs2GlobalCounter.Model.Cache.Gs2GlobalCounter.PutCache(
+                            cache,
+                            userId,
+                            req.MethodName,
+                            req.Parameter,
+                            res.ResultPayload
+                        );
+                        break;
                     case "grade":
                         Gs2Grade.Model.Cache.Gs2Grade.PutCache(
                             cache,

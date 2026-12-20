@@ -166,6 +166,7 @@ namespace Gs2.Gs2Distributor.Model
                     case "formation":
                     case "friend":
                     case "gateway":
+                    case "globalCounter":
                     case "grade":
                     case "guard":
                     case "guild":

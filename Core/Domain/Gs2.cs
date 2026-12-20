@@ -27,6 +27,7 @@ namespace Gs2.Core.Domain
         private static readonly string[] MultiWordJobResultServices =
         {
             "state_machine",
+            "global_counter",
             "season_rating",
             "login_reward",
             "skill_tree",
@@ -70,6 +71,7 @@ namespace Gs2.Core.Domain
         public readonly Gs2Freeze.Domain.Gs2Freeze Freeze;
         public readonly Gs2Friend.Domain.Gs2Friend Friend;
         public readonly Gs2Gateway.Domain.Gs2Gateway Gateway;
+        public readonly Gs2GlobalCounter.Domain.Gs2GlobalCounter GlobalCounter;
         public readonly Gs2Grade.Domain.Gs2Grade Grade;
         public readonly Gs2Guard.Domain.Gs2Guard Guard;
         public readonly Gs2Guild.Domain.Gs2Guild Guild;
@@ -150,6 +152,7 @@ namespace Gs2.Core.Domain
             this.Freeze = new Gs2Freeze.Domain.Gs2Freeze(this);
             this.Friend = new Gs2Friend.Domain.Gs2Friend(this);
             this.Gateway = new Gs2Gateway.Domain.Gs2Gateway(this);
+            this.GlobalCounter = new Gs2GlobalCounter.Domain.Gs2GlobalCounter(this);
             this.Grade = new Gs2Grade.Domain.Gs2Grade(this);
             this.Guard = new Gs2Guard.Domain.Gs2Guard(this);
             this.Guild = new Gs2Guild.Domain.Gs2Guild(this);
@@ -252,6 +255,9 @@ namespace Gs2.Core.Domain
                                 break;
                             case "Gs2Gateway":
                                 target.Gateway.HandleNotification(target._cache, method, message.payload);
+                                break;
+                            case "Gs2GlobalCounter":
+                                target.GlobalCounter.HandleNotification(target._cache, method, message.payload);
                                 break;
                             case "Gs2Grade":
                                 target.Grade.HandleNotification(target._cache, method, message.payload);
@@ -463,6 +469,8 @@ namespace Gs2.Core.Domain
                     return Gs2Experience.Model.Cache.Gs2Experience.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
                 case "formation":
                     return Gs2Formation.Model.Cache.Gs2Formation.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
+                case "global_counter":
+                    return Gs2GlobalCounter.Model.Cache.Gs2GlobalCounter.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
                 case "grade":
                     return Gs2Grade.Model.Cache.Gs2Grade.ReplaceMasterData(_cache, namespaceName, entries, callbacks);
                 case "guild":
@@ -546,6 +554,8 @@ namespace Gs2.Core.Domain
                     return Gs2Friend.Model.Cache.Gs2Friend.PutUserData(_cache, namespaceName, userId, timeOffset, kind, payload);
                 case "gateway":
                     return Gs2Gateway.Model.Cache.Gs2Gateway.PutUserData(_cache, namespaceName, userId, timeOffset, kind, payload);
+                case "global_counter":
+                    return Gs2GlobalCounter.Model.Cache.Gs2GlobalCounter.PutUserData(_cache, namespaceName, userId, timeOffset, kind, payload);
                 case "grade":
                     return Gs2Grade.Model.Cache.Gs2Grade.PutUserData(_cache, namespaceName, userId, timeOffset, kind, payload);
                 case "guard":
@@ -641,6 +651,7 @@ namespace Gs2.Core.Domain
             Gs2Freeze.Model.Cache.Gs2Freeze.SetUserDataLoaded(_cache, userId, timeOffset);
             Gs2Friend.Model.Cache.Gs2Friend.SetUserDataLoaded(_cache, userId, timeOffset);
             Gs2Gateway.Model.Cache.Gs2Gateway.SetUserDataLoaded(_cache, userId, timeOffset);
+            Gs2GlobalCounter.Model.Cache.Gs2GlobalCounter.SetUserDataLoaded(_cache, userId, timeOffset);
             Gs2Grade.Model.Cache.Gs2Grade.SetUserDataLoaded(_cache, userId, timeOffset);
             Gs2Guard.Model.Cache.Gs2Guard.SetUserDataLoaded(_cache, userId, timeOffset);
             Gs2Guild.Model.Cache.Gs2Guild.SetUserDataLoaded(_cache, userId, timeOffset);
@@ -718,6 +729,8 @@ namespace Gs2.Core.Domain
                     return Gs2Friend.Model.Cache.Gs2Friend.SetListCached(_cache, timeOffset, kind, parentKey);
                 case "gateway":
                     return Gs2Gateway.Model.Cache.Gs2Gateway.SetListCached(_cache, timeOffset, kind, parentKey);
+                case "global_counter":
+                    return Gs2GlobalCounter.Model.Cache.Gs2GlobalCounter.SetListCached(_cache, timeOffset, kind, parentKey);
                 case "grade":
                     return Gs2Grade.Model.Cache.Gs2Grade.SetListCached(_cache, timeOffset, kind, parentKey);
                 case "guard":
@@ -937,6 +950,9 @@ namespace Gs2.Core.Domain
                     case "Gs2Gateway":
                         this.Gateway.UpdateCacheFromStampSheet(transactionId, timeOffset, method, request, result);
                         break;
+                    case "Gs2GlobalCounter":
+                        this.GlobalCounter.UpdateCacheFromStampSheet(transactionId, timeOffset, method, request, result);
+                        break;
                     case "Gs2Grade":
                         this.Grade.UpdateCacheFromStampSheet(transactionId, timeOffset, method, request, result);
                         break;
@@ -1105,6 +1121,9 @@ namespace Gs2.Core.Domain
                         break;
                     case "Gs2Gateway":
                         this.Gateway.UpdateCacheFromStampTask(taskId, timeOffset, method, request, result);
+                        break;
+                    case "Gs2GlobalCounter":
+                        this.GlobalCounter.UpdateCacheFromStampTask(taskId, timeOffset, method, request, result);
                         break;
                     case "Gs2Grade":
                         this.Grade.UpdateCacheFromStampTask(taskId, timeOffset, method, request, result);
@@ -1385,6 +1404,9 @@ namespace Gs2.Core.Domain
                                 break;
                             case "gateway":
                                 this.Gateway.UpdateCacheFromJobResult(method, timeOffset, job, result);
+                                break;
+                            case "global_counter":
+                                this.GlobalCounter.UpdateCacheFromJobResult(method, timeOffset, job, result);
                                 break;
                             case "grade":
                                 this.Grade.UpdateCacheFromJobResult(method, timeOffset, job, result);

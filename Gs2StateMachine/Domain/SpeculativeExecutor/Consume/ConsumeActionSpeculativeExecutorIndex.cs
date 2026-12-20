@@ -32,6 +32,7 @@ using Gs2.Core.Domain;
 using Gs2.Core.Model;
 using Gs2.Core.Util;
 using Gs2.Gs2Auth.Model;
+using Gs2.Gs2StateMachine.Model.Transaction;
 using Gs2.Gs2StateMachine.Request;
 using Gs2.Util.LitJson;
 #if UNITY_2017_1_OR_NEWER
@@ -69,6 +70,17 @@ namespace Gs2.Gs2StateMachine.Domain.SpeculativeExecutor
             consumeAction.Action = consumeAction.Action.Replace("{region}", domain.RestSession.Region.DisplayName());
             consumeAction.Action = consumeAction.Action.Replace("{ownerId}", domain.RestSession.OwnerId);
             consumeAction.Action = consumeAction.Action.Replace("{userId}", accessToken.UserId);
+            if (DeleteStatusByUserIdSpeculativeExecutor.Action() == consumeAction.Action) {
+                var request = DeleteStatusByUserIdRequest.FromJson(JsonMapper.ToObject(consumeAction.Request));
+                if (rate != 1) {
+                    request = request.Rate(rate);
+                }
+                return await DeleteStatusByUserIdSpeculativeExecutor.ExecuteAsync(
+                    domain,
+                    accessToken,
+                    request
+                );
+            }
             return null;
         }
     }

@@ -3172,6 +3172,125 @@ namespace Gs2.Gs2StateMachine
 #endif
 
 
+        public class RestoreStatusByUserIdTask : Gs2RestSessionTask<RestoreStatusByUserIdRequest, RestoreStatusByUserIdResult>
+        {
+            public RestoreStatusByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, RestoreStatusByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreStatusByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "state-machine")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/status/restore";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Status != null)
+                {
+                    jsonWriter.WritePropertyName("status");
+                    request.Status.WriteJson(jsonWriter);
+                }
+                if (request.TtlAt != null)
+                {
+                    jsonWriter.WritePropertyName("ttlAt");
+                    jsonWriter.Write(request.TtlAt.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreStatusByUserId(
+                Request.RestoreStatusByUserIdRequest request,
+                UnityAction<AsyncResult<Result.RestoreStatusByUserIdResult>> callback
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreStatusByUserIdResult> RestoreStatusByUserIdFuture(
+                Request.RestoreStatusByUserIdRequest request
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreStatusByUserIdResult> RestoreStatusByUserIdAsync(
+                Request.RestoreStatusByUserIdRequest request
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreStatusByUserIdResult>();
+    #else
+		public RestoreStatusByUserIdTask RestoreStatusByUserIdAsync(
+                Request.RestoreStatusByUserIdRequest request
+        )
+		{
+			return new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreStatusByUserIdResult> RestoreStatusByUserIdAsync(
+                Request.RestoreStatusByUserIdRequest request
+        ) =>
+            new RestoreStatusByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class ExitStateMachineTask : Gs2RestSessionTask<ExitStateMachineRequest, ExitStateMachineResult>
         {
             public ExitStateMachineTask(IGs2Session session, RestSessionRequestFactory factory, ExitStateMachineRequest request) : base(session, factory, request)
@@ -3358,6 +3477,222 @@ namespace Gs2.Gs2StateMachine
                 Request.ExitStateMachineByUserIdRequest request
         ) =>
             new ExitStateMachineByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class RestoreStatusByStampSheetTask : Gs2RestSessionTask<RestoreStatusByStampSheetRequest, RestoreStatusByStampSheetResult>
+        {
+            public RestoreStatusByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, RestoreStatusByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(RestoreStatusByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "state-machine")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/status/restore";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator RestoreStatusByStampSheet(
+                Request.RestoreStatusByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.RestoreStatusByStampSheetResult>> callback
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.RestoreStatusByStampSheetResult> RestoreStatusByStampSheetFuture(
+                Request.RestoreStatusByStampSheetRequest request
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.RestoreStatusByStampSheetResult> RestoreStatusByStampSheetAsync(
+                Request.RestoreStatusByStampSheetRequest request
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.RestoreStatusByStampSheetResult>();
+    #else
+		public RestoreStatusByStampSheetTask RestoreStatusByStampSheetAsync(
+                Request.RestoreStatusByStampSheetRequest request
+        )
+		{
+			return new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.RestoreStatusByStampSheetResult> RestoreStatusByStampSheetAsync(
+                Request.RestoreStatusByStampSheetRequest request
+        ) =>
+            new RestoreStatusByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteStatusByStampTaskTask : Gs2RestSessionTask<DeleteStatusByStampTaskRequest, DeleteStatusByStampTaskResult>
+        {
+            public DeleteStatusByStampTaskTask(IGs2Session session, RestSessionRequestFactory factory, DeleteStatusByStampTaskRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteStatusByStampTaskRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "state-machine")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/status/delete";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampTask != null)
+                {
+                    jsonWriter.WritePropertyName("stampTask");
+                    jsonWriter.Write(request.StampTask);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteStatusByStampTask(
+                Request.DeleteStatusByStampTaskRequest request,
+                UnityAction<AsyncResult<Result.DeleteStatusByStampTaskResult>> callback
+        ) =>
+            new DeleteStatusByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteStatusByStampTaskResult> DeleteStatusByStampTaskFuture(
+                Request.DeleteStatusByStampTaskRequest request
+        ) =>
+            new DeleteStatusByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteStatusByStampTaskResult> DeleteStatusByStampTaskAsync(
+                Request.DeleteStatusByStampTaskRequest request
+        ) =>
+            new DeleteStatusByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteStatusByStampTaskResult>();
+    #else
+		public DeleteStatusByStampTaskTask DeleteStatusByStampTaskAsync(
+                Request.DeleteStatusByStampTaskRequest request
+        )
+		{
+			return new DeleteStatusByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteStatusByStampTaskResult> DeleteStatusByStampTaskAsync(
+                Request.DeleteStatusByStampTaskRequest request
+        ) =>
+            new DeleteStatusByStampTaskTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
