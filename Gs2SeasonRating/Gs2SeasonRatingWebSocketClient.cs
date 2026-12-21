@@ -1609,546 +1609,6 @@ namespace Gs2.Gs2SeasonRating
 #endif
 
 
-        public class CreateSeasonModelMasterTask : Gs2WebSocketSessionTask<Request.CreateSeasonModelMasterRequest, Result.CreateSeasonModelMasterResult>
-        {
-            public CreateSeasonModelMasterTask(IGs2Session session, Request.CreateSeasonModelMasterRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.CreateSeasonModelMasterRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.Name != null)
-                {
-                    jsonWriter.WritePropertyName("name");
-                    jsonWriter.Write(request.Name.ToString());
-                }
-                if (request.Description != null)
-                {
-                    jsonWriter.WritePropertyName("description");
-                    jsonWriter.Write(request.Description.ToString());
-                }
-                if (request.Metadata != null)
-                {
-                    jsonWriter.WritePropertyName("metadata");
-                    jsonWriter.Write(request.Metadata.ToString());
-                }
-                if (request.Tiers != null)
-                {
-                    jsonWriter.WritePropertyName("tiers");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.Tiers)
-                    {
-                        item.WriteJson(jsonWriter);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.ExperienceModelId != null)
-                {
-                    jsonWriter.WritePropertyName("experienceModelId");
-                    jsonWriter.Write(request.ExperienceModelId.ToString());
-                }
-                if (request.ChallengePeriodEventId != null)
-                {
-                    jsonWriter.WritePropertyName("challengePeriodEventId");
-                    jsonWriter.Write(request.ChallengePeriodEventId.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "seasonRating",
-                    "seasonModelMaster",
-                    "createSeasonModelMaster",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator CreateSeasonModelMaster(
-                Request.CreateSeasonModelMasterRequest request,
-                UnityAction<AsyncResult<Result.CreateSeasonModelMasterResult>> callback
-        ) =>
-            new CreateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.CreateSeasonModelMasterResult> CreateSeasonModelMasterFuture(
-                Request.CreateSeasonModelMasterRequest request
-        ) =>
-            new CreateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.CreateSeasonModelMasterResult> CreateSeasonModelMasterAsync(
-            Request.CreateSeasonModelMasterRequest request
-        ) =>
-            new CreateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.CreateSeasonModelMasterResult>();
-    #else
-        public CreateSeasonModelMasterTask CreateSeasonModelMasterAsync(
-                Request.CreateSeasonModelMasterRequest request
-        )
-        {
-            return new CreateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.CreateSeasonModelMasterResult> CreateSeasonModelMasterAsync(
-            Request.CreateSeasonModelMasterRequest request
-        ) =>
-            new CreateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class GetSeasonModelMasterTask : Gs2WebSocketSessionTask<Request.GetSeasonModelMasterRequest, Result.GetSeasonModelMasterResult>
-        {
-            public GetSeasonModelMasterTask(IGs2Session session, Request.GetSeasonModelMasterRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.GetSeasonModelMasterRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.SeasonName != null)
-                {
-                    jsonWriter.WritePropertyName("seasonName");
-                    jsonWriter.Write(request.SeasonName.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "seasonRating",
-                    "seasonModelMaster",
-                    "getSeasonModelMaster",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator GetSeasonModelMaster(
-                Request.GetSeasonModelMasterRequest request,
-                UnityAction<AsyncResult<Result.GetSeasonModelMasterResult>> callback
-        ) =>
-            new GetSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.GetSeasonModelMasterResult> GetSeasonModelMasterFuture(
-                Request.GetSeasonModelMasterRequest request
-        ) =>
-            new GetSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.GetSeasonModelMasterResult> GetSeasonModelMasterAsync(
-            Request.GetSeasonModelMasterRequest request
-        ) =>
-            new GetSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.GetSeasonModelMasterResult>();
-    #else
-        public GetSeasonModelMasterTask GetSeasonModelMasterAsync(
-                Request.GetSeasonModelMasterRequest request
-        )
-        {
-            return new GetSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.GetSeasonModelMasterResult> GetSeasonModelMasterAsync(
-            Request.GetSeasonModelMasterRequest request
-        ) =>
-            new GetSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class UpdateSeasonModelMasterTask : Gs2WebSocketSessionTask<Request.UpdateSeasonModelMasterRequest, Result.UpdateSeasonModelMasterResult>
-        {
-            public UpdateSeasonModelMasterTask(IGs2Session session, Request.UpdateSeasonModelMasterRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.UpdateSeasonModelMasterRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.SeasonName != null)
-                {
-                    jsonWriter.WritePropertyName("seasonName");
-                    jsonWriter.Write(request.SeasonName.ToString());
-                }
-                if (request.Description != null)
-                {
-                    jsonWriter.WritePropertyName("description");
-                    jsonWriter.Write(request.Description.ToString());
-                }
-                if (request.Metadata != null)
-                {
-                    jsonWriter.WritePropertyName("metadata");
-                    jsonWriter.Write(request.Metadata.ToString());
-                }
-                if (request.Tiers != null)
-                {
-                    jsonWriter.WritePropertyName("tiers");
-                    jsonWriter.WriteArrayStart();
-                    foreach(var item in request.Tiers)
-                    {
-                        item.WriteJson(jsonWriter);
-                    }
-                    jsonWriter.WriteArrayEnd();
-                }
-                if (request.ExperienceModelId != null)
-                {
-                    jsonWriter.WritePropertyName("experienceModelId");
-                    jsonWriter.Write(request.ExperienceModelId.ToString());
-                }
-                if (request.ChallengePeriodEventId != null)
-                {
-                    jsonWriter.WritePropertyName("challengePeriodEventId");
-                    jsonWriter.Write(request.ChallengePeriodEventId.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "seasonRating",
-                    "seasonModelMaster",
-                    "updateSeasonModelMaster",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator UpdateSeasonModelMaster(
-                Request.UpdateSeasonModelMasterRequest request,
-                UnityAction<AsyncResult<Result.UpdateSeasonModelMasterResult>> callback
-        ) =>
-            new UpdateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.UpdateSeasonModelMasterResult> UpdateSeasonModelMasterFuture(
-                Request.UpdateSeasonModelMasterRequest request
-        ) =>
-            new UpdateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.UpdateSeasonModelMasterResult> UpdateSeasonModelMasterAsync(
-            Request.UpdateSeasonModelMasterRequest request
-        ) =>
-            new UpdateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.UpdateSeasonModelMasterResult>();
-    #else
-        public UpdateSeasonModelMasterTask UpdateSeasonModelMasterAsync(
-                Request.UpdateSeasonModelMasterRequest request
-        )
-        {
-            return new UpdateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.UpdateSeasonModelMasterResult> UpdateSeasonModelMasterAsync(
-            Request.UpdateSeasonModelMasterRequest request
-        ) =>
-            new UpdateSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class DeleteSeasonModelMasterTask : Gs2WebSocketSessionTask<Request.DeleteSeasonModelMasterRequest, Result.DeleteSeasonModelMasterResult>
-        {
-            public DeleteSeasonModelMasterTask(IGs2Session session, Request.DeleteSeasonModelMasterRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.DeleteSeasonModelMasterRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.SeasonName != null)
-                {
-                    jsonWriter.WritePropertyName("seasonName");
-                    jsonWriter.Write(request.SeasonName.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "seasonRating",
-                    "seasonModelMaster",
-                    "deleteSeasonModelMaster",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator DeleteSeasonModelMaster(
-                Request.DeleteSeasonModelMasterRequest request,
-                UnityAction<AsyncResult<Result.DeleteSeasonModelMasterResult>> callback
-        ) =>
-            new DeleteSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.DeleteSeasonModelMasterResult> DeleteSeasonModelMasterFuture(
-                Request.DeleteSeasonModelMasterRequest request
-        ) =>
-            new DeleteSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.DeleteSeasonModelMasterResult> DeleteSeasonModelMasterAsync(
-            Request.DeleteSeasonModelMasterRequest request
-        ) =>
-            new DeleteSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.DeleteSeasonModelMasterResult>();
-    #else
-        public DeleteSeasonModelMasterTask DeleteSeasonModelMasterAsync(
-                Request.DeleteSeasonModelMasterRequest request
-        )
-        {
-            return new DeleteSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.DeleteSeasonModelMasterResult> DeleteSeasonModelMasterAsync(
-            Request.DeleteSeasonModelMasterRequest request
-        ) =>
-            new DeleteSeasonModelMasterTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
-        public class GetSeasonModelTask : Gs2WebSocketSessionTask<Request.GetSeasonModelRequest, Result.GetSeasonModelResult>
-        {
-            public GetSeasonModelTask(IGs2Session session, Request.GetSeasonModelRequest request) : base(session, request)
-            {
-            }
-
-            protected override IGs2SessionRequest CreateRequest(Request.GetSeasonModelRequest request)
-            {
-                var stringBuilder = new StringBuilder();
-                var jsonWriter = new JsonWriter(stringBuilder);
-
-                jsonWriter.WriteObjectStart();
-
-                if (request.NamespaceName != null)
-                {
-                    jsonWriter.WritePropertyName("namespaceName");
-                    jsonWriter.Write(request.NamespaceName.ToString());
-                }
-                if (request.SeasonName != null)
-                {
-                    jsonWriter.WritePropertyName("seasonName");
-                    jsonWriter.Write(request.SeasonName.ToString());
-                }
-                if (request.ContextStack != null)
-                {
-                    jsonWriter.WritePropertyName("contextStack");
-                    jsonWriter.Write(request.ContextStack.ToString());
-                }
-                if (request.DryRun)
-                {
-                    jsonWriter.WritePropertyName("xGs2DryRun");
-                    jsonWriter.Write("true");
-                }
-
-                AddHeader(
-                    Session.Credential,
-                    "seasonRating",
-                    "seasonModel",
-                    "getSeasonModel",
-                    jsonWriter
-                );
-
-                jsonWriter.WriteObjectEnd();
-
-                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
-            }
-        }
-
-#if UNITY_2017_1_OR_NEWER
-        public IEnumerator GetSeasonModel(
-                Request.GetSeasonModelRequest request,
-                UnityAction<AsyncResult<Result.GetSeasonModelResult>> callback
-        ) =>
-            new GetSeasonModelTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToCoroutine(callback);
-
-        public IFuture<Result.GetSeasonModelResult> GetSeasonModelFuture(
-                Request.GetSeasonModelRequest request
-        ) =>
-            new GetSeasonModelTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().ToGs2Future();
-
-    #if GS2_ENABLE_UNITASK
-        public UniTask<Result.GetSeasonModelResult> GetSeasonModelAsync(
-            Request.GetSeasonModelRequest request
-        ) =>
-            new GetSeasonModelTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsUniTask<Result.GetSeasonModelResult>();
-    #else
-        public GetSeasonModelTask GetSeasonModelAsync(
-                Request.GetSeasonModelRequest request
-        )
-        {
-            return new GetSeasonModelTask(
-                Gs2WebSocketSession,
-                request
-            );
-        }
-    #endif
-#else
-        public Task<Result.GetSeasonModelResult> GetSeasonModelAsync(
-            Request.GetSeasonModelRequest request
-        ) =>
-            new GetSeasonModelTask(
-                Gs2WebSocketSession,
-                request
-            ).Invoke().AsTask();
-#endif
-
-
         public class PreUpdateCurrentSeasonModelMasterTask : Gs2WebSocketSessionTask<Request.PreUpdateCurrentSeasonModelMasterRequest, Result.PreUpdateCurrentSeasonModelMasterResult>
         {
             public PreUpdateCurrentSeasonModelMasterTask(IGs2Session session, Request.PreUpdateCurrentSeasonModelMasterRequest request) : base(session, request)
@@ -2567,6 +2027,546 @@ namespace Gs2.Gs2SeasonRating
             Request.CommitVoteRequest request
         ) =>
             new CommitVoteTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetParticipationTask : Gs2WebSocketSessionTask<Request.GetParticipationRequest, Result.GetParticipationResult>
+        {
+            public GetParticipationTask(IGs2Session session, Request.GetParticipationRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetParticipationRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("accessToken");
+                    jsonWriter.Write(request.AccessToken.ToString());
+                }
+                if (request.SeasonName != null)
+                {
+                    jsonWriter.WritePropertyName("seasonName");
+                    jsonWriter.Write(request.SeasonName.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2AccessToken");
+                    jsonWriter.Write(request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "seasonRating",
+                    "participation",
+                    "getParticipation",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetParticipation(
+                Request.GetParticipationRequest request,
+                UnityAction<AsyncResult<Result.GetParticipationResult>> callback
+        ) =>
+            new GetParticipationTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetParticipationResult> GetParticipationFuture(
+                Request.GetParticipationRequest request
+        ) =>
+            new GetParticipationTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetParticipationResult> GetParticipationAsync(
+            Request.GetParticipationRequest request
+        ) =>
+            new GetParticipationTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetParticipationResult>();
+    #else
+        public GetParticipationTask GetParticipationAsync(
+                Request.GetParticipationRequest request
+        )
+        {
+            return new GetParticipationTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetParticipationResult> GetParticipationAsync(
+            Request.GetParticipationRequest request
+        ) =>
+            new GetParticipationTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetParticipationByUserIdTask : Gs2WebSocketSessionTask<Request.GetParticipationByUserIdRequest, Result.GetParticipationByUserIdResult>
+        {
+            public GetParticipationByUserIdTask(IGs2Session session, Request.GetParticipationByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetParticipationByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.SeasonName != null)
+                {
+                    jsonWriter.WritePropertyName("seasonName");
+                    jsonWriter.Write(request.SeasonName.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "seasonRating",
+                    "participation",
+                    "getParticipationByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetParticipationByUserId(
+                Request.GetParticipationByUserIdRequest request,
+                UnityAction<AsyncResult<Result.GetParticipationByUserIdResult>> callback
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetParticipationByUserIdResult> GetParticipationByUserIdFuture(
+                Request.GetParticipationByUserIdRequest request
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetParticipationByUserIdResult> GetParticipationByUserIdAsync(
+            Request.GetParticipationByUserIdRequest request
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetParticipationByUserIdResult>();
+    #else
+        public GetParticipationByUserIdTask GetParticipationByUserIdAsync(
+                Request.GetParticipationByUserIdRequest request
+        )
+        {
+            return new GetParticipationByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetParticipationByUserIdResult> GetParticipationByUserIdAsync(
+            Request.GetParticipationByUserIdRequest request
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetReceivedSeasonRewardTask : Gs2WebSocketSessionTask<Request.GetReceivedSeasonRewardRequest, Result.GetReceivedSeasonRewardResult>
+        {
+            public GetReceivedSeasonRewardTask(IGs2Session session, Request.GetReceivedSeasonRewardRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetReceivedSeasonRewardRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("accessToken");
+                    jsonWriter.Write(request.AccessToken.ToString());
+                }
+                if (request.SeasonName != null)
+                {
+                    jsonWriter.WritePropertyName("seasonName");
+                    jsonWriter.Write(request.SeasonName.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2AccessToken");
+                    jsonWriter.Write(request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "seasonRating",
+                    "receivedSeasonReward",
+                    "getReceivedSeasonReward",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetReceivedSeasonReward(
+                Request.GetReceivedSeasonRewardRequest request,
+                UnityAction<AsyncResult<Result.GetReceivedSeasonRewardResult>> callback
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetReceivedSeasonRewardResult> GetReceivedSeasonRewardFuture(
+                Request.GetReceivedSeasonRewardRequest request
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetReceivedSeasonRewardResult> GetReceivedSeasonRewardAsync(
+            Request.GetReceivedSeasonRewardRequest request
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetReceivedSeasonRewardResult>();
+    #else
+        public GetReceivedSeasonRewardTask GetReceivedSeasonRewardAsync(
+                Request.GetReceivedSeasonRewardRequest request
+        )
+        {
+            return new GetReceivedSeasonRewardTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetReceivedSeasonRewardResult> GetReceivedSeasonRewardAsync(
+            Request.GetReceivedSeasonRewardRequest request
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetReceivedSeasonRewardByUserIdTask : Gs2WebSocketSessionTask<Request.GetReceivedSeasonRewardByUserIdRequest, Result.GetReceivedSeasonRewardByUserIdResult>
+        {
+            public GetReceivedSeasonRewardByUserIdTask(IGs2Session session, Request.GetReceivedSeasonRewardByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetReceivedSeasonRewardByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.SeasonName != null)
+                {
+                    jsonWriter.WritePropertyName("seasonName");
+                    jsonWriter.Write(request.SeasonName.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "seasonRating",
+                    "receivedSeasonReward",
+                    "getReceivedSeasonRewardByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetReceivedSeasonRewardByUserId(
+                Request.GetReceivedSeasonRewardByUserIdRequest request,
+                UnityAction<AsyncResult<Result.GetReceivedSeasonRewardByUserIdResult>> callback
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetReceivedSeasonRewardByUserIdResult> GetReceivedSeasonRewardByUserIdFuture(
+                Request.GetReceivedSeasonRewardByUserIdRequest request
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetReceivedSeasonRewardByUserIdResult> GetReceivedSeasonRewardByUserIdAsync(
+            Request.GetReceivedSeasonRewardByUserIdRequest request
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetReceivedSeasonRewardByUserIdResult>();
+    #else
+        public GetReceivedSeasonRewardByUserIdTask GetReceivedSeasonRewardByUserIdAsync(
+                Request.GetReceivedSeasonRewardByUserIdRequest request
+        )
+        {
+            return new GetReceivedSeasonRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetReceivedSeasonRewardByUserIdResult> GetReceivedSeasonRewardByUserIdAsync(
+            Request.GetReceivedSeasonRewardByUserIdRequest request
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class MarkSeasonRewardReceivedByUserIdTask : Gs2WebSocketSessionTask<Request.MarkSeasonRewardReceivedByUserIdRequest, Result.MarkSeasonRewardReceivedByUserIdResult>
+        {
+            public MarkSeasonRewardReceivedByUserIdTask(IGs2Session session, Request.MarkSeasonRewardReceivedByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.MarkSeasonRewardReceivedByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.SeasonName != null)
+                {
+                    jsonWriter.WritePropertyName("seasonName");
+                    jsonWriter.Write(request.SeasonName.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "seasonRating",
+                    "receivedSeasonReward",
+                    "markSeasonRewardReceivedByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SeasonRatingErrorResolver.Resolve("MarkSeasonRewardReceivedByUserId", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator MarkSeasonRewardReceivedByUserId(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request,
+                UnityAction<AsyncResult<Result.MarkSeasonRewardReceivedByUserIdResult>> callback
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdFuture(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdAsync(
+            Request.MarkSeasonRewardReceivedByUserIdRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.MarkSeasonRewardReceivedByUserIdResult>();
+    #else
+        public MarkSeasonRewardReceivedByUserIdTask MarkSeasonRewardReceivedByUserIdAsync(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request
+        )
+        {
+            return new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdAsync(
+            Request.MarkSeasonRewardReceivedByUserIdRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

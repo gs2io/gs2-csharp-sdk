@@ -64,6 +64,7 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
         private readonly Gs2SeasonRatingRestClient _client;
         public string NamespaceName { get; } = null!;
         public string UserId { get; } = null!;
+        public string NextPageToken { get; set; } = null!;
 
         public UserDomain(
             Gs2.Core.Domain.Gs2 gs2,
@@ -92,6 +93,244 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
                 sessionName,
                 numberOfPlayer,
                 keyId
+            );
+        }
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2SeasonRating.Model.Participation> Participations(
+            string timeOffsetToken = null
+        )
+        {
+            return new DescribeParticipationsByUserIdIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                this.UserId,
+                timeOffsetToken
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2SeasonRating.Model.Participation> ParticipationsAsync(
+        #else
+        public DescribeParticipationsByUserIdIterator ParticipationsAsync(
+        #endif
+            string timeOffsetToken = null
+        )
+        {
+            return new DescribeParticipationsByUserIdIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                this.UserId,
+                timeOffsetToken
+            );
+        }
+
+        public ulong SubscribeParticipations(
+            Action<Gs2.Gs2SeasonRating.Model.Participation[]> callback
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2SeasonRating.Model.Participation>(
+                (null as Gs2.Gs2SeasonRating.Model.Participation).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                ),
+                callback,
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await ParticipationsAsync(
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribeParticipationsWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribeParticipationsWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2SeasonRating.Model.Participation[]> callback
+        )
+        {
+            var items = await ParticipationsAsync(
+            ).ToArrayAsync();
+            var callbackId = SubscribeParticipations(
+                callback
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribeParticipations(
+            ulong callbackId
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2SeasonRating.Model.Participation>(
+                (null as Gs2.Gs2SeasonRating.Model.Participation).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidateParticipations(
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2SeasonRating.Model.Participation>(
+                (null as Gs2.Gs2SeasonRating.Model.Participation).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2SeasonRating.Domain.Model.ParticipationDomain Participation(
+            string seasonName
+        ) {
+            return new Gs2.Gs2SeasonRating.Domain.Model.ParticipationDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.UserId,
+                seasonName
+            );
+        }
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward> ReceivedSeasonRewards(
+            string timeOffsetToken = null
+        )
+        {
+            return new DescribeReceivedSeasonRewardsByUserIdIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                this.UserId,
+                timeOffsetToken
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward> ReceivedSeasonRewardsAsync(
+        #else
+        public DescribeReceivedSeasonRewardsByUserIdIterator ReceivedSeasonRewardsAsync(
+        #endif
+            string timeOffsetToken = null
+        )
+        {
+            return new DescribeReceivedSeasonRewardsByUserIdIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName,
+                this.UserId,
+                timeOffsetToken
+            );
+        }
+
+        public ulong SubscribeReceivedSeasonRewards(
+            Action<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward[]> callback
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward>(
+                (null as Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                ),
+                callback,
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await ReceivedSeasonRewardsAsync(
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribeReceivedSeasonRewardsWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribeReceivedSeasonRewardsWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward[]> callback
+        )
+        {
+            var items = await ReceivedSeasonRewardsAsync(
+            ).ToArrayAsync();
+            var callbackId = SubscribeReceivedSeasonRewards(
+                callback
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribeReceivedSeasonRewards(
+            ulong callbackId
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward>(
+                (null as Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidateReceivedSeasonRewards(
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward>(
+                (null as Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward).CacheParentKey(
+                    this.NamespaceName,
+                    this.UserId,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2SeasonRating.Domain.Model.ReceivedSeasonRewardDomain ReceivedSeasonReward(
+            string seasonName
+        ) {
+            return new Gs2.Gs2SeasonRating.Domain.Model.ReceivedSeasonRewardDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.UserId,
+                seasonName
             );
         }
 

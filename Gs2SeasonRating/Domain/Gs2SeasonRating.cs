@@ -426,6 +426,12 @@ namespace Gs2.Gs2SeasonRating.Domain
         ) {
         }
 
+    #if UNITY_2017_1_OR_NEWER
+        public static UnityEvent<string, MarkSeasonRewardReceivedByUserIdRequest, MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdComplete = new UnityEvent<string, MarkSeasonRewardReceivedByUserIdRequest, MarkSeasonRewardReceivedByUserIdResult>();
+    #else
+        public static Action<string, MarkSeasonRewardReceivedByUserIdRequest, MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdComplete;
+    #endif
+
         public void UpdateCacheFromStampTask(
                 string taskId,
                 int? timeOffset,
@@ -433,6 +439,26 @@ namespace Gs2.Gs2SeasonRating.Domain
                 string request,
                 string result
         ) {
+                switch (method) {
+                    case "MarkSeasonRewardReceivedByUserId": {
+                        var requestModel = MarkSeasonRewardReceivedByUserIdRequest.FromJson(JsonMapper.ToObject(request));
+                        var resultModel = MarkSeasonRewardReceivedByUserIdResult.FromJson(JsonMapper.ToObject(result));
+
+                        resultModel.PutCache(
+                            _gs2.Cache,
+                            requestModel.UserId,
+                            timeOffset,
+                            requestModel
+                        );
+
+                        MarkSeasonRewardReceivedByUserIdComplete?.Invoke(
+                            taskId,
+                            requestModel,
+                            resultModel
+                        );
+                        break;
+                    }
+                }
         }
 
         public void UpdateCacheFromJobResult(

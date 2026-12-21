@@ -39,6 +39,7 @@ namespace Gs2.Gs2SeasonRating.Model
         public int? EntryFee { set; get; }
         public int? MinimumChangePoint { set; get; }
         public int? MaximumChangePoint { set; get; }
+        public Gs2.Core.Model.AcquireAction[] RewardAcquireActions { set; get; }
         public TierModel WithMetadata(string metadata) {
             this.Metadata = metadata;
             return this;
@@ -59,6 +60,10 @@ namespace Gs2.Gs2SeasonRating.Model
             this.MaximumChangePoint = maximumChangePoint;
             return this;
         }
+        public TierModel WithRewardAcquireActions(Gs2.Core.Model.AcquireAction[] rewardAcquireActions) {
+            this.RewardAcquireActions = rewardAcquireActions;
+            return this;
+        }
 
 #if UNITY_2017_1_OR_NEWER
     	[Preserve]
@@ -76,17 +81,30 @@ namespace Gs2.Gs2SeasonRating.Model
                 .WithRaiseRankBonus(!data.Keys.Contains("raiseRankBonus") || data["raiseRankBonus"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["raiseRankBonus"].ToString()))
                 .WithEntryFee(!data.Keys.Contains("entryFee") || data["entryFee"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["entryFee"].ToString()))
                 .WithMinimumChangePoint(!data.Keys.Contains("minimumChangePoint") || data["minimumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minimumChangePoint"].ToString()))
-                .WithMaximumChangePoint(!data.Keys.Contains("maximumChangePoint") || data["maximumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumChangePoint"].ToString()));
+                .WithMaximumChangePoint(!data.Keys.Contains("maximumChangePoint") || data["maximumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumChangePoint"].ToString()))
+                .WithRewardAcquireActions(!data.Keys.Contains("rewardAcquireActions") || data["rewardAcquireActions"] == null || !data["rewardAcquireActions"].IsArray ? null : data["rewardAcquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray());
         }
 
         public JsonData ToJson()
         {
+            JsonData rewardAcquireActionsJsonData = null;
+            if (RewardAcquireActions != null && RewardAcquireActions.Length > 0)
+            {
+                rewardAcquireActionsJsonData = new JsonData();
+                foreach (var rewardAcquireAction in RewardAcquireActions)
+                {
+                    rewardAcquireActionsJsonData.Add(rewardAcquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["metadata"] = Metadata,
                 ["raiseRankBonus"] = RaiseRankBonus,
                 ["entryFee"] = EntryFee,
                 ["minimumChangePoint"] = MinimumChangePoint,
                 ["maximumChangePoint"] = MaximumChangePoint,
+                ["rewardAcquireActions"] = rewardAcquireActionsJsonData,
             };
         }
 
@@ -112,6 +130,17 @@ namespace Gs2.Gs2SeasonRating.Model
             if (MaximumChangePoint != null) {
                 writer.WritePropertyName("maximumChangePoint");
                 writer.Write((MaximumChangePoint.ToString().Contains(".") ? (int)double.Parse(MaximumChangePoint.ToString()) : int.Parse(MaximumChangePoint.ToString())));
+            }
+            if (RewardAcquireActions != null) {
+                writer.WritePropertyName("rewardAcquireActions");
+                writer.WriteArrayStart();
+                foreach (var rewardAcquireAction in RewardAcquireActions)
+                {
+                    if (rewardAcquireAction != null) {
+                        rewardAcquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             writer.WriteObjectEnd();
         }
@@ -149,6 +178,11 @@ namespace Gs2.Gs2SeasonRating.Model
                 return diff;
             }
             diff = ModelComparer.Compare(MaximumChangePoint, other.MaximumChangePoint);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.CompareArray(RewardAcquireActions, other.RewardAcquireActions);
             if (diff != 0)
             {
                 return diff;
@@ -212,6 +246,13 @@ namespace Gs2.Gs2SeasonRating.Model
                     });
                 }
             }
+            {
+                if (RewardAcquireActions.Length > 100) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("tierModel", "seasonRating.tierModel.rewardAcquireActions.error.tooMany"),
+                    });
+                }
+            }
         }
 
         public object Clone() {
@@ -221,6 +262,7 @@ namespace Gs2.Gs2SeasonRating.Model
                 EntryFee = EntryFee,
                 MinimumChangePoint = MinimumChangePoint,
                 MaximumChangePoint = MaximumChangePoint,
+                RewardAcquireActions = RewardAcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
             };
         }
     }

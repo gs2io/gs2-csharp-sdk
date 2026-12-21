@@ -3703,5 +3703,1237 @@ namespace Gs2.Gs2SeasonRating
                 request
             ).Invoke().AsTask();
 #endif
+
+
+        public class DescribeParticipationsTask : Gs2RestSessionTask<DescribeParticipationsRequest, DescribeParticipationsResult>
+        {
+            public DescribeParticipationsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeParticipationsRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeParticipationsRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/participation";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeParticipations(
+                Request.DescribeParticipationsRequest request,
+                UnityAction<AsyncResult<Result.DescribeParticipationsResult>> callback
+        ) =>
+            new DescribeParticipationsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeParticipationsResult> DescribeParticipationsFuture(
+                Request.DescribeParticipationsRequest request
+        ) =>
+            new DescribeParticipationsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeParticipationsResult> DescribeParticipationsAsync(
+                Request.DescribeParticipationsRequest request
+        ) =>
+            new DescribeParticipationsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeParticipationsResult>();
+    #else
+		public DescribeParticipationsTask DescribeParticipationsAsync(
+                Request.DescribeParticipationsRequest request
+        )
+		{
+			return new DescribeParticipationsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeParticipationsResult> DescribeParticipationsAsync(
+                Request.DescribeParticipationsRequest request
+        ) =>
+            new DescribeParticipationsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeParticipationsByUserIdTask : Gs2RestSessionTask<DescribeParticipationsByUserIdRequest, DescribeParticipationsByUserIdResult>
+        {
+            public DescribeParticipationsByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, DescribeParticipationsByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeParticipationsByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/participation";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeParticipationsByUserId(
+                Request.DescribeParticipationsByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DescribeParticipationsByUserIdResult>> callback
+        ) =>
+            new DescribeParticipationsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeParticipationsByUserIdResult> DescribeParticipationsByUserIdFuture(
+                Request.DescribeParticipationsByUserIdRequest request
+        ) =>
+            new DescribeParticipationsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeParticipationsByUserIdResult> DescribeParticipationsByUserIdAsync(
+                Request.DescribeParticipationsByUserIdRequest request
+        ) =>
+            new DescribeParticipationsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeParticipationsByUserIdResult>();
+    #else
+		public DescribeParticipationsByUserIdTask DescribeParticipationsByUserIdAsync(
+                Request.DescribeParticipationsByUserIdRequest request
+        )
+		{
+			return new DescribeParticipationsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeParticipationsByUserIdResult> DescribeParticipationsByUserIdAsync(
+                Request.DescribeParticipationsByUserIdRequest request
+        ) =>
+            new DescribeParticipationsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetParticipationTask : Gs2RestSessionTask<GetParticipationRequest, GetParticipationResult>
+        {
+            public GetParticipationTask(IGs2Session session, RestSessionRequestFactory factory, GetParticipationRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetParticipationRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/participation/{seasonName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetParticipation(
+                Request.GetParticipationRequest request,
+                UnityAction<AsyncResult<Result.GetParticipationResult>> callback
+        ) =>
+            new GetParticipationTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetParticipationResult> GetParticipationFuture(
+                Request.GetParticipationRequest request
+        ) =>
+            new GetParticipationTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetParticipationResult> GetParticipationAsync(
+                Request.GetParticipationRequest request
+        ) =>
+            new GetParticipationTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetParticipationResult>();
+    #else
+		public GetParticipationTask GetParticipationAsync(
+                Request.GetParticipationRequest request
+        )
+		{
+			return new GetParticipationTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetParticipationResult> GetParticipationAsync(
+                Request.GetParticipationRequest request
+        ) =>
+            new GetParticipationTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetParticipationByUserIdTask : Gs2RestSessionTask<GetParticipationByUserIdRequest, GetParticipationByUserIdResult>
+        {
+            public GetParticipationByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, GetParticipationByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetParticipationByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/participation/{seasonName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetParticipationByUserId(
+                Request.GetParticipationByUserIdRequest request,
+                UnityAction<AsyncResult<Result.GetParticipationByUserIdResult>> callback
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetParticipationByUserIdResult> GetParticipationByUserIdFuture(
+                Request.GetParticipationByUserIdRequest request
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetParticipationByUserIdResult> GetParticipationByUserIdAsync(
+                Request.GetParticipationByUserIdRequest request
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetParticipationByUserIdResult>();
+    #else
+		public GetParticipationByUserIdTask GetParticipationByUserIdAsync(
+                Request.GetParticipationByUserIdRequest request
+        )
+		{
+			return new GetParticipationByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetParticipationByUserIdResult> GetParticipationByUserIdAsync(
+                Request.GetParticipationByUserIdRequest request
+        ) =>
+            new GetParticipationByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeReceivedSeasonRewardsTask : Gs2RestSessionTask<DescribeReceivedSeasonRewardsRequest, DescribeReceivedSeasonRewardsResult>
+        {
+            public DescribeReceivedSeasonRewardsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeReceivedSeasonRewardsRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeReceivedSeasonRewardsRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/reward/received";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeReceivedSeasonRewards(
+                Request.DescribeReceivedSeasonRewardsRequest request,
+                UnityAction<AsyncResult<Result.DescribeReceivedSeasonRewardsResult>> callback
+        ) =>
+            new DescribeReceivedSeasonRewardsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeReceivedSeasonRewardsResult> DescribeReceivedSeasonRewardsFuture(
+                Request.DescribeReceivedSeasonRewardsRequest request
+        ) =>
+            new DescribeReceivedSeasonRewardsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeReceivedSeasonRewardsResult> DescribeReceivedSeasonRewardsAsync(
+                Request.DescribeReceivedSeasonRewardsRequest request
+        ) =>
+            new DescribeReceivedSeasonRewardsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeReceivedSeasonRewardsResult>();
+    #else
+		public DescribeReceivedSeasonRewardsTask DescribeReceivedSeasonRewardsAsync(
+                Request.DescribeReceivedSeasonRewardsRequest request
+        )
+		{
+			return new DescribeReceivedSeasonRewardsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeReceivedSeasonRewardsResult> DescribeReceivedSeasonRewardsAsync(
+                Request.DescribeReceivedSeasonRewardsRequest request
+        ) =>
+            new DescribeReceivedSeasonRewardsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeReceivedSeasonRewardsByUserIdTask : Gs2RestSessionTask<DescribeReceivedSeasonRewardsByUserIdRequest, DescribeReceivedSeasonRewardsByUserIdResult>
+        {
+            public DescribeReceivedSeasonRewardsByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, DescribeReceivedSeasonRewardsByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeReceivedSeasonRewardsByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/reward/received";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeReceivedSeasonRewardsByUserId(
+                Request.DescribeReceivedSeasonRewardsByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DescribeReceivedSeasonRewardsByUserIdResult>> callback
+        ) =>
+            new DescribeReceivedSeasonRewardsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeReceivedSeasonRewardsByUserIdResult> DescribeReceivedSeasonRewardsByUserIdFuture(
+                Request.DescribeReceivedSeasonRewardsByUserIdRequest request
+        ) =>
+            new DescribeReceivedSeasonRewardsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeReceivedSeasonRewardsByUserIdResult> DescribeReceivedSeasonRewardsByUserIdAsync(
+                Request.DescribeReceivedSeasonRewardsByUserIdRequest request
+        ) =>
+            new DescribeReceivedSeasonRewardsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeReceivedSeasonRewardsByUserIdResult>();
+    #else
+		public DescribeReceivedSeasonRewardsByUserIdTask DescribeReceivedSeasonRewardsByUserIdAsync(
+                Request.DescribeReceivedSeasonRewardsByUserIdRequest request
+        )
+		{
+			return new DescribeReceivedSeasonRewardsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeReceivedSeasonRewardsByUserIdResult> DescribeReceivedSeasonRewardsByUserIdAsync(
+                Request.DescribeReceivedSeasonRewardsByUserIdRequest request
+        ) =>
+            new DescribeReceivedSeasonRewardsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetReceivedSeasonRewardTask : Gs2RestSessionTask<GetReceivedSeasonRewardRequest, GetReceivedSeasonRewardResult>
+        {
+            public GetReceivedSeasonRewardTask(IGs2Session session, RestSessionRequestFactory factory, GetReceivedSeasonRewardRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetReceivedSeasonRewardRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/reward/received/{seasonName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetReceivedSeasonReward(
+                Request.GetReceivedSeasonRewardRequest request,
+                UnityAction<AsyncResult<Result.GetReceivedSeasonRewardResult>> callback
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetReceivedSeasonRewardResult> GetReceivedSeasonRewardFuture(
+                Request.GetReceivedSeasonRewardRequest request
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetReceivedSeasonRewardResult> GetReceivedSeasonRewardAsync(
+                Request.GetReceivedSeasonRewardRequest request
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetReceivedSeasonRewardResult>();
+    #else
+		public GetReceivedSeasonRewardTask GetReceivedSeasonRewardAsync(
+                Request.GetReceivedSeasonRewardRequest request
+        )
+		{
+			return new GetReceivedSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetReceivedSeasonRewardResult> GetReceivedSeasonRewardAsync(
+                Request.GetReceivedSeasonRewardRequest request
+        ) =>
+            new GetReceivedSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetReceivedSeasonRewardByUserIdTask : Gs2RestSessionTask<GetReceivedSeasonRewardByUserIdRequest, GetReceivedSeasonRewardByUserIdResult>
+        {
+            public GetReceivedSeasonRewardByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, GetReceivedSeasonRewardByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetReceivedSeasonRewardByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/reward/received/{seasonName}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetReceivedSeasonRewardByUserId(
+                Request.GetReceivedSeasonRewardByUserIdRequest request,
+                UnityAction<AsyncResult<Result.GetReceivedSeasonRewardByUserIdResult>> callback
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetReceivedSeasonRewardByUserIdResult> GetReceivedSeasonRewardByUserIdFuture(
+                Request.GetReceivedSeasonRewardByUserIdRequest request
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetReceivedSeasonRewardByUserIdResult> GetReceivedSeasonRewardByUserIdAsync(
+                Request.GetReceivedSeasonRewardByUserIdRequest request
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetReceivedSeasonRewardByUserIdResult>();
+    #else
+		public GetReceivedSeasonRewardByUserIdTask GetReceivedSeasonRewardByUserIdAsync(
+                Request.GetReceivedSeasonRewardByUserIdRequest request
+        )
+		{
+			return new GetReceivedSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetReceivedSeasonRewardByUserIdResult> GetReceivedSeasonRewardByUserIdAsync(
+                Request.GetReceivedSeasonRewardByUserIdRequest request
+        ) =>
+            new GetReceivedSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class ReceiveSeasonRewardTask : Gs2RestSessionTask<ReceiveSeasonRewardRequest, ReceiveSeasonRewardResult>
+        {
+            public ReceiveSeasonRewardTask(IGs2Session session, RestSessionRequestFactory factory, ReceiveSeasonRewardRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ReceiveSeasonRewardRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/me/reward/{seasonName}/receive";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Config != null)
+                {
+                    jsonWriter.WritePropertyName("config");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Config)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SeasonRatingErrorResolver.Resolve("ReceiveSeasonReward", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ReceiveSeasonReward(
+                Request.ReceiveSeasonRewardRequest request,
+                UnityAction<AsyncResult<Result.ReceiveSeasonRewardResult>> callback
+        ) =>
+            new ReceiveSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ReceiveSeasonRewardResult> ReceiveSeasonRewardFuture(
+                Request.ReceiveSeasonRewardRequest request
+        ) =>
+            new ReceiveSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ReceiveSeasonRewardResult> ReceiveSeasonRewardAsync(
+                Request.ReceiveSeasonRewardRequest request
+        ) =>
+            new ReceiveSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ReceiveSeasonRewardResult>();
+    #else
+		public ReceiveSeasonRewardTask ReceiveSeasonRewardAsync(
+                Request.ReceiveSeasonRewardRequest request
+        )
+		{
+			return new ReceiveSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ReceiveSeasonRewardResult> ReceiveSeasonRewardAsync(
+                Request.ReceiveSeasonRewardRequest request
+        ) =>
+            new ReceiveSeasonRewardTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class ReceiveSeasonRewardByUserIdTask : Gs2RestSessionTask<ReceiveSeasonRewardByUserIdRequest, ReceiveSeasonRewardByUserIdResult>
+        {
+            public ReceiveSeasonRewardByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, ReceiveSeasonRewardByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ReceiveSeasonRewardByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/reward/{seasonName}/receive";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Config != null)
+                {
+                    jsonWriter.WritePropertyName("config");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Config)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SeasonRatingErrorResolver.Resolve("ReceiveSeasonRewardByUserId", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ReceiveSeasonRewardByUserId(
+                Request.ReceiveSeasonRewardByUserIdRequest request,
+                UnityAction<AsyncResult<Result.ReceiveSeasonRewardByUserIdResult>> callback
+        ) =>
+            new ReceiveSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ReceiveSeasonRewardByUserIdResult> ReceiveSeasonRewardByUserIdFuture(
+                Request.ReceiveSeasonRewardByUserIdRequest request
+        ) =>
+            new ReceiveSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ReceiveSeasonRewardByUserIdResult> ReceiveSeasonRewardByUserIdAsync(
+                Request.ReceiveSeasonRewardByUserIdRequest request
+        ) =>
+            new ReceiveSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ReceiveSeasonRewardByUserIdResult>();
+    #else
+		public ReceiveSeasonRewardByUserIdTask ReceiveSeasonRewardByUserIdAsync(
+                Request.ReceiveSeasonRewardByUserIdRequest request
+        )
+		{
+			return new ReceiveSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ReceiveSeasonRewardByUserIdResult> ReceiveSeasonRewardByUserIdAsync(
+                Request.ReceiveSeasonRewardByUserIdRequest request
+        ) =>
+            new ReceiveSeasonRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class MarkSeasonRewardReceivedByUserIdTask : Gs2RestSessionTask<MarkSeasonRewardReceivedByUserIdRequest, MarkSeasonRewardReceivedByUserIdResult>
+        {
+            public MarkSeasonRewardReceivedByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, MarkSeasonRewardReceivedByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(MarkSeasonRewardReceivedByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/reward/{seasonName}/received/mark";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SeasonRatingErrorResolver.Resolve("MarkSeasonRewardReceivedByUserId", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator MarkSeasonRewardReceivedByUserId(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request,
+                UnityAction<AsyncResult<Result.MarkSeasonRewardReceivedByUserIdResult>> callback
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdFuture(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdAsync(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.MarkSeasonRewardReceivedByUserIdResult>();
+    #else
+		public MarkSeasonRewardReceivedByUserIdTask MarkSeasonRewardReceivedByUserIdAsync(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request
+        )
+		{
+			return new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.MarkSeasonRewardReceivedByUserIdResult> MarkSeasonRewardReceivedByUserIdAsync(
+                Request.MarkSeasonRewardReceivedByUserIdRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class MarkSeasonRewardReceivedByStampTaskTask : Gs2RestSessionTask<MarkSeasonRewardReceivedByStampTaskRequest, MarkSeasonRewardReceivedByStampTaskResult>
+        {
+            public MarkSeasonRewardReceivedByStampTaskTask(IGs2Session session, RestSessionRequestFactory factory, MarkSeasonRewardReceivedByStampTaskRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(MarkSeasonRewardReceivedByStampTaskRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "season-rating")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/reward/received/mark";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampTask != null)
+                {
+                    jsonWriter.WritePropertyName("stampTask");
+                    jsonWriter.Write(request.StampTask);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator MarkSeasonRewardReceivedByStampTask(
+                Request.MarkSeasonRewardReceivedByStampTaskRequest request,
+                UnityAction<AsyncResult<Result.MarkSeasonRewardReceivedByStampTaskResult>> callback
+        ) =>
+            new MarkSeasonRewardReceivedByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.MarkSeasonRewardReceivedByStampTaskResult> MarkSeasonRewardReceivedByStampTaskFuture(
+                Request.MarkSeasonRewardReceivedByStampTaskRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.MarkSeasonRewardReceivedByStampTaskResult> MarkSeasonRewardReceivedByStampTaskAsync(
+                Request.MarkSeasonRewardReceivedByStampTaskRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.MarkSeasonRewardReceivedByStampTaskResult>();
+    #else
+		public MarkSeasonRewardReceivedByStampTaskTask MarkSeasonRewardReceivedByStampTaskAsync(
+                Request.MarkSeasonRewardReceivedByStampTaskRequest request
+        )
+		{
+			return new MarkSeasonRewardReceivedByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.MarkSeasonRewardReceivedByStampTaskResult> MarkSeasonRewardReceivedByStampTaskAsync(
+                Request.MarkSeasonRewardReceivedByStampTaskRequest request
+        ) =>
+            new MarkSeasonRewardReceivedByStampTaskTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
 	}
 }

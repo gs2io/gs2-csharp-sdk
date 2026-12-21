@@ -29,7 +29,38 @@ namespace Gs2.Gs2SeasonRating
 	{
 		public static Gs2Exception Resolve(string method, Gs2Exception error)
 		{
-			return error;
+			if (error?.Errors == null) {
+				return error;
+			}
+			Gs2Exception resolved = null;
+			switch (method) {
+				case "ReceiveSeasonReward":
+				case "ReceiveSeasonRewardByUserId":
+					if (error.Errors.Any(v => v != null && v.code == "seasonRating.reward.seasonNotEnded")) {
+						resolved = new Exception.SeasonNotEndedException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "seasonRating.reward.notParticipated")) {
+						resolved = new Exception.NotParticipatedException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "seasonRating.reward.alreadyReceived")) {
+						resolved = new Exception.RewardAlreadyReceivedException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "seasonRating.reward.noReward")) {
+						resolved = new Exception.NoRewardException(error);
+					}
+					break;
+				case "MarkSeasonRewardReceivedByUserId":
+					if (error.Errors.Any(v => v != null && v.code == "seasonRating.reward.alreadyReceived")) {
+						resolved = new Exception.RewardAlreadyReceivedException(error);
+					}
+					break;
+			}
+			if (resolved == null) {
+				return error;
+			}
+			resolved.Metadata = error.Metadata;
+			resolved.Result = error.Result;
+			return resolved;
 		}
 	}
 }

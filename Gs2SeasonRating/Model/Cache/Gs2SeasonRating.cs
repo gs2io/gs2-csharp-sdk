@@ -37,6 +37,12 @@ namespace Gs2.Gs2SeasonRating.Model.Cache
             string payload
         ) {
             switch (kind) {
+                case "participation":
+                    return Gs2.Gs2SeasonRating.Model.Participation.FromJson(JsonMapper.ToObject(payload))
+                        ?.PutUserData(cache, namespaceName, userId, timeOffset);
+                case "receivedSeasonReward":
+                    return Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward.FromJson(JsonMapper.ToObject(payload))
+                        ?.PutUserData(cache, namespaceName, userId, timeOffset);
             }
             return null;
         }
@@ -48,6 +54,12 @@ namespace Gs2.Gs2SeasonRating.Model.Cache
             string parentKey
         ) {
             switch (kind) {
+                case "participation":
+                    cache.SetListCached<Gs2.Gs2SeasonRating.Model.Participation>(parentKey);
+                    return true;
+                case "receivedSeasonReward":
+                    cache.SetListCached<Gs2.Gs2SeasonRating.Model.ReceivedSeasonReward>(parentKey);
+                    return true;
             }
             return false;
         }
@@ -384,6 +396,94 @@ namespace Gs2.Gs2SeasonRating.Model.Cache
                         userId,
                         null,
                         Request.CommitVoteRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeParticipations":
+                    Result.DescribeParticipationsResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeParticipationsRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeParticipationsByUserId":
+                    Result.DescribeParticipationsByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeParticipationsByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getParticipation":
+                    Result.GetParticipationResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetParticipationRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getParticipationByUserId":
+                    Result.GetParticipationByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetParticipationByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeReceivedSeasonRewards":
+                    Result.DescribeReceivedSeasonRewardsResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeReceivedSeasonRewardsRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeReceivedSeasonRewardsByUserId":
+                    Result.DescribeReceivedSeasonRewardsByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeReceivedSeasonRewardsByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getReceivedSeasonReward":
+                    Result.GetReceivedSeasonRewardResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetReceivedSeasonRewardRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getReceivedSeasonRewardByUserId":
+                    Result.GetReceivedSeasonRewardByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetReceivedSeasonRewardByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "receiveSeasonReward":
+                    Result.ReceiveSeasonRewardResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ReceiveSeasonRewardRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "receiveSeasonRewardByUserId":
+                    Result.ReceiveSeasonRewardByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ReceiveSeasonRewardByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "markSeasonRewardReceivedByUserId":
+                    Result.MarkSeasonRewardReceivedByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.MarkSeasonRewardReceivedByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
             }
