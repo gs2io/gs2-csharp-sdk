@@ -40,6 +40,7 @@ namespace Gs2.Gs2SeasonRating.Model
         [Obsolete("This method is deprecated")]
         public Gs2.Gs2SeasonRating.Model.TransactionSetting TransactionSetting { set; get; }
         public Gs2.Gs2SeasonRating.Model.TransactionSettingV2 TransactionSettingV2 { set; get; }
+        public Gs2.Gs2SeasonRating.Model.NotificationSetting ChangeRatingNotification { set; get; }
         public Gs2.Gs2SeasonRating.Model.LogSetting LogSetting { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
@@ -63,6 +64,10 @@ namespace Gs2.Gs2SeasonRating.Model
         }
         public Namespace WithTransactionSettingV2(Gs2.Gs2SeasonRating.Model.TransactionSettingV2 transactionSettingV2) {
             this.TransactionSettingV2 = transactionSettingV2;
+            return this;
+        }
+        public Namespace WithChangeRatingNotification(Gs2.Gs2SeasonRating.Model.NotificationSetting changeRatingNotification) {
+            this.ChangeRatingNotification = changeRatingNotification;
             return this;
         }
         public Namespace WithLogSetting(Gs2.Gs2SeasonRating.Model.LogSetting logSetting) {
@@ -150,6 +155,7 @@ namespace Gs2.Gs2SeasonRating.Model
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithTransactionSetting(!data.Keys.Contains("transactionSetting") || data["transactionSetting"] == null ? null : Gs2.Gs2SeasonRating.Model.TransactionSetting.FromJson(data["transactionSetting"]))
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2SeasonRating.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
+                .WithChangeRatingNotification(!data.Keys.Contains("changeRatingNotification") || data["changeRatingNotification"] == null ? null : Gs2.Gs2SeasonRating.Model.NotificationSetting.FromJson(data["changeRatingNotification"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2SeasonRating.Model.LogSetting.FromJson(data["logSetting"]))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
@@ -163,6 +169,7 @@ namespace Gs2.Gs2SeasonRating.Model
                 ["name"] = Name,
                 ["description"] = Description,
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
+                ["changeRatingNotification"] = ChangeRatingNotification?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
@@ -192,6 +199,10 @@ namespace Gs2.Gs2SeasonRating.Model
             if (TransactionSettingV2 != null) {
                 writer.WritePropertyName("transactionSettingV2");
                 TransactionSettingV2.WriteJson(writer);
+            }
+            if (ChangeRatingNotification != null) {
+                writer.WritePropertyName("changeRatingNotification");
+                ChangeRatingNotification.WriteJson(writer);
             }
             if (LogSetting != null) {
                 writer.WritePropertyName("logSetting");
@@ -249,6 +260,11 @@ namespace Gs2.Gs2SeasonRating.Model
             {
                 return diff;
             }
+            diff = ModelComparer.Compare(ChangeRatingNotification, other.ChangeRatingNotification);
+            if (diff != 0)
+            {
+                return diff;
+            }
             diff = ModelComparer.Compare(LogSetting, other.LogSetting);
             if (diff != 0)
             {
@@ -299,6 +315,8 @@ namespace Gs2.Gs2SeasonRating.Model
             {
             }
             {
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("namespace", "seasonRating.namespace.createdAt.error.invalid"),
@@ -343,6 +361,7 @@ namespace Gs2.Gs2SeasonRating.Model
                 Description = Description,
                 TransactionSetting = TransactionSetting?.Clone() as Gs2.Gs2SeasonRating.Model.TransactionSetting,
                 TransactionSettingV2 = TransactionSettingV2?.Clone() as Gs2.Gs2SeasonRating.Model.TransactionSettingV2,
+                ChangeRatingNotification = ChangeRatingNotification?.Clone() as Gs2.Gs2SeasonRating.Model.NotificationSetting,
                 LogSetting = LogSetting?.Clone() as Gs2.Gs2SeasonRating.Model.LogSetting,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,

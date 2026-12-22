@@ -41,6 +41,7 @@ namespace Gs2.Gs2SeasonRating.Request
         [Obsolete("This method is deprecated")]
          public Gs2.Gs2SeasonRating.Model.TransactionSetting TransactionSetting { set; get; } = null!;
          public Gs2.Gs2SeasonRating.Model.TransactionSettingV2 TransactionSettingV2 { set; get; } = null!;
+         public Gs2.Gs2SeasonRating.Model.NotificationSetting ChangeRatingNotification { set; get; } = null!;
          public Gs2.Gs2SeasonRating.Model.LogSetting LogSetting { set; get; } = null!;
         public UpdateNamespaceRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -57,6 +58,10 @@ namespace Gs2.Gs2SeasonRating.Request
         }
         public UpdateNamespaceRequest WithTransactionSettingV2(Gs2.Gs2SeasonRating.Model.TransactionSettingV2 transactionSettingV2) {
             this.TransactionSettingV2 = transactionSettingV2;
+            return this;
+        }
+        public UpdateNamespaceRequest WithChangeRatingNotification(Gs2.Gs2SeasonRating.Model.NotificationSetting changeRatingNotification) {
+            this.ChangeRatingNotification = changeRatingNotification;
             return this;
         }
         public UpdateNamespaceRequest WithLogSetting(Gs2.Gs2SeasonRating.Model.LogSetting logSetting) {
@@ -76,6 +81,7 @@ namespace Gs2.Gs2SeasonRating.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2SeasonRating.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
+                .WithChangeRatingNotification(!data.Keys.Contains("changeRatingNotification") || data["changeRatingNotification"] == null ? null : Gs2.Gs2SeasonRating.Model.NotificationSetting.FromJson(data["changeRatingNotification"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2SeasonRating.Model.LogSetting.FromJson(data["logSetting"]));
         }
 
@@ -85,6 +91,7 @@ namespace Gs2.Gs2SeasonRating.Request
                 ["namespaceName"] = NamespaceName,
                 ["description"] = Description,
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
+                ["changeRatingNotification"] = ChangeRatingNotification?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
             };
         }
@@ -106,6 +113,9 @@ namespace Gs2.Gs2SeasonRating.Request
             if (TransactionSettingV2 != null) {
                 TransactionSettingV2.WriteJson(writer);
             }
+            if (ChangeRatingNotification != null) {
+                ChangeRatingNotification.WriteJson(writer);
+            }
             if (LogSetting != null) {
                 LogSetting.WriteJson(writer);
             }
@@ -117,6 +127,7 @@ namespace Gs2.Gs2SeasonRating.Request
             key += NamespaceName + ":";
             key += Description + ":";
             key += TransactionSettingV2 + ":";
+            key += ChangeRatingNotification + ":";
             key += LogSetting + ":";
             return key;
         }

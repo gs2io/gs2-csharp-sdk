@@ -468,12 +468,48 @@ namespace Gs2.Gs2SeasonRating.Domain
                 Gs2.Gs2JobQueue.Model.JobResultBody result
         ) {
         }
+    #if UNITY_2017_1_OR_NEWER
+        [Serializable]
+        private class ChangeRatingNotificationEvent : UnityEvent<ChangeRatingNotification>
+        {
+
+        }
+
+        [SerializeField]
+        private ChangeRatingNotificationEvent onChangeRatingNotification = new ChangeRatingNotificationEvent();
+
+        public event UnityAction<ChangeRatingNotification> OnChangeRatingNotification
+        {
+            add => onChangeRatingNotification.AddListener(value);
+            remove => onChangeRatingNotification.RemoveListener(value);
+        }
+    #endif
 
         public void HandleNotification(
                 CacheDatabase cache,
                 string action,
                 string payload
         ) {
+            switch (action) {
+                case "ChangeRatingNotification": {
+                    var notification = NotificationPayload.Parse(payload, ChangeRatingNotification.FromJson, ChangeRatingNotification.IntegerFields);
+                    // シーズンのポイントは GS2-Experience のステータスにあるので、そのキャッシュを消す
+                    // (拡張メソッドの名前空間を using すると同じ名前の Ext クラスがぶつかるので、クラス名で呼ぶ)
+                    Gs2.Gs2Experience.Model.Cache.StatusExt.DeleteCache(
+                        null,
+                        _gs2.Cache,
+                        notification.ExperienceNamespaceName,
+                        notification.UserId,
+                        notification.ExperienceName,
+                        notification.PropertyId,
+                        null
+                    );
+    #if UNITY_2017_1_OR_NEWER
+                    onChangeRatingNotification.Invoke(notification);
+    #endif
+                    break;
+                }
+            }
         }
     }
 }

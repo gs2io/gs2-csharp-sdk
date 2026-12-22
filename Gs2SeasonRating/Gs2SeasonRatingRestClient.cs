@@ -198,6 +198,11 @@ namespace Gs2.Gs2SeasonRating
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
                 }
+                if (request.ChangeRatingNotification != null)
+                {
+                    jsonWriter.WritePropertyName("changeRatingNotification");
+                    request.ChangeRatingNotification.WriteJson(jsonWriter);
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -491,6 +496,11 @@ namespace Gs2.Gs2SeasonRating
                 {
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
+                }
+                if (request.ChangeRatingNotification != null)
+                {
+                    jsonWriter.WritePropertyName("changeRatingNotification");
+                    request.ChangeRatingNotification.WriteJson(jsonWriter);
                 }
                 if (request.LogSetting != null)
                 {
