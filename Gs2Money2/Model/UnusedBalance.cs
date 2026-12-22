@@ -245,7 +245,7 @@ namespace Gs2.Gs2Money2.Model
                         new RequestError("unusedBalance", "money2.unusedBalance.balance.error.invalid"),
                     });
                 }
-                if (Balance > 16777214) {
+                if (Balance > 281474976710654) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("unusedBalance", "money2.unusedBalance.balance.error.invalid"),
                     });

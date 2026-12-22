@@ -428,7 +428,7 @@ namespace Gs2.Gs2Money.Model
                         new RequestError("receipt", "money.receipt.price.error.invalid"),
                     });
                 }
-                if (Price > 100000.0) {
+                if (Price > 16777215.0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("receipt", "money.receipt.price.error.invalid"),
                     });
