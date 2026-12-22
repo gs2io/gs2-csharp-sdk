@@ -41,6 +41,7 @@ namespace Gs2.Gs2SerialKey.Request
          public string Description { set; get; } = null!;
          public string Metadata { set; get; } = null!;
          public bool? EnableCampaignCode { set; get; } = null!;
+         public Gs2.Core.Model.AcquireAction[] AcquireActions { set; get; } = null!;
         public UpdateCampaignModelMasterRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
             return this;
@@ -61,6 +62,10 @@ namespace Gs2.Gs2SerialKey.Request
             this.EnableCampaignCode = enableCampaignCode;
             return this;
         }
+        public UpdateCampaignModelMasterRequest WithAcquireActions(Gs2.Core.Model.AcquireAction[] acquireActions) {
+            this.AcquireActions = acquireActions;
+            return this;
+        }
 
 #if UNITY_2017_1_OR_NEWER
     	[Preserve]
@@ -75,17 +80,30 @@ namespace Gs2.Gs2SerialKey.Request
                 .WithCampaignModelName(!data.Keys.Contains("campaignModelName") || data["campaignModelName"] == null ? null : data["campaignModelName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithEnableCampaignCode(!data.Keys.Contains("enableCampaignCode") || data["enableCampaignCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableCampaignCode"].ToString()));
+                .WithEnableCampaignCode(!data.Keys.Contains("enableCampaignCode") || data["enableCampaignCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableCampaignCode"].ToString()))
+                .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray());
         }
 
         public override JsonData ToJson()
         {
+            JsonData acquireActionsJsonData = null;
+            if (AcquireActions != null && AcquireActions.Length > 0)
+            {
+                acquireActionsJsonData = new JsonData();
+                foreach (var acquireAction in AcquireActions)
+                {
+                    acquireActionsJsonData.Add(acquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["campaignModelName"] = CampaignModelName,
                 ["description"] = Description,
                 ["metadata"] = Metadata,
                 ["enableCampaignCode"] = EnableCampaignCode,
+                ["acquireActions"] = acquireActionsJsonData,
             };
         }
 
@@ -112,6 +130,17 @@ namespace Gs2.Gs2SerialKey.Request
                 writer.WritePropertyName("enableCampaignCode");
                 writer.Write(bool.Parse(EnableCampaignCode.ToString()));
             }
+            if (AcquireActions != null) {
+                writer.WritePropertyName("acquireActions");
+                writer.WriteArrayStart();
+                foreach (var acquireAction in AcquireActions)
+                {
+                    if (acquireAction != null) {
+                        acquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             writer.WriteObjectEnd();
         }
 
@@ -122,6 +151,7 @@ namespace Gs2.Gs2SerialKey.Request
             key += Description + ":";
             key += Metadata + ":";
             key += EnableCampaignCode + ":";
+            key += AcquireActions + ":";
             return key;
         }
     }

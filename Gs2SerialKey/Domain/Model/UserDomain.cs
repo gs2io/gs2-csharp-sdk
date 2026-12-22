@@ -363,6 +363,46 @@ namespace Gs2.Gs2SerialKey.Domain.Model
         }
 
         #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Core.Domain.TransactionDomain> AcquireCampaignRewardFuture(
+            AcquireCampaignRewardByUserIdRequest request
+        ) => AcquireCampaignRewardAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Core.Domain.TransactionDomain> AcquireCampaignRewardAsync(
+        #else
+        public async Task<Gs2.Core.Domain.TransactionDomain> AcquireCampaignRewardAsync(
+        #endif
+            AcquireCampaignRewardByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.AcquireCampaignRewardByUserIdAsync(request)
+            );
+            var transaction = Gs2.Core.Domain.TransactionDomainFactory.ToTransaction(
+                this._gs2,
+                this.UserId,
+                result.AutoRunStampSheet ?? false,
+                result.TransactionId,
+                result.StampSheet,
+                result.StampSheetEncryptionKeyId,
+                result.AtomicCommit,
+                result.TransactionResult,
+                result.Metadata
+            );
+            if (result.StampSheet != null) {
+                await transaction.WaitAsync(true);
+            }
+            return transaction;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Gs2SerialKey.Domain.Model.SerialKeyDomain> InvalidateSerialKeyFuture(
             InvalidateSerialKeyRequest request
         ) => InvalidateSerialKeyAsync(request).ToGs2Future();

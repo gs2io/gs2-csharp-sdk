@@ -38,6 +38,7 @@ namespace Gs2.Gs2SerialKey.Model
         public string Name { set; get; }
         public string Metadata { set; get; }
         public bool? EnableCampaignCode { set; get; }
+        public Gs2.Core.Model.AcquireAction[] AcquireActions { set; get; }
         public CampaignModel WithCampaignId(string campaignId) {
             this.CampaignId = campaignId;
             return this;
@@ -52,6 +53,10 @@ namespace Gs2.Gs2SerialKey.Model
         }
         public CampaignModel WithEnableCampaignCode(bool? enableCampaignCode) {
             this.EnableCampaignCode = enableCampaignCode;
+            return this;
+        }
+        public CampaignModel WithAcquireActions(Gs2.Core.Model.AcquireAction[] acquireActions) {
+            this.AcquireActions = acquireActions;
             return this;
         }
 
@@ -138,16 +143,29 @@ namespace Gs2.Gs2SerialKey.Model
                 .WithCampaignId(!data.Keys.Contains("campaignId") || data["campaignId"] == null ? null : data["campaignId"].ToString())
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithEnableCampaignCode(!data.Keys.Contains("enableCampaignCode") || data["enableCampaignCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableCampaignCode"].ToString()));
+                .WithEnableCampaignCode(!data.Keys.Contains("enableCampaignCode") || data["enableCampaignCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["enableCampaignCode"].ToString()))
+                .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
+                    return Gs2.Core.Model.AcquireAction.FromJson(v);
+                }).ToArray());
         }
 
         public JsonData ToJson()
         {
+            JsonData acquireActionsJsonData = null;
+            if (AcquireActions != null && AcquireActions.Length > 0)
+            {
+                acquireActionsJsonData = new JsonData();
+                foreach (var acquireAction in AcquireActions)
+                {
+                    acquireActionsJsonData.Add(acquireAction.ToJson());
+                }
+            }
             return new JsonData {
                 ["campaignId"] = CampaignId,
                 ["name"] = Name,
                 ["metadata"] = Metadata,
                 ["enableCampaignCode"] = EnableCampaignCode,
+                ["acquireActions"] = acquireActionsJsonData,
             };
         }
 
@@ -169,6 +187,17 @@ namespace Gs2.Gs2SerialKey.Model
             if (EnableCampaignCode != null) {
                 writer.WritePropertyName("enableCampaignCode");
                 writer.Write(bool.Parse(EnableCampaignCode.ToString()));
+            }
+            if (AcquireActions != null) {
+                writer.WritePropertyName("acquireActions");
+                writer.WriteArrayStart();
+                foreach (var acquireAction in AcquireActions)
+                {
+                    if (acquireAction != null) {
+                        acquireAction.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             writer.WriteObjectEnd();
         }
@@ -205,6 +234,11 @@ namespace Gs2.Gs2SerialKey.Model
             {
                 return diff;
             }
+            diff = ModelComparer.CompareArray(AcquireActions, other.AcquireActions);
+            if (diff != 0)
+            {
+                return diff;
+            }
             return 0;
         }
 
@@ -232,6 +266,13 @@ namespace Gs2.Gs2SerialKey.Model
             }
             {
             }
+            {
+                if (AcquireActions.Length > 100) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("campaignModel", "serialKey.campaignModel.acquireActions.error.tooMany"),
+                    });
+                }
+            }
         }
 
         public object Clone() {
@@ -240,6 +281,7 @@ namespace Gs2.Gs2SerialKey.Model
                 Name = Name,
                 Metadata = Metadata,
                 EnableCampaignCode = EnableCampaignCode,
+                AcquireActions = AcquireActions?.Clone() as Gs2.Core.Model.AcquireAction[],
             };
         }
     }

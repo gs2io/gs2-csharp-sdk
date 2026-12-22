@@ -281,6 +281,14 @@ namespace Gs2.Gs2SerialKey.Model.Cache
                         Request.RevertUseByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "acquireCampaignRewardByUserId":
+                    Result.AcquireCampaignRewardByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.AcquireCampaignRewardByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "invalidateSerialKey":
                     Result.InvalidateSerialKeyResult.FromJson(resultPayload).PutCache(
                         cache,

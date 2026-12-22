@@ -52,6 +52,8 @@ namespace Gs2.Gs2SerialKey.Model
                     return RevertUseByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
                 case "Gs2SerialKey:IssueOnce":
                     return IssueOnceRequest.FromJson(JsonMapper.ToObject(action.Request));
+                case "Gs2SerialKey:AcquireCampaignRewardByUserId":
+                    return AcquireCampaignRewardByUserIdRequest.FromJson(JsonMapper.ToObject(action.Request));
             }
             throw new ArgumentException($"unknown action {action.Action}");
         }

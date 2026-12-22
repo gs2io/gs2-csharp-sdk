@@ -2836,6 +2836,125 @@ namespace Gs2.Gs2SerialKey
 #endif
 
 
+        public class AcquireCampaignRewardByUserIdTask : Gs2RestSessionTask<AcquireCampaignRewardByUserIdRequest, AcquireCampaignRewardByUserIdResult>
+        {
+            public AcquireCampaignRewardByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, AcquireCampaignRewardByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(AcquireCampaignRewardByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "serial-key")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/user/{userId}/serialKey/campaign/reward/acquire";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.Code != null)
+                {
+                    jsonWriter.WritePropertyName("code");
+                    jsonWriter.Write(request.Code);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+
+            public override void OnError(Gs2.Core.Exception.Gs2Exception error)
+            {
+                base.OnError(Gs2SerialKeyErrorResolver.Resolve("AcquireCampaignRewardByUserId", error));
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator AcquireCampaignRewardByUserId(
+                Request.AcquireCampaignRewardByUserIdRequest request,
+                UnityAction<AsyncResult<Result.AcquireCampaignRewardByUserIdResult>> callback
+        ) =>
+            new AcquireCampaignRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.AcquireCampaignRewardByUserIdResult> AcquireCampaignRewardByUserIdFuture(
+                Request.AcquireCampaignRewardByUserIdRequest request
+        ) =>
+            new AcquireCampaignRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.AcquireCampaignRewardByUserIdResult> AcquireCampaignRewardByUserIdAsync(
+                Request.AcquireCampaignRewardByUserIdRequest request
+        ) =>
+            new AcquireCampaignRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.AcquireCampaignRewardByUserIdResult>();
+    #else
+		public AcquireCampaignRewardByUserIdTask AcquireCampaignRewardByUserIdAsync(
+                Request.AcquireCampaignRewardByUserIdRequest request
+        )
+		{
+			return new AcquireCampaignRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.AcquireCampaignRewardByUserIdResult> AcquireCampaignRewardByUserIdAsync(
+                Request.AcquireCampaignRewardByUserIdRequest request
+        ) =>
+            new AcquireCampaignRewardByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class InvalidateSerialKeyTask : Gs2RestSessionTask<InvalidateSerialKeyRequest, InvalidateSerialKeyResult>
         {
             public InvalidateSerialKeyTask(IGs2Session session, RestSessionRequestFactory factory, InvalidateSerialKeyRequest request) : base(session, factory, request)
@@ -3480,6 +3599,114 @@ namespace Gs2.Gs2SerialKey
 #endif
 
 
+        public class AcquireCampaignRewardByStampSheetTask : Gs2RestSessionTask<AcquireCampaignRewardByStampSheetRequest, AcquireCampaignRewardByStampSheetResult>
+        {
+            public AcquireCampaignRewardByStampSheetTask(IGs2Session session, RestSessionRequestFactory factory, AcquireCampaignRewardByStampSheetRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(AcquireCampaignRewardByStampSheetRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "serial-key")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/stamp/serialKey/campaign/reward/acquire";
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.StampSheet != null)
+                {
+                    jsonWriter.WritePropertyName("stampSheet");
+                    jsonWriter.Write(request.StampSheet);
+                }
+                if (request.KeyId != null)
+                {
+                    jsonWriter.WritePropertyName("keyId");
+                    jsonWriter.Write(request.KeyId);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator AcquireCampaignRewardByStampSheet(
+                Request.AcquireCampaignRewardByStampSheetRequest request,
+                UnityAction<AsyncResult<Result.AcquireCampaignRewardByStampSheetResult>> callback
+        ) =>
+            new AcquireCampaignRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.AcquireCampaignRewardByStampSheetResult> AcquireCampaignRewardByStampSheetFuture(
+                Request.AcquireCampaignRewardByStampSheetRequest request
+        ) =>
+            new AcquireCampaignRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.AcquireCampaignRewardByStampSheetResult> AcquireCampaignRewardByStampSheetAsync(
+                Request.AcquireCampaignRewardByStampSheetRequest request
+        ) =>
+            new AcquireCampaignRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.AcquireCampaignRewardByStampSheetResult>();
+    #else
+		public AcquireCampaignRewardByStampSheetTask AcquireCampaignRewardByStampSheetAsync(
+                Request.AcquireCampaignRewardByStampSheetRequest request
+        )
+		{
+			return new AcquireCampaignRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.AcquireCampaignRewardByStampSheetResult> AcquireCampaignRewardByStampSheetAsync(
+                Request.AcquireCampaignRewardByStampSheetRequest request
+        ) =>
+            new AcquireCampaignRewardByStampSheetTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DescribeCampaignModelsTask : Gs2RestSessionTask<DescribeCampaignModelsRequest, DescribeCampaignModelsResult>
         {
             public DescribeCampaignModelsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeCampaignModelsRequest request) : base(session, factory, request)
@@ -3791,6 +4018,16 @@ namespace Gs2.Gs2SerialKey
                     jsonWriter.WritePropertyName("enableCampaignCode");
                     jsonWriter.Write(request.EnableCampaignCode.ToString());
                 }
+                if (request.AcquireActions != null)
+                {
+                    jsonWriter.WritePropertyName("acquireActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.AcquireActions)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -3994,6 +4231,16 @@ namespace Gs2.Gs2SerialKey
                 {
                     jsonWriter.WritePropertyName("enableCampaignCode");
                     jsonWriter.Write(request.EnableCampaignCode.ToString());
+                }
+                if (request.AcquireActions != null)
+                {
+                    jsonWriter.WritePropertyName("acquireActions");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.AcquireActions)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
                 }
                 if (request.ContextStack != null)
                 {

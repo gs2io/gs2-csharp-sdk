@@ -52,6 +52,17 @@ namespace Gs2.Gs2SerialKey
 						resolved = new Exception.TooManyFailedAttemptsException(error);
 					}
 					break;
+				case "AcquireCampaignRewardByUserId":
+					if (error.Errors.Any(v => v != null && v.code == "code.code.notFound")) {
+						resolved = new Exception.CodeNotFoundException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "code.campaignCode.disabled")) {
+						resolved = new Exception.CampaignCodeDisabledException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "campaign.acquireActions.empty")) {
+						resolved = new Exception.NoCampaignRewardException(error);
+					}
+					break;
 				case "InvalidateSerialKey":
 				case "ActivateSerialKey":
 					if (error.Errors.Any(v => v != null && v.code == "code.status.invalid")) {
