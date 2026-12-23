@@ -86,6 +86,21 @@ namespace Gs2.Gs2Ranking2
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
                 }
+                if (request.PutGlobalRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putGlobalRankingScoreScript");
+                    request.PutGlobalRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutClusterRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putClusterRankingScoreScript");
+                    request.PutClusterRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutSubscribeRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putSubscribeRankingScoreScript");
+                    request.PutSubscribeRankingScoreScript.WriteJson(jsonWriter);
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -378,6 +393,21 @@ namespace Gs2.Gs2Ranking2
                 {
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
+                }
+                if (request.PutGlobalRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putGlobalRankingScoreScript");
+                    request.PutGlobalRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutClusterRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putClusterRankingScoreScript");
+                    request.PutClusterRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutSubscribeRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putSubscribeRankingScoreScript");
+                    request.PutSubscribeRankingScoreScript.WriteJson(jsonWriter);
                 }
                 if (request.LogSetting != null)
                 {
@@ -1310,6 +1340,309 @@ namespace Gs2.Gs2Ranking2
             Request.CheckImportUserDataByUserIdRequest request
         ) =>
             new CheckImportUserDataByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetIgnoreUserTask : Gs2WebSocketSessionTask<Request.GetIgnoreUserRequest, Result.GetIgnoreUserResult>
+        {
+            public GetIgnoreUserTask(IGs2Session session, Request.GetIgnoreUserRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetIgnoreUserRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "ranking2",
+                    "ignoreUser",
+                    "getIgnoreUser",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetIgnoreUser(
+                Request.GetIgnoreUserRequest request,
+                UnityAction<AsyncResult<Result.GetIgnoreUserResult>> callback
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetIgnoreUserResult> GetIgnoreUserFuture(
+                Request.GetIgnoreUserRequest request
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetIgnoreUserResult> GetIgnoreUserAsync(
+            Request.GetIgnoreUserRequest request
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetIgnoreUserResult>();
+    #else
+        public GetIgnoreUserTask GetIgnoreUserAsync(
+                Request.GetIgnoreUserRequest request
+        )
+        {
+            return new GetIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetIgnoreUserResult> GetIgnoreUserAsync(
+            Request.GetIgnoreUserRequest request
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class AddIgnoreUserTask : Gs2WebSocketSessionTask<Request.AddIgnoreUserRequest, Result.AddIgnoreUserResult>
+        {
+            public AddIgnoreUserTask(IGs2Session session, Request.AddIgnoreUserRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.AddIgnoreUserRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "ranking2",
+                    "ignoreUser",
+                    "addIgnoreUser",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator AddIgnoreUser(
+                Request.AddIgnoreUserRequest request,
+                UnityAction<AsyncResult<Result.AddIgnoreUserResult>> callback
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.AddIgnoreUserResult> AddIgnoreUserFuture(
+                Request.AddIgnoreUserRequest request
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.AddIgnoreUserResult> AddIgnoreUserAsync(
+            Request.AddIgnoreUserRequest request
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.AddIgnoreUserResult>();
+    #else
+        public AddIgnoreUserTask AddIgnoreUserAsync(
+                Request.AddIgnoreUserRequest request
+        )
+        {
+            return new AddIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.AddIgnoreUserResult> AddIgnoreUserAsync(
+            Request.AddIgnoreUserRequest request
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteIgnoreUserTask : Gs2WebSocketSessionTask<Request.DeleteIgnoreUserRequest, Result.DeleteIgnoreUserResult>
+        {
+            public DeleteIgnoreUserTask(IGs2Session session, Request.DeleteIgnoreUserRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.DeleteIgnoreUserRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "ranking2",
+                    "ignoreUser",
+                    "deleteIgnoreUser",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator DeleteIgnoreUser(
+                Request.DeleteIgnoreUserRequest request,
+                UnityAction<AsyncResult<Result.DeleteIgnoreUserResult>> callback
+        ) =>
+            new DeleteIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.DeleteIgnoreUserResult> DeleteIgnoreUserFuture(
+                Request.DeleteIgnoreUserRequest request
+        ) =>
+            new DeleteIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.DeleteIgnoreUserResult> DeleteIgnoreUserAsync(
+            Request.DeleteIgnoreUserRequest request
+        ) =>
+            new DeleteIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.DeleteIgnoreUserResult>();
+    #else
+        public DeleteIgnoreUserTask DeleteIgnoreUserAsync(
+                Request.DeleteIgnoreUserRequest request
+        )
+        {
+            return new DeleteIgnoreUserTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.DeleteIgnoreUserResult> DeleteIgnoreUserAsync(
+            Request.DeleteIgnoreUserRequest request
+        ) =>
+            new DeleteIgnoreUserTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

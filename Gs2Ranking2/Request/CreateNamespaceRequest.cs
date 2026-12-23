@@ -41,6 +41,9 @@ namespace Gs2.Gs2Ranking2.Request
         [Obsolete("This method is deprecated")]
          public Gs2.Gs2Ranking2.Model.TransactionSetting TransactionSetting { set; get; } = null!;
          public Gs2.Gs2Ranking2.Model.TransactionSettingV2 TransactionSettingV2 { set; get; } = null!;
+         public Gs2.Gs2Ranking2.Model.ScriptSetting PutGlobalRankingScoreScript { set; get; } = null!;
+         public Gs2.Gs2Ranking2.Model.ScriptSetting PutClusterRankingScoreScript { set; get; } = null!;
+         public Gs2.Gs2Ranking2.Model.ScriptSetting PutSubscribeRankingScoreScript { set; get; } = null!;
          public Gs2.Gs2Ranking2.Model.LogSetting LogSetting { set; get; } = null!;
         public CreateNamespaceRequest WithName(string name) {
             this.Name = name;
@@ -57,6 +60,18 @@ namespace Gs2.Gs2Ranking2.Request
         }
         public CreateNamespaceRequest WithTransactionSettingV2(Gs2.Gs2Ranking2.Model.TransactionSettingV2 transactionSettingV2) {
             this.TransactionSettingV2 = transactionSettingV2;
+            return this;
+        }
+        public CreateNamespaceRequest WithPutGlobalRankingScoreScript(Gs2.Gs2Ranking2.Model.ScriptSetting putGlobalRankingScoreScript) {
+            this.PutGlobalRankingScoreScript = putGlobalRankingScoreScript;
+            return this;
+        }
+        public CreateNamespaceRequest WithPutClusterRankingScoreScript(Gs2.Gs2Ranking2.Model.ScriptSetting putClusterRankingScoreScript) {
+            this.PutClusterRankingScoreScript = putClusterRankingScoreScript;
+            return this;
+        }
+        public CreateNamespaceRequest WithPutSubscribeRankingScoreScript(Gs2.Gs2Ranking2.Model.ScriptSetting putSubscribeRankingScoreScript) {
+            this.PutSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
             return this;
         }
         public CreateNamespaceRequest WithLogSetting(Gs2.Gs2Ranking2.Model.LogSetting logSetting) {
@@ -76,6 +91,9 @@ namespace Gs2.Gs2Ranking2.Request
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithTransactionSettingV2(!data.Keys.Contains("transactionSettingV2") || data["transactionSettingV2"] == null ? null : Gs2.Gs2Ranking2.Model.TransactionSettingV2.FromJson(data["transactionSettingV2"]))
+                .WithPutGlobalRankingScoreScript(!data.Keys.Contains("putGlobalRankingScoreScript") || data["putGlobalRankingScoreScript"] == null ? null : Gs2.Gs2Ranking2.Model.ScriptSetting.FromJson(data["putGlobalRankingScoreScript"]))
+                .WithPutClusterRankingScoreScript(!data.Keys.Contains("putClusterRankingScoreScript") || data["putClusterRankingScoreScript"] == null ? null : Gs2.Gs2Ranking2.Model.ScriptSetting.FromJson(data["putClusterRankingScoreScript"]))
+                .WithPutSubscribeRankingScoreScript(!data.Keys.Contains("putSubscribeRankingScoreScript") || data["putSubscribeRankingScoreScript"] == null ? null : Gs2.Gs2Ranking2.Model.ScriptSetting.FromJson(data["putSubscribeRankingScoreScript"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Ranking2.Model.LogSetting.FromJson(data["logSetting"]));
         }
 
@@ -85,6 +103,9 @@ namespace Gs2.Gs2Ranking2.Request
                 ["name"] = Name,
                 ["description"] = Description,
                 ["transactionSettingV2"] = TransactionSettingV2?.ToJson(),
+                ["putGlobalRankingScoreScript"] = PutGlobalRankingScoreScript?.ToJson(),
+                ["putClusterRankingScoreScript"] = PutClusterRankingScoreScript?.ToJson(),
+                ["putSubscribeRankingScoreScript"] = PutSubscribeRankingScoreScript?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
             };
         }
@@ -106,6 +127,15 @@ namespace Gs2.Gs2Ranking2.Request
             if (TransactionSettingV2 != null) {
                 TransactionSettingV2.WriteJson(writer);
             }
+            if (PutGlobalRankingScoreScript != null) {
+                PutGlobalRankingScoreScript.WriteJson(writer);
+            }
+            if (PutClusterRankingScoreScript != null) {
+                PutClusterRankingScoreScript.WriteJson(writer);
+            }
+            if (PutSubscribeRankingScoreScript != null) {
+                PutSubscribeRankingScoreScript.WriteJson(writer);
+            }
             if (LogSetting != null) {
                 LogSetting.WriteJson(writer);
             }
@@ -117,6 +147,9 @@ namespace Gs2.Gs2Ranking2.Request
             key += Name + ":";
             key += Description + ":";
             key += TransactionSettingV2 + ":";
+            key += PutGlobalRankingScoreScript + ":";
+            key += PutClusterRankingScoreScript + ":";
+            key += PutSubscribeRankingScoreScript + ":";
             key += LogSetting + ":";
             return key;
         }

@@ -679,6 +679,115 @@ namespace Gs2.Gs2Ranking2.Domain.Model
             );
         }
         #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2Ranking2.Model.IgnoreUser> IgnoreUsers(
+        )
+        {
+            return new DescribeIgnoreUsersIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2Ranking2.Model.IgnoreUser> IgnoreUsersAsync(
+        #else
+        public DescribeIgnoreUsersIterator IgnoreUsersAsync(
+        #endif
+        )
+        {
+            return new DescribeIgnoreUsersIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName
+            );
+        }
+
+        public ulong SubscribeIgnoreUsers(
+            Action<Gs2.Gs2Ranking2.Model.IgnoreUser[]> callback
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2Ranking2.Model.IgnoreUser>(
+                (null as Gs2.Gs2Ranking2.Model.IgnoreUser).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callback,
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await IgnoreUsersAsync(
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribeIgnoreUsersWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribeIgnoreUsersWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2Ranking2.Model.IgnoreUser[]> callback
+        )
+        {
+            var items = await IgnoreUsersAsync(
+            ).ToArrayAsync();
+            var callbackId = SubscribeIgnoreUsers(
+                callback
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribeIgnoreUsers(
+            ulong callbackId
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2Ranking2.Model.IgnoreUser>(
+                (null as Gs2.Gs2Ranking2.Model.IgnoreUser).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidateIgnoreUsers(
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2Ranking2.Model.IgnoreUser>(
+                (null as Gs2.Gs2Ranking2.Model.IgnoreUser).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2Ranking2.Domain.Model.IgnoreUserDomain IgnoreUser(
+            string userId
+        ) {
+            return new Gs2.Gs2Ranking2.Domain.Model.IgnoreUserDomain(
+                this._gs2,
+                this.NamespaceName,
+                userId
+            );
+        }
+        #if UNITY_2017_1_OR_NEWER
         public Gs2Iterator<Gs2.Gs2Ranking2.Model.ClusterRankingModelMaster> ClusterRankingModelMasters(
             string namePrefix = null
         )

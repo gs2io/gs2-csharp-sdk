@@ -366,6 +366,38 @@ namespace Gs2.Gs2Ranking2.Model.Cache
                         Request.CheckImportUserDataByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "describeIgnoreUsers":
+                    Result.DescribeIgnoreUsersResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeIgnoreUsersRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getIgnoreUser":
+                    Result.GetIgnoreUserResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetIgnoreUserRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "addIgnoreUser":
+                    Result.AddIgnoreUserResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.AddIgnoreUserRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "deleteIgnoreUser":
+                    Result.DeleteIgnoreUserResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DeleteIgnoreUserRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "describeGlobalRankingModels":
                     Result.DescribeGlobalRankingModelsResult.FromJson(resultPayload).PutCache(
                         cache,

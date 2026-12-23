@@ -198,6 +198,21 @@ namespace Gs2.Gs2Ranking2
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
                 }
+                if (request.PutGlobalRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putGlobalRankingScoreScript");
+                    request.PutGlobalRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutClusterRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putClusterRankingScoreScript");
+                    request.PutClusterRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutSubscribeRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putSubscribeRankingScoreScript");
+                    request.PutSubscribeRankingScoreScript.WriteJson(jsonWriter);
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -491,6 +506,21 @@ namespace Gs2.Gs2Ranking2
                 {
                     jsonWriter.WritePropertyName("transactionSettingV2");
                     request.TransactionSettingV2.WriteJson(jsonWriter);
+                }
+                if (request.PutGlobalRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putGlobalRankingScoreScript");
+                    request.PutGlobalRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutClusterRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putClusterRankingScoreScript");
+                    request.PutClusterRankingScoreScript.WriteJson(jsonWriter);
+                }
+                if (request.PutSubscribeRankingScoreScript != null)
+                {
+                    jsonWriter.WritePropertyName("putSubscribeRankingScoreScript");
+                    request.PutSubscribeRankingScoreScript.WriteJson(jsonWriter);
                 }
                 if (request.LogSetting != null)
                 {
@@ -1437,6 +1467,388 @@ namespace Gs2.Gs2Ranking2
                 Request.CheckImportUserDataByUserIdRequest request
         ) =>
             new CheckImportUserDataByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeIgnoreUsersTask : Gs2RestSessionTask<DescribeIgnoreUsersRequest, DescribeIgnoreUsersResult>
+        {
+            public DescribeIgnoreUsersTask(IGs2Session session, RestSessionRequestFactory factory, DescribeIgnoreUsersRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeIgnoreUsersRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/ignore/user";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeIgnoreUsers(
+                Request.DescribeIgnoreUsersRequest request,
+                UnityAction<AsyncResult<Result.DescribeIgnoreUsersResult>> callback
+        ) =>
+            new DescribeIgnoreUsersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeIgnoreUsersResult> DescribeIgnoreUsersFuture(
+                Request.DescribeIgnoreUsersRequest request
+        ) =>
+            new DescribeIgnoreUsersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeIgnoreUsersResult> DescribeIgnoreUsersAsync(
+                Request.DescribeIgnoreUsersRequest request
+        ) =>
+            new DescribeIgnoreUsersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeIgnoreUsersResult>();
+    #else
+		public DescribeIgnoreUsersTask DescribeIgnoreUsersAsync(
+                Request.DescribeIgnoreUsersRequest request
+        )
+		{
+			return new DescribeIgnoreUsersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeIgnoreUsersResult> DescribeIgnoreUsersAsync(
+                Request.DescribeIgnoreUsersRequest request
+        ) =>
+            new DescribeIgnoreUsersTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetIgnoreUserTask : Gs2RestSessionTask<GetIgnoreUserRequest, GetIgnoreUserResult>
+        {
+            public GetIgnoreUserTask(IGs2Session session, RestSessionRequestFactory factory, GetIgnoreUserRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetIgnoreUserRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/ignore/user/{userId}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetIgnoreUser(
+                Request.GetIgnoreUserRequest request,
+                UnityAction<AsyncResult<Result.GetIgnoreUserResult>> callback
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetIgnoreUserResult> GetIgnoreUserFuture(
+                Request.GetIgnoreUserRequest request
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetIgnoreUserResult> GetIgnoreUserAsync(
+                Request.GetIgnoreUserRequest request
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetIgnoreUserResult>();
+    #else
+		public GetIgnoreUserTask GetIgnoreUserAsync(
+                Request.GetIgnoreUserRequest request
+        )
+		{
+			return new GetIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetIgnoreUserResult> GetIgnoreUserAsync(
+                Request.GetIgnoreUserRequest request
+        ) =>
+            new GetIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class AddIgnoreUserTask : Gs2RestSessionTask<AddIgnoreUserRequest, AddIgnoreUserResult>
+        {
+            public AddIgnoreUserTask(IGs2Session session, RestSessionRequestFactory factory, AddIgnoreUserRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(AddIgnoreUserRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/ignore/user/{userId}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator AddIgnoreUser(
+                Request.AddIgnoreUserRequest request,
+                UnityAction<AsyncResult<Result.AddIgnoreUserResult>> callback
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.AddIgnoreUserResult> AddIgnoreUserFuture(
+                Request.AddIgnoreUserRequest request
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.AddIgnoreUserResult> AddIgnoreUserAsync(
+                Request.AddIgnoreUserRequest request
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.AddIgnoreUserResult>();
+    #else
+		public AddIgnoreUserTask AddIgnoreUserAsync(
+                Request.AddIgnoreUserRequest request
+        )
+		{
+			return new AddIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.AddIgnoreUserResult> AddIgnoreUserAsync(
+                Request.AddIgnoreUserRequest request
+        ) =>
+            new AddIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DeleteIgnoreUserTask : Gs2RestSessionTask<DeleteIgnoreUserRequest, DeleteIgnoreUserResult>
+        {
+            public DeleteIgnoreUserTask(IGs2Session session, RestSessionRequestFactory factory, DeleteIgnoreUserRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DeleteIgnoreUserRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/ignore/user/{userId}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Delete(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DeleteIgnoreUser(
+                Request.DeleteIgnoreUserRequest request,
+                UnityAction<AsyncResult<Result.DeleteIgnoreUserResult>> callback
+        ) =>
+            new DeleteIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DeleteIgnoreUserResult> DeleteIgnoreUserFuture(
+                Request.DeleteIgnoreUserRequest request
+        ) =>
+            new DeleteIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DeleteIgnoreUserResult> DeleteIgnoreUserAsync(
+                Request.DeleteIgnoreUserRequest request
+        ) =>
+            new DeleteIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DeleteIgnoreUserResult>();
+    #else
+		public DeleteIgnoreUserTask DeleteIgnoreUserAsync(
+                Request.DeleteIgnoreUserRequest request
+        )
+		{
+			return new DeleteIgnoreUserTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DeleteIgnoreUserResult> DeleteIgnoreUserAsync(
+                Request.DeleteIgnoreUserRequest request
+        ) =>
+            new DeleteIgnoreUserTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
@@ -2949,7 +3361,7 @@ namespace Gs2.Gs2Ranking2
                 var url = Gs2RestSession.EndpointHost
                     .Replace("{service}", "ranking2")
                     .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/{userId}/score/global/{rankingName}/verify/{verifyType}";
+                    + "/{namespaceName}/user/me/score/global/{rankingName}/verify/{verifyType}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{rankingName}", !string.IsNullOrEmpty(request.RankingName) ? request.RankingName.ToString() : "null");
@@ -6427,7 +6839,7 @@ namespace Gs2.Gs2Ranking2
                 var url = Gs2RestSession.EndpointHost
                     .Replace("{service}", "ranking2")
                     .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/{userId}/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}";
+                    + "/{namespaceName}/user/me/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{rankingName}", !string.IsNullOrEmpty(request.RankingName) ? request.RankingName.ToString() : "null");
@@ -10279,7 +10691,7 @@ namespace Gs2.Gs2Ranking2
                 var url = Gs2RestSession.EndpointHost
                     .Replace("{service}", "ranking2")
                     .Replace("{region}", Session.Region.DisplayName())
-                    + "/{namespaceName}/user/{userId}/score/subscribe/{rankingName}/verify/{verifyType}";
+                    + "/{namespaceName}/user/me/score/subscribe/{rankingName}/verify/{verifyType}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{rankingName}", !string.IsNullOrEmpty(request.RankingName) ? request.RankingName.ToString() : "null");
