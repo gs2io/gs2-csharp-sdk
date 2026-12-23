@@ -277,7 +277,7 @@ namespace Gs2.Gs2News.Model
                         new RequestError("progress", "news.progress.generated.error.invalid"),
                     });
                 }
-                if (Generated > 1000) {
+                if (Generated > 8192) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("progress", "news.progress.generated.error.invalid"),
                     });
@@ -289,7 +289,7 @@ namespace Gs2.Gs2News.Model
                         new RequestError("progress", "news.progress.patternCount.error.invalid"),
                     });
                 }
-                if (PatternCount > 1000) {
+                if (PatternCount > 8192) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("progress", "news.progress.patternCount.error.invalid"),
                     });

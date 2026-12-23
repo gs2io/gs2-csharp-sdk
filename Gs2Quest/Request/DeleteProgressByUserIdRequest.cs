@@ -38,6 +38,7 @@ namespace Gs2.Gs2Quest.Request
 	{
          public string NamespaceName { set; get; } = null!;
          public string UserId { set; get; } = null!;
+         public string TransactionId { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public DeleteProgressByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -46,6 +47,10 @@ namespace Gs2.Gs2Quest.Request
         }
         public DeleteProgressByUserIdRequest WithUserId(string userId) {
             this.UserId = userId;
+            return this;
+        }
+        public DeleteProgressByUserIdRequest WithTransactionId(string transactionId) {
+            this.TransactionId = transactionId;
             return this;
         }
         public DeleteProgressByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -69,6 +74,7 @@ namespace Gs2.Gs2Quest.Request
             return new DeleteProgressByUserIdRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
+                .WithTransactionId(!data.Keys.Contains("transactionId") || data["transactionId"] == null ? null : data["transactionId"].ToString())
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -77,6 +83,7 @@ namespace Gs2.Gs2Quest.Request
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["userId"] = UserId,
+                ["transactionId"] = TransactionId,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -92,6 +99,10 @@ namespace Gs2.Gs2Quest.Request
                 writer.WritePropertyName("userId");
                 writer.Write(UserId.ToString());
             }
+            if (TransactionId != null) {
+                writer.WritePropertyName("transactionId");
+                writer.Write(TransactionId.ToString());
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -103,6 +114,7 @@ namespace Gs2.Gs2Quest.Request
             var key = "";
             key += NamespaceName + ":";
             key += UserId + ":";
+            key += TransactionId + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

@@ -4433,6 +4433,9 @@ namespace Gs2.Gs2Quest
                 {
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
+                if (request.TransactionId != null) {
+                    sessionRequest.AddQueryString("transactionId", $"{request.TransactionId}");
+                }
                 if (request.DuplicationAvoider != null)
                 {
                     sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);

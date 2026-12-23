@@ -41,6 +41,7 @@ namespace Gs2.Gs2Deploy.Request
          public string Mode { set; get; } = null!;
          public string Template { set; get; } = null!;
          public string UploadToken { set; get; } = null!;
+         public Gs2.Gs2Deploy.Model.StackParameter[] Parameters { set; get; } = null!;
         public CreateStackRequest WithName(string name) {
             this.Name = name;
             return this;
@@ -61,6 +62,10 @@ namespace Gs2.Gs2Deploy.Request
             this.UploadToken = uploadToken;
             return this;
         }
+        public CreateStackRequest WithParameters(Gs2.Gs2Deploy.Model.StackParameter[] parameters) {
+            this.Parameters = parameters;
+            return this;
+        }
 
 #if UNITY_2017_1_OR_NEWER
     	[Preserve]
@@ -75,17 +80,30 @@ namespace Gs2.Gs2Deploy.Request
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithMode(!data.Keys.Contains("mode") || data["mode"] == null ? null : data["mode"].ToString())
                 .WithTemplate(!data.Keys.Contains("template") || data["template"] == null ? null : data["template"].ToString())
-                .WithUploadToken(!data.Keys.Contains("uploadToken") || data["uploadToken"] == null ? null : data["uploadToken"].ToString());
+                .WithUploadToken(!data.Keys.Contains("uploadToken") || data["uploadToken"] == null ? null : data["uploadToken"].ToString())
+                .WithParameters(!data.Keys.Contains("parameters") || data["parameters"] == null || !data["parameters"].IsArray ? null : data["parameters"].Cast<JsonData>().Select(v => {
+                    return Gs2.Gs2Deploy.Model.StackParameter.FromJson(v);
+                }).ToArray());
         }
 
         public override JsonData ToJson()
         {
+            JsonData parametersJsonData = null;
+            if (Parameters != null && Parameters.Length > 0)
+            {
+                parametersJsonData = new JsonData();
+                foreach (var parameter in Parameters)
+                {
+                    parametersJsonData.Add(parameter.ToJson());
+                }
+            }
             return new JsonData {
                 ["name"] = Name,
                 ["description"] = Description,
                 ["mode"] = Mode,
                 ["template"] = Template,
                 ["uploadToken"] = UploadToken,
+                ["parameters"] = parametersJsonData,
             };
         }
 
@@ -112,6 +130,17 @@ namespace Gs2.Gs2Deploy.Request
                 writer.WritePropertyName("uploadToken");
                 writer.Write(UploadToken.ToString());
             }
+            if (Parameters != null) {
+                writer.WritePropertyName("parameters");
+                writer.WriteArrayStart();
+                foreach (var parameter in Parameters)
+                {
+                    if (parameter != null) {
+                        parameter.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             writer.WriteObjectEnd();
         }
 
@@ -122,6 +151,7 @@ namespace Gs2.Gs2Deploy.Request
             key += Mode + ":";
             key += Template + ":";
             key += UploadToken + ":";
+            key += Parameters + ":";
             return key;
         }
     }

@@ -390,6 +390,16 @@ namespace Gs2.Gs2Deploy
                     jsonWriter.WritePropertyName("uploadToken");
                     jsonWriter.Write(request.UploadToken);
                 }
+                if (request.Parameters != null)
+                {
+                    jsonWriter.WritePropertyName("parameters");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Parameters)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -502,6 +512,16 @@ namespace Gs2.Gs2Deploy
                 {
                     jsonWriter.WritePropertyName("checkoutSetting");
                     request.CheckoutSetting.WriteJson(jsonWriter);
+                }
+                if (request.Parameters != null)
+                {
+                    jsonWriter.WritePropertyName("parameters");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Parameters)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
                 }
                 if (request.ContextStack != null)
                 {
@@ -1287,6 +1307,16 @@ namespace Gs2.Gs2Deploy
                     jsonWriter.WritePropertyName("uploadToken");
                     jsonWriter.Write(request.UploadToken);
                 }
+                if (request.Parameters != null)
+                {
+                    jsonWriter.WritePropertyName("parameters");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Parameters)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -1592,6 +1622,16 @@ namespace Gs2.Gs2Deploy
                     jsonWriter.WritePropertyName("uploadToken");
                     jsonWriter.Write(request.UploadToken);
                 }
+                if (request.Parameters != null)
+                {
+                    jsonWriter.WritePropertyName("parameters");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Parameters)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -1701,6 +1741,16 @@ namespace Gs2.Gs2Deploy
                 {
                     jsonWriter.WritePropertyName("checkoutSetting");
                     request.CheckoutSetting.WriteJson(jsonWriter);
+                }
+                if (request.Parameters != null)
+                {
+                    jsonWriter.WritePropertyName("parameters");
+                    jsonWriter.WriteArrayStart();
+                    foreach(var item in request.Parameters)
+                    {
+                        item.WriteJson(jsonWriter);
+                    }
+                    jsonWriter.WriteArrayEnd();
                 }
                 if (request.ContextStack != null)
                 {

@@ -4817,6 +4817,9 @@ namespace Gs2.Gs2Enhance
                 {
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
+                if (request.ProgressName != null) {
+                    sessionRequest.AddQueryString("progressName", $"{request.ProgressName}");
+                }
                 if (request.DuplicationAvoider != null)
                 {
                     sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);

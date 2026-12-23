@@ -39,6 +39,7 @@ namespace Gs2.Gs2Deploy.Request
          public string StackName { set; get; } = null!;
          public string Description { set; get; } = null!;
          public Gs2.Gs2Deploy.Model.GitHubCheckoutSetting CheckoutSetting { set; get; } = null!;
+         public Gs2.Gs2Deploy.Model.StackParameter[] Parameters { set; get; } = null!;
         public UpdateStackFromGitHubRequest WithStackName(string stackName) {
             this.StackName = stackName;
             return this;
@@ -49,6 +50,10 @@ namespace Gs2.Gs2Deploy.Request
         }
         public UpdateStackFromGitHubRequest WithCheckoutSetting(Gs2.Gs2Deploy.Model.GitHubCheckoutSetting checkoutSetting) {
             this.CheckoutSetting = checkoutSetting;
+            return this;
+        }
+        public UpdateStackFromGitHubRequest WithParameters(Gs2.Gs2Deploy.Model.StackParameter[] parameters) {
+            this.Parameters = parameters;
             return this;
         }
 
@@ -63,15 +68,28 @@ namespace Gs2.Gs2Deploy.Request
             return new UpdateStackFromGitHubRequest()
                 .WithStackName(!data.Keys.Contains("stackName") || data["stackName"] == null ? null : data["stackName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
-                .WithCheckoutSetting(!data.Keys.Contains("checkoutSetting") || data["checkoutSetting"] == null ? null : Gs2.Gs2Deploy.Model.GitHubCheckoutSetting.FromJson(data["checkoutSetting"]));
+                .WithCheckoutSetting(!data.Keys.Contains("checkoutSetting") || data["checkoutSetting"] == null ? null : Gs2.Gs2Deploy.Model.GitHubCheckoutSetting.FromJson(data["checkoutSetting"]))
+                .WithParameters(!data.Keys.Contains("parameters") || data["parameters"] == null || !data["parameters"].IsArray ? null : data["parameters"].Cast<JsonData>().Select(v => {
+                    return Gs2.Gs2Deploy.Model.StackParameter.FromJson(v);
+                }).ToArray());
         }
 
         public override JsonData ToJson()
         {
+            JsonData parametersJsonData = null;
+            if (Parameters != null && Parameters.Length > 0)
+            {
+                parametersJsonData = new JsonData();
+                foreach (var parameter in Parameters)
+                {
+                    parametersJsonData.Add(parameter.ToJson());
+                }
+            }
             return new JsonData {
                 ["stackName"] = StackName,
                 ["description"] = Description,
                 ["checkoutSetting"] = CheckoutSetting?.ToJson(),
+                ["parameters"] = parametersJsonData,
             };
         }
 
@@ -89,6 +107,17 @@ namespace Gs2.Gs2Deploy.Request
             if (CheckoutSetting != null) {
                 CheckoutSetting.WriteJson(writer);
             }
+            if (Parameters != null) {
+                writer.WritePropertyName("parameters");
+                writer.WriteArrayStart();
+                foreach (var parameter in Parameters)
+                {
+                    if (parameter != null) {
+                        parameter.WriteJson(writer);
+                    }
+                }
+                writer.WriteArrayEnd();
+            }
             writer.WriteObjectEnd();
         }
 
@@ -97,6 +126,7 @@ namespace Gs2.Gs2Deploy.Request
             key += StackName + ":";
             key += Description + ":";
             key += CheckoutSetting + ":";
+            key += Parameters + ":";
             return key;
         }
     }

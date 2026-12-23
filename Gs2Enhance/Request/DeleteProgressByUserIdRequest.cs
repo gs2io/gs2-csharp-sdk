@@ -38,6 +38,7 @@ namespace Gs2.Gs2Enhance.Request
 	{
          public string NamespaceName { set; get; } = null!;
          public string UserId { set; get; } = null!;
+         public string ProgressName { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public DeleteProgressByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -46,6 +47,10 @@ namespace Gs2.Gs2Enhance.Request
         }
         public DeleteProgressByUserIdRequest WithUserId(string userId) {
             this.UserId = userId;
+            return this;
+        }
+        public DeleteProgressByUserIdRequest WithProgressName(string progressName) {
+            this.ProgressName = progressName;
             return this;
         }
         public DeleteProgressByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -69,6 +74,7 @@ namespace Gs2.Gs2Enhance.Request
             return new DeleteProgressByUserIdRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
+                .WithProgressName(!data.Keys.Contains("progressName") || data["progressName"] == null ? null : data["progressName"].ToString())
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -77,6 +83,7 @@ namespace Gs2.Gs2Enhance.Request
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["userId"] = UserId,
+                ["progressName"] = ProgressName,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -92,6 +99,10 @@ namespace Gs2.Gs2Enhance.Request
                 writer.WritePropertyName("userId");
                 writer.Write(UserId.ToString());
             }
+            if (ProgressName != null) {
+                writer.WritePropertyName("progressName");
+                writer.Write(ProgressName.ToString());
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -103,6 +114,7 @@ namespace Gs2.Gs2Enhance.Request
             var key = "";
             key += NamespaceName + ":";
             key += UserId + ":";
+            key += ProgressName + ":";
             key += TimeOffsetToken + ":";
             return key;
         }
