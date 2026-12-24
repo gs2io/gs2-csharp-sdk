@@ -41,6 +41,7 @@ namespace Gs2.Gs2Money2.Model
         public string TriggerName { set; get; }
         public string TriggerExtendMode { set; get; }
         public int? RollupHour { set; get; }
+        public string TriggerStartMode { set; get; }
         public int? ReallocateSpanDays { set; get; }
         public Gs2.Gs2Money2.Model.AppleAppStoreSubscriptionContent AppleAppStore { set; get; }
         public Gs2.Gs2Money2.Model.GooglePlaySubscriptionContent GooglePlay { set; get; }
@@ -70,6 +71,10 @@ namespace Gs2.Gs2Money2.Model
         }
         public StoreSubscriptionContentModel WithRollupHour(int? rollupHour) {
             this.RollupHour = rollupHour;
+            return this;
+        }
+        public StoreSubscriptionContentModel WithTriggerStartMode(string triggerStartMode) {
+            this.TriggerStartMode = triggerStartMode;
             return this;
         }
         public StoreSubscriptionContentModel WithReallocateSpanDays(int? reallocateSpanDays) {
@@ -172,6 +177,7 @@ namespace Gs2.Gs2Money2.Model
                 .WithTriggerName(!data.Keys.Contains("triggerName") || data["triggerName"] == null ? null : data["triggerName"].ToString())
                 .WithTriggerExtendMode(!data.Keys.Contains("triggerExtendMode") || data["triggerExtendMode"] == null ? null : data["triggerExtendMode"].ToString())
                 .WithRollupHour(!data.Keys.Contains("rollupHour") || data["rollupHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["rollupHour"].ToString()))
+                .WithTriggerStartMode(!data.Keys.Contains("triggerStartMode") || data["triggerStartMode"] == null ? null : data["triggerStartMode"].ToString())
                 .WithReallocateSpanDays(!data.Keys.Contains("reallocateSpanDays") || data["reallocateSpanDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["reallocateSpanDays"].ToString()))
                 .WithAppleAppStore(!data.Keys.Contains("appleAppStore") || data["appleAppStore"] == null ? null : Gs2.Gs2Money2.Model.AppleAppStoreSubscriptionContent.FromJson(data["appleAppStore"]))
                 .WithGooglePlay(!data.Keys.Contains("googlePlay") || data["googlePlay"] == null ? null : Gs2.Gs2Money2.Model.GooglePlaySubscriptionContent.FromJson(data["googlePlay"]));
@@ -187,6 +193,7 @@ namespace Gs2.Gs2Money2.Model
                 ["triggerName"] = TriggerName,
                 ["triggerExtendMode"] = TriggerExtendMode,
                 ["rollupHour"] = RollupHour,
+                ["triggerStartMode"] = TriggerStartMode,
                 ["reallocateSpanDays"] = ReallocateSpanDays,
                 ["appleAppStore"] = AppleAppStore?.ToJson(),
                 ["googlePlay"] = GooglePlay?.ToJson(),
@@ -223,6 +230,10 @@ namespace Gs2.Gs2Money2.Model
             if (RollupHour != null) {
                 writer.WritePropertyName("rollupHour");
                 writer.Write((RollupHour.ToString().Contains(".") ? (int)double.Parse(RollupHour.ToString()) : int.Parse(RollupHour.ToString())));
+            }
+            if (TriggerStartMode != null) {
+                writer.WritePropertyName("triggerStartMode");
+                writer.Write(TriggerStartMode.ToString());
             }
             if (ReallocateSpanDays != null) {
                 writer.WritePropertyName("reallocateSpanDays");
@@ -282,6 +293,11 @@ namespace Gs2.Gs2Money2.Model
                 return diff;
             }
             diff = ModelComparer.Compare(RollupHour, other.RollupHour);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(TriggerStartMode, other.TriggerStartMode);
             if (diff != 0)
             {
                 return diff;
@@ -364,6 +380,17 @@ namespace Gs2.Gs2Money2.Model
                 }
             }
             {
+                switch (TriggerStartMode) {
+                    case "renew":
+                    case "keep":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("storeSubscriptionContentModel", "money2.storeSubscriptionContentModel.triggerStartMode.error.invalid"),
+                        });
+                }
+            }
+            {
                 if (ReallocateSpanDays < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("storeSubscriptionContentModel", "money2.storeSubscriptionContentModel.reallocateSpanDays.error.invalid"),
@@ -390,6 +417,7 @@ namespace Gs2.Gs2Money2.Model
                 TriggerName = TriggerName,
                 TriggerExtendMode = TriggerExtendMode,
                 RollupHour = RollupHour,
+                TriggerStartMode = TriggerStartMode,
                 ReallocateSpanDays = ReallocateSpanDays,
                 AppleAppStore = AppleAppStore?.Clone() as Gs2.Gs2Money2.Model.AppleAppStoreSubscriptionContent,
                 GooglePlay = GooglePlay?.Clone() as Gs2.Gs2Money2.Model.GooglePlaySubscriptionContent,

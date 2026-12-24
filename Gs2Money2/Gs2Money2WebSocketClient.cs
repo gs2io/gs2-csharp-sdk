@@ -2116,6 +2116,11 @@ namespace Gs2.Gs2Money2
                     jsonWriter.WritePropertyName("rollupHour");
                     jsonWriter.Write(request.RollupHour.ToString());
                 }
+                if (request.TriggerStartMode != null)
+                {
+                    jsonWriter.WritePropertyName("triggerStartMode");
+                    jsonWriter.Write(request.TriggerStartMode.ToString());
+                }
                 if (request.ReallocateSpanDays != null)
                 {
                     jsonWriter.WritePropertyName("reallocateSpanDays");
@@ -2352,6 +2357,11 @@ namespace Gs2.Gs2Money2
                 {
                     jsonWriter.WritePropertyName("rollupHour");
                     jsonWriter.Write(request.RollupHour.ToString());
+                }
+                if (request.TriggerStartMode != null)
+                {
+                    jsonWriter.WritePropertyName("triggerStartMode");
+                    jsonWriter.Write(request.TriggerStartMode.ToString());
                 }
                 if (request.ReallocateSpanDays != null)
                 {

@@ -40,6 +40,7 @@ namespace Gs2.Gs2Money2.Model
         public string Metadata { set; get; }
         public string ScheduleNamespaceId { set; get; }
         public string TriggerName { set; get; }
+        public string TriggerStartMode { set; get; }
         public int? ReallocateSpanDays { set; get; }
         public string TriggerExtendMode { set; get; }
         public int? RollupHour { set; get; }
@@ -70,6 +71,10 @@ namespace Gs2.Gs2Money2.Model
         }
         public StoreSubscriptionContentModelMaster WithTriggerName(string triggerName) {
             this.TriggerName = triggerName;
+            return this;
+        }
+        public StoreSubscriptionContentModelMaster WithTriggerStartMode(string triggerStartMode) {
+            this.TriggerStartMode = triggerStartMode;
             return this;
         }
         public StoreSubscriptionContentModelMaster WithReallocateSpanDays(int? reallocateSpanDays) {
@@ -191,6 +196,7 @@ namespace Gs2.Gs2Money2.Model
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithScheduleNamespaceId(!data.Keys.Contains("scheduleNamespaceId") || data["scheduleNamespaceId"] == null ? null : data["scheduleNamespaceId"].ToString())
                 .WithTriggerName(!data.Keys.Contains("triggerName") || data["triggerName"] == null ? null : data["triggerName"].ToString())
+                .WithTriggerStartMode(!data.Keys.Contains("triggerStartMode") || data["triggerStartMode"] == null ? null : data["triggerStartMode"].ToString())
                 .WithReallocateSpanDays(!data.Keys.Contains("reallocateSpanDays") || data["reallocateSpanDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["reallocateSpanDays"].ToString()))
                 .WithTriggerExtendMode(!data.Keys.Contains("triggerExtendMode") || data["triggerExtendMode"] == null ? null : data["triggerExtendMode"].ToString())
                 .WithRollupHour(!data.Keys.Contains("rollupHour") || data["rollupHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["rollupHour"].ToString()))
@@ -210,6 +216,7 @@ namespace Gs2.Gs2Money2.Model
                 ["metadata"] = Metadata,
                 ["scheduleNamespaceId"] = ScheduleNamespaceId,
                 ["triggerName"] = TriggerName,
+                ["triggerStartMode"] = TriggerStartMode,
                 ["reallocateSpanDays"] = ReallocateSpanDays,
                 ["triggerExtendMode"] = TriggerExtendMode,
                 ["rollupHour"] = RollupHour,
@@ -247,6 +254,10 @@ namespace Gs2.Gs2Money2.Model
             if (TriggerName != null) {
                 writer.WritePropertyName("triggerName");
                 writer.Write(TriggerName.ToString());
+            }
+            if (TriggerStartMode != null) {
+                writer.WritePropertyName("triggerStartMode");
+                writer.Write(TriggerStartMode.ToString());
             }
             if (ReallocateSpanDays != null) {
                 writer.WritePropertyName("reallocateSpanDays");
@@ -321,6 +332,11 @@ namespace Gs2.Gs2Money2.Model
                 return diff;
             }
             diff = ModelComparer.Compare(TriggerName, other.TriggerName);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(TriggerStartMode, other.TriggerStartMode);
             if (diff != 0)
             {
                 return diff;
@@ -412,6 +428,17 @@ namespace Gs2.Gs2Money2.Model
                 }
             }
             {
+                switch (TriggerStartMode) {
+                    case "renew":
+                    case "keep":
+                        break;
+                    default:
+                        throw new Gs2.Core.Exception.BadRequestException(new [] {
+                            new RequestError("storeSubscriptionContentModelMaster", "money2.storeSubscriptionContentModelMaster.triggerStartMode.error.invalid"),
+                        });
+                }
+            }
+            {
                 if (ReallocateSpanDays < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("storeSubscriptionContentModelMaster", "money2.storeSubscriptionContentModelMaster.reallocateSpanDays.error.invalid"),
@@ -496,6 +523,7 @@ namespace Gs2.Gs2Money2.Model
                 Metadata = Metadata,
                 ScheduleNamespaceId = ScheduleNamespaceId,
                 TriggerName = TriggerName,
+                TriggerStartMode = TriggerStartMode,
                 ReallocateSpanDays = ReallocateSpanDays,
                 TriggerExtendMode = TriggerExtendMode,
                 RollupHour = RollupHour,

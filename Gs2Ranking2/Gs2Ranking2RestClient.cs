@@ -1856,6 +1856,214 @@ namespace Gs2.Gs2Ranking2
 #endif
 
 
+        public class DescribeRankingResetsTask : Gs2RestSessionTask<DescribeRankingResetsRequest, DescribeRankingResetsResult>
+        {
+            public DescribeRankingResetsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeRankingResetsRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeRankingResetsRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/reset";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeRankingResets(
+                Request.DescribeRankingResetsRequest request,
+                UnityAction<AsyncResult<Result.DescribeRankingResetsResult>> callback
+        ) =>
+            new DescribeRankingResetsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeRankingResetsResult> DescribeRankingResetsFuture(
+                Request.DescribeRankingResetsRequest request
+        ) =>
+            new DescribeRankingResetsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeRankingResetsResult> DescribeRankingResetsAsync(
+                Request.DescribeRankingResetsRequest request
+        ) =>
+            new DescribeRankingResetsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeRankingResetsResult>();
+    #else
+		public DescribeRankingResetsTask DescribeRankingResetsAsync(
+                Request.DescribeRankingResetsRequest request
+        )
+		{
+			return new DescribeRankingResetsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeRankingResetsResult> DescribeRankingResetsAsync(
+                Request.DescribeRankingResetsRequest request
+        ) =>
+            new DescribeRankingResetsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class ResetRankingTask : Gs2RestSessionTask<ResetRankingRequest, ResetRankingResult>
+        {
+            public ResetRankingTask(IGs2Session session, RestSessionRequestFactory factory, ResetRankingRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ResetRankingRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "ranking2")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/reset";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.RankingType != null)
+                {
+                    jsonWriter.WritePropertyName("rankingType");
+                    jsonWriter.Write(request.RankingType);
+                }
+                if (request.RankingName != null)
+                {
+                    jsonWriter.WritePropertyName("rankingName");
+                    jsonWriter.Write(request.RankingName);
+                }
+                if (request.Season != null)
+                {
+                    jsonWriter.WritePropertyName("season");
+                    jsonWriter.Write(request.Season.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ResetRanking(
+                Request.ResetRankingRequest request,
+                UnityAction<AsyncResult<Result.ResetRankingResult>> callback
+        ) =>
+            new ResetRankingTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ResetRankingResult> ResetRankingFuture(
+                Request.ResetRankingRequest request
+        ) =>
+            new ResetRankingTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ResetRankingResult> ResetRankingAsync(
+                Request.ResetRankingRequest request
+        ) =>
+            new ResetRankingTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ResetRankingResult>();
+    #else
+		public ResetRankingTask ResetRankingAsync(
+                Request.ResetRankingRequest request
+        )
+		{
+			return new ResetRankingTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ResetRankingResult> ResetRankingAsync(
+                Request.ResetRankingRequest request
+        ) =>
+            new ResetRankingTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class DescribeGlobalRankingModelsTask : Gs2RestSessionTask<DescribeGlobalRankingModelsRequest, DescribeGlobalRankingModelsResult>
         {
             public DescribeGlobalRankingModelsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeGlobalRankingModelsRequest request) : base(session, factory, request)

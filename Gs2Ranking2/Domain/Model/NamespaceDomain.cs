@@ -788,6 +788,119 @@ namespace Gs2.Gs2Ranking2.Domain.Model
             );
         }
         #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Gs2Ranking2.Model.RankingReset> RankingResets(
+        )
+        {
+            return new DescribeRankingResetsIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName
+            );
+        }
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Gs2Ranking2.Model.RankingReset> RankingResetsAsync(
+        #else
+        public DescribeRankingResetsIterator RankingResetsAsync(
+        #endif
+        )
+        {
+            return new DescribeRankingResetsIterator(
+                this._gs2,
+                this._client,
+                this.NamespaceName
+            );
+        }
+
+        public ulong SubscribeRankingResets(
+            Action<Gs2.Gs2Ranking2.Model.RankingReset[]> callback
+        )
+        {
+            return this._gs2.Cache.ListSubscribe<Gs2.Gs2Ranking2.Model.RankingReset>(
+                (null as Gs2.Gs2Ranking2.Model.RankingReset).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callback,
+                () =>
+                {
+        #if GS2_ENABLE_UNITASK
+                    async UniTask Impl() {
+        #else
+                    async Task Impl() {
+        #endif
+                        try {
+        #if GS2_ENABLE_UNITASK
+                            await UniTask.SwitchToMainThread();
+        #endif
+                            callback.Invoke(await RankingResetsAsync(
+                            ).ToArrayAsync());
+                        }
+                        catch (System.Exception) {
+                            // ignored
+                        }
+                    }
+                    Impl().Forget();
+                }
+            );
+        }
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<ulong> SubscribeRankingResetsWithInitialCallAsync(
+        #else
+        public async Task<ulong> SubscribeRankingResetsWithInitialCallAsync(
+        #endif
+            Action<Gs2.Gs2Ranking2.Model.RankingReset[]> callback
+        )
+        {
+            var items = await RankingResetsAsync(
+            ).ToArrayAsync();
+            var callbackId = SubscribeRankingResets(
+                callback
+            );
+            callback.Invoke(items);
+            return callbackId;
+        }
+
+        public void UnsubscribeRankingResets(
+            ulong callbackId
+        )
+        {
+            this._gs2.Cache.ListUnsubscribe<Gs2.Gs2Ranking2.Model.RankingReset>(
+                (null as Gs2.Gs2Ranking2.Model.RankingReset).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                ),
+                callbackId
+            );
+        }
+
+        public void InvalidateRankingResets(
+        )
+        {
+            this._gs2.Cache.ClearListCache<Gs2.Gs2Ranking2.Model.RankingReset>(
+                (null as Gs2.Gs2Ranking2.Model.RankingReset).CacheParentKey(
+                    this.NamespaceName,
+                    null
+                )
+            );
+        }
+
+        public Gs2.Gs2Ranking2.Domain.Model.RankingResetDomain RankingReset(
+            string rankingType,
+            string rankingName,
+            long? season
+        ) {
+            return new Gs2.Gs2Ranking2.Domain.Model.RankingResetDomain(
+                this._gs2,
+                this.NamespaceName,
+                rankingType,
+                rankingName,
+                season
+            );
+        }
+        #if UNITY_2017_1_OR_NEWER
         public Gs2Iterator<Gs2.Gs2Ranking2.Model.ClusterRankingModelMaster> ClusterRankingModelMasters(
             string namePrefix = null
         )

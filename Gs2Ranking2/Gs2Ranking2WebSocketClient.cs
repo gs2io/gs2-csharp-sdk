@@ -1649,6 +1649,112 @@ namespace Gs2.Gs2Ranking2
 #endif
 
 
+        public class ResetRankingTask : Gs2WebSocketSessionTask<Request.ResetRankingRequest, Result.ResetRankingResult>
+        {
+            public ResetRankingTask(IGs2Session session, Request.ResetRankingRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.ResetRankingRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.RankingType != null)
+                {
+                    jsonWriter.WritePropertyName("rankingType");
+                    jsonWriter.Write(request.RankingType.ToString());
+                }
+                if (request.RankingName != null)
+                {
+                    jsonWriter.WritePropertyName("rankingName");
+                    jsonWriter.Write(request.RankingName.ToString());
+                }
+                if (request.Season != null)
+                {
+                    jsonWriter.WritePropertyName("season");
+                    jsonWriter.Write(request.Season.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "ranking2",
+                    "rankingReset",
+                    "resetRanking",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator ResetRanking(
+                Request.ResetRankingRequest request,
+                UnityAction<AsyncResult<Result.ResetRankingResult>> callback
+        ) =>
+            new ResetRankingTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.ResetRankingResult> ResetRankingFuture(
+                Request.ResetRankingRequest request
+        ) =>
+            new ResetRankingTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.ResetRankingResult> ResetRankingAsync(
+            Request.ResetRankingRequest request
+        ) =>
+            new ResetRankingTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.ResetRankingResult>();
+    #else
+        public ResetRankingTask ResetRankingAsync(
+                Request.ResetRankingRequest request
+        )
+        {
+            return new ResetRankingTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.ResetRankingResult> ResetRankingAsync(
+            Request.ResetRankingRequest request
+        ) =>
+            new ResetRankingTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class PutGlobalRankingScoreTask : Gs2WebSocketSessionTask<Request.PutGlobalRankingScoreRequest, Result.PutGlobalRankingScoreResult>
         {
             public PutGlobalRankingScoreTask(IGs2Session session, Request.PutGlobalRankingScoreRequest request) : base(session, request)

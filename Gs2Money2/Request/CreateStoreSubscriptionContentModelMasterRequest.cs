@@ -44,6 +44,7 @@ namespace Gs2.Gs2Money2.Request
          public string TriggerName { set; get; } = null!;
          public string TriggerExtendMode { set; get; } = null!;
          public int? RollupHour { set; get; } = null!;
+         public string TriggerStartMode { set; get; } = null!;
          public int? ReallocateSpanDays { set; get; } = null!;
          public Gs2.Gs2Money2.Model.AppleAppStoreSubscriptionContent AppleAppStore { set; get; } = null!;
          public Gs2.Gs2Money2.Model.GooglePlaySubscriptionContent GooglePlay { set; get; } = null!;
@@ -79,6 +80,10 @@ namespace Gs2.Gs2Money2.Request
             this.RollupHour = rollupHour;
             return this;
         }
+        public CreateStoreSubscriptionContentModelMasterRequest WithTriggerStartMode(string triggerStartMode) {
+            this.TriggerStartMode = triggerStartMode;
+            return this;
+        }
         public CreateStoreSubscriptionContentModelMasterRequest WithReallocateSpanDays(int? reallocateSpanDays) {
             this.ReallocateSpanDays = reallocateSpanDays;
             return this;
@@ -109,6 +114,7 @@ namespace Gs2.Gs2Money2.Request
                 .WithTriggerName(!data.Keys.Contains("triggerName") || data["triggerName"] == null ? null : data["triggerName"].ToString())
                 .WithTriggerExtendMode(!data.Keys.Contains("triggerExtendMode") || data["triggerExtendMode"] == null ? null : data["triggerExtendMode"].ToString())
                 .WithRollupHour(!data.Keys.Contains("rollupHour") || data["rollupHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["rollupHour"].ToString()))
+                .WithTriggerStartMode(!data.Keys.Contains("triggerStartMode") || data["triggerStartMode"] == null ? null : data["triggerStartMode"].ToString())
                 .WithReallocateSpanDays(!data.Keys.Contains("reallocateSpanDays") || data["reallocateSpanDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["reallocateSpanDays"].ToString()))
                 .WithAppleAppStore(!data.Keys.Contains("appleAppStore") || data["appleAppStore"] == null ? null : Gs2.Gs2Money2.Model.AppleAppStoreSubscriptionContent.FromJson(data["appleAppStore"]))
                 .WithGooglePlay(!data.Keys.Contains("googlePlay") || data["googlePlay"] == null ? null : Gs2.Gs2Money2.Model.GooglePlaySubscriptionContent.FromJson(data["googlePlay"]));
@@ -125,6 +131,7 @@ namespace Gs2.Gs2Money2.Request
                 ["triggerName"] = TriggerName,
                 ["triggerExtendMode"] = TriggerExtendMode,
                 ["rollupHour"] = RollupHour,
+                ["triggerStartMode"] = TriggerStartMode,
                 ["reallocateSpanDays"] = ReallocateSpanDays,
                 ["appleAppStore"] = AppleAppStore?.ToJson(),
                 ["googlePlay"] = GooglePlay?.ToJson(),
@@ -166,6 +173,10 @@ namespace Gs2.Gs2Money2.Request
                 writer.WritePropertyName("rollupHour");
                 writer.Write((RollupHour.ToString().Contains(".") ? (int)double.Parse(RollupHour.ToString()) : int.Parse(RollupHour.ToString())));
             }
+            if (TriggerStartMode != null) {
+                writer.WritePropertyName("triggerStartMode");
+                writer.Write(TriggerStartMode.ToString());
+            }
             if (ReallocateSpanDays != null) {
                 writer.WritePropertyName("reallocateSpanDays");
                 writer.Write((ReallocateSpanDays.ToString().Contains(".") ? (int)double.Parse(ReallocateSpanDays.ToString()) : int.Parse(ReallocateSpanDays.ToString())));
@@ -189,6 +200,7 @@ namespace Gs2.Gs2Money2.Request
             key += TriggerName + ":";
             key += TriggerExtendMode + ":";
             key += RollupHour + ":";
+            key += TriggerStartMode + ":";
             key += ReallocateSpanDays + ":";
             key += AppleAppStore + ":";
             key += GooglePlay + ":";

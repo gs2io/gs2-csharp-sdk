@@ -398,6 +398,22 @@ namespace Gs2.Gs2Ranking2.Model.Cache
                         Request.DeleteIgnoreUserRequest.FromJson(requestPayload)
                     );
                     break;
+                case "describeRankingResets":
+                    Result.DescribeRankingResetsResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeRankingResetsRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "resetRanking":
+                    Result.ResetRankingResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ResetRankingRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "describeGlobalRankingModels":
                     Result.DescribeGlobalRankingModelsResult.FromJson(resultPayload).PutCache(
                         cache,
