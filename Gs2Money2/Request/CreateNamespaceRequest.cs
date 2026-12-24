@@ -51,6 +51,7 @@ namespace Gs2.Gs2Money2.Request
          public string RenewScript { set; get; } = null!;
          public string UnsubscribeScript { set; get; } = null!;
          public Gs2.Gs2Money2.Model.ScriptSetting TakeOverScript { set; get; } = null!;
+         public string RefundScript { set; get; } = null!;
          public Gs2.Gs2Money2.Model.NotificationSetting ChangeSubscriptionStatusNotification { set; get; } = null!;
          public Gs2.Gs2Money2.Model.LogSetting LogSetting { set; get; } = null!;
         public CreateNamespaceRequest WithName(string name) {
@@ -110,6 +111,10 @@ namespace Gs2.Gs2Money2.Request
             this.TakeOverScript = takeOverScript;
             return this;
         }
+        public CreateNamespaceRequest WithRefundScript(string refundScript) {
+            this.RefundScript = refundScript;
+            return this;
+        }
         public CreateNamespaceRequest WithChangeSubscriptionStatusNotification(Gs2.Gs2Money2.Model.NotificationSetting changeSubscriptionStatusNotification) {
             this.ChangeSubscriptionStatusNotification = changeSubscriptionStatusNotification;
             return this;
@@ -141,6 +146,7 @@ namespace Gs2.Gs2Money2.Request
                 .WithRenewScript(!data.Keys.Contains("renewScript") || data["renewScript"] == null ? null : data["renewScript"].ToString())
                 .WithUnsubscribeScript(!data.Keys.Contains("unsubscribeScript") || data["unsubscribeScript"] == null ? null : data["unsubscribeScript"].ToString())
                 .WithTakeOverScript(!data.Keys.Contains("takeOverScript") || data["takeOverScript"] == null ? null : Gs2.Gs2Money2.Model.ScriptSetting.FromJson(data["takeOverScript"]))
+                .WithRefundScript(!data.Keys.Contains("refundScript") || data["refundScript"] == null ? null : data["refundScript"].ToString())
                 .WithChangeSubscriptionStatusNotification(!data.Keys.Contains("changeSubscriptionStatusNotification") || data["changeSubscriptionStatusNotification"] == null ? null : Gs2.Gs2Money2.Model.NotificationSetting.FromJson(data["changeSubscriptionStatusNotification"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Money2.Model.LogSetting.FromJson(data["logSetting"]));
         }
@@ -161,6 +167,7 @@ namespace Gs2.Gs2Money2.Request
                 ["renewScript"] = RenewScript,
                 ["unsubscribeScript"] = UnsubscribeScript,
                 ["takeOverScript"] = TakeOverScript?.ToJson(),
+                ["refundScript"] = RefundScript,
                 ["changeSubscriptionStatusNotification"] = ChangeSubscriptionStatusNotification?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
             };
@@ -218,6 +225,10 @@ namespace Gs2.Gs2Money2.Request
             if (TakeOverScript != null) {
                 TakeOverScript.WriteJson(writer);
             }
+            if (RefundScript != null) {
+                writer.WritePropertyName("refundScript");
+                writer.Write(RefundScript.ToString());
+            }
             if (ChangeSubscriptionStatusNotification != null) {
                 ChangeSubscriptionStatusNotification.WriteJson(writer);
             }
@@ -242,6 +253,7 @@ namespace Gs2.Gs2Money2.Request
             key += RenewScript + ":";
             key += UnsubscribeScript + ":";
             key += TakeOverScript + ":";
+            key += RefundScript + ":";
             key += ChangeSubscriptionStatusNotification + ":";
             key += LogSetting + ":";
             return key;

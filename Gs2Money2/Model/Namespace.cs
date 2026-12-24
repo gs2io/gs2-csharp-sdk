@@ -50,6 +50,7 @@ namespace Gs2.Gs2Money2.Model
         public string RenewScript { set; get; }
         public string UnsubscribeScript { set; get; }
         public Gs2.Gs2Money2.Model.ScriptSetting TakeOverScript { set; get; }
+        public string RefundScript { set; get; }
         public Gs2.Gs2Money2.Model.NotificationSetting ChangeSubscriptionStatusNotification { set; get; }
         public Gs2.Gs2Money2.Model.LogSetting LogSetting { set; get; }
         public long? CreatedAt { set; get; }
@@ -114,6 +115,10 @@ namespace Gs2.Gs2Money2.Model
         }
         public Namespace WithTakeOverScript(Gs2.Gs2Money2.Model.ScriptSetting takeOverScript) {
             this.TakeOverScript = takeOverScript;
+            return this;
+        }
+        public Namespace WithRefundScript(string refundScript) {
+            this.RefundScript = refundScript;
             return this;
         }
         public Namespace WithChangeSubscriptionStatusNotification(Gs2.Gs2Money2.Model.NotificationSetting changeSubscriptionStatusNotification) {
@@ -215,6 +220,7 @@ namespace Gs2.Gs2Money2.Model
                 .WithRenewScript(!data.Keys.Contains("renewScript") || data["renewScript"] == null ? null : data["renewScript"].ToString())
                 .WithUnsubscribeScript(!data.Keys.Contains("unsubscribeScript") || data["unsubscribeScript"] == null ? null : data["unsubscribeScript"].ToString())
                 .WithTakeOverScript(!data.Keys.Contains("takeOverScript") || data["takeOverScript"] == null ? null : Gs2.Gs2Money2.Model.ScriptSetting.FromJson(data["takeOverScript"]))
+                .WithRefundScript(!data.Keys.Contains("refundScript") || data["refundScript"] == null ? null : data["refundScript"].ToString())
                 .WithChangeSubscriptionStatusNotification(!data.Keys.Contains("changeSubscriptionStatusNotification") || data["changeSubscriptionStatusNotification"] == null ? null : Gs2.Gs2Money2.Model.NotificationSetting.FromJson(data["changeSubscriptionStatusNotification"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Money2.Model.LogSetting.FromJson(data["logSetting"]))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
@@ -239,6 +245,7 @@ namespace Gs2.Gs2Money2.Model
                 ["renewScript"] = RenewScript,
                 ["unsubscribeScript"] = UnsubscribeScript,
                 ["takeOverScript"] = TakeOverScript?.ToJson(),
+                ["refundScript"] = RefundScript,
                 ["changeSubscriptionStatusNotification"] = ChangeSubscriptionStatusNotification?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
                 ["createdAt"] = CreatedAt,
@@ -309,6 +316,10 @@ namespace Gs2.Gs2Money2.Model
             if (TakeOverScript != null) {
                 writer.WritePropertyName("takeOverScript");
                 TakeOverScript.WriteJson(writer);
+            }
+            if (RefundScript != null) {
+                writer.WritePropertyName("refundScript");
+                writer.Write(RefundScript.ToString());
             }
             if (ChangeSubscriptionStatusNotification != null) {
                 writer.WritePropertyName("changeSubscriptionStatusNotification");
@@ -420,6 +431,11 @@ namespace Gs2.Gs2Money2.Model
             {
                 return diff;
             }
+            diff = ModelComparer.Compare(RefundScript, other.RefundScript);
+            if (diff != 0)
+            {
+                return diff;
+            }
             diff = ModelComparer.Compare(ChangeSubscriptionStatusNotification, other.ChangeSubscriptionStatusNotification);
             if (diff != 0)
             {
@@ -517,6 +533,13 @@ namespace Gs2.Gs2Money2.Model
             {
             }
             {
+                if (RefundScript.Length > 1024) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("namespace", "money2.namespace.refundScript.error.tooLong"),
+                    });
+                }
+            }
+            {
             }
             {
             }
@@ -575,6 +598,7 @@ namespace Gs2.Gs2Money2.Model
                 RenewScript = RenewScript,
                 UnsubscribeScript = UnsubscribeScript,
                 TakeOverScript = TakeOverScript?.Clone() as Gs2.Gs2Money2.Model.ScriptSetting,
+                RefundScript = RefundScript,
                 ChangeSubscriptionStatusNotification = ChangeSubscriptionStatusNotification?.Clone() as Gs2.Gs2Money2.Model.NotificationSetting,
                 LogSetting = LogSetting?.Clone() as Gs2.Gs2Money2.Model.LogSetting,
                 CreatedAt = CreatedAt,

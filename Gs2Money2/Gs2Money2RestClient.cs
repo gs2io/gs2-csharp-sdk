@@ -248,6 +248,11 @@ namespace Gs2.Gs2Money2
                     jsonWriter.WritePropertyName("takeOverScript");
                     request.TakeOverScript.WriteJson(jsonWriter);
                 }
+                if (request.RefundScript != null)
+                {
+                    jsonWriter.WritePropertyName("refundScript");
+                    jsonWriter.Write(request.RefundScript);
+                }
                 if (request.ChangeSubscriptionStatusNotification != null)
                 {
                     jsonWriter.WritePropertyName("changeSubscriptionStatusNotification");
@@ -591,6 +596,11 @@ namespace Gs2.Gs2Money2
                 {
                     jsonWriter.WritePropertyName("takeOverScript");
                     request.TakeOverScript.WriteJson(jsonWriter);
+                }
+                if (request.RefundScript != null)
+                {
+                    jsonWriter.WritePropertyName("refundScript");
+                    jsonWriter.Write(request.RefundScript);
                 }
                 if (request.ChangeSubscriptionStatusNotification != null)
                 {
