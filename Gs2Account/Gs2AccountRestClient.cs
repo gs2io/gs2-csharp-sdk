@@ -258,6 +258,11 @@ namespace Gs2.Gs2Account
                     jsonWriter.WritePropertyName("executeDeletionScript");
                     request.ExecuteDeletionScript.WriteJson(jsonWriter);
                 }
+                if (request.RevocationSetting != null)
+                {
+                    jsonWriter.WritePropertyName("revocationSetting");
+                    request.RevocationSetting.WriteJson(jsonWriter);
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -606,6 +611,11 @@ namespace Gs2.Gs2Account
                 {
                     jsonWriter.WritePropertyName("executeDeletionScript");
                     request.ExecuteDeletionScript.WriteJson(jsonWriter);
+                }
+                if (request.RevocationSetting != null)
+                {
+                    jsonWriter.WritePropertyName("revocationSetting");
+                    request.RevocationSetting.WriteJson(jsonWriter);
                 }
                 if (request.LogSetting != null)
                 {
@@ -3165,6 +3175,114 @@ namespace Gs2.Gs2Account
 #endif
 
 
+        public class ExecuteDeletionTask : Gs2RestSessionTask<ExecuteDeletionRequest, ExecuteDeletionResult>
+        {
+            public ExecuteDeletionTask(IGs2Session session, RestSessionRequestFactory factory, ExecuteDeletionRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(ExecuteDeletionRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "account")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/account/me/deletion/execute";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Post(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator ExecuteDeletion(
+                Request.ExecuteDeletionRequest request,
+                UnityAction<AsyncResult<Result.ExecuteDeletionResult>> callback
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.ExecuteDeletionResult> ExecuteDeletionFuture(
+                Request.ExecuteDeletionRequest request
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.ExecuteDeletionResult> ExecuteDeletionAsync(
+                Request.ExecuteDeletionRequest request
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.ExecuteDeletionResult>();
+    #else
+		public ExecuteDeletionTask ExecuteDeletionAsync(
+                Request.ExecuteDeletionRequest request
+        )
+		{
+			return new ExecuteDeletionTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.ExecuteDeletionResult> ExecuteDeletionAsync(
+                Request.ExecuteDeletionRequest request
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class ExecuteDeletionByUserIdTask : Gs2RestSessionTask<ExecuteDeletionByUserIdRequest, ExecuteDeletionByUserIdResult>
         {
             public ExecuteDeletionByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, ExecuteDeletionByUserIdRequest request) : base(session, factory, request)
@@ -3967,6 +4085,11 @@ namespace Gs2.Gs2Account
                     jsonWriter.WritePropertyName("idToken");
                     jsonWriter.Write(request.IdToken);
                 }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode);
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -4090,6 +4213,11 @@ namespace Gs2.Gs2Account
                 {
                     jsonWriter.WritePropertyName("idToken");
                     jsonWriter.Write(request.IdToken);
+                }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode);
                 }
                 if (request.ContextStack != null)
                 {
@@ -4611,6 +4739,245 @@ namespace Gs2.Gs2Account
                 Request.UpdateTakeOverByUserIdRequest request
         ) =>
             new UpdateTakeOverByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class UpdateTakeOverOpenIdConnectTask : Gs2RestSessionTask<UpdateTakeOverOpenIdConnectRequest, UpdateTakeOverOpenIdConnectResult>
+        {
+            public UpdateTakeOverOpenIdConnectTask(IGs2Session session, RestSessionRequestFactory factory, UpdateTakeOverOpenIdConnectRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(UpdateTakeOverOpenIdConnectRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "account")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/account/me/takeover/type/{type}/openIdConnect";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{type}",request.Type != null ? request.Type.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.IdToken != null)
+                {
+                    jsonWriter.WritePropertyName("idToken");
+                    jsonWriter.Write(request.IdToken);
+                }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.AccessToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-ACCESS-TOKEN", request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator UpdateTakeOverOpenIdConnect(
+                Request.UpdateTakeOverOpenIdConnectRequest request,
+                UnityAction<AsyncResult<Result.UpdateTakeOverOpenIdConnectResult>> callback
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.UpdateTakeOverOpenIdConnectResult> UpdateTakeOverOpenIdConnectFuture(
+                Request.UpdateTakeOverOpenIdConnectRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.UpdateTakeOverOpenIdConnectResult> UpdateTakeOverOpenIdConnectAsync(
+                Request.UpdateTakeOverOpenIdConnectRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.UpdateTakeOverOpenIdConnectResult>();
+    #else
+		public UpdateTakeOverOpenIdConnectTask UpdateTakeOverOpenIdConnectAsync(
+                Request.UpdateTakeOverOpenIdConnectRequest request
+        )
+		{
+			return new UpdateTakeOverOpenIdConnectTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.UpdateTakeOverOpenIdConnectResult> UpdateTakeOverOpenIdConnectAsync(
+                Request.UpdateTakeOverOpenIdConnectRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class UpdateTakeOverOpenIdConnectByUserIdTask : Gs2RestSessionTask<UpdateTakeOverOpenIdConnectByUserIdRequest, UpdateTakeOverOpenIdConnectByUserIdResult>
+        {
+            public UpdateTakeOverOpenIdConnectByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, UpdateTakeOverOpenIdConnectByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(UpdateTakeOverOpenIdConnectByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "account")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/account/{userId}/takeover/type/{type}/openIdConnect";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+                url = url.Replace("{type}",request.Type != null ? request.Type.ToString() : "null");
+
+                var sessionRequest = Factory.Put(url);
+
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+                jsonWriter.WriteObjectStart();
+                if (request.IdToken != null)
+                {
+                    jsonWriter.WritePropertyName("idToken");
+                    jsonWriter.Write(request.IdToken);
+                }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode);
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                jsonWriter.WriteObjectEnd();
+
+                var body = stringBuilder.ToString();
+                if (!string.IsNullOrEmpty(body))
+                {
+                    sessionRequest.Body = body;
+                }
+                sessionRequest.AddHeader("Content-Type", "application/json");
+                if (request.DuplicationAvoider != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-DUPLICATION-AVOIDER", request.DuplicationAvoider);
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator UpdateTakeOverOpenIdConnectByUserId(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request,
+                UnityAction<AsyncResult<Result.UpdateTakeOverOpenIdConnectByUserIdResult>> callback
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.UpdateTakeOverOpenIdConnectByUserIdResult> UpdateTakeOverOpenIdConnectByUserIdFuture(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.UpdateTakeOverOpenIdConnectByUserIdResult> UpdateTakeOverOpenIdConnectByUserIdAsync(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.UpdateTakeOverOpenIdConnectByUserIdResult>();
+    #else
+		public UpdateTakeOverOpenIdConnectByUserIdTask UpdateTakeOverOpenIdConnectByUserIdAsync(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        )
+		{
+			return new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.UpdateTakeOverOpenIdConnectByUserIdResult> UpdateTakeOverOpenIdConnectByUserIdAsync(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request
@@ -6605,6 +6972,285 @@ namespace Gs2.Gs2Account
                 Request.DeleteDataOwnerByUserIdRequest request
         ) =>
             new DeleteDataOwnerByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeRevocationResultsTask : Gs2RestSessionTask<DescribeRevocationResultsRequest, DescribeRevocationResultsResult>
+        {
+            public DescribeRevocationResultsTask(IGs2Session session, RestSessionRequestFactory factory, DescribeRevocationResultsRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeRevocationResultsRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "account")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/revocation/result";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeRevocationResults(
+                Request.DescribeRevocationResultsRequest request,
+                UnityAction<AsyncResult<Result.DescribeRevocationResultsResult>> callback
+        ) =>
+            new DescribeRevocationResultsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeRevocationResultsResult> DescribeRevocationResultsFuture(
+                Request.DescribeRevocationResultsRequest request
+        ) =>
+            new DescribeRevocationResultsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeRevocationResultsResult> DescribeRevocationResultsAsync(
+                Request.DescribeRevocationResultsRequest request
+        ) =>
+            new DescribeRevocationResultsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeRevocationResultsResult>();
+    #else
+		public DescribeRevocationResultsTask DescribeRevocationResultsAsync(
+                Request.DescribeRevocationResultsRequest request
+        )
+		{
+			return new DescribeRevocationResultsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeRevocationResultsResult> DescribeRevocationResultsAsync(
+                Request.DescribeRevocationResultsRequest request
+        ) =>
+            new DescribeRevocationResultsTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class DescribeRevocationResultsByUserIdTask : Gs2RestSessionTask<DescribeRevocationResultsByUserIdRequest, DescribeRevocationResultsByUserIdResult>
+        {
+            public DescribeRevocationResultsByUserIdTask(IGs2Session session, RestSessionRequestFactory factory, DescribeRevocationResultsByUserIdRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(DescribeRevocationResultsByUserIdRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "account")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/account/{userId}/revocation/result";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.PageToken != null) {
+                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                }
+                if (request.Limit != null) {
+                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    sessionRequest.AddHeader("X-GS2-TIME-OFFSET-TOKEN", request.TimeOffsetToken);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator DescribeRevocationResultsByUserId(
+                Request.DescribeRevocationResultsByUserIdRequest request,
+                UnityAction<AsyncResult<Result.DescribeRevocationResultsByUserIdResult>> callback
+        ) =>
+            new DescribeRevocationResultsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.DescribeRevocationResultsByUserIdResult> DescribeRevocationResultsByUserIdFuture(
+                Request.DescribeRevocationResultsByUserIdRequest request
+        ) =>
+            new DescribeRevocationResultsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.DescribeRevocationResultsByUserIdResult> DescribeRevocationResultsByUserIdAsync(
+                Request.DescribeRevocationResultsByUserIdRequest request
+        ) =>
+            new DescribeRevocationResultsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.DescribeRevocationResultsByUserIdResult>();
+    #else
+		public DescribeRevocationResultsByUserIdTask DescribeRevocationResultsByUserIdAsync(
+                Request.DescribeRevocationResultsByUserIdRequest request
+        )
+		{
+			return new DescribeRevocationResultsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.DescribeRevocationResultsByUserIdResult> DescribeRevocationResultsByUserIdAsync(
+                Request.DescribeRevocationResultsByUserIdRequest request
+        ) =>
+            new DescribeRevocationResultsByUserIdTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetRevocationResultTask : Gs2RestSessionTask<GetRevocationResultRequest, GetRevocationResultResult>
+        {
+            public GetRevocationResultTask(IGs2Session session, RestSessionRequestFactory factory, GetRevocationResultRequest request) : base(session, factory, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(GetRevocationResultRequest request)
+            {
+                var url = Gs2RestSession.EndpointHost
+                    .Replace("{service}", "account")
+                    .Replace("{region}", Session.Region.DisplayName())
+                    + "/{namespaceName}/revocation/result/{scheduleKey}";
+
+                url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
+                url = url.Replace("{scheduleKey}", !string.IsNullOrEmpty(request.ScheduleKey) ? request.ScheduleKey.ToString() : "null");
+
+                var sessionRequest = Factory.Get(url);
+                if (request.ContextStack != null)
+                {
+                    sessionRequest.AddQueryString("contextStack", request.ContextStack);
+                }
+                if (request.DryRun)
+                {
+                    sessionRequest.AddHeader("X-GS2-DRY-RUN", "true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    sessionRequest
+                );
+
+                return sessionRequest;
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+		public IEnumerator GetRevocationResult(
+                Request.GetRevocationResultRequest request,
+                UnityAction<AsyncResult<Result.GetRevocationResultResult>> callback
+        ) =>
+            new GetRevocationResultTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToCoroutine(callback);
+
+		public IFuture<Result.GetRevocationResultResult> GetRevocationResultFuture(
+                Request.GetRevocationResultRequest request
+        ) =>
+            new GetRevocationResultTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+		public UniTask<Result.GetRevocationResultResult> GetRevocationResultAsync(
+                Request.GetRevocationResultRequest request
+        ) =>
+            new GetRevocationResultTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+                request
+            ).Invoke().AsUniTask<Result.GetRevocationResultResult>();
+    #else
+		public GetRevocationResultTask GetRevocationResultAsync(
+                Request.GetRevocationResultRequest request
+        )
+		{
+			return new GetRevocationResultTask(
+                Gs2RestSession,
+                new RestSessionRequestFactory(() => new UnityRestSessionRequest(_certificateHandler)),
+			    request
+            );
+        }
+    #endif
+#else
+		public Task<Result.GetRevocationResultResult> GetRevocationResultAsync(
+                Request.GetRevocationResultRequest request
+        ) =>
+            new GetRevocationResultTask(
                 Gs2RestSession,
                 new RestSessionRequestFactory(() => new DotNetRestSessionRequest()),
                 request

@@ -40,6 +40,7 @@ namespace Gs2.Gs2Account.Request
          public string AccessToken { set; get; } = null!;
          public int? Type { set; get; } = null!;
          public string IdToken { set; get; } = null!;
+         public string AuthorizationCode { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public CreateTakeOverOpenIdConnectRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -55,6 +56,10 @@ namespace Gs2.Gs2Account.Request
         }
         public CreateTakeOverOpenIdConnectRequest WithIdToken(string idToken) {
             this.IdToken = idToken;
+            return this;
+        }
+        public CreateTakeOverOpenIdConnectRequest WithAuthorizationCode(string authorizationCode) {
+            this.AuthorizationCode = authorizationCode;
             return this;
         }
 
@@ -75,7 +80,8 @@ namespace Gs2.Gs2Account.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
                 .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"].ToString()))
-                .WithIdToken(!data.Keys.Contains("idToken") || data["idToken"] == null ? null : data["idToken"].ToString());
+                .WithIdToken(!data.Keys.Contains("idToken") || data["idToken"] == null ? null : data["idToken"].ToString())
+                .WithAuthorizationCode(!data.Keys.Contains("authorizationCode") || data["authorizationCode"] == null ? null : data["authorizationCode"].ToString());
         }
 
         public override JsonData ToJson()
@@ -85,6 +91,7 @@ namespace Gs2.Gs2Account.Request
                 ["accessToken"] = AccessToken,
                 ["type"] = Type,
                 ["idToken"] = IdToken,
+                ["authorizationCode"] = AuthorizationCode,
             };
         }
 
@@ -107,6 +114,10 @@ namespace Gs2.Gs2Account.Request
                 writer.WritePropertyName("idToken");
                 writer.Write(IdToken.ToString());
             }
+            if (AuthorizationCode != null) {
+                writer.WritePropertyName("authorizationCode");
+                writer.Write(AuthorizationCode.ToString());
+            }
             writer.WriteObjectEnd();
         }
 
@@ -116,6 +127,7 @@ namespace Gs2.Gs2Account.Request
             key += AccessToken + ":";
             key += Type + ":";
             key += IdToken + ":";
+            key += AuthorizationCode + ":";
             return key;
         }
     }

@@ -39,6 +39,7 @@ namespace Gs2.Gs2SkillTree.Request
          public string NamespaceName { set; get; } = null!;
          public string UserId { set; get; } = null!;
          public string PropertyId { set; get; } = null!;
+         public long? ExpectedRevision { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public MarkResetByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -51,6 +52,10 @@ namespace Gs2.Gs2SkillTree.Request
         }
         public MarkResetByUserIdRequest WithPropertyId(string propertyId) {
             this.PropertyId = propertyId;
+            return this;
+        }
+        public MarkResetByUserIdRequest WithExpectedRevision(long? expectedRevision) {
+            this.ExpectedRevision = expectedRevision;
             return this;
         }
         public MarkResetByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -75,6 +80,7 @@ namespace Gs2.Gs2SkillTree.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
+                .WithExpectedRevision(!data.Keys.Contains("expectedRevision") || data["expectedRevision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expectedRevision"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -84,6 +90,7 @@ namespace Gs2.Gs2SkillTree.Request
                 ["namespaceName"] = NamespaceName,
                 ["userId"] = UserId,
                 ["propertyId"] = PropertyId,
+                ["expectedRevision"] = ExpectedRevision,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -103,6 +110,10 @@ namespace Gs2.Gs2SkillTree.Request
                 writer.WritePropertyName("propertyId");
                 writer.Write(PropertyId.ToString());
             }
+            if (ExpectedRevision != null) {
+                writer.WritePropertyName("expectedRevision");
+                writer.Write((ExpectedRevision.ToString().Contains(".") ? (long)double.Parse(ExpectedRevision.ToString()) : long.Parse(ExpectedRevision.ToString())));
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -115,6 +126,7 @@ namespace Gs2.Gs2SkillTree.Request
             key += NamespaceName + ":";
             key += UserId + ":";
             key += PropertyId + ":";
+            key += ExpectedRevision + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

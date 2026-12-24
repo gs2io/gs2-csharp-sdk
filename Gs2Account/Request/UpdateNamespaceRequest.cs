@@ -52,6 +52,7 @@ namespace Gs2.Gs2Account.Request
          public Gs2.Gs2Account.Model.ScriptSetting RequestDeletionScript { set; get; } = null!;
          public Gs2.Gs2Account.Model.ScriptSetting CancelDeletionScript { set; get; } = null!;
          public Gs2.Gs2Account.Model.ScriptSetting ExecuteDeletionScript { set; get; } = null!;
+         public Gs2.Gs2Account.Model.RevocationSetting RevocationSetting { set; get; } = null!;
          public Gs2.Gs2Account.Model.LogSetting LogSetting { set; get; } = null!;
         public UpdateNamespaceRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -114,6 +115,10 @@ namespace Gs2.Gs2Account.Request
             this.ExecuteDeletionScript = executeDeletionScript;
             return this;
         }
+        public UpdateNamespaceRequest WithRevocationSetting(Gs2.Gs2Account.Model.RevocationSetting revocationSetting) {
+            this.RevocationSetting = revocationSetting;
+            return this;
+        }
         public UpdateNamespaceRequest WithLogSetting(Gs2.Gs2Account.Model.LogSetting logSetting) {
             this.LogSetting = logSetting;
             return this;
@@ -142,6 +147,7 @@ namespace Gs2.Gs2Account.Request
                 .WithRequestDeletionScript(!data.Keys.Contains("requestDeletionScript") || data["requestDeletionScript"] == null ? null : Gs2.Gs2Account.Model.ScriptSetting.FromJson(data["requestDeletionScript"]))
                 .WithCancelDeletionScript(!data.Keys.Contains("cancelDeletionScript") || data["cancelDeletionScript"] == null ? null : Gs2.Gs2Account.Model.ScriptSetting.FromJson(data["cancelDeletionScript"]))
                 .WithExecuteDeletionScript(!data.Keys.Contains("executeDeletionScript") || data["executeDeletionScript"] == null ? null : Gs2.Gs2Account.Model.ScriptSetting.FromJson(data["executeDeletionScript"]))
+                .WithRevocationSetting(!data.Keys.Contains("revocationSetting") || data["revocationSetting"] == null ? null : Gs2.Gs2Account.Model.RevocationSetting.FromJson(data["revocationSetting"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Account.Model.LogSetting.FromJson(data["logSetting"]));
         }
 
@@ -162,6 +168,7 @@ namespace Gs2.Gs2Account.Request
                 ["requestDeletionScript"] = RequestDeletionScript?.ToJson(),
                 ["cancelDeletionScript"] = CancelDeletionScript?.ToJson(),
                 ["executeDeletionScript"] = ExecuteDeletionScript?.ToJson(),
+                ["revocationSetting"] = RevocationSetting?.ToJson(),
                 ["logSetting"] = LogSetting?.ToJson(),
             };
         }
@@ -217,6 +224,9 @@ namespace Gs2.Gs2Account.Request
             if (ExecuteDeletionScript != null) {
                 ExecuteDeletionScript.WriteJson(writer);
             }
+            if (RevocationSetting != null) {
+                RevocationSetting.WriteJson(writer);
+            }
             if (LogSetting != null) {
                 LogSetting.WriteJson(writer);
             }
@@ -239,6 +249,7 @@ namespace Gs2.Gs2Account.Request
             key += RequestDeletionScript + ":";
             key += CancelDeletionScript + ":";
             key += ExecuteDeletionScript + ":";
+            key += RevocationSetting + ":";
             key += LogSetting + ":";
             return key;
         }

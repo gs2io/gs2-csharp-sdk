@@ -39,6 +39,7 @@ namespace Gs2.Gs2Account.Model
         public int? Type { set; get; }
         public string UserIdentifier { set; get; }
         public string Password { set; get; }
+        public bool? Revocable { set; get; }
         public long? CreatedAt { set; get; }
         public long? ExpiresAt { set; get; }
         public int? FailedAttempts { set; get; }
@@ -61,6 +62,10 @@ namespace Gs2.Gs2Account.Model
         }
         public TakeOver WithPassword(string password) {
             this.Password = password;
+            return this;
+        }
+        public TakeOver WithRevocable(bool? revocable) {
+            this.Revocable = revocable;
             return this;
         }
         public TakeOver WithCreatedAt(long? createdAt) {
@@ -182,6 +187,7 @@ namespace Gs2.Gs2Account.Model
                 .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"].ToString()))
                 .WithUserIdentifier(!data.Keys.Contains("userIdentifier") || data["userIdentifier"] == null ? null : data["userIdentifier"].ToString())
                 .WithPassword(!data.Keys.Contains("password") || data["password"] == null ? null : data["password"].ToString())
+                .WithRevocable(!data.Keys.Contains("revocable") || data["revocable"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["revocable"].ToString()))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"].ToString()))
                 .WithFailedAttempts(!data.Keys.Contains("failedAttempts") || data["failedAttempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["failedAttempts"].ToString()))
@@ -196,6 +202,7 @@ namespace Gs2.Gs2Account.Model
                 ["type"] = Type,
                 ["userIdentifier"] = UserIdentifier,
                 ["password"] = Password,
+                ["revocable"] = Revocable,
                 ["createdAt"] = CreatedAt,
                 ["expiresAt"] = ExpiresAt,
                 ["failedAttempts"] = FailedAttempts,
@@ -225,6 +232,10 @@ namespace Gs2.Gs2Account.Model
             if (Password != null) {
                 writer.WritePropertyName("password");
                 writer.Write(Password.ToString());
+            }
+            if (Revocable != null) {
+                writer.WritePropertyName("revocable");
+                writer.Write(bool.Parse(Revocable.ToString()));
             }
             if (CreatedAt != null) {
                 writer.WritePropertyName("createdAt");
@@ -278,6 +289,11 @@ namespace Gs2.Gs2Account.Model
                 return diff;
             }
             diff = ModelComparer.Compare(Password, other.Password);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(Revocable, other.Revocable);
             if (diff != 0)
             {
                 return diff;
@@ -347,6 +363,8 @@ namespace Gs2.Gs2Account.Model
                 }
             }
             {
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("takeOver", "account.takeOver.createdAt.error.invalid"),
@@ -403,6 +421,7 @@ namespace Gs2.Gs2Account.Model
                 Type = Type,
                 UserIdentifier = UserIdentifier,
                 Password = Password,
+                Revocable = Revocable,
                 CreatedAt = CreatedAt,
                 ExpiresAt = ExpiresAt,
                 FailedAttempts = FailedAttempts,

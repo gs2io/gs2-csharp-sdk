@@ -3431,6 +3431,11 @@ namespace Gs2.Gs2SkillTree
                 var stringBuilder = new StringBuilder();
                 var jsonWriter = new JsonWriter(stringBuilder);
                 jsonWriter.WriteObjectStart();
+                if (request.ExpectedRevision != null)
+                {
+                    jsonWriter.WritePropertyName("expectedRevision");
+                    jsonWriter.Write(request.ExpectedRevision.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");

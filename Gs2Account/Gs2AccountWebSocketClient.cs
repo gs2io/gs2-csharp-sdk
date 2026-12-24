@@ -2093,6 +2093,112 @@ namespace Gs2.Gs2Account
 #endif
 
 
+        public class ExecuteDeletionTask : Gs2WebSocketSessionTask<Request.ExecuteDeletionRequest, Result.ExecuteDeletionResult>
+        {
+            public ExecuteDeletionTask(IGs2Session session, Request.ExecuteDeletionRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.ExecuteDeletionRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("accessToken");
+                    jsonWriter.Write(request.AccessToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2AccessToken");
+                    jsonWriter.Write(request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "account",
+                    "account",
+                    "executeDeletion",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator ExecuteDeletion(
+                Request.ExecuteDeletionRequest request,
+                UnityAction<AsyncResult<Result.ExecuteDeletionResult>> callback
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.ExecuteDeletionResult> ExecuteDeletionFuture(
+                Request.ExecuteDeletionRequest request
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.ExecuteDeletionResult> ExecuteDeletionAsync(
+            Request.ExecuteDeletionRequest request
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.ExecuteDeletionResult>();
+    #else
+        public ExecuteDeletionTask ExecuteDeletionAsync(
+                Request.ExecuteDeletionRequest request
+        )
+        {
+            return new ExecuteDeletionTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.ExecuteDeletionResult> ExecuteDeletionAsync(
+            Request.ExecuteDeletionRequest request
+        ) =>
+            new ExecuteDeletionTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
         public class ExecuteDeletionByUserIdTask : Gs2WebSocketSessionTask<Request.ExecuteDeletionByUserIdRequest, Result.ExecuteDeletionByUserIdResult>
         {
             public ExecuteDeletionByUserIdTask(IGs2Session session, Request.ExecuteDeletionByUserIdRequest request) : base(session, request)
@@ -2696,6 +2802,11 @@ namespace Gs2.Gs2Account
                     jsonWriter.WritePropertyName("idToken");
                     jsonWriter.Write(request.IdToken.ToString());
                 }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode.ToString());
+                }
                 if (request.ContextStack != null)
                 {
                     jsonWriter.WritePropertyName("contextStack");
@@ -2816,6 +2927,11 @@ namespace Gs2.Gs2Account
                 {
                     jsonWriter.WritePropertyName("idToken");
                     jsonWriter.Write(request.IdToken.ToString());
+                }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode.ToString());
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3363,6 +3479,248 @@ namespace Gs2.Gs2Account
             Request.UpdateTakeOverByUserIdRequest request
         ) =>
             new UpdateTakeOverByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class UpdateTakeOverOpenIdConnectTask : Gs2WebSocketSessionTask<Request.UpdateTakeOverOpenIdConnectRequest, Result.UpdateTakeOverOpenIdConnectResult>
+        {
+            public UpdateTakeOverOpenIdConnectTask(IGs2Session session, Request.UpdateTakeOverOpenIdConnectRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.UpdateTakeOverOpenIdConnectRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("accessToken");
+                    jsonWriter.Write(request.AccessToken.ToString());
+                }
+                if (request.Type != null)
+                {
+                    jsonWriter.WritePropertyName("type");
+                    jsonWriter.Write(request.Type.ToString());
+                }
+                if (request.IdToken != null)
+                {
+                    jsonWriter.WritePropertyName("idToken");
+                    jsonWriter.Write(request.IdToken.ToString());
+                }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.AccessToken != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2AccessToken");
+                    jsonWriter.Write(request.AccessToken);
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "account",
+                    "takeOver",
+                    "updateTakeOverOpenIdConnect",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator UpdateTakeOverOpenIdConnect(
+                Request.UpdateTakeOverOpenIdConnectRequest request,
+                UnityAction<AsyncResult<Result.UpdateTakeOverOpenIdConnectResult>> callback
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.UpdateTakeOverOpenIdConnectResult> UpdateTakeOverOpenIdConnectFuture(
+                Request.UpdateTakeOverOpenIdConnectRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.UpdateTakeOverOpenIdConnectResult> UpdateTakeOverOpenIdConnectAsync(
+            Request.UpdateTakeOverOpenIdConnectRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.UpdateTakeOverOpenIdConnectResult>();
+    #else
+        public UpdateTakeOverOpenIdConnectTask UpdateTakeOverOpenIdConnectAsync(
+                Request.UpdateTakeOverOpenIdConnectRequest request
+        )
+        {
+            return new UpdateTakeOverOpenIdConnectTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.UpdateTakeOverOpenIdConnectResult> UpdateTakeOverOpenIdConnectAsync(
+            Request.UpdateTakeOverOpenIdConnectRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class UpdateTakeOverOpenIdConnectByUserIdTask : Gs2WebSocketSessionTask<Request.UpdateTakeOverOpenIdConnectByUserIdRequest, Result.UpdateTakeOverOpenIdConnectByUserIdResult>
+        {
+            public UpdateTakeOverOpenIdConnectByUserIdTask(IGs2Session session, Request.UpdateTakeOverOpenIdConnectByUserIdRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.UpdateTakeOverOpenIdConnectByUserIdRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.UserId != null)
+                {
+                    jsonWriter.WritePropertyName("userId");
+                    jsonWriter.Write(request.UserId.ToString());
+                }
+                if (request.Type != null)
+                {
+                    jsonWriter.WritePropertyName("type");
+                    jsonWriter.Write(request.Type.ToString());
+                }
+                if (request.IdToken != null)
+                {
+                    jsonWriter.WritePropertyName("idToken");
+                    jsonWriter.Write(request.IdToken.ToString());
+                }
+                if (request.AuthorizationCode != null)
+                {
+                    jsonWriter.WritePropertyName("authorizationCode");
+                    jsonWriter.Write(request.AuthorizationCode.ToString());
+                }
+                if (request.TimeOffsetToken != null)
+                {
+                    jsonWriter.WritePropertyName("timeOffsetToken");
+                    jsonWriter.Write(request.TimeOffsetToken.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DuplicationAvoider != null)
+                {
+                    jsonWriter.WritePropertyName("xGs2DuplicationAvoider");
+                    jsonWriter.Write(request.DuplicationAvoider);
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "account",
+                    "takeOver",
+                    "updateTakeOverOpenIdConnectByUserId",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator UpdateTakeOverOpenIdConnectByUserId(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request,
+                UnityAction<AsyncResult<Result.UpdateTakeOverOpenIdConnectByUserIdResult>> callback
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.UpdateTakeOverOpenIdConnectByUserIdResult> UpdateTakeOverOpenIdConnectByUserIdFuture(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.UpdateTakeOverOpenIdConnectByUserIdResult> UpdateTakeOverOpenIdConnectByUserIdAsync(
+            Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.UpdateTakeOverOpenIdConnectByUserIdResult>();
+    #else
+        public UpdateTakeOverOpenIdConnectByUserIdTask UpdateTakeOverOpenIdConnectByUserIdAsync(
+                Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        )
+        {
+            return new UpdateTakeOverOpenIdConnectByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.UpdateTakeOverOpenIdConnectByUserIdResult> UpdateTakeOverOpenIdConnectByUserIdAsync(
+            Request.UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) =>
+            new UpdateTakeOverOpenIdConnectByUserIdTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();
@@ -5321,6 +5679,102 @@ namespace Gs2.Gs2Account
             Request.DeleteDataOwnerByUserIdRequest request
         ) =>
             new DeleteDataOwnerByUserIdTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsTask();
+#endif
+
+
+        public class GetRevocationResultTask : Gs2WebSocketSessionTask<Request.GetRevocationResultRequest, Result.GetRevocationResultResult>
+        {
+            public GetRevocationResultTask(IGs2Session session, Request.GetRevocationResultRequest request) : base(session, request)
+            {
+            }
+
+            protected override IGs2SessionRequest CreateRequest(Request.GetRevocationResultRequest request)
+            {
+                var stringBuilder = new StringBuilder();
+                var jsonWriter = new JsonWriter(stringBuilder);
+
+                jsonWriter.WriteObjectStart();
+
+                if (request.NamespaceName != null)
+                {
+                    jsonWriter.WritePropertyName("namespaceName");
+                    jsonWriter.Write(request.NamespaceName.ToString());
+                }
+                if (request.ScheduleKey != null)
+                {
+                    jsonWriter.WritePropertyName("scheduleKey");
+                    jsonWriter.Write(request.ScheduleKey.ToString());
+                }
+                if (request.ContextStack != null)
+                {
+                    jsonWriter.WritePropertyName("contextStack");
+                    jsonWriter.Write(request.ContextStack.ToString());
+                }
+                if (request.DryRun)
+                {
+                    jsonWriter.WritePropertyName("xGs2DryRun");
+                    jsonWriter.Write("true");
+                }
+
+                AddHeader(
+                    Session.Credential,
+                    "account",
+                    "revocationResult",
+                    "getRevocationResult",
+                    jsonWriter
+                );
+
+                jsonWriter.WriteObjectEnd();
+
+                return WebSocketSessionRequestFactory.New<WebSocketSessionRequest>(stringBuilder.ToString());
+            }
+        }
+
+#if UNITY_2017_1_OR_NEWER
+        public IEnumerator GetRevocationResult(
+                Request.GetRevocationResultRequest request,
+                UnityAction<AsyncResult<Result.GetRevocationResultResult>> callback
+        ) =>
+            new GetRevocationResultTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToCoroutine(callback);
+
+        public IFuture<Result.GetRevocationResultResult> GetRevocationResultFuture(
+                Request.GetRevocationResultRequest request
+        ) =>
+            new GetRevocationResultTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().ToGs2Future();
+
+    #if GS2_ENABLE_UNITASK
+        public UniTask<Result.GetRevocationResultResult> GetRevocationResultAsync(
+            Request.GetRevocationResultRequest request
+        ) =>
+            new GetRevocationResultTask(
+                Gs2WebSocketSession,
+                request
+            ).Invoke().AsUniTask<Result.GetRevocationResultResult>();
+    #else
+        public GetRevocationResultTask GetRevocationResultAsync(
+                Request.GetRevocationResultRequest request
+        )
+        {
+            return new GetRevocationResultTask(
+                Gs2WebSocketSession,
+                request
+            );
+        }
+    #endif
+#else
+        public Task<Result.GetRevocationResultResult> GetRevocationResultAsync(
+            Request.GetRevocationResultRequest request
+        ) =>
+            new GetRevocationResultTask(
                 Gs2WebSocketSession,
                 request
             ).Invoke().AsTask();

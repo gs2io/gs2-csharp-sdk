@@ -36,6 +36,7 @@ namespace Gs2.Gs2Account.Model
 	{
         public string ConfigurationPath { set; get; }
         public string ClientId { set; get; }
+        public string[] AllowedClientIds { set; get; }
         public string ClientSecret { set; get; }
         public string AppleTeamId { set; get; }
         public string AppleKeyId { set; get; }
@@ -49,6 +50,10 @@ namespace Gs2.Gs2Account.Model
         }
         public OpenIdConnectSetting WithClientId(string clientId) {
             this.ClientId = clientId;
+            return this;
+        }
+        public OpenIdConnectSetting WithAllowedClientIds(string[] allowedClientIds) {
+            this.AllowedClientIds = allowedClientIds;
             return this;
         }
         public OpenIdConnectSetting WithClientSecret(string clientSecret) {
@@ -94,6 +99,9 @@ namespace Gs2.Gs2Account.Model
             return new OpenIdConnectSetting()
                 .WithConfigurationPath(!data.Keys.Contains("configurationPath") || data["configurationPath"] == null ? null : data["configurationPath"].ToString())
                 .WithClientId(!data.Keys.Contains("clientId") || data["clientId"] == null ? null : data["clientId"].ToString())
+                .WithAllowedClientIds(!data.Keys.Contains("allowedClientIds") || data["allowedClientIds"] == null || !data["allowedClientIds"].IsArray ? null : data["allowedClientIds"].Cast<JsonData>().Select(v => {
+                    return v.ToString();
+                }).ToArray())
                 .WithClientSecret(!data.Keys.Contains("clientSecret") || data["clientSecret"] == null ? null : data["clientSecret"].ToString())
                 .WithAppleTeamId(!data.Keys.Contains("appleTeamId") || data["appleTeamId"] == null ? null : data["appleTeamId"].ToString())
                 .WithAppleKeyId(!data.Keys.Contains("appleKeyId") || data["appleKeyId"] == null ? null : data["appleKeyId"].ToString())
@@ -109,6 +117,15 @@ namespace Gs2.Gs2Account.Model
 
         public JsonData ToJson()
         {
+            JsonData allowedClientIdsJsonData = null;
+            if (AllowedClientIds != null && AllowedClientIds.Length > 0)
+            {
+                allowedClientIdsJsonData = new JsonData();
+                foreach (var allowedClientId in AllowedClientIds)
+                {
+                    allowedClientIdsJsonData.Add(allowedClientId);
+                }
+            }
             JsonData additionalScopeValuesJsonData = null;
             if (AdditionalScopeValues != null && AdditionalScopeValues.Length > 0)
             {
@@ -130,6 +147,7 @@ namespace Gs2.Gs2Account.Model
             return new JsonData {
                 ["configurationPath"] = ConfigurationPath,
                 ["clientId"] = ClientId,
+                ["allowedClientIds"] = allowedClientIdsJsonData,
                 ["clientSecret"] = ClientSecret,
                 ["appleTeamId"] = AppleTeamId,
                 ["appleKeyId"] = AppleKeyId,
@@ -150,6 +168,17 @@ namespace Gs2.Gs2Account.Model
             if (ClientId != null) {
                 writer.WritePropertyName("clientId");
                 writer.Write(ClientId.ToString());
+            }
+            if (AllowedClientIds != null) {
+                writer.WritePropertyName("allowedClientIds");
+                writer.WriteArrayStart();
+                foreach (var allowedClientId in AllowedClientIds)
+                {
+                    if (allowedClientId != null) {
+                        writer.Write(allowedClientId.ToString());
+                    }
+                }
+                writer.WriteArrayEnd();
             }
             if (ClientSecret != null) {
                 writer.WritePropertyName("clientSecret");
@@ -218,6 +247,11 @@ namespace Gs2.Gs2Account.Model
             {
                 return diff;
             }
+            diff = ModelComparer.CompareArray(AllowedClientIds, other.AllowedClientIds);
+            if (diff != 0)
+            {
+                return diff;
+            }
             diff = ModelComparer.Compare(ClientSecret, other.ClientSecret);
             if (diff != 0)
             {
@@ -268,6 +302,13 @@ namespace Gs2.Gs2Account.Model
                 if (ClientId.Length > 1024) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("openIdConnectSetting", "account.openIdConnectSetting.clientId.error.tooLong"),
+                    });
+                }
+            }
+            {
+                if (AllowedClientIds.Length > 10) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("openIdConnectSetting", "account.openIdConnectSetting.allowedClientIds.error.tooMany"),
                     });
                 }
             }
@@ -326,6 +367,7 @@ namespace Gs2.Gs2Account.Model
             return new OpenIdConnectSetting {
                 ConfigurationPath = ConfigurationPath,
                 ClientId = ClientId,
+                AllowedClientIds = AllowedClientIds?.Clone() as string[],
                 ClientSecret = ClientSecret,
                 AppleTeamId = AppleTeamId,
                 AppleKeyId = AppleKeyId,

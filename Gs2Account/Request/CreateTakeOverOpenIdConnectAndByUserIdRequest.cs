@@ -40,6 +40,7 @@ namespace Gs2.Gs2Account.Request
          public string UserId { set; get; } = null!;
          public int? Type { set; get; } = null!;
          public string IdToken { set; get; } = null!;
+         public string AuthorizationCode { set; get; } = null!;
          public string TimeOffsetToken { set; get; } = null!;
         public string DuplicationAvoider { set; get; } = null!;
         public CreateTakeOverOpenIdConnectAndByUserIdRequest WithNamespaceName(string namespaceName) {
@@ -56,6 +57,10 @@ namespace Gs2.Gs2Account.Request
         }
         public CreateTakeOverOpenIdConnectAndByUserIdRequest WithIdToken(string idToken) {
             this.IdToken = idToken;
+            return this;
+        }
+        public CreateTakeOverOpenIdConnectAndByUserIdRequest WithAuthorizationCode(string authorizationCode) {
+            this.AuthorizationCode = authorizationCode;
             return this;
         }
         public CreateTakeOverOpenIdConnectAndByUserIdRequest WithTimeOffsetToken(string timeOffsetToken) {
@@ -81,6 +86,7 @@ namespace Gs2.Gs2Account.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"].ToString()))
                 .WithIdToken(!data.Keys.Contains("idToken") || data["idToken"] == null ? null : data["idToken"].ToString())
+                .WithAuthorizationCode(!data.Keys.Contains("authorizationCode") || data["authorizationCode"] == null ? null : data["authorizationCode"].ToString())
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 
@@ -91,6 +97,7 @@ namespace Gs2.Gs2Account.Request
                 ["userId"] = UserId,
                 ["type"] = Type,
                 ["idToken"] = IdToken,
+                ["authorizationCode"] = AuthorizationCode,
                 ["timeOffsetToken"] = TimeOffsetToken,
             };
         }
@@ -114,6 +121,10 @@ namespace Gs2.Gs2Account.Request
                 writer.WritePropertyName("idToken");
                 writer.Write(IdToken.ToString());
             }
+            if (AuthorizationCode != null) {
+                writer.WritePropertyName("authorizationCode");
+                writer.Write(AuthorizationCode.ToString());
+            }
             if (TimeOffsetToken != null) {
                 writer.WritePropertyName("timeOffsetToken");
                 writer.Write(TimeOffsetToken.ToString());
@@ -127,6 +138,7 @@ namespace Gs2.Gs2Account.Request
             key += UserId + ":";
             key += Type + ":";
             key += IdToken + ":";
+            key += AuthorizationCode + ":";
             key += TimeOffsetToken + ":";
             return key;
         }

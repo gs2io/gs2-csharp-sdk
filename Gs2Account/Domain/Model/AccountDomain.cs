@@ -779,6 +779,43 @@ namespace Gs2.Gs2Account.Domain.Model
         }
 
         #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Account.Domain.Model.TakeOverDomain> UpdateTakeOverOpenIdConnectFuture(
+            UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) => UpdateTakeOverOpenIdConnectAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Account.Domain.Model.TakeOverDomain> UpdateTakeOverOpenIdConnectAsync(
+        #else
+        public async Task<Gs2.Gs2Account.Domain.Model.TakeOverDomain> UpdateTakeOverOpenIdConnectAsync(
+        #endif
+            UpdateTakeOverOpenIdConnectByUserIdRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithUserId(this.UserId);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                null,
+                () => this._client.UpdateTakeOverOpenIdConnectByUserIdAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                null
+            );
+            var domain = new Gs2.Gs2Account.Domain.Model.TakeOverDomain(
+                this._gs2,
+                this.NamespaceName,
+                result?.Item?.UserId,
+                result?.Item?.Type
+            );
+
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Gs2Account.Domain.Model.TakeOverDomain> DeleteTakeOverByUserIdentifierFuture(
             DeleteTakeOverByUserIdentifierRequest request
         ) => DeleteTakeOverByUserIdentifierAsync(request).ToGs2Future();

@@ -123,6 +123,38 @@ namespace Gs2.Gs2Account.Domain.Model
         }
 
         #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Account.Domain.Model.AccountAccessTokenDomain> ExecuteDeletionFuture(
+            ExecuteDeletionRequest request
+        ) => ExecuteDeletionAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Account.Domain.Model.AccountAccessTokenDomain> ExecuteDeletionAsync(
+        #else
+        public async Task<Gs2.Gs2Account.Domain.Model.AccountAccessTokenDomain> ExecuteDeletionAsync(
+        #endif
+            ExecuteDeletionRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithAccessToken(this.AccessToken?.Token);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                this.AccessToken?.TimeOffset,
+                () => this._client.ExecuteDeletionAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
+            var domain = this;
+
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain> IssueTakeOverCodeFuture(
             IssueTakeOverCodeRequest request
         ) => IssueTakeOverCodeAsync(request).ToGs2Future();
@@ -156,6 +188,43 @@ namespace Gs2.Gs2Account.Domain.Model
                 result?.Item?.Type
             );
             domain.Password = result?.Password;
+
+            return domain;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public IFuture<Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain> UpdateTakeOverOpenIdConnectFuture(
+            UpdateTakeOverOpenIdConnectRequest request
+        ) => UpdateTakeOverOpenIdConnectAsync(request).ToGs2Future();
+        #endif
+
+        #if GS2_ENABLE_UNITASK
+        public async UniTask<Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain> UpdateTakeOverOpenIdConnectAsync(
+        #else
+        public async Task<Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain> UpdateTakeOverOpenIdConnectAsync(
+        #endif
+            UpdateTakeOverOpenIdConnectRequest request
+        ) {
+            request = request
+                .WithContextStack(string.IsNullOrEmpty(request.ContextStack) ? this._gs2.DefaultContextStack : request.ContextStack)
+                .WithNamespaceName(this.NamespaceName)
+                .WithAccessToken(this.AccessToken?.Token);
+            var result = await request.InvokeAsync(
+                _gs2.Cache,
+                this.UserId,
+                this.AccessToken?.TimeOffset,
+                () => this._client.UpdateTakeOverOpenIdConnectAsync(request)
+            );
+            _gs2.UpdateCacheFromScriptTransactionResults(
+                result?.Metadata,
+                this.AccessToken?.TimeOffset
+            );
+            var domain = new Gs2.Gs2Account.Domain.Model.TakeOverAccessTokenDomain(
+                this._gs2,
+                this.NamespaceName,
+                this.AccessToken,
+                result?.Item?.Type
+            );
 
             return domain;
         }

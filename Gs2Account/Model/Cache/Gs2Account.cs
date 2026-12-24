@@ -297,6 +297,14 @@ namespace Gs2.Gs2Account.Model.Cache
                         Request.CancelDeletionByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
+                case "executeDeletion":
+                    Result.ExecuteDeletionResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.ExecuteDeletionRequest.FromJson(requestPayload)
+                    );
+                    break;
                 case "executeDeletionByUserId":
                     Result.ExecuteDeletionByUserIdResult.FromJson(resultPayload).PutCache(
                         cache,
@@ -399,6 +407,22 @@ namespace Gs2.Gs2Account.Model.Cache
                         userId,
                         null,
                         Request.UpdateTakeOverByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "updateTakeOverOpenIdConnect":
+                    Result.UpdateTakeOverOpenIdConnectResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.UpdateTakeOverOpenIdConnectRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "updateTakeOverOpenIdConnectByUserId":
+                    Result.UpdateTakeOverOpenIdConnectByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.UpdateTakeOverOpenIdConnectByUserIdRequest.FromJson(requestPayload)
                     );
                     break;
                 case "deleteTakeOver":
@@ -559,6 +583,30 @@ namespace Gs2.Gs2Account.Model.Cache
                         userId,
                         null,
                         Request.DeleteDataOwnerByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeRevocationResults":
+                    Result.DescribeRevocationResultsResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeRevocationResultsRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "describeRevocationResultsByUserId":
+                    Result.DescribeRevocationResultsByUserIdResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.DescribeRevocationResultsByUserIdRequest.FromJson(requestPayload)
+                    );
+                    break;
+                case "getRevocationResult":
+                    Result.GetRevocationResultResult.FromJson(resultPayload).PutCache(
+                        cache,
+                        userId,
+                        null,
+                        Request.GetRevocationResultRequest.FromJson(requestPayload)
                     );
                     break;
                 case "describeTakeOverTypeModels":

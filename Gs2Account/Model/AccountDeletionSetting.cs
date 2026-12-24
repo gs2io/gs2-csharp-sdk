@@ -37,6 +37,7 @@ namespace Gs2.Gs2Account.Model
         public int? GracePeriodMinutes { set; get; }
         public string LoginDuringGracePeriod { set; get; }
         public string CleanUserDataScope { set; get; }
+        public bool? AllowImmediateDeletion { set; get; }
         public AccountDeletionSetting WithGracePeriodMinutes(int? gracePeriodMinutes) {
             this.GracePeriodMinutes = gracePeriodMinutes;
             return this;
@@ -47,6 +48,10 @@ namespace Gs2.Gs2Account.Model
         }
         public AccountDeletionSetting WithCleanUserDataScope(string cleanUserDataScope) {
             this.CleanUserDataScope = cleanUserDataScope;
+            return this;
+        }
+        public AccountDeletionSetting WithAllowImmediateDeletion(bool? allowImmediateDeletion) {
+            this.AllowImmediateDeletion = allowImmediateDeletion;
             return this;
         }
 
@@ -64,7 +69,8 @@ namespace Gs2.Gs2Account.Model
             return new AccountDeletionSetting()
                 .WithGracePeriodMinutes(!data.Keys.Contains("gracePeriodMinutes") || data["gracePeriodMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["gracePeriodMinutes"].ToString()))
                 .WithLoginDuringGracePeriod(!data.Keys.Contains("loginDuringGracePeriod") || data["loginDuringGracePeriod"] == null ? null : data["loginDuringGracePeriod"].ToString())
-                .WithCleanUserDataScope(!data.Keys.Contains("cleanUserDataScope") || data["cleanUserDataScope"] == null ? null : data["cleanUserDataScope"].ToString());
+                .WithCleanUserDataScope(!data.Keys.Contains("cleanUserDataScope") || data["cleanUserDataScope"] == null ? null : data["cleanUserDataScope"].ToString())
+                .WithAllowImmediateDeletion(!data.Keys.Contains("allowImmediateDeletion") || data["allowImmediateDeletion"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowImmediateDeletion"].ToString()));
         }
 
         public JsonData ToJson()
@@ -73,6 +79,7 @@ namespace Gs2.Gs2Account.Model
                 ["gracePeriodMinutes"] = GracePeriodMinutes,
                 ["loginDuringGracePeriod"] = LoginDuringGracePeriod,
                 ["cleanUserDataScope"] = CleanUserDataScope,
+                ["allowImmediateDeletion"] = AllowImmediateDeletion,
             };
         }
 
@@ -90,6 +97,10 @@ namespace Gs2.Gs2Account.Model
             if (CleanUserDataScope != null) {
                 writer.WritePropertyName("cleanUserDataScope");
                 writer.Write(CleanUserDataScope.ToString());
+            }
+            if (AllowImmediateDeletion != null) {
+                writer.WritePropertyName("allowImmediateDeletion");
+                writer.Write(bool.Parse(AllowImmediateDeletion.ToString()));
             }
             writer.WriteObjectEnd();
         }
@@ -117,6 +128,11 @@ namespace Gs2.Gs2Account.Model
                 return diff;
             }
             diff = ModelComparer.Compare(CleanUserDataScope, other.CleanUserDataScope);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(AllowImmediateDeletion, other.AllowImmediateDeletion);
             if (diff != 0)
             {
                 return diff;
@@ -160,6 +176,8 @@ namespace Gs2.Gs2Account.Model
                         });
                 }
             }
+            {
+            }
         }
 
         public object Clone() {
@@ -167,6 +185,7 @@ namespace Gs2.Gs2Account.Model
                 GracePeriodMinutes = GracePeriodMinutes,
                 LoginDuringGracePeriod = LoginDuringGracePeriod,
                 CleanUserDataScope = CleanUserDataScope,
+                AllowImmediateDeletion = AllowImmediateDeletion,
             };
         }
     }
