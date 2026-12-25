@@ -51,8 +51,13 @@ namespace Gs2.Gs2Friend
 					break;
 				case "AddFriend":
 				case "AddFriendByUserId":
+				case "AcceptRequest":
+				case "AcceptRequestByUserId":
 					if (error.Errors.Any(v => v != null && v.code == "friend.friend.targetUserId.duplicate")) {
 						resolved = new Exception.AlreadyFriendException(error);
+					}
+					else if (error.Errors.Any(v => v != null && v.code == "friend.blackList.targetUserId.blocked")) {
+						resolved = new Exception.BlockedByBlackListException(error);
 					}
 					break;
 				case "SendRequest":
@@ -65,15 +70,6 @@ namespace Gs2.Gs2Friend
 					}
 					else if (error.Errors.Any(v => v != null && v.code == "friend.sendFriendRequest.targetUserId.duplicate")) {
 						resolved = new Exception.DuplicateFriendRequestException(error);
-					}
-					else if (error.Errors.Any(v => v != null && v.code == "friend.blackList.targetUserId.blocked")) {
-						resolved = new Exception.BlockedByBlackListException(error);
-					}
-					break;
-				case "AcceptRequest":
-				case "AcceptRequestByUserId":
-					if (error.Errors.Any(v => v != null && v.code == "friend.friend.targetUserId.duplicate")) {
-						resolved = new Exception.AlreadyFriendException(error);
 					}
 					else if (error.Errors.Any(v => v != null && v.code == "friend.blackList.targetUserId.blocked")) {
 						resolved = new Exception.BlockedByBlackListException(error);
