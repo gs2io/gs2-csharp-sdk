@@ -1605,6 +1605,11 @@ namespace Gs2.Gs2LoginReward
                     jsonWriter.WritePropertyName("repeat");
                     jsonWriter.Write(request.Repeat);
                 }
+                if (request.ResetOnMissedDay != null)
+                {
+                    jsonWriter.WritePropertyName("resetOnMissedDay");
+                    jsonWriter.Write(request.ResetOnMissedDay);
+                }
                 if (request.Rewards != null)
                 {
                     jsonWriter.WritePropertyName("rewards");
@@ -1858,6 +1863,11 @@ namespace Gs2.Gs2LoginReward
                 {
                     jsonWriter.WritePropertyName("repeat");
                     jsonWriter.Write(request.Repeat);
+                }
+                if (request.ResetOnMissedDay != null)
+                {
+                    jsonWriter.WritePropertyName("resetOnMissedDay");
+                    jsonWriter.Write(request.ResetOnMissedDay);
                 }
                 if (request.Rewards != null)
                 {

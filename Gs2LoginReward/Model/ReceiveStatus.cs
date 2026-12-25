@@ -41,6 +41,7 @@ namespace Gs2.Gs2LoginReward.Model
         public long? LastReceivedAt { set; get; }
         public bool? Receivable { set; get; }
         public long? NextReceivableAt { set; get; }
+        public bool? StreakBroken { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
         public long? Revision { set; get; }
@@ -70,6 +71,10 @@ namespace Gs2.Gs2LoginReward.Model
         }
         public ReceiveStatus WithNextReceivableAt(long? nextReceivableAt) {
             this.NextReceivableAt = nextReceivableAt;
+            return this;
+        }
+        public ReceiveStatus WithStreakBroken(bool? streakBroken) {
+            this.StreakBroken = streakBroken;
             return this;
         }
         public ReceiveStatus WithCreatedAt(long? createdAt) {
@@ -191,6 +196,7 @@ namespace Gs2.Gs2LoginReward.Model
                 .WithLastReceivedAt(!data.Keys.Contains("lastReceivedAt") || data["lastReceivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastReceivedAt"].ToString()))
                 .WithReceivable(!data.Keys.Contains("receivable") || data["receivable"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["receivable"].ToString()))
                 .WithNextReceivableAt(!data.Keys.Contains("nextReceivableAt") || data["nextReceivableAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextReceivableAt"].ToString()))
+                .WithStreakBroken(!data.Keys.Contains("streakBroken") || data["streakBroken"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["streakBroken"].ToString()))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
                 .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
@@ -215,6 +221,7 @@ namespace Gs2.Gs2LoginReward.Model
                 ["lastReceivedAt"] = LastReceivedAt,
                 ["receivable"] = Receivable,
                 ["nextReceivableAt"] = NextReceivableAt,
+                ["streakBroken"] = StreakBroken,
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
                 ["revision"] = Revision,
@@ -256,6 +263,10 @@ namespace Gs2.Gs2LoginReward.Model
             if (NextReceivableAt != null) {
                 writer.WritePropertyName("nextReceivableAt");
                 writer.Write((NextReceivableAt.ToString().Contains(".") ? (long)double.Parse(NextReceivableAt.ToString()) : long.Parse(NextReceivableAt.ToString())));
+            }
+            if (StreakBroken != null) {
+                writer.WritePropertyName("streakBroken");
+                writer.Write(bool.Parse(StreakBroken.ToString()));
             }
             if (CreatedAt != null) {
                 writer.WritePropertyName("createdAt");
@@ -315,6 +326,11 @@ namespace Gs2.Gs2LoginReward.Model
                 return diff;
             }
             diff = ModelComparer.Compare(NextReceivableAt, other.NextReceivableAt);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(StreakBroken, other.StreakBroken);
             if (diff != 0)
             {
                 return diff;
@@ -393,6 +409,8 @@ namespace Gs2.Gs2LoginReward.Model
                 }
             }
             {
+            }
+            {
                 if (CreatedAt < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("receiveStatus", "loginReward.receiveStatus.createdAt.error.invalid"),
@@ -439,6 +457,7 @@ namespace Gs2.Gs2LoginReward.Model
                 LastReceivedAt = LastReceivedAt,
                 Receivable = Receivable,
                 NextReceivableAt = NextReceivableAt,
+                StreakBroken = StreakBroken,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,
                 Revision = Revision,

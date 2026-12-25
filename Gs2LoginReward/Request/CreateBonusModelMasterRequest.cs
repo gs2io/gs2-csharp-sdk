@@ -44,6 +44,7 @@ namespace Gs2.Gs2LoginReward.Request
          public string PeriodEventId { set; get; } = null!;
          public int? ResetHour { set; get; } = null!;
          public string Repeat { set; get; } = null!;
+         public string ResetOnMissedDay { set; get; } = null!;
          public Gs2.Gs2LoginReward.Model.Reward[] Rewards { set; get; } = null!;
          public string MissedReceiveRelief { set; get; } = null!;
          public Gs2.Core.Model.VerifyAction[] MissedReceiveReliefVerifyActions { set; get; } = null!;
@@ -80,6 +81,10 @@ namespace Gs2.Gs2LoginReward.Request
             this.Repeat = repeat;
             return this;
         }
+        public CreateBonusModelMasterRequest WithResetOnMissedDay(string resetOnMissedDay) {
+            this.ResetOnMissedDay = resetOnMissedDay;
+            return this;
+        }
         public CreateBonusModelMasterRequest WithRewards(Gs2.Gs2LoginReward.Model.Reward[] rewards) {
             this.Rewards = rewards;
             return this;
@@ -114,6 +119,7 @@ namespace Gs2.Gs2LoginReward.Request
                 .WithPeriodEventId(!data.Keys.Contains("periodEventId") || data["periodEventId"] == null ? null : data["periodEventId"].ToString())
                 .WithResetHour(!data.Keys.Contains("resetHour") || data["resetHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["resetHour"].ToString()))
                 .WithRepeat(!data.Keys.Contains("repeat") || data["repeat"] == null ? null : data["repeat"].ToString())
+                .WithResetOnMissedDay(!data.Keys.Contains("resetOnMissedDay") || data["resetOnMissedDay"] == null ? null : data["resetOnMissedDay"].ToString())
                 .WithRewards(!data.Keys.Contains("rewards") || data["rewards"] == null || !data["rewards"].IsArray ? null : data["rewards"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2LoginReward.Model.Reward.FromJson(v);
                 }).ToArray())
@@ -164,6 +170,7 @@ namespace Gs2.Gs2LoginReward.Request
                 ["periodEventId"] = PeriodEventId,
                 ["resetHour"] = ResetHour,
                 ["repeat"] = Repeat,
+                ["resetOnMissedDay"] = ResetOnMissedDay,
                 ["rewards"] = rewardsJsonData,
                 ["missedReceiveRelief"] = MissedReceiveRelief,
                 ["missedReceiveReliefVerifyActions"] = missedReceiveReliefVerifyActionsJsonData,
@@ -205,6 +212,10 @@ namespace Gs2.Gs2LoginReward.Request
             if (Repeat != null) {
                 writer.WritePropertyName("repeat");
                 writer.Write(Repeat.ToString());
+            }
+            if (ResetOnMissedDay != null) {
+                writer.WritePropertyName("resetOnMissedDay");
+                writer.Write(ResetOnMissedDay.ToString());
             }
             if (Rewards != null) {
                 writer.WritePropertyName("rewards");
@@ -256,6 +267,7 @@ namespace Gs2.Gs2LoginReward.Request
             key += PeriodEventId + ":";
             key += ResetHour + ":";
             key += Repeat + ":";
+            key += ResetOnMissedDay + ":";
             key += Rewards + ":";
             key += MissedReceiveRelief + ":";
             key += MissedReceiveReliefVerifyActions + ":";
