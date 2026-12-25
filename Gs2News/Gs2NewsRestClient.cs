@@ -188,6 +188,11 @@ namespace Gs2.Gs2News
                     jsonWriter.WritePropertyName("description");
                     jsonWriter.Write(request.Description);
                 }
+                if (request.MaxPatternCount != null)
+                {
+                    jsonWriter.WritePropertyName("maxPatternCount");
+                    jsonWriter.Write(request.MaxPatternCount.ToString());
+                }
                 if (request.LogSetting != null)
                 {
                     jsonWriter.WritePropertyName("logSetting");
@@ -471,6 +476,11 @@ namespace Gs2.Gs2News
                 {
                     jsonWriter.WritePropertyName("description");
                     jsonWriter.Write(request.Description);
+                }
+                if (request.MaxPatternCount != null)
+                {
+                    jsonWriter.WritePropertyName("maxPatternCount");
+                    jsonWriter.Write(request.MaxPatternCount.ToString());
                 }
                 if (request.LogSetting != null)
                 {

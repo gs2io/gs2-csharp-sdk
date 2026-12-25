@@ -38,6 +38,7 @@ namespace Gs2.Gs2News.Model
         public string Name { set; get; }
         public string Description { set; get; }
         public string Version { set; get; }
+        public int? MaxPatternCount { set; get; }
         public Gs2.Gs2News.Model.LogSetting LogSetting { set; get; }
         public long? CreatedAt { set; get; }
         public long? UpdatedAt { set; get; }
@@ -56,6 +57,10 @@ namespace Gs2.Gs2News.Model
         }
         public Namespace WithVersion(string version) {
             this.Version = version;
+            return this;
+        }
+        public Namespace WithMaxPatternCount(int? maxPatternCount) {
+            this.MaxPatternCount = maxPatternCount;
             return this;
         }
         public Namespace WithLogSetting(Gs2.Gs2News.Model.LogSetting logSetting) {
@@ -142,6 +147,7 @@ namespace Gs2.Gs2News.Model
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithVersion(!data.Keys.Contains("version") || data["version"] == null ? null : data["version"].ToString())
+                .WithMaxPatternCount(!data.Keys.Contains("maxPatternCount") || data["maxPatternCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxPatternCount"].ToString()))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2News.Model.LogSetting.FromJson(data["logSetting"]))
                 .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
                 .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
@@ -155,6 +161,7 @@ namespace Gs2.Gs2News.Model
                 ["name"] = Name,
                 ["description"] = Description,
                 ["version"] = Version,
+                ["maxPatternCount"] = MaxPatternCount,
                 ["logSetting"] = LogSetting?.ToJson(),
                 ["createdAt"] = CreatedAt,
                 ["updatedAt"] = UpdatedAt,
@@ -180,6 +187,10 @@ namespace Gs2.Gs2News.Model
             if (Version != null) {
                 writer.WritePropertyName("version");
                 writer.Write(Version.ToString());
+            }
+            if (MaxPatternCount != null) {
+                writer.WritePropertyName("maxPatternCount");
+                writer.Write((MaxPatternCount.ToString().Contains(".") ? (int)double.Parse(MaxPatternCount.ToString()) : int.Parse(MaxPatternCount.ToString())));
             }
             if (LogSetting != null) {
                 writer.WritePropertyName("logSetting");
@@ -228,6 +239,11 @@ namespace Gs2.Gs2News.Model
                 return diff;
             }
             diff = ModelComparer.Compare(Version, other.Version);
+            if (diff != 0)
+            {
+                return diff;
+            }
+            diff = ModelComparer.Compare(MaxPatternCount, other.MaxPatternCount);
             if (diff != 0)
             {
                 return diff;
@@ -285,6 +301,18 @@ namespace Gs2.Gs2News.Model
                 }
             }
             {
+                if (MaxPatternCount < 1) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("namespace", "news.namespace.maxPatternCount.error.invalid"),
+                    });
+                }
+                if (MaxPatternCount > 8192) {
+                    throw new Gs2.Core.Exception.BadRequestException(new [] {
+                        new RequestError("namespace", "news.namespace.maxPatternCount.error.invalid"),
+                    });
+                }
+            }
+            {
             }
             {
                 if (CreatedAt < 0) {
@@ -330,6 +358,7 @@ namespace Gs2.Gs2News.Model
                 Name = Name,
                 Description = Description,
                 Version = Version,
+                MaxPatternCount = MaxPatternCount,
                 LogSetting = LogSetting?.Clone() as Gs2.Gs2News.Model.LogSetting,
                 CreatedAt = CreatedAt,
                 UpdatedAt = UpdatedAt,

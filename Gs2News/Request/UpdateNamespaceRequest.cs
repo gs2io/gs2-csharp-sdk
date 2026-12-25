@@ -38,6 +38,7 @@ namespace Gs2.Gs2News.Request
 	{
          public string NamespaceName { set; get; } = null!;
          public string Description { set; get; } = null!;
+         public int? MaxPatternCount { set; get; } = null!;
          public Gs2.Gs2News.Model.LogSetting LogSetting { set; get; } = null!;
         public UpdateNamespaceRequest WithNamespaceName(string namespaceName) {
             this.NamespaceName = namespaceName;
@@ -45,6 +46,10 @@ namespace Gs2.Gs2News.Request
         }
         public UpdateNamespaceRequest WithDescription(string description) {
             this.Description = description;
+            return this;
+        }
+        public UpdateNamespaceRequest WithMaxPatternCount(int? maxPatternCount) {
+            this.MaxPatternCount = maxPatternCount;
             return this;
         }
         public UpdateNamespaceRequest WithLogSetting(Gs2.Gs2News.Model.LogSetting logSetting) {
@@ -63,6 +68,7 @@ namespace Gs2.Gs2News.Request
             return new UpdateNamespaceRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
+                .WithMaxPatternCount(!data.Keys.Contains("maxPatternCount") || data["maxPatternCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxPatternCount"].ToString()))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2News.Model.LogSetting.FromJson(data["logSetting"]));
         }
 
@@ -71,6 +77,7 @@ namespace Gs2.Gs2News.Request
             return new JsonData {
                 ["namespaceName"] = NamespaceName,
                 ["description"] = Description,
+                ["maxPatternCount"] = MaxPatternCount,
                 ["logSetting"] = LogSetting?.ToJson(),
             };
         }
@@ -86,6 +93,10 @@ namespace Gs2.Gs2News.Request
                 writer.WritePropertyName("description");
                 writer.Write(Description.ToString());
             }
+            if (MaxPatternCount != null) {
+                writer.WritePropertyName("maxPatternCount");
+                writer.Write((MaxPatternCount.ToString().Contains(".") ? (int)double.Parse(MaxPatternCount.ToString()) : int.Parse(MaxPatternCount.ToString())));
+            }
             if (LogSetting != null) {
                 LogSetting.WriteJson(writer);
             }
@@ -96,6 +107,7 @@ namespace Gs2.Gs2News.Request
             var key = "";
             key += NamespaceName + ":";
             key += Description + ":";
+            key += MaxPatternCount + ":";
             key += LogSetting + ":";
             return key;
         }
