@@ -464,8 +464,21 @@ namespace Gs2.Gs2Distributor.Domain
                 }
             }
 
-            foreach (var completedStampSheet in copiedCompletedStampSheets ?? Array.Empty<AutoRunStampSheetNotification>()) {
-                if (completedStampSheet == null) continue;
+            Gs2.Gs2Distributor.Domain.Model.StampSheetResultAccessTokenDomain StampSheetResultOf(AutoRunStampSheetNotification notification) => _gs2.Distributor.Namespace(
+                    notification.NamespaceName
+                ).AccessToken(
+                    accessToken
+                ).StampSheetResult(
+                    notification.TransactionId
+                );
+
+            var completedStampSheets = copiedCompletedStampSheets?.Where(v => v != null).ToArray() ?? Array.Empty<AutoRunStampSheetNotification>();
+            foreach (var completedStampSheet in completedStampSheets) {
+                StampSheetResultOf(completedStampSheet).Invalidate();
+            }
+            await CompletedResults.PrefetchAsync(completedStampSheets, v => StampSheetResultOf(v).ModelAsync());
+
+            foreach (var completedStampSheet in completedStampSheets) {
                 var autoRun = new AutoStampSheetAccessTokenDomain(
                     _gs2,
                     accessToken,
@@ -474,13 +487,6 @@ namespace Gs2.Gs2Distributor.Domain
                 );
                 try
                 {
-                    _gs2.Distributor.Namespace(
-                        completedStampSheet.NamespaceName
-                    ).AccessToken(
-                        accessToken
-                    ).StampSheetResult(
-                        completedStampSheet.TransactionId
-                    ).Invalidate();
                     await autoRun.WaitAsync();
                 }
                 catch (NotFoundException)
@@ -501,8 +507,21 @@ namespace Gs2.Gs2Distributor.Domain
                 }
             }
 
-            foreach (var completedTransaction in copiedCompletedTransactions ?? Array.Empty<AutoRunTransactionNotification>()) {
-                if (completedTransaction == null) continue;
+            Gs2.Gs2Distributor.Domain.Model.TransactionResultAccessTokenDomain TransactionResultOf(AutoRunTransactionNotification notification) => _gs2.Distributor.Namespace(
+                    notification.NamespaceName
+                ).AccessToken(
+                    accessToken
+                ).TransactionResult(
+                    notification.TransactionId
+                );
+
+            var completedTransactions = copiedCompletedTransactions?.Where(v => v != null).ToArray() ?? Array.Empty<AutoRunTransactionNotification>();
+            foreach (var completedTransaction in completedTransactions) {
+                TransactionResultOf(completedTransaction).Invalidate();
+            }
+            await CompletedResults.PrefetchAsync(completedTransactions, v => TransactionResultOf(v).ModelAsync());
+
+            foreach (var completedTransaction in completedTransactions) {
                 var autoRun = new AutoTransactionAccessTokenDomain(
                     _gs2,
                     accessToken,
@@ -511,13 +530,6 @@ namespace Gs2.Gs2Distributor.Domain
                 );
                 try
                 {
-                    _gs2.Distributor.Namespace(
-                        completedTransaction.NamespaceName
-                    ).AccessToken(
-                        accessToken
-                    ).TransactionResult(
-                        completedTransaction.TransactionId
-                    ).Invalidate();
                     await autoRun.WaitAsync();
                 }
                 catch (NotFoundException)
@@ -553,8 +565,21 @@ namespace Gs2.Gs2Distributor.Domain
                 }
             }
 
-            foreach (var completedStampSheet in copiedCompletedStampSheets ?? Array.Empty<AutoRunStampSheetNotification>()) {
-                if (completedStampSheet == null) continue;
+            Gs2.Gs2Distributor.Domain.Model.StampSheetResultDomain StampSheetResultOf(AutoRunStampSheetNotification notification) => _gs2.Distributor.Namespace(
+                    notification.NamespaceName
+                ).User(
+                    userId
+                ).StampSheetResult(
+                    notification.TransactionId
+                );
+
+            var completedStampSheets = copiedCompletedStampSheets?.Where(v => v != null).ToArray() ?? Array.Empty<AutoRunStampSheetNotification>();
+            foreach (var completedStampSheet in completedStampSheets) {
+                StampSheetResultOf(completedStampSheet).Invalidate();
+            }
+            await CompletedResults.PrefetchAsync(completedStampSheets, v => StampSheetResultOf(v).ModelAsync());
+
+            foreach (var completedStampSheet in completedStampSheets) {
                 var autoRun = new AutoStampSheetDomain(
                     _gs2,
                     userId,
@@ -563,13 +588,6 @@ namespace Gs2.Gs2Distributor.Domain
                 );
                 try
                 {
-                    _gs2.Distributor.Namespace(
-                        completedStampSheet.NamespaceName
-                    ).User(
-                        userId
-                    ).StampSheetResult(
-                        completedStampSheet.TransactionId
-                    ).Invalidate();
                     await autoRun.WaitAsync();
                 }
                 catch (NotFoundException)
@@ -590,8 +608,21 @@ namespace Gs2.Gs2Distributor.Domain
                 }
             }
 
-            foreach (var completedTransaction in copiedCompletedTransactions ?? Array.Empty<AutoRunTransactionNotification>()) {
-                if (completedTransaction == null) continue;
+            Gs2.Gs2Distributor.Domain.Model.TransactionResultDomain TransactionResultOf(AutoRunTransactionNotification notification) => _gs2.Distributor.Namespace(
+                    notification.NamespaceName
+                ).User(
+                    userId
+                ).TransactionResult(
+                    notification.TransactionId
+                );
+
+            var completedTransactions = copiedCompletedTransactions?.Where(v => v != null).ToArray() ?? Array.Empty<AutoRunTransactionNotification>();
+            foreach (var completedTransaction in completedTransactions) {
+                TransactionResultOf(completedTransaction).Invalidate();
+            }
+            await CompletedResults.PrefetchAsync(completedTransactions, v => TransactionResultOf(v).ModelAsync());
+
+            foreach (var completedTransaction in completedTransactions) {
                 var autoRun = new AutoTransactionDomain(
                     _gs2,
                     userId,
@@ -600,13 +631,6 @@ namespace Gs2.Gs2Distributor.Domain
                 );
                 try
                 {
-                    _gs2.Distributor.Namespace(
-                        completedTransaction.NamespaceName
-                    ).User(
-                        userId
-                    ).TransactionResult(
-                        completedTransaction.TransactionId
-                    ).Invalidate();
                     await autoRun.WaitAsync();
                 }
                 catch (NotFoundException)

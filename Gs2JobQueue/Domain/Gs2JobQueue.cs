@@ -588,9 +588,22 @@ namespace Gs2.Gs2JobQueue.Domain
                     _completedJobs.Remove(copiedCompletedJob);
                 }
             }
-            foreach (var completedJob in copiedCompletedJobs)
+            Gs2.Gs2JobQueue.Domain.Model.JobResultAccessTokenDomain JobResultOf(RunNotification notification) => Namespace(
+                    notification.NamespaceName
+                ).AccessToken(
+                    accessToken
+                ).Job(
+                    notification.JobName
+                ).JobResult();
+
+            var completedJobs = copiedCompletedJobs.Where(v => v != null).ToArray();
+            foreach (var completedJob in completedJobs) {
+                JobResultOf(completedJob).Invalidate();
+            }
+            await CompletedResults.PrefetchAsync(completedJobs, v => JobResultOf(v).ModelAsync());
+
+            foreach (var completedJob in completedJobs)
             {
-                if (completedJob == null) continue;
                 var autoRun = new AutoJobQueueAccessTokenDomain(
                     _gs2,
                     accessToken,
@@ -599,13 +612,6 @@ namespace Gs2.Gs2JobQueue.Domain
                 );
                 try
                 {
-                    Namespace(
-                        completedJob.NamespaceName
-                    ).AccessToken(
-                        accessToken
-                    ).Job(
-                        completedJob.JobName
-                    ).JobResult().Invalidate();
                     await autoRun.WaitAsync();
                 }
                 catch (NotFoundException)
@@ -640,9 +646,22 @@ namespace Gs2.Gs2JobQueue.Domain
                     _completedJobs.Remove(copiedCompletedJob);
                 }
             }
-            foreach (var completedJob in copiedCompletedJobs)
+            Gs2.Gs2JobQueue.Domain.Model.JobResultDomain JobResultOf(RunNotification notification) => Namespace(
+                    notification.NamespaceName
+                ).User(
+                    userId
+                ).Job(
+                    notification.JobName
+                ).JobResult();
+
+            var completedJobs = copiedCompletedJobs.Where(v => v != null).ToArray();
+            foreach (var completedJob in completedJobs) {
+                JobResultOf(completedJob).Invalidate();
+            }
+            await CompletedResults.PrefetchAsync(completedJobs, v => JobResultOf(v).ModelAsync());
+
+            foreach (var completedJob in completedJobs)
             {
-                if (completedJob == null) continue;
                 var autoRun = new AutoJobQueueDomain(
                     _gs2,
                     userId,
@@ -651,13 +670,6 @@ namespace Gs2.Gs2JobQueue.Domain
                 );
                 try
                 {
-                    Namespace(
-                        completedJob.NamespaceName
-                    ).User(
-                        userId
-                    ).Job(
-                        completedJob.JobName
-                    ).JobResult().Invalidate();
                     await autoRun.WaitAsync();
                 }
                 catch (NotFoundException)
