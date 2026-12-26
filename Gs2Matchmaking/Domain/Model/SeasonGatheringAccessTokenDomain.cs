@@ -181,7 +181,20 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
         public async Task<Gs2.Gs2Matchmaking.Model.SeasonGathering> ModelAsync()
         #endif
         {
-/* diff --- start
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Matchmaking.Model.SeasonGathering).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.SeasonName,
+                this.Season,
+                this.Tier,
+                this.SeasonGatheringName,
+                this.AccessToken?.TimeOffset
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Matchmaking.Model.SeasonGathering>(
                         (null as Gs2.Gs2Matchmaking.Model.SeasonGathering).CacheParentKey(
                             this.NamespaceName,
@@ -221,37 +234,7 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
                         new GetSeasonGatheringRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Matchmaking.Model.SeasonGathering).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.SeasonName,
-                this.Season,
-                this.Tier,
-                this.SeasonGatheringName,
-                this.AccessToken?.TimeOffset
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Matchmaking.Model.SeasonGathering).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.SeasonName,
-                this.Season,
-                this.Tier,
-                this.SeasonGatheringName,
-                this.AccessToken?.TimeOffset,
-                () => this.GetAsync(
-                    new GetSeasonGatheringRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

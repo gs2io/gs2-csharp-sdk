@@ -192,6 +192,16 @@ namespace Gs2.Gs2Inbox.Domain.Model
         public async Task<Gs2.Gs2Inbox.Model.GlobalMessageMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Inbox.Model.GlobalMessageMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.GlobalMessageName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Inbox.Model.GlobalMessageMaster>(
                         (null as Gs2.Gs2Inbox.Model.GlobalMessageMaster).CacheParentKey(
                             this.NamespaceName,

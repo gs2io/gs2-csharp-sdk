@@ -209,7 +209,17 @@ namespace Gs2.Gs2Dictionary.Domain.Model
         public async Task<Gs2.Gs2Dictionary.Model.Entry> ModelAsync()
         #endif
         {
-/* diff --- start
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Dictionary.Model.Entry).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.EntryModelName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Dictionary.Model.Entry>(
                         (null as Gs2.Gs2Dictionary.Model.Entry).CacheParentKey(
                             this.NamespaceName,
@@ -240,31 +250,7 @@ namespace Gs2.Gs2Dictionary.Domain.Model
                         new GetEntryByUserIdRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Dictionary.Model.Entry).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.EntryModelName,
-                null
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Dictionary.Model.Entry).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.EntryModelName,
-                null,
-                () => this.GetAsync(
-                    new GetEntryByUserIdRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

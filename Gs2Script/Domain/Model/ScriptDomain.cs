@@ -229,6 +229,16 @@ namespace Gs2.Gs2Script.Domain.Model
         public async Task<Gs2.Gs2Script.Model.Script> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Script.Model.Script).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.ScriptName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Script.Model.Script>(
                         (null as Gs2.Gs2Script.Model.Script).CacheParentKey(
                             this.NamespaceName,

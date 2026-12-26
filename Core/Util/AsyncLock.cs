@@ -101,6 +101,9 @@ namespace Core.Util
             lock (_stateLock)
             {
                 lease = System.Threading.Interlocked.Exchange(ref _initialLease, null) ?? _acquireLease.Invoke();
+                // The finalizer only returns an initial lease that was never used. Every cached model read creates a
+                // handle, so leaving it registered would make each of them survive a garbage collection.
+                GC.SuppressFinalize(this);
                 pendingLease = new PendingLease();
                 _pendingLeases.Add(pendingLease);
             }

@@ -126,6 +126,16 @@ namespace Gs2.Gs2Deploy.Domain.Model
         public async Task<Gs2.Gs2Deploy.Model.Event> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Deploy.Model.Event).GetCache(
+                this._gs2.Cache,
+                this.StackName,
+                this.EventName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Deploy.Model.Event>(
                         (null as Gs2.Gs2Deploy.Model.Event).CacheParentKey(
                             this.StackName,

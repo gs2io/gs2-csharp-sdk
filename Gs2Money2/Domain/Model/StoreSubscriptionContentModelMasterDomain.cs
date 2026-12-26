@@ -192,6 +192,16 @@ namespace Gs2.Gs2Money2.Domain.Model
         public async Task<Gs2.Gs2Money2.Model.StoreSubscriptionContentModelMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Money2.Model.StoreSubscriptionContentModelMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.ContentName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Money2.Model.StoreSubscriptionContentModelMaster>(
                         (null as Gs2.Gs2Money2.Model.StoreSubscriptionContentModelMaster).CacheParentKey(
                             this.NamespaceName,

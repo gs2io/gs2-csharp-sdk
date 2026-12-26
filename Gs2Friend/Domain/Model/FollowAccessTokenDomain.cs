@@ -252,6 +252,17 @@ namespace Gs2.Gs2Friend.Domain.Model
         public async Task<Gs2.Gs2Friend.Model.Follow> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Friend.Model.Follow).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.WithProfile,
+                this.AccessToken?.TimeOffset
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Friend.Model.Follow>(
                         (null as Gs2.Gs2Friend.Model.Follow).CacheParentKey(
                             this.NamespaceName,

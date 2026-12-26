@@ -192,6 +192,16 @@ namespace Gs2.Gs2Experience.Domain.Model
         public async Task<Gs2.Gs2Experience.Model.ThresholdMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Experience.Model.ThresholdMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.ThresholdName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Experience.Model.ThresholdMaster>(
                         (null as Gs2.Gs2Experience.Model.ThresholdMaster).CacheParentKey(
                             this.NamespaceName,

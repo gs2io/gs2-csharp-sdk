@@ -131,6 +131,17 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
         public async Task<Gs2.Gs2SeasonRating.Model.Vote> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2SeasonRating.Model.Vote).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.SeasonName,
+                this.SessionName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2SeasonRating.Model.Vote>(
                         (null as Gs2.Gs2SeasonRating.Model.Vote).CacheParentKey(
                             this.NamespaceName,

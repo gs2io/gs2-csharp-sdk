@@ -192,6 +192,16 @@ namespace Gs2.Gs2Enhance.Domain.Model
         public async Task<Gs2.Gs2Enhance.Model.UnleashRateModelMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Enhance.Model.UnleashRateModelMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.RateName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Enhance.Model.UnleashRateModelMaster>(
                         (null as Gs2.Gs2Enhance.Model.UnleashRateModelMaster).CacheParentKey(
                             this.NamespaceName,

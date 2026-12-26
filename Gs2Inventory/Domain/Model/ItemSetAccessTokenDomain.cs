@@ -331,7 +331,8 @@ namespace Gs2.Gs2Inventory.Domain.Model
         #endif
         {
             if (this.ItemSetName == null) {
-                var (value, find) = (null as Gs2.Gs2Inventory.Model.ItemSet[]).GetCache(
+                // Read without the lock first: a cached value does not need to wait for anyone.
+                var (cached, isCached) = (null as Gs2.Gs2Inventory.Model.ItemSet[]).GetCache(
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
@@ -339,23 +340,47 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     this.ItemName,
                     this.AccessToken?.TimeOffset
                 );
-                if (find) {
-                    return value ?? Array.Empty<Gs2.Gs2Inventory.Model.ItemSet>();
+                if (isCached) {
+                    return cached ?? Array.Empty<Gs2.Gs2Inventory.Model.ItemSet>();
                 }
-                return await (null as Gs2.Gs2Inventory.Model.ItemSet[]).FetchAsync(
-                    this._gs2.Cache,
-                    this.NamespaceName,
-                    this.UserId,
-                    this.InventoryName,
-                    this.ItemName,
-                    this.AccessToken?.TimeOffset,
-                    () => this.GetAsync(
-                        new GetItemSetRequest()
-                    )
-                );
+                using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Inventory.Model.ItemSet[]>(
+                            (null as Gs2.Gs2Inventory.Model.ItemSet[]).CacheParentKey(
+                                this.NamespaceName,
+                                this.UserId,
+                                this.InventoryName,
+                                this.AccessToken?.TimeOffset
+                            ),
+                            (null as Gs2.Gs2Inventory.Model.ItemSet[]).CacheKey(
+                                this.ItemName
+                            )
+                        ).LockAsync()) {
+                    var (value, find) = (null as Gs2.Gs2Inventory.Model.ItemSet[]).GetCache(
+                        this._gs2.Cache,
+                        this.NamespaceName,
+                        this.UserId,
+                        this.InventoryName,
+                        this.ItemName,
+                        this.AccessToken?.TimeOffset
+                    );
+                    if (find) {
+                        return value ?? Array.Empty<Gs2.Gs2Inventory.Model.ItemSet>();
+                    }
+                    return await (null as Gs2.Gs2Inventory.Model.ItemSet[]).FetchAsync(
+                        this._gs2.Cache,
+                        this.NamespaceName,
+                        this.UserId,
+                        this.InventoryName,
+                        this.ItemName,
+                        this.AccessToken?.TimeOffset,
+                        () => this.GetAsync(
+                            new GetItemSetRequest()
+                        )
+                    );
+                }
             }
             else {
-                var (value, find) = (null as Gs2.Gs2Inventory.Model.ItemSet).GetCache(
+                // Read without the lock first: a cached value does not need to wait for anyone.
+                var (cached, isCached) = (null as Gs2.Gs2Inventory.Model.ItemSet).GetCache(
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
@@ -364,21 +389,46 @@ namespace Gs2.Gs2Inventory.Domain.Model
                     this.ItemSetName,
                     this.AccessToken?.TimeOffset
                 );
-                if (find) {
-                    return value != null ? new []{ value } : Array.Empty<Gs2.Gs2Inventory.Model.ItemSet>();
+                if (isCached) {
+                    return cached != null ? new []{ cached } : Array.Empty<Gs2.Gs2Inventory.Model.ItemSet>();
                 }
-                return await (null as Gs2.Gs2Inventory.Model.ItemSet).FetchAsync(
-                    this._gs2.Cache,
-                    this.NamespaceName,
-                    this.UserId,
-                    this.InventoryName,
-                    this.ItemName,
-                    this.ItemSetName,
-                    this.AccessToken?.TimeOffset,
-                    () => this.GetAsync(
-                        new GetItemSetRequest()
-                    )
-                );
+                using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Inventory.Model.ItemSet>(
+                            (null as Gs2.Gs2Inventory.Model.ItemSet).CacheParentKey(
+                                this.NamespaceName,
+                                this.UserId,
+                                this.InventoryName,
+                                this.AccessToken?.TimeOffset
+                            ),
+                            (null as Gs2.Gs2Inventory.Model.ItemSet).CacheKey(
+                                this.ItemName,
+                                this.ItemSetName
+                            )
+                        ).LockAsync()) {
+                    var (value, find) = (null as Gs2.Gs2Inventory.Model.ItemSet).GetCache(
+                        this._gs2.Cache,
+                        this.NamespaceName,
+                        this.UserId,
+                        this.InventoryName,
+                        this.ItemName,
+                        this.ItemSetName,
+                        this.AccessToken?.TimeOffset
+                    );
+                    if (find) {
+                        return value != null ? new []{ value } : Array.Empty<Gs2.Gs2Inventory.Model.ItemSet>();
+                    }
+                    return await (null as Gs2.Gs2Inventory.Model.ItemSet).FetchAsync(
+                        this._gs2.Cache,
+                        this.NamespaceName,
+                        this.UserId,
+                        this.InventoryName,
+                        this.ItemName,
+                        this.ItemSetName,
+                        this.AccessToken?.TimeOffset,
+                        () => this.GetAsync(
+                            new GetItemSetRequest()
+                        )
+                    );
+                }
             }
         }
 

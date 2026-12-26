@@ -160,6 +160,16 @@ namespace Gs2.Gs2Realtime.Domain.Model
         public async Task<Gs2.Gs2Realtime.Model.Room> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Realtime.Model.Room).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.RoomName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Realtime.Model.Room>(
                         (null as Gs2.Gs2Realtime.Model.Room).CacheParentKey(
                             this.NamespaceName,

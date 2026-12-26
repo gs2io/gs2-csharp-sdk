@@ -193,6 +193,16 @@ namespace Gs2.Gs2Key.Domain.Model
         public async Task<Gs2.Gs2Key.Model.GitHubApiKey> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Key.Model.GitHubApiKey).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.ApiKeyName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Key.Model.GitHubApiKey>(
                         (null as Gs2.Gs2Key.Model.GitHubApiKey).CacheParentKey(
                             this.NamespaceName,

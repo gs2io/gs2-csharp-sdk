@@ -180,6 +180,18 @@ namespace Gs2.Gs2Showcase.Domain.Model
         public async Task<Gs2.Gs2Showcase.Model.RandomDisplayItem> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Showcase.Model.RandomDisplayItem).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.ShowcaseName,
+                this.DisplayItemName,
+                this.AccessToken?.TimeOffset
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Showcase.Model.RandomDisplayItem>(
                         (null as Gs2.Gs2Showcase.Model.RandomDisplayItem).CacheParentKey(
                             this.NamespaceName,

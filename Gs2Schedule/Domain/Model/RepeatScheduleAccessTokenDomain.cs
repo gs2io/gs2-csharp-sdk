@@ -142,7 +142,8 @@ namespace Gs2.Gs2Schedule.Domain.Model
         public async Task<Gs2.Gs2Schedule.Model.RepeatSchedule> ModelAsync()
         #endif
         {
-            var (value, find) = (null as Gs2.Gs2Schedule.Model.RepeatSchedule).GetCache(
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Schedule.Model.RepeatSchedule).GetCache(
                 this._gs2.Cache,
                 this.NamespaceName,
                 this.UserId,
@@ -150,20 +151,43 @@ namespace Gs2.Gs2Schedule.Domain.Model
                 this.InSchedule ?? true,
                 this.AccessToken?.TimeOffset
             );
-            if (find) {
-                return value;
+            if (isCached) {
+                return cached;
             }
-            return await (null as Gs2.Gs2Schedule.Model.RepeatSchedule).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.EventName,
-                this.InSchedule ?? true,
-                this.AccessToken?.TimeOffset,
-                () => this.GetAsync(
-                    new GetEventRequest()
-                )
-            );
+            using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Schedule.Model.RepeatSchedule>(
+                        (null as Gs2.Gs2Schedule.Model.RepeatSchedule).CacheParentKey(
+                            this.NamespaceName,
+                            this.UserId,
+                            this.InSchedule ?? true,
+                            this.AccessToken?.TimeOffset
+                        ),
+                        (null as Gs2.Gs2Schedule.Model.RepeatSchedule).CacheKey(
+                            this.EventName
+                        )
+                    ).LockAsync()) {
+                var (value, find) = (null as Gs2.Gs2Schedule.Model.RepeatSchedule).GetCache(
+                    this._gs2.Cache,
+                    this.NamespaceName,
+                    this.UserId,
+                    this.EventName,
+                    this.InSchedule ?? true,
+                    this.AccessToken?.TimeOffset
+                );
+                if (find) {
+                    return value;
+                }
+                return await (null as Gs2.Gs2Schedule.Model.RepeatSchedule).FetchAsync(
+                    this._gs2.Cache,
+                    this.NamespaceName,
+                    this.UserId,
+                    this.EventName,
+                    this.InSchedule ?? true,
+                    this.AccessToken?.TimeOffset,
+                    () => this.GetAsync(
+                        new GetEventRequest()
+                    )
+                );
+            }
         }
 
         #if UNITY_2017_1_OR_NEWER

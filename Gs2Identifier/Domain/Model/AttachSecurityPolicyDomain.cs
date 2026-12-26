@@ -192,6 +192,15 @@ namespace Gs2.Gs2Identifier.Domain.Model
         public async Task<Gs2.Gs2Identifier.Model.AttachSecurityPolicy> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Identifier.Model.AttachSecurityPolicy).GetCache(
+                this._gs2.Cache,
+                this.UserName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Identifier.Model.AttachSecurityPolicy>(
                         (null as Gs2.Gs2Identifier.Model.AttachSecurityPolicy).CacheParentKey(
                             this.UserName,

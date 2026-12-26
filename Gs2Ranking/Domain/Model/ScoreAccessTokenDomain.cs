@@ -135,25 +135,52 @@ namespace Gs2.Gs2Ranking.Domain.Model
         public async Task<Gs2.Gs2Ranking.Model.Score> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Ranking.Model.Score).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
 /* diff --- start
+                this.UserId,
+ diff --- end */
+                this.ScorerUserId, /* diff +++ */
+                this.CategoryName,
+/* diff --- start
+                this.ScorerUserId,
+ diff --- end */
+                this.UniqueId,
+                this.AccessToken?.TimeOffset
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Ranking.Model.Score>(
                         (null as Gs2.Gs2Ranking.Model.Score).CacheParentKey(
                             this.NamespaceName,
+/* diff --- start
                             this.UserId,
+ diff --- end */
+                            this.ScorerUserId, /* diff +++ */
                             this.AccessToken?.TimeOffset
                         ),
                         (null as Gs2.Gs2Ranking.Model.Score).CacheKey(
                             this.CategoryName,
+/* diff --- start
                             this.ScorerUserId,
+ diff --- end */
                             this.UniqueId
                         )
                     ).LockAsync()) {
                 var (value, find) = (null as Gs2.Gs2Ranking.Model.Score).GetCache(
                     this._gs2.Cache,
                     this.NamespaceName,
+/* diff --- start
                     this.UserId,
+ diff --- end */
+                    this.ScorerUserId, /* diff +++ */
                     this.CategoryName,
+/* diff --- start
                     this.ScorerUserId,
+ diff --- end */
                     this.UniqueId,
                     this.AccessToken?.TimeOffset
                 );
@@ -163,42 +190,21 @@ namespace Gs2.Gs2Ranking.Domain.Model
                 return await (null as Gs2.Gs2Ranking.Model.Score).FetchAsync(
                     this._gs2.Cache,
                     this.NamespaceName,
+/* diff --- start
                     this.UserId,
+ diff --- end */
+                    this.ScorerUserId, /* diff +++ */
                     this.CategoryName,
+/* diff --- start
                     this.ScorerUserId,
+ diff --- end */
                     this.UniqueId,
                     this.AccessToken?.TimeOffset,
                     () => this.GetAsync(
                         new GetScoreRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Ranking.Model.Score).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.ScorerUserId,
-                this.CategoryName,
-                this.UniqueId,
-                AccessToken?.TimeOffset
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Ranking.Model.Score).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.ScorerUserId,
-                this.CategoryName,
-                this.UniqueId,
-                AccessToken?.TimeOffset,
-                () => this.GetAsync(
-                    new GetScoreRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

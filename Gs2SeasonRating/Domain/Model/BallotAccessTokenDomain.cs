@@ -168,73 +168,87 @@ namespace Gs2.Gs2SeasonRating.Domain.Model
         public async Task<Gs2.Gs2SeasonRating.Model.SignedBallot> ModelAsync() /* diff +++ */
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+/* diff --- start
+            var (cached, isCached) = (null as Gs2.Gs2SeasonRating.Model.Ballot).GetCache(
+ diff --- end */
+            var (cached, isCached) = (null as Gs2.Gs2SeasonRating.Model.SignedBallot).GetCache( /* diff +++ */
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.SeasonName,
+                this.SessionName,
+/* diff --- start
+                this.NumberOfPlayer,
+                this.KeyId,
+ diff --- end */
+                this.AccessToken?.TimeOffset
+            );
+            if (isCached) {
+                return cached;
+            }
 /* diff --- start
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2SeasonRating.Model.Ballot>(
                         (null as Gs2.Gs2SeasonRating.Model.Ballot).CacheParentKey(
+ diff --- end */
+/* diff +++ start */
+            using (await this._gs2.Cache.GetLockObject<Gs2.Gs2SeasonRating.Model.SignedBallot>(
+                        (null as Gs2.Gs2SeasonRating.Model.SignedBallot).CacheParentKey(
+/* diff +++ end */
                             this.NamespaceName,
                             this.UserId,
                             this.AccessToken?.TimeOffset
                         ),
+/* diff --- start
                         (null as Gs2.Gs2SeasonRating.Model.Ballot).CacheKey(
+ diff --- end */
+                        (null as Gs2.Gs2SeasonRating.Model.SignedBallot).CacheKey( /* diff +++ */
                             this.SeasonName,
+/* diff --- start
                             this.SessionName,
                             this.NumberOfPlayer,
                             this.KeyId
+ diff --- end */
+                            this.SessionName /* diff +++ */
                         )
                     ).LockAsync()) {
+/* diff --- start
                 var (value, find) = (null as Gs2.Gs2SeasonRating.Model.Ballot).GetCache(
+ diff --- end */
+                var (value, find) = (null as Gs2.Gs2SeasonRating.Model.SignedBallot).GetCache( /* diff +++ */
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
                     this.SeasonName,
                     this.SessionName,
+/* diff --- start
                     this.NumberOfPlayer,
                     this.KeyId,
+ diff --- end */
                     this.AccessToken?.TimeOffset
                 );
                 if (find) {
                     return value;
                 }
+/* diff --- start
                 return await (null as Gs2.Gs2SeasonRating.Model.Ballot).FetchAsync(
+ diff --- end */
+                return await (null as Gs2.Gs2SeasonRating.Model.SignedBallot).FetchAsync( /* diff +++ */
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
                     this.SeasonName,
                     this.SessionName,
+/* diff --- start
                     this.NumberOfPlayer,
                     this.KeyId,
+ diff --- end */
                     this.AccessToken?.TimeOffset,
                     () => this.GetAsync(
                         new GetBallotRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2SeasonRating.Model.SignedBallot).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.SeasonName,
-                this.SessionName,
-                this.AccessToken?.TimeOffset
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2SeasonRating.Model.SignedBallot).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.SeasonName,
-                this.SessionName,
-                this.AccessToken?.TimeOffset,
-                () => this.GetAsync(
-                    new GetBallotRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

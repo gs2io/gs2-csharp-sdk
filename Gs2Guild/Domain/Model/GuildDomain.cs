@@ -715,27 +715,49 @@ namespace Gs2.Gs2Guild.Domain.Model
         #endif
             AccessToken accessToken
         ) {
-            var (value, find) = (null as Gs2.Gs2Guild.Model.Guild).GetCache(
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Guild.Model.Guild).GetCache(
                 this._gs2.Cache,
                 this.NamespaceName,
                 this.GuildModelName,
                 this.GuildName,
                 null
             );
-            if (find) {
-                return value;
+            if (isCached) {
+                return cached;
             }
-            return await (null as Gs2.Gs2Guild.Model.Guild).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.GuildModelName,
-                this.GuildName,
-                null,
-                () => this.GetAsync(
-                    new GetGuildRequest()
-                        .WithAccessToken(accessToken.Token)
-                )
-            );
+            using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Guild.Model.Guild>(
+                        (null as Gs2.Gs2Guild.Model.Guild).CacheParentKey(
+                            this.NamespaceName,
+                            null
+                        ),
+                        (null as Gs2.Gs2Guild.Model.Guild).CacheKey(
+                            this.GuildModelName,
+                            this.GuildName
+                        )
+                    ).LockAsync()) {
+                var (value, find) = (null as Gs2.Gs2Guild.Model.Guild).GetCache(
+                    this._gs2.Cache,
+                    this.NamespaceName,
+                    this.GuildModelName,
+                    this.GuildName,
+                    null
+                );
+                if (find) {
+                    return value;
+                }
+                return await (null as Gs2.Gs2Guild.Model.Guild).FetchAsync(
+                    this._gs2.Cache,
+                    this.NamespaceName,
+                    this.GuildModelName,
+                    this.GuildName,
+                    null,
+                    () => this.GetAsync(
+                        new GetGuildRequest()
+                            .WithAccessToken(accessToken.Token)
+                    )
+                );
+            }
         }
 
         #if UNITY_2017_1_OR_NEWER

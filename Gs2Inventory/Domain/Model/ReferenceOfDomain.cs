@@ -248,7 +248,20 @@ namespace Gs2.Gs2Inventory.Domain.Model
         public async Task<string> ModelAsync()
         #endif
         {
-/* diff --- start
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Inventory.Model.ReferenceOf).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.InventoryName,
+                this.ItemName,
+                this.ItemSetName,
+                this.ReferenceOf,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<string>(
                         (null as Gs2.Gs2Inventory.Model.ReferenceOf).CacheParentKey(
                             this.NamespaceName,
@@ -288,37 +301,7 @@ namespace Gs2.Gs2Inventory.Domain.Model
                         new GetReferenceOfByUserIdRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Inventory.Model.ReferenceOf).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.InventoryName,
-                this.ItemName,
-                this.ItemSetName,
-                this.ReferenceOf,
-                null
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Inventory.Model.ReferenceOf).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.InventoryName,
-                this.ItemName,
-                this.ItemSetName,
-                this.ReferenceOf,
-                null,
-                () => this.GetAsync(
-                    new GetReferenceOfByUserIdRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

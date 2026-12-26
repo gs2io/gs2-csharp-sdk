@@ -249,6 +249,15 @@ namespace Gs2.Gs2Mission.Domain.Model
         public async Task<Gs2.Gs2Mission.Model.CurrentMissionMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Mission.Model.CurrentMissionMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Mission.Model.CurrentMissionMaster>(
                         (null as Gs2.Gs2Mission.Model.CurrentMissionMaster).CacheParentKey(
                             this.NamespaceName,

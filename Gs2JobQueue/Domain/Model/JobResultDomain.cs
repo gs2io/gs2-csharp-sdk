@@ -135,7 +135,21 @@ namespace Gs2.Gs2JobQueue.Domain.Model
         public async Task<Gs2.Gs2JobQueue.Model.JobResult> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2JobQueue.Model.JobResult).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.JobName,
 /* diff --- start
+                this.TryNumber,
+ diff --- end */
+                this.TryNumber ?? default, /* diff +++ */
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2JobQueue.Model.JobResult>(
                         (null as Gs2.Gs2JobQueue.Model.JobResult).CacheParentKey(
                             this.NamespaceName,
@@ -144,7 +158,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                             null
                         ),
                         (null as Gs2.Gs2JobQueue.Model.JobResult).CacheKey(
+/* diff --- start
                             this.TryNumber
+ diff --- end */
+                            this.TryNumber ?? default /* diff +++ */
                         )
                     ).LockAsync()) {
                 var (value, find) = (null as Gs2.Gs2JobQueue.Model.JobResult).GetCache(
@@ -152,7 +169,10 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                     this.NamespaceName,
                     this.UserId,
                     this.JobName,
+/* diff --- start
                     this.TryNumber,
+ diff --- end */
+                    this.TryNumber ?? default, /* diff +++ */
                     null
                 );
                 if (find) {
@@ -163,38 +183,16 @@ namespace Gs2.Gs2JobQueue.Domain.Model
                     this.NamespaceName,
                     this.UserId,
                     this.JobName,
+/* diff --- start
                     this.TryNumber,
+ diff --- end */
+                    this.TryNumber ?? default, /* diff +++ */
                     null,
                     () => this.GetAsync(
                         new GetJobResultByUserIdRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2JobQueue.Model.JobResult).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.JobName,
-                this.TryNumber ?? default,
-                null
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2JobQueue.Model.JobResult).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.JobName,
-                this.TryNumber ?? default,
-                null,
-                () => this.GetAsync(
-                    new GetJobResultByUserIdRequest()
-                )
-            );
         }
 
 #if UNITY_2017_1_OR_NEWER

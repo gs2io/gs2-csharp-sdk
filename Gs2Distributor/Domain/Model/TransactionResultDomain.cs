@@ -131,7 +131,17 @@ namespace Gs2.Gs2Distributor.Domain.Model
         public async Task<Gs2.Gs2Distributor.Model.TransactionResult> ModelAsync()
         #endif
         {
-/* diff --- start
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Distributor.Model.TransactionResult).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.TransactionId,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Distributor.Model.TransactionResult>(
                         (null as Gs2.Gs2Distributor.Model.TransactionResult).CacheParentKey(
                             this.NamespaceName,
@@ -162,30 +172,7 @@ namespace Gs2.Gs2Distributor.Domain.Model
                         new GetTransactionResultByUserIdRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Distributor.Model.TransactionResult).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.TransactionId,
-                null
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Distributor.Model.TransactionResult).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.TransactionId,
-                null,
-                () => this.GetAsync(
-                    new GetTransactionResultByUserIdRequest()
-                )
-            );
         }
 
         #if UNITY_2017_1_OR_NEWER

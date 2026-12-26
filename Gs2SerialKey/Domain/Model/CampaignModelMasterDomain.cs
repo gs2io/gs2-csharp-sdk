@@ -192,6 +192,16 @@ namespace Gs2.Gs2SerialKey.Domain.Model
         public async Task<Gs2.Gs2SerialKey.Model.CampaignModelMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2SerialKey.Model.CampaignModelMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.CampaignModelName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2SerialKey.Model.CampaignModelMaster>(
                         (null as Gs2.Gs2SerialKey.Model.CampaignModelMaster).CacheParentKey(
                             this.NamespaceName,

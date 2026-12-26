@@ -192,6 +192,16 @@ namespace Gs2.Gs2Formation.Domain.Model
         public async Task<Gs2.Gs2Formation.Model.PropertyFormModelMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Formation.Model.PropertyFormModelMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.PropertyFormModelName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Formation.Model.PropertyFormModelMaster>(
                         (null as Gs2.Gs2Formation.Model.PropertyFormModelMaster).CacheParentKey(
                             this.NamespaceName,

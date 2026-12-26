@@ -204,6 +204,18 @@ namespace Gs2.Gs2Guild.Domain.Model
         public async Task<Gs2.Gs2Guild.Model.ReceiveMemberRequest> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Guild.Model.ReceiveMemberRequest).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.GuildModelName,
+                this.GuildName,
+                this.FromUserId,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Guild.Model.ReceiveMemberRequest>(
                         (null as Gs2.Gs2Guild.Model.ReceiveMemberRequest).CacheParentKey(
                             this.NamespaceName,

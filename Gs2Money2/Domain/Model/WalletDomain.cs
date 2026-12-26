@@ -200,7 +200,20 @@ namespace Gs2.Gs2Money2.Domain.Model
         public async Task<Gs2.Gs2Money2.Model.Wallet> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Money2.Model.Wallet).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
 /* diff --- start
+                this.Slot,
+ diff --- end */
+                this.Slot ?? default, /* diff +++ */
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Money2.Model.Wallet>(
                         (null as Gs2.Gs2Money2.Model.Wallet).CacheParentKey(
                             this.NamespaceName,
@@ -208,14 +221,20 @@ namespace Gs2.Gs2Money2.Domain.Model
                             null
                         ),
                         (null as Gs2.Gs2Money2.Model.Wallet).CacheKey(
+/* diff --- start
                             this.Slot
+ diff --- end */
+                            this.Slot ?? default /* diff +++ */
                         )
                     ).LockAsync()) {
                 var (value, find) = (null as Gs2.Gs2Money2.Model.Wallet).GetCache(
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
+/* diff --- start
                     this.Slot,
+ diff --- end */
+                    this.Slot ?? default, /* diff +++ */
                     null
                 );
                 if (find) {
@@ -225,37 +244,16 @@ namespace Gs2.Gs2Money2.Domain.Model
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
+/* diff --- start
                     this.Slot,
+ diff --- end */
+                    this.Slot ?? default, /* diff +++ */
                     null,
                     () => this.GetAsync(
                         new GetWalletByUserIdRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Money2.Model.Wallet).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.Slot ?? default,
-                null
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Money2.Model.Wallet).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.Slot ?? default,
-                null,
-                () => this.GetAsync(
-                    new GetWalletByUserIdRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

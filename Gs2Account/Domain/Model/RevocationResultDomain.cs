@@ -126,6 +126,16 @@ namespace Gs2.Gs2Account.Domain.Model
         public async Task<Gs2.Gs2Account.Model.RevocationResult> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Account.Model.RevocationResult).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.ScheduleKey,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Account.Model.RevocationResult>(
                         (null as Gs2.Gs2Account.Model.RevocationResult).CacheParentKey(
                             this.NamespaceName,

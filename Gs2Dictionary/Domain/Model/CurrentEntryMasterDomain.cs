@@ -249,6 +249,15 @@ namespace Gs2.Gs2Dictionary.Domain.Model
         public async Task<Gs2.Gs2Dictionary.Model.CurrentEntryMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Dictionary.Model.CurrentEntryMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Dictionary.Model.CurrentEntryMaster>(
                         (null as Gs2.Gs2Dictionary.Model.CurrentEntryMaster).CacheParentKey(
                             this.NamespaceName,

@@ -249,6 +249,15 @@ namespace Gs2.Gs2Idle.Domain.Model
         public async Task<Gs2.Gs2Idle.Model.CurrentCategoryMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Idle.Model.CurrentCategoryMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Idle.Model.CurrentCategoryMaster>(
                         (null as Gs2.Gs2Idle.Model.CurrentCategoryMaster).CacheParentKey(
                             this.NamespaceName,

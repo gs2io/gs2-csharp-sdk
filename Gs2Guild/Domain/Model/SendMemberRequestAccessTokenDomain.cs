@@ -133,15 +133,29 @@ namespace Gs2.Gs2Guild.Domain.Model
         public async Task<Gs2.Gs2Guild.Model.SendMemberRequest> ModelAsync()
         #endif
         {
-/* diff --- start
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Guild.Model.SendMemberRequest).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.GuildModelName,
+                this.GuildName,
+                this.AccessToken?.TimeOffset
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Guild.Model.SendMemberRequest>(
                         (null as Gs2.Gs2Guild.Model.SendMemberRequest).CacheParentKey(
                             this.NamespaceName,
+                            this.GuildModelName, /* diff +++ */
                             this.UserId,
                             this.AccessToken?.TimeOffset
                         ),
                         (null as Gs2.Gs2Guild.Model.SendMemberRequest).CacheKey(
+/* diff --- start
                             this.GuildModelName,
+ diff --- end */
                             this.GuildName
                         )
                     ).LockAsync()) {
@@ -167,33 +181,7 @@ namespace Gs2.Gs2Guild.Domain.Model
                         new GetSendRequestRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Guild.Model.SendMemberRequest).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.GuildModelName,
-                this.GuildName,
-                this.AccessToken?.TimeOffset
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Guild.Model.SendMemberRequest).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.GuildModelName,
-                this.GuildName,
-                this.AccessToken?.TimeOffset,
-                () => this.GetAsync(
-                    new GetSendRequestRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

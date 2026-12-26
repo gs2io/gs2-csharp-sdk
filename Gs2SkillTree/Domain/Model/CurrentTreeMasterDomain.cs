@@ -249,6 +249,15 @@ namespace Gs2.Gs2SkillTree.Domain.Model
         public async Task<Gs2.Gs2SkillTree.Model.CurrentTreeMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2SkillTree.Model.CurrentTreeMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2SkillTree.Model.CurrentTreeMaster>(
                         (null as Gs2.Gs2SkillTree.Model.CurrentTreeMaster).CacheParentKey(
                             this.NamespaceName,

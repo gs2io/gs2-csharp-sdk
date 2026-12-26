@@ -878,6 +878,15 @@ namespace Gs2.Gs2Showcase.Domain.Model
         public async Task<Gs2.Gs2Showcase.Model.Namespace> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Showcase.Model.Namespace).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Showcase.Model.Namespace>(
                         (null as Gs2.Gs2Showcase.Model.Namespace).CacheParentKey(
                             null

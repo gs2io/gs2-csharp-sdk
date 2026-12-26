@@ -175,73 +175,87 @@ namespace Gs2.Gs2Matchmaking.Domain.Model
         public async Task<Gs2.Gs2Matchmaking.Model.SignedBallot> ModelAsync() /* diff +++ */
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+/* diff --- start
+            var (cached, isCached) = (null as Gs2.Gs2Matchmaking.Model.Ballot).GetCache(
+ diff --- end */
+            var (cached, isCached) = (null as Gs2.Gs2Matchmaking.Model.SignedBallot).GetCache( /* diff +++ */
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.UserId,
+                this.RatingName,
+                this.GatheringName,
+/* diff --- start
+                this.NumberOfPlayer,
+                this.KeyId,
+ diff --- end */
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
 /* diff --- start
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Matchmaking.Model.Ballot>(
                         (null as Gs2.Gs2Matchmaking.Model.Ballot).CacheParentKey(
+ diff --- end */
+/* diff +++ start */
+            using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Matchmaking.Model.SignedBallot>(
+                        (null as Gs2.Gs2Matchmaking.Model.SignedBallot).CacheParentKey(
+/* diff +++ end */
                             this.NamespaceName,
                             this.UserId,
                             null
                         ),
+/* diff --- start
                         (null as Gs2.Gs2Matchmaking.Model.Ballot).CacheKey(
+ diff --- end */
+                        (null as Gs2.Gs2Matchmaking.Model.SignedBallot).CacheKey( /* diff +++ */
                             this.RatingName,
+/* diff --- start
                             this.GatheringName,
                             this.NumberOfPlayer,
                             this.KeyId
+ diff --- end */
+                            this.GatheringName /* diff +++ */
                         )
                     ).LockAsync()) {
+/* diff --- start
                 var (value, find) = (null as Gs2.Gs2Matchmaking.Model.Ballot).GetCache(
+ diff --- end */
+                var (value, find) = (null as Gs2.Gs2Matchmaking.Model.SignedBallot).GetCache( /* diff +++ */
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
                     this.RatingName,
                     this.GatheringName,
+/* diff --- start
                     this.NumberOfPlayer,
                     this.KeyId,
+ diff --- end */
                     null
                 );
                 if (find) {
                     return value;
                 }
+/* diff --- start
                 return await (null as Gs2.Gs2Matchmaking.Model.Ballot).FetchAsync(
+ diff --- end */
+                return await (null as Gs2.Gs2Matchmaking.Model.SignedBallot).FetchAsync( /* diff +++ */
                     this._gs2.Cache,
                     this.NamespaceName,
                     this.UserId,
                     this.RatingName,
                     this.GatheringName,
+/* diff --- start
                     this.NumberOfPlayer,
                     this.KeyId,
+ diff --- end */
                     null,
                     () => this.GetAsync(
                         new GetBallotByUserIdRequest()
                     )
                 );
- diff --- end */
-/* diff +++ start */
-            var (value, find) = (null as Gs2.Gs2Matchmaking.Model.SignedBallot).GetCache(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.RatingName,
-                this.GatheringName,
-                null
-            );
-            if (find) {
-                return value;
-/* diff +++ end */
             }
-/* diff +++ start */
-            return await (null as Gs2.Gs2Matchmaking.Model.SignedBallot).FetchAsync(
-                this._gs2.Cache,
-                this.NamespaceName,
-                this.UserId,
-                this.RatingName,
-                this.GatheringName,
-                null,
-                () => this.GetAsync(
-                    new GetBallotByUserIdRequest()
-                )
-            );
-/* diff +++ end */
         }
 
         #if UNITY_2017_1_OR_NEWER

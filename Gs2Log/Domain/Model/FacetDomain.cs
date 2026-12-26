@@ -90,6 +90,14 @@ namespace Gs2.Gs2Log.Domain.Model
         public async Task<Gs2.Gs2Log.Model.Facet> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Log.Model.Facet).GetCache(
+                this._gs2.Cache,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Log.Model.Facet>(
                         (null as Gs2.Gs2Log.Model.Facet).CacheParentKey(
                             null

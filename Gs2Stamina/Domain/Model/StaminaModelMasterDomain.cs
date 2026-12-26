@@ -192,6 +192,16 @@ namespace Gs2.Gs2Stamina.Domain.Model
         public async Task<Gs2.Gs2Stamina.Model.StaminaModelMaster> ModelAsync()
         #endif
         {
+            // Read without the lock first: a cached value does not need to wait for anyone.
+            var (cached, isCached) = (null as Gs2.Gs2Stamina.Model.StaminaModelMaster).GetCache(
+                this._gs2.Cache,
+                this.NamespaceName,
+                this.StaminaName,
+                null
+            );
+            if (isCached) {
+                return cached;
+            }
             using (await this._gs2.Cache.GetLockObject<Gs2.Gs2Stamina.Model.StaminaModelMaster>(
                         (null as Gs2.Gs2Stamina.Model.StaminaModelMaster).CacheParentKey(
                             this.NamespaceName,
