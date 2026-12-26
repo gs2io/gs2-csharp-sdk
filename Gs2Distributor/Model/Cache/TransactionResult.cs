@@ -252,16 +252,21 @@ namespace Gs2.Gs2Distributor.Model.Cache
             );
 
             foreach (var acquireAction in self?.AcquireResults ?? Array.Empty<AcquireActionResult>()) {
-                var data = JsonMapper.ToObject(acquireAction.AcquireResult);
-                if (data.ContainsKey("transactionResult")) {
-                    JsonMapper.ToObject<TransactionResult>(data["transactionResult"].ToJson()).PutCache(
-                        cache,
-                        namespaceName,
-                        userId,
-                        acquireAction.Action,
-                        timeOffset
-                    );
+                if (string.IsNullOrEmpty(acquireAction.AcquireResult)) {
+                    continue;
                 }
+                var data = JsonMapper.ToObject(acquireAction.AcquireResult);
+                var nested = data.ContainsKey("transactionResult") ? TransactionResult.FromJson(data["transactionResult"]) : null;
+                if (nested?.TransactionId == null) {
+                    continue;
+                }
+                nested.PutCache(
+                    cache,
+                    namespaceName,
+                    userId,
+                    nested.TransactionId,
+                    timeOffset
+                );
             }
         }
         
