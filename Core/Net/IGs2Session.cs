@@ -26,6 +26,10 @@ namespace Gs2.Core.Net
     {
         RequestTrackingState GetRequestTrackingState(IGs2SessionRequest request);
         void Forget(IGs2SessionRequest request);
+#if !UNITY_2017_1_OR_NEWER
+        /// <summary>Completes once the request is no longer pending, or when the session starts closing.</summary>
+        Task WhenSettled(IGs2SessionRequest request);
+#endif
     }
 
     public interface IGs2Session

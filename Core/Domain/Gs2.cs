@@ -38,7 +38,7 @@ namespace Gs2.Core.Domain
         };
 
         public static int DefaultCacheMinutes = 60;
-        private DateTime _lastPingAt = DateTime.Now;
+        private DateTime _lastPingAt = DateTime.UtcNow;
 
         private readonly CacheDatabase _cache;
         private readonly JobQueueDomain _jobQueueDomain;
@@ -821,10 +821,10 @@ namespace Gs2.Core.Domain
             AccessToken accessToken
         )
         {
-            if (DateTime.Now - _lastPingAt > TimeSpan.FromMinutes(5))
+            if (DateTime.UtcNow - _lastPingAt > TimeSpan.FromMinutes(5))
             {
                 _webSocketSession?.Ping();
-                _lastPingAt = DateTime.Now;
+                _lastPingAt = DateTime.UtcNow;
             }
 
             await this.Distributor.DispatchAsync(
@@ -854,10 +854,10 @@ namespace Gs2.Core.Domain
             string userId
         )
         {
-            if (DateTime.Now - _lastPingAt > TimeSpan.FromMinutes(5))
+            if (DateTime.UtcNow - _lastPingAt > TimeSpan.FromMinutes(5))
             {
                 _webSocketSession?.Ping();
-                _lastPingAt = DateTime.Now;
+                _lastPingAt = DateTime.UtcNow;
             }
 
             await this.Distributor.DispatchByUserIdAsync(

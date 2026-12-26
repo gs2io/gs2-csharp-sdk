@@ -160,7 +160,7 @@ namespace Gs2.Gs2SerialKey.Domain.SpeculativeExecutor
 
         private static long CurrentTimeMillis(AccessToken accessToken)
         {
-            return UnixTime.ToUnixTime(DateTime.Now) +
+            return UnixTime.ToUnixTime(DateTime.UtcNow) +
                    (long)(accessToken?.TimeOffset ?? 0) * 1000L;
         }
 

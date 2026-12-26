@@ -168,7 +168,7 @@ namespace Gs2.Gs2Account.Model.Cache
                     name
                 ),
                 self,
-                UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
+                UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
             );
         }
 

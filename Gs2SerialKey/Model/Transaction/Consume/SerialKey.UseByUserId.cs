@@ -67,7 +67,7 @@ namespace Gs2.Gs2SerialKey.Model.Transaction
 /* diff +++ start */
             return self.SpeculativeUseAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

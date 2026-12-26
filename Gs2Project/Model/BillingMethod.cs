@@ -90,16 +90,19 @@ namespace Gs2.Gs2Project.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _accountNameRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2:::gs2:account:(?<accountName>.+):billingMethod:(?<billingMethodName>.+)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetAccountNameFromGrn(
             string grn
         )
         {
-            var match = _accountNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["accountName"].Success)
             {
                 return null;
@@ -107,16 +110,11 @@ namespace Gs2.Gs2Project.Model
             return match.Groups["accountName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _billingMethodNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:::gs2:account:(?<accountName>.+):billingMethod:(?<billingMethodName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetBillingMethodNameFromGrn(
             string grn
         )
         {
-            var match = _billingMethodNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["billingMethodName"].Success)
             {
                 return null;

@@ -100,7 +100,7 @@ namespace Gs2.Gs2Idle.Model.Transaction
 /* diff +++ start */
             return self.SpeculativeExecutionAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

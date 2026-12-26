@@ -314,7 +314,7 @@ namespace Gs2.Gs2Inventory.Domain.SpeculativeExecutor
                     ),
                     changed.CacheKey(_inventoryName),
                     changed,
-                    UnixTime.ToUnixTime(DateTime.Now) +
+                    UnixTime.ToUnixTime(DateTime.UtcNow) +
                     1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
                 );
             }
@@ -478,7 +478,7 @@ namespace Gs2.Gs2Inventory.Domain.SpeculativeExecutor
                     return null;
                 }
                 var multiple = aggregate.Item1.Length > 1;
-                var aggregateUpdatedAt = UnixTime.ToUnixTime(DateTime.Now) +
+                var aggregateUpdatedAt = UnixTime.ToUnixTime(DateTime.UtcNow) +
                                          (long)(token.TimeOffset ?? 0) * 1000L;
                 var total = BigInteger.Zero;
                 var names = new HashSet<string>();
@@ -701,7 +701,7 @@ namespace Gs2.Gs2Inventory.Domain.SpeculativeExecutor
                 inventory.Revision.HasValue && inventory.Revision >= 0) {
                 preparedInventory = inventory.ToJson().ToJson();
             }
-            var updatedAt = UnixTime.ToUnixTime(DateTime.Now) +
+            var updatedAt = UnixTime.ToUnixTime(DateTime.UtcNow) +
                             (long)(token.TimeOffset ?? 0) * 1000L;
 
             return new ItemSetCountSpeculativeCommit(

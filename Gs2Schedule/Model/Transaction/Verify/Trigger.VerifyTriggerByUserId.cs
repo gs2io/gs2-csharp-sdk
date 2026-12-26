@@ -37,7 +37,7 @@ namespace Gs2.Gs2Schedule.Model.Transaction
 /* diff +++ start */
             return self.IsExecutable(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

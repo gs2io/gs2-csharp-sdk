@@ -113,7 +113,7 @@ namespace Gs2.Gs2Formation.Model.Transaction
             }
             return self.SpeculativeExecutionAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now),
+                UnixTime.ToUnixTime(DateTime.UtcNow),
                 region,
                 ownerId
             );

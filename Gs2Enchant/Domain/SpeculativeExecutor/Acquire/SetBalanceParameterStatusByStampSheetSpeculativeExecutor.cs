@@ -283,7 +283,7 @@ namespace Gs2.Gs2Enchant.Domain.SpeculativeExecutor
             var parameterName = preparedRequest.ParameterName;
             var propertyId = preparedRequest.PropertyId;
             var timeOffset = preparedAccessToken.TimeOffset;
-            var currentTimeMillis = UnixTime.ToUnixTime(DateTime.Now) +
+            var currentTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow) +
                                     (long)(timeOffset ?? 0) * 1000L;
             var expectedStatusId = string.Join(
                 ":",

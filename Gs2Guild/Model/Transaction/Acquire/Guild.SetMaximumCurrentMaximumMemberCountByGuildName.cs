@@ -137,7 +137,7 @@ namespace Gs2.Gs2Guild.Model.Transaction
             SetMaximumCurrentMaximumMemberCountByGuildNameRequest request,
             GuildModel guildModel
         ) {
-            var now = UnixTime.ToUnixTime(DateTime.Now);
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow);
             return self.SpeculativeExecutionAt(request, guildModel, now);
         }
 

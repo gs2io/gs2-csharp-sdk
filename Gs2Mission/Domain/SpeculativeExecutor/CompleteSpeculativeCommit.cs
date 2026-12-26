@@ -545,7 +545,7 @@ namespace Gs2.Gs2Mission.Domain.SpeculativeExecutor
                 preparedRequest.UserId = preparedAccessToken?.UserId;
             }
             var logicalTimeMillis = Gs2.Core.Util.UnixTime.ToUnixTime(
-                DateTime.Now
+                DateTime.UtcNow
             ) + (long)(preparedAccessToken?.TimeOffset ?? 0) * 1000L;
             var missionTaskNames = new[] {
                 preparedRequest?.MissionTaskName,
@@ -611,7 +611,7 @@ namespace Gs2.Gs2Mission.Domain.SpeculativeExecutor
                 )
                 .ToArray();
             var logicalTimeMillis = Gs2.Core.Util.UnixTime.ToUnixTime(
-                DateTime.Now
+                DateTime.UtcNow
             ) + (long)(preparedAccessToken?.TimeOffset ?? 0) * 1000L;
             return await PrepareAsync(
                 domain,

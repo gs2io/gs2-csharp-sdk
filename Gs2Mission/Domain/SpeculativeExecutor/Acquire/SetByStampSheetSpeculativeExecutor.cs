@@ -181,7 +181,7 @@ namespace Gs2.Gs2Mission.Domain.SpeculativeExecutor
                 cached.Item1.CounterId != expectedId ||
                 cached.Item1.UserId != token.UserId ||
                 cached.Item1.Name != prepared.CounterName) return null;
-            var logicalTimeMillis = UnixTime.ToUnixTime(DateTime.Now) +
+            var logicalTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow) +
                                     (long)(token.TimeOffset ?? 0) * 1000L;
             var values = prepared.Values ?? Array.Empty<ScopedValue>();
             var commit = new CounterMutationSpeculativeCommit(

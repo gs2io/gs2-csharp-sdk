@@ -163,7 +163,7 @@ namespace Gs2.Gs2Guild.Domain.SpeculativeExecutor
                     item.CacheParentKey(_namespaceName, _timeOffset),
                     item.CacheKey(_guildModelName, _guildName),
                     item,
-                    UnixTime.ToUnixTime(DateTime.Now) +
+                    UnixTime.ToUnixTime(DateTime.UtcNow) +
                     1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
                 );
             }

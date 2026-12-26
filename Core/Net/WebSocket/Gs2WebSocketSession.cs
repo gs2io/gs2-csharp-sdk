@@ -152,7 +152,7 @@ namespace Gs2.Core.Net
                     return false;
                 }
                 this._disconnectPendingGeneration = sessionGeneration;
-                this._inflightRequest.Clear();
+                ClearInflightRequests();
                 return true;
             }
         }
@@ -251,7 +251,7 @@ namespace Gs2.Core.Net
                     }
 
                     this._result.Clear();
-                    this._inflightRequest.Clear();
+                    ClearInflightRequests();
                     this._loginRequestTaskId = Gs2SessionTaskId.InvalidId;
                     Volatile.Write(ref this._openError, null);
                     this._session = null;
@@ -529,7 +529,7 @@ namespace Gs2.Core.Net
                             throw new RequestTimeoutException(Array.Empty<RequestError>());
                         }
 
-                        await TaskUtilities.Yield();
+                        await TaskUtilities.PollAsync();
                     }
                 }
                 openingStarted = false;
@@ -579,7 +579,7 @@ namespace Gs2.Core.Net
                         throw new RequestTimeoutException(Array.Empty<RequestError>());
                     }
 
-                    await TaskUtilities.Yield();
+                    await TaskUtilities.PollAsync();
                 }
             }
 
@@ -646,6 +646,7 @@ namespace Gs2.Core.Net
 
                     shouldTransitionToClosed = true;
                     this.State = State.CancellingTasks;
+                    SettleInflightRequests();
                     session = this._session;
                     sessionGeneration = this._sessionGeneration;
                 }
@@ -654,11 +655,11 @@ namespace Gs2.Core.Net
                     var timer = Stopwatch.StartNew();
                     while (!this._inflightRequest.IsEmpty) {
                         if (timer.Elapsed.TotalSeconds >= CloseTimeoutSec) {
-                            this._inflightRequest.Clear();
+                            ClearInflightRequests();
                             break;
                         }
 
-                        await TaskUtilities.Yield();
+                        await TaskUtilities.PollAsync();
                     }
                 }
 
@@ -681,11 +682,11 @@ namespace Gs2.Core.Net
                         while (session.GetState() != WebSocketSession.StateEnum.Closed)
                         {
                             if (timer.Elapsed.TotalSeconds >= CloseTimeoutSec) {
-                                this._inflightRequest.Clear();
+                                ClearInflightRequests();
                                 break;
                             }
 
-                            await TaskUtilities.Yield();
+                            await TaskUtilities.PollAsync();
                         }
                     }
                 }
@@ -803,7 +804,7 @@ namespace Gs2.Core.Net
                 catch (System.Exception exception) {
                     lock (this._stateLock)
                     {
-                        this._inflightRequest.TryRemove(sessionRequest.TaskId, out _);
+                        RemoveInflightRequest(sessionRequest.TaskId);
                     }
                     try
                     {
@@ -910,11 +911,45 @@ namespace Gs2.Core.Net
             }
         }
 
+#if !UNITY_2017_1_OR_NEWER
+        Task IRequestTrackingSession.WhenSettled(IGs2SessionRequest request)
+        {
+            return ((WebSocketSessionRequest)request).Settled;
+        }
+#endif
+
+        private void RemoveInflightRequest(Gs2SessionTaskId taskId)
+        {
+            if (this._inflightRequest.TryRemove(taskId, out var request))
+            {
+                request.Settle();
+            }
+        }
+
+        private void SettleInflightRequests()
+        {
+            foreach (var request in this._inflightRequest.Values)
+            {
+                request.Settle();
+            }
+        }
+
+        private void ClearInflightRequests()
+        {
+            // Settle after removing, so that a waiter never finds its request still pending.
+            var requests = this._inflightRequest.Values;
+            this._inflightRequest.Clear();
+            foreach (var request in requests)
+            {
+                request.Settle();
+            }
+        }
+
         private void ForgetRequest(Gs2SessionTaskId taskId)
         {
             lock (this._stateLock)
             {
-                this._inflightRequest.TryRemove(taskId, out _);
+                RemoveInflightRequest(taskId);
                 this._result.TryRemove(taskId, out _);
             }
         }
@@ -923,7 +958,7 @@ namespace Gs2.Core.Net
         {
             lock (this._stateLock)
             {
-                if (this._inflightRequest.TryRemove(result.Gs2SessionTaskId, out _))
+                if (this._inflightRequest.TryRemove(result.Gs2SessionTaskId, out var request))
                 {
                     try
                     {
@@ -936,6 +971,7 @@ namespace Gs2.Core.Net
                             Error = e,
                         };
                     }
+                    request.Settle();
                 }
             }
         }

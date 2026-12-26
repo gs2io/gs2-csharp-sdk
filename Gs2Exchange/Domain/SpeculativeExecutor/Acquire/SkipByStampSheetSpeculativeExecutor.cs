@@ -222,7 +222,7 @@ namespace Gs2.Gs2Exchange.Domain.SpeculativeExecutor
                     ),
                     ((Await)null).CacheKey(prepared.AwaitName),
                     changed,
-                    UnixTime.ToUnixTime(DateTime.Now) +
+                    UnixTime.ToUnixTime(DateTime.UtcNow) +
                     1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
 /* diff +++ end */
                 );

@@ -340,7 +340,7 @@ namespace Gs2.Core.Net
                         throw new RequestTimeoutException(Array.Empty<RequestError>());
                     }
 
-                    await TaskUtilities.Yield();
+                    await TaskUtilities.PollAsync();
                 }
             }
 
@@ -418,7 +418,7 @@ namespace Gs2.Core.Net
                             break;
                         }
 
-                        await TaskUtilities.Yield();
+                        await TaskUtilities.PollAsync();
                     }
                 }
 

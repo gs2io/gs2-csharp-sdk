@@ -100,16 +100,19 @@ namespace Gs2.Gs2Project.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _accountNameRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2:::gs2:account:(?<accountName>.+):project:(?<projectName>.+):billing:(?<year>.+):(?<month>.+)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetAccountNameFromGrn(
             string grn
         )
         {
-            var match = _accountNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["accountName"].Success)
             {
                 return null;
@@ -117,16 +120,11 @@ namespace Gs2.Gs2Project.Model
             return match.Groups["accountName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _projectNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:::gs2:account:(?<accountName>.+):project:(?<projectName>.+):billing:(?<year>.+):(?<month>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetProjectNameFromGrn(
             string grn
         )
         {
-            var match = _projectNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["projectName"].Success)
             {
                 return null;
@@ -134,16 +132,11 @@ namespace Gs2.Gs2Project.Model
             return match.Groups["projectName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _yearRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:::gs2:account:(?<accountName>.+):project:(?<projectName>.+):billing:(?<year>.+):(?<month>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetYearFromGrn(
             string grn
         )
         {
-            var match = _yearRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["year"].Success)
             {
                 return null;
@@ -151,16 +144,11 @@ namespace Gs2.Gs2Project.Model
             return match.Groups["year"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _monthRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:::gs2:account:(?<accountName>.+):project:(?<projectName>.+):billing:(?<year>.+):(?<month>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetMonthFromGrn(
             string grn
         )
         {
-            var match = _monthRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["month"].Success)
             {
                 return null;

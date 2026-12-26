@@ -183,7 +183,7 @@ namespace Gs2.Gs2Friend.Domain.SpeculativeExecutor
 
  diff --- end */
 /* diff +++ start */
-            var physicalTimeMillis = UnixTime.ToUnixTime(DateTime.Now);
+            var physicalTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow);
             var logicalTimeMillis = physicalTimeMillis +
                                     (long)(timeOffset ?? 0) * 1000L;
             var preparedRevision = item.Revision;

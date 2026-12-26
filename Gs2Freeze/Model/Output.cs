@@ -60,16 +60,19 @@ namespace Gs2.Gs2Freeze.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _regionRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2:(?<region>.+):(?<ownerId>.+):freeze:(?<stageName>.+):output:(?<outputName>.+)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetRegionFromGrn(
             string grn
         )
         {
-            var match = _regionRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["region"].Success)
             {
                 return null;
@@ -77,16 +80,11 @@ namespace Gs2.Gs2Freeze.Model
             return match.Groups["region"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _ownerIdRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):freeze:(?<stageName>.+):output:(?<outputName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetOwnerIdFromGrn(
             string grn
         )
         {
-            var match = _ownerIdRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["ownerId"].Success)
             {
                 return null;
@@ -94,16 +92,11 @@ namespace Gs2.Gs2Freeze.Model
             return match.Groups["ownerId"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _stageNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):freeze:(?<stageName>.+):output:(?<outputName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetStageNameFromGrn(
             string grn
         )
         {
-            var match = _stageNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["stageName"].Success)
             {
                 return null;
@@ -111,16 +104,11 @@ namespace Gs2.Gs2Freeze.Model
             return match.Groups["stageName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _outputNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):freeze:(?<stageName>.+):output:(?<outputName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetOutputNameFromGrn(
             string grn
         )
         {
-            var match = _outputNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["outputName"].Success)
             {
                 return null;

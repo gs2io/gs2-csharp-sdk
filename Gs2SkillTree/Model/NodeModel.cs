@@ -65,16 +65,19 @@ namespace Gs2.Gs2SkillTree.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _regionRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2:(?<region>.+):(?<ownerId>.+):skillTree:(?<namespaceName>.+):model:(?<nodeModelName>.+)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetRegionFromGrn(
             string grn
         )
         {
-            var match = _regionRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["region"].Success)
             {
                 return null;
@@ -82,16 +85,11 @@ namespace Gs2.Gs2SkillTree.Model
             return match.Groups["region"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _ownerIdRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):skillTree:(?<namespaceName>.+):model:(?<nodeModelName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetOwnerIdFromGrn(
             string grn
         )
         {
-            var match = _ownerIdRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["ownerId"].Success)
             {
                 return null;
@@ -99,16 +97,11 @@ namespace Gs2.Gs2SkillTree.Model
             return match.Groups["ownerId"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _namespaceNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):skillTree:(?<namespaceName>.+):model:(?<nodeModelName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetNamespaceNameFromGrn(
             string grn
         )
         {
-            var match = _namespaceNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["namespaceName"].Success)
             {
                 return null;
@@ -116,16 +109,11 @@ namespace Gs2.Gs2SkillTree.Model
             return match.Groups["namespaceName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _nodeModelNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):skillTree:(?<namespaceName>.+):model:(?<nodeModelName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetNodeModelNameFromGrn(
             string grn
         )
         {
-            var match = _nodeModelNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["nodeModelName"].Success)
             {
                 return null;

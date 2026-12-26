@@ -399,7 +399,7 @@ namespace Gs2.Gs2Inventory.Model.Cache
                     itemSetName
                 ),
                 self,
-                ((self?.ExpiresAt ?? 0) == 0 ? null : self.ExpiresAt) ?? UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
+                ((self?.ExpiresAt ?? 0) == 0 ? null : self.ExpiresAt) ?? UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
             );
         }
 
@@ -429,7 +429,7 @@ namespace Gs2.Gs2Inventory.Model.Cache
                     itemName
                 ),
                 self.Where(v => v.Count > 0).OrderByDescending(v => v.Count).ToArray(),
-                self?.Where(v => (v.ExpiresAt == 0 ? null : v.ExpiresAt) != null).Min(v => v.ExpiresAt) ?? UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
+                self?.Where(v => (v.ExpiresAt == 0 ? null : v.ExpiresAt) != null).Min(v => v.ExpiresAt) ?? UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
             );
         }
 

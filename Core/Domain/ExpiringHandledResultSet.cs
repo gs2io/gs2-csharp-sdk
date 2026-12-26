@@ -13,7 +13,7 @@ namespace Gs2.Core.Domain
         private readonly long _retentionMilliseconds;
 
         internal ExpiringHandledResultSet(TimeSpan retention) : this(
-            () => UnixTime.ToUnixTime(DateTime.Now),
+            () => UnixTime.ToUnixTime(DateTime.UtcNow),
             (long)retention.TotalMilliseconds
         )
         {

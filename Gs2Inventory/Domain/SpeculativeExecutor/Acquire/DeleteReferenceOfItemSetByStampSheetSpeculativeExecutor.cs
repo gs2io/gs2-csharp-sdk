@@ -85,7 +85,7 @@ namespace Gs2.Gs2Inventory.Domain.SpeculativeExecutor
             if (prepared?.UserId == "#{userId}") {
                 prepared.UserId = token?.UserId;
             }
-            var now = UnixTime.ToUnixTime(DateTime.Now) +
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow) +
                       (long)(token?.TimeOffset ?? 0) * 1000L;
             return ReferenceOfMutationSpeculativeExecutor.Prepare(
                 domain,

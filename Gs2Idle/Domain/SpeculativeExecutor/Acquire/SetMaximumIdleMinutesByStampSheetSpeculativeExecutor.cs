@@ -157,7 +157,7 @@ namespace Gs2.Gs2Idle.Domain.SpeculativeExecutor
             }
             var region = domain.RestSession.Region.DisplayName();
             var ownerId = domain.RestSession.OwnerId;
-            var physicalTimeMillis = UnixTime.ToUnixTime(DateTime.Now);
+            var physicalTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow);
             var logicalTimeMillis = physicalTimeMillis +
                                     (long)(preparedAccessToken.TimeOffset ?? 0) * 1000L;
             return MaximumIdleMinutesSpeculativeExecutor.Prepare(

@@ -90,16 +90,19 @@ namespace Gs2.Gs2Quest.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _regionRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2:(?<region>.+):(?<ownerId>.+):quest:(?<namespaceName>.+):group:(?<questGroupName>.+):quest:(?<questName>.+)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetRegionFromGrn(
             string grn
         )
         {
-            var match = _regionRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["region"].Success)
             {
                 return null;
@@ -107,16 +110,11 @@ namespace Gs2.Gs2Quest.Model
             return match.Groups["region"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _ownerIdRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):quest:(?<namespaceName>.+):group:(?<questGroupName>.+):quest:(?<questName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetOwnerIdFromGrn(
             string grn
         )
         {
-            var match = _ownerIdRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["ownerId"].Success)
             {
                 return null;
@@ -124,16 +122,11 @@ namespace Gs2.Gs2Quest.Model
             return match.Groups["ownerId"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _namespaceNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):quest:(?<namespaceName>.+):group:(?<questGroupName>.+):quest:(?<questName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetNamespaceNameFromGrn(
             string grn
         )
         {
-            var match = _namespaceNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["namespaceName"].Success)
             {
                 return null;
@@ -141,16 +134,11 @@ namespace Gs2.Gs2Quest.Model
             return match.Groups["namespaceName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _questGroupNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):quest:(?<namespaceName>.+):group:(?<questGroupName>.+):quest:(?<questName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetQuestGroupNameFromGrn(
             string grn
         )
         {
-            var match = _questGroupNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["questGroupName"].Success)
             {
                 return null;
@@ -158,16 +146,11 @@ namespace Gs2.Gs2Quest.Model
             return match.Groups["questGroupName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _questNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):quest:(?<namespaceName>.+):group:(?<questGroupName>.+):quest:(?<questName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetQuestNameFromGrn(
             string grn
         )
         {
-            var match = _questNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["questName"].Success)
             {
                 return null;

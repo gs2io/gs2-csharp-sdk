@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
 using Gs2.Core.Control;
 using Gs2.Core.Exception;
@@ -38,6 +39,31 @@ namespace Gs2.Core.Net
             Request = request;
             TaskId = Gs2SessionTaskId.Generator.Issue();
         }
+
+#if !UNITY_2017_1_OR_NEWER
+        private const double SettleCheckIntervalMilliseconds = 100;
+
+        private static async Task WaitUntilSettledOrTimeout(Task settled, TimeSpan remaining)
+        {
+            if (settled.IsCompleted)
+            {
+                // Settled but the session state has not caught up yet: look again shortly.
+                await TaskUtilities.PollAsync();
+                return;
+            }
+            if (remaining <= TimeSpan.Zero)
+            {
+                return;
+            }
+            using var timer = new CancellationTokenSource();
+            // Rounded up so that the timeout has elapsed when the delay ends. Bounded because the public State
+            // field can be changed without settling the request.
+            var milliseconds = Math.Min(Math.Ceiling(remaining.TotalMilliseconds), SettleCheckIntervalMilliseconds);
+            var delay = Task.Delay(TimeSpan.FromMilliseconds(milliseconds), timer.Token);
+            await Task.WhenAny(settled, delay);
+            timer.Cancel();
+        }
+#endif
 
 #if GS2_ENABLE_UNITASK
         protected override async UniTask<TResult> InvokeImpl()
@@ -102,7 +128,21 @@ namespace Gs2.Core.Net
                     {
                         throw new RequestTimeoutException(Array.Empty<RequestError>());
                     }
-                    await TaskUtilities.Yield();
+#if UNITY_2017_1_OR_NEWER
+                    await TaskUtilities.PollAsync();
+#else
+                    if (this.Session is IRequestTrackingSession settlingSession)
+                    {
+                        await WaitUntilSettledOrTimeout(
+                            settlingSession.WhenSettled(request),
+                            RequestTimeout - requestTimer.Elapsed
+                        );
+                    }
+                    else
+                    {
+                        await TaskUtilities.PollAsync();
+                    }
+#endif
                 }
                 var response = this.Session.MarkRead(request);
                 if (response == null)

@@ -68,7 +68,7 @@ namespace Gs2.Gs2Dictionary.Model.Transaction
                 request,
                 "{region}",
                 "{ownerId}",
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

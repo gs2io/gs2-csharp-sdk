@@ -112,7 +112,7 @@ namespace Gs2.Gs2Idle.Domain.SpeculativeExecutor
             };
  diff --- end */
 /* diff +++ start */
-            var now = UnixTime.ToUnixTime(DateTime.Now) +
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow) +
                       (long)(preparedAccessToken?.TimeOffset ?? 0) * 1000L;
             return MaximumIdleMinutesSpeculativeExecutor.Prepare(
                 domain,

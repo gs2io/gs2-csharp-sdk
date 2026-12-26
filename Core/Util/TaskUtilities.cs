@@ -146,6 +146,18 @@ namespace Gs2.Core.Util
         public static System.Runtime.CompilerServices.YieldAwaitable Yield() => Task.Yield();
 #endif // UNITY_2018_3_OR_NEWER && GS2_ENABLE_UNITASK
 
+        /// <summary>
+        /// 状態の変化をループで待つときの 1 回分の待機。
+        /// Unity では次のフレームまで待つ。それ以外の Task.Yield() は間を置かずに再開し、CPU を使い切るので短く眠る。
+        /// </summary>
+#if UNITY_2018_3_OR_NEWER && GS2_ENABLE_UNITASK
+        internal static Cysharp.Threading.Tasks.YieldAwaitable PollAsync() => Yield();
+#elif UNITY_2017_1_OR_NEWER
+        internal static System.Runtime.CompilerServices.YieldAwaitable PollAsync() => Yield();
+#else
+        internal static Task PollAsync() => Task.Delay(5);
+#endif
+
 #if UNITY_2018_3_OR_NEWER && GS2_ENABLE_UNITASK
         internal static Cysharp.Threading.Tasks.UniTask DelayAsync(int millisecondsDelay) => UniTask.Delay(millisecondsDelay);
 #else

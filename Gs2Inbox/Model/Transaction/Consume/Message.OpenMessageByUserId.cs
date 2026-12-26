@@ -161,7 +161,7 @@ namespace Gs2.Gs2Inbox.Model.Transaction
             bool automaticDeletingEnabled,
             long namespaceCreatedAt
         ) {
-            var now = UnixTime.ToUnixTime(DateTime.Now);
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow);
             return self.SpeculativeExecutionAt(
                 request,
                 automaticDeletingEnabled,

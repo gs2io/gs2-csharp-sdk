@@ -227,7 +227,7 @@ namespace Gs2.Gs2Lock.Model.Cache
                     propertyId
                 ),
                 self,
-                ((self?.TtlAt ?? 0) == 0 ? null : self.TtlAt) ?? UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
+                ((self?.TtlAt ?? 0) == 0 ? null : self.TtlAt) ?? UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
             );
         }
 

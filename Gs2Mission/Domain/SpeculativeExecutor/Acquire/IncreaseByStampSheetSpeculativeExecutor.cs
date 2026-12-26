@@ -264,7 +264,7 @@ namespace Gs2.Gs2Mission.Domain.SpeculativeExecutor
                 cached.Item1.UserId != token.UserId ||
                 cached.Item1.Name != prepared.CounterName ||
                 cached.Item1.Values == null) return null;
-            var logicalTimeMillis = UnixTime.ToUnixTime(DateTime.Now) +
+            var logicalTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow) +
                                     (long)(token.TimeOffset ?? 0) * 1000L;
             var commit = new CounterMutationSpeculativeCommit(
                 domain.Cache,

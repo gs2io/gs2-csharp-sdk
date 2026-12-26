@@ -130,7 +130,7 @@ namespace Gs2.Core.Domain
             var kind = typeof(TKind);
             lock (_syncRoot)
             {
-                var now = UnixTime.ToUnixTime(DateTime.Now);
+                var now = UnixTime.ToUnixTime(DateTime.UtcNow);
                 var group = new CachedListGroup { Contains = containsParentKey, Until = NewExpiry() };
                 var groups = this._cachedListGroups.Ensure(kind);
                 groups.RemoveAll(v => v.Until < now);
@@ -212,7 +212,7 @@ namespace Gs2.Core.Domain
 
         private static long NewExpiry()
         {
-            return UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.DefaultCacheMinutes;
+            return UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.DefaultCacheMinutes;
         }
 
         private bool IsListCachedLocked(Type kind, string parentKey)
@@ -221,7 +221,7 @@ namespace Gs2.Core.Domain
             {
                 return true;
             }
-            var now = UnixTime.ToUnixTime(DateTime.Now);
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow);
             var group = this._cachedListGroups.Get(kind)?.FirstOrDefault(
                 v => v.Until >= now && !v.ClearedParentKeys.Contains(parentKey) && v.Contains(parentKey)
             );
@@ -438,7 +438,7 @@ namespace Gs2.Core.Domain
             until = 0;
             return IsListCachedLocked(kind, parentKey) &&
                    this._listCachedUntil.Get(kind)?.TryGetValue(parentKey, out until) == true &&
-                   until >= UnixTime.ToUnixTime(DateTime.Now) &&
+                   until >= UnixTime.ToUnixTime(DateTime.UtcNow) &&
                    this._listCacheUpdateRequired.Get(kind)?.Contains(parentKey) != true;
         }
 
@@ -502,7 +502,7 @@ namespace Gs2.Core.Domain
             lock (_syncRoot)
             {
                 if (keep != null && _cache.Get(typeof(TKind))?.Get(parentKey)?.TryGetValue(key, out var entry) == true &&
-                    entry.Item2 >= UnixTime.ToUnixTime(DateTime.Now) && entry.Item1 is TKind item && keep(item))
+                    entry.Item2 >= UnixTime.ToUnixTime(DateTime.UtcNow) && entry.Item1 is TKind item && keep(item))
                 {
                     return;
                 }
@@ -645,7 +645,7 @@ namespace Gs2.Core.Domain
                 {
                     var obj = cachedValue.Item1;
                     var ttl = cachedValue.Item2;
-                    if (ttl >= UnixTime.ToUnixTime(DateTime.Now))
+                    if (ttl >= UnixTime.ToUnixTime(DateTime.UtcNow))
                     {
                         return new Tuple<TKind, bool>((TKind) obj, true);
                     }
@@ -835,7 +835,7 @@ namespace Gs2.Core.Domain
 
         private bool TryGetListForceLocked<TKind>(string parentKey, out TKind[] list, out Action[] callbacks)
         {
-            var now = UnixTime.ToUnixTime(DateTime.Now);
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow);
             if (!this._cache.TryGetValue(typeof(TKind), out var parents) ||
                 !parents.TryGetValue(parentKey, out var entries))
             {
@@ -849,19 +849,30 @@ namespace Gs2.Core.Domain
                 list = Array.Empty<TKind>();
                 return true;
             }
-            var values = entries.Values;
-            if (values.Any(value => value.Item2 < now))
+
+            // Runs for every item put into a subscribed list, so walk the entries only once.
+            var values = new TKind[entries.Count];
+            var count = 0;
+            foreach (var entry in entries.Values)
             {
-                callbacks = ClearListCacheLocked<TKind>(parentKey);
-                list = null;
-                return false;
+                if (entry.Item2 < now)
+                {
+                    callbacks = ClearListCacheLocked<TKind>(parentKey);
+                    list = null;
+                    return false;
+                }
+                if (entry.Item1 != null)
+                {
+                    values[count++] = (TKind)entry.Item1;
+                }
+            }
+            if (count != values.Length)
+            {
+                Array.Resize(ref values, count);
             }
 
             callbacks = Array.Empty<Action>();
-            list = values
-                .Where(pair => pair.Item2 >= now)
-                .Select(pair => (TKind)pair.Item1).Where(v => v != null)
-                .ToArray();
+            list = values;
             return true;
         }
 

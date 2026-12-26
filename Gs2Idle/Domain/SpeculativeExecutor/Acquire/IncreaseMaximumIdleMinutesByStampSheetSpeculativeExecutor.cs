@@ -97,7 +97,7 @@ namespace Gs2.Gs2Idle.Domain.SpeculativeExecutor
             if (prepared?.UserId == "#{userId}") {
                 prepared.UserId = preparedAccessToken?.UserId;
             }
-            var now = UnixTime.ToUnixTime(DateTime.Now) +
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow) +
                       (long)(preparedAccessToken?.TimeOffset ?? 0) * 1000L;
             return MaximumIdleMinutesSpeculativeExecutor.Prepare(
                 domain,
@@ -222,7 +222,7 @@ namespace Gs2.Gs2Idle.Domain.SpeculativeExecutor
                     ),
                     item.CacheKey(_categoryName),
                     item,
-                    UnixTime.ToUnixTime(DateTime.Now) +
+                    UnixTime.ToUnixTime(DateTime.UtcNow) +
                     1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
 /* diff +++ end */
                 );

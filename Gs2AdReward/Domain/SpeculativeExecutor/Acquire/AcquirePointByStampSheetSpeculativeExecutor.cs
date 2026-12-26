@@ -215,7 +215,7 @@ namespace Gs2.Gs2AdReward.Domain.SpeculativeExecutor
                 !preparedRequest.Point.HasValue) return null;
             var userId = preparedAccessToken.UserId;
             var timeOffset = preparedAccessToken.TimeOffset;
-            var currentTimeMillis = UnixTime.ToUnixTime(DateTime.Now) +
+            var currentTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow) +
                                     (long)(timeOffset ?? 0) * 1000L;
             var expectedPointId = string.Join(
                 ":",

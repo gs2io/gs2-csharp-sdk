@@ -120,7 +120,7 @@ namespace Gs2.Gs2LoginReward.Domain.SpeculativeExecutor
             }
             var userId = accessToken.UserId;
             var timeOffset = accessToken.TimeOffset;
-            var currentTimeMillis = UnixTime.ToUnixTime(DateTime.Now) +
+            var currentTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow) +
                                     (long)(timeOffset ?? 0) * 1000L;
             var expectedId =
                 $"grn:gs2:{domain.RestSession.Region.DisplayName()}:" +

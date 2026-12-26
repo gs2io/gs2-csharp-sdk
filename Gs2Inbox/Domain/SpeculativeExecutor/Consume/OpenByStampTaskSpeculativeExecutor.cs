@@ -145,7 +145,7 @@ namespace Gs2.Gs2Inbox.Domain.SpeculativeExecutor
                     cached.CacheKey(request.MessageName),
                     cached,
                     ((cached.ExpiresAt ?? 0) == 0 ? null : cached.ExpiresAt) ??
-                        UnixTime.ToUnixTime(DateTime.Now) +
+                        UnixTime.ToUnixTime(DateTime.UtcNow) +
                         1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
                 );
             }
@@ -215,7 +215,7 @@ namespace Gs2.Gs2Inbox.Domain.SpeculativeExecutor
             var expectedMessageId =
                 $"grn:gs2:{region}:{ownerId}:inbox:{prepared.NamespaceName}:" +
                 $"user:{prepared.UserId}:message:{prepared.MessageName}";
-            var physicalTimeMillis = UnixTime.ToUnixTime(DateTime.Now);
+            var physicalTimeMillis = UnixTime.ToUnixTime(DateTime.UtcNow);
             if (!messageCached.Item2 || item == null ||
                 item.MessageId != expectedMessageId ||
                 item.Name != prepared.MessageName ||

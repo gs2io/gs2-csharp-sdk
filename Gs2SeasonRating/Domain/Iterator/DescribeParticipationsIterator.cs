@@ -77,6 +77,7 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
         private bool _isCacheChecked;
         private bool _last;
         private Gs2.Gs2SeasonRating.Model.Participation[] _result;
+        private int _index;
 
         public static int? fetchSize;
 
@@ -100,6 +101,8 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
         #else
         private async Task _load() {
         #endif
+            this._result = Array.Empty<Gs2.Gs2SeasonRating.Model.Participation>();
+            this._index = 0;
             var isCacheChecked = this._isCacheChecked;
             this._isCacheChecked = true;
             if (!isCacheChecked && this._gs2.Cache.TryGetList
@@ -152,7 +155,7 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
 
         private bool _hasNext()
         {
-            return this._result.Length != 0 || !this._last;
+            return this._index < this._result.Length || !this._last;
         }
 
         #if UNITY_2017_1_OR_NEWER
@@ -166,7 +169,7 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
             Action<AsyncResult<Gs2.Gs2SeasonRating.Model.Participation>> callback
         )
         {
-            while (this._result.Length == 0 && !this._last) {
+            while (this._index >= this._result.Length && !this._last) {
                 var future = this._load().ToGs2Future();
                 yield return future;
                 if (future.Error != null)
@@ -180,7 +183,7 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
                     yield break;
                 }
             }
-            if (this._result.Length == 0) {
+            if (this._index >= this._result.Length) {
                 Current = null;
                 callback.Invoke(new AsyncResult<Gs2.Gs2SeasonRating.Model.Participation>(
                     Current,
@@ -188,8 +191,7 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
                 ));
                 yield break;
             }
-            var ret = this._result[0];
-            this._result = this._result.ToList().GetRange(1, this._result.Length - 1).ToArray();
+            var ret = this._result[this._index++];
             Current = ret;
             callback.Invoke(new AsyncResult<Gs2.Gs2SeasonRating.Model.Participation>(
                 Current,
@@ -218,14 +220,13 @@ namespace Gs2.Gs2SeasonRating.Domain.Iterator
                ).LockAsync()) {
                 while(this._hasNext()) {
                     cancellationToken.ThrowIfCancellationRequested();
-                    while (this._result.Length == 0 && !this._last) {
+                    while (this._index >= this._result.Length && !this._last) {
                         await this._load();
                     }
-                    if (this._result.Length == 0) {
+                    if (this._index >= this._result.Length) {
                         break;
                     }
-                    var ret = this._result[0];
-                    this._result = this._result.ToList().GetRange(1, this._result.Length - 1).ToArray();
+                    var ret = this._result[this._index++];
             #if GS2_ENABLE_UNITASK
                     await writer.YieldAsync(ret);
             #else

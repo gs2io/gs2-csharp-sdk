@@ -70,16 +70,19 @@ namespace Gs2.Gs2Identifier.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _ownerIdRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2::(?<ownerId>.+):identifier:user:(?<userName>.+)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetOwnerIdFromGrn(
             string grn
         )
         {
-            var match = _ownerIdRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["ownerId"].Success)
             {
                 return null;
@@ -87,16 +90,11 @@ namespace Gs2.Gs2Identifier.Model
             return match.Groups["ownerId"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _userNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2::(?<ownerId>.+):identifier:user:(?<userName>.+)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetUserNameFromGrn(
             string grn
         )
         {
-            var match = _userNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["userName"].Success)
             {
                 return null;

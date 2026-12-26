@@ -68,7 +68,7 @@ namespace Gs2.Gs2AdReward.Model.Transaction
 /* diff +++ start */
             return self.SpeculativeExecutionAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

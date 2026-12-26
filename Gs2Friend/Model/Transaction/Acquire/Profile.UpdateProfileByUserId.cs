@@ -69,7 +69,7 @@ namespace Gs2.Gs2Friend.Model.Transaction
             return self.Clone() as Profile;
  diff --- end */
 /* diff +++ start */
-            var now = UnixTime.ToUnixTime(DateTime.Now);
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow);
             return self.SpeculativeExecutionAt(request, now, now);
         }
 

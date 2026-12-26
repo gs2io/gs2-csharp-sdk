@@ -45,16 +45,19 @@ namespace Gs2.Gs2Guild.Model
             return this;
         }
 
-        private static System.Text.RegularExpressions.Regex _regionRegex = new System.Text.RegularExpressions.Regex(
+        // Built on first use: most models are read without ever parsing a GRN.
+        private static System.Text.RegularExpressions.Regex _grnRegex;
+        private static System.Text.RegularExpressions.Regex GrnRegex =>
+            _grnRegex ??= new System.Text.RegularExpressions.Regex(
                 @"grn:gs2:(?<region>.+):(?<ownerId>.+):guild:(?<namespaceName>.+):guild:(?<guildModelName>.+):(?<guildName>.+):ignore:user",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
+            );
 
         public static string GetRegionFromGrn(
             string grn
         )
         {
-            var match = _regionRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["region"].Success)
             {
                 return null;
@@ -62,16 +65,11 @@ namespace Gs2.Gs2Guild.Model
             return match.Groups["region"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _ownerIdRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):guild:(?<namespaceName>.+):guild:(?<guildModelName>.+):(?<guildName>.+):ignore:user",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetOwnerIdFromGrn(
             string grn
         )
         {
-            var match = _ownerIdRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["ownerId"].Success)
             {
                 return null;
@@ -79,16 +77,11 @@ namespace Gs2.Gs2Guild.Model
             return match.Groups["ownerId"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _namespaceNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):guild:(?<namespaceName>.+):guild:(?<guildModelName>.+):(?<guildName>.+):ignore:user",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetNamespaceNameFromGrn(
             string grn
         )
         {
-            var match = _namespaceNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["namespaceName"].Success)
             {
                 return null;
@@ -96,16 +89,11 @@ namespace Gs2.Gs2Guild.Model
             return match.Groups["namespaceName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _guildModelNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):guild:(?<namespaceName>.+):guild:(?<guildModelName>.+):(?<guildName>.+):ignore:user",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetGuildModelNameFromGrn(
             string grn
         )
         {
-            var match = _guildModelNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["guildModelName"].Success)
             {
                 return null;
@@ -113,16 +101,11 @@ namespace Gs2.Gs2Guild.Model
             return match.Groups["guildModelName"].Value;
         }
 
-        private static System.Text.RegularExpressions.Regex _guildNameRegex = new System.Text.RegularExpressions.Regex(
-                @"grn:gs2:(?<region>.+):(?<ownerId>.+):guild:(?<namespaceName>.+):guild:(?<guildModelName>.+):(?<guildName>.+):ignore:user",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-
         public static string GetGuildNameFromGrn(
             string grn
         )
         {
-            var match = _guildNameRegex.Match(grn);
+            var match = GrnRegex.Match(grn);
             if (!match.Success || !match.Groups["guildName"].Success)
             {
                 return null;

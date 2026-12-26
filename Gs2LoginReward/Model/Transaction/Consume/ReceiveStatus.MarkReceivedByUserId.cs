@@ -50,7 +50,7 @@ namespace Gs2.Gs2LoginReward.Model.Transaction
         ) {
             return self.SpeculativeExecutionAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

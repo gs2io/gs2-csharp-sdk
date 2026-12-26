@@ -42,7 +42,7 @@ namespace Gs2.Gs2Schedule.Model.Transaction
 /* diff +++ start */
             return self.IsTriggerExecutableAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 
@@ -89,7 +89,7 @@ namespace Gs2.Gs2Schedule.Model.Transaction
 /* diff +++ start */
             return self.SpeculativeTriggerAt(
                 request,
-                UnixTime.ToUnixTime(DateTime.Now)
+                UnixTime.ToUnixTime(DateTime.UtcNow)
             );
         }
 

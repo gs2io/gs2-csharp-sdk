@@ -281,7 +281,7 @@ namespace Gs2.Gs2Inventory.Domain.SpeculativeExecutor
                 prepared.CreateNewItemSet == true) {
                 return null;
             }
-            var updatedAt = UnixTime.ToUnixTime(DateTime.Now) +
+            var updatedAt = UnixTime.ToUnixTime(DateTime.UtcNow) +
                             (long)(token.TimeOffset ?? 0) * 1000L;
             string selectedUnnamedItem = null;
             string[] selectedUnnamedAggregate = null;

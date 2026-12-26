@@ -17,6 +17,7 @@
  */
 
 using System.Globalization;
+using Gs2.Util.LitJson;
 
 namespace Gs2.Core.Util
 {
@@ -33,6 +34,61 @@ namespace Gs2.Core.Util
     /// </summary>
     public static class JsonValue
     {
+        // JsonData.ToString() formats numbers with the current culture ("1,5" in de-DE, U+2212 as the
+        // minus sign in sv-SE), which the invariant parsers below cannot read back.
+        private static string ToInvariantString(JsonData value)
+        {
+            if (value == null) return null;
+            if (value.IsDouble) return ((double)value).ToString(CultureInfo.InvariantCulture);
+            if (value.IsLong) return ((long)value).ToString(CultureInfo.InvariantCulture);
+            if (value.IsInt) return ((int)value).ToString(CultureInfo.InvariantCulture);
+            return value.ToString();
+        }
+
+        // Numbers in a response are already parsed, so do not format them just to parse them again.
+        private static bool TryGetInteger(JsonData value, out long integer)
+        {
+            integer = 0;
+            if (value == null) return false;
+            if (value.IsInt) integer = (int)value;
+            else if (value.IsLong) integer = (long)value;
+            else return false;
+            return true;
+        }
+
+        public static int? ToNullableInt(JsonData value) =>
+            TryGetInteger(value, out var integer) && integer >= int.MinValue && integer <= int.MaxValue
+                ? (int)integer
+                : ToNullableInt(ToInvariantString(value));
+
+        public static long? ToNullableLong(JsonData value) =>
+            TryGetInteger(value, out var integer) ? integer : ToNullableLong(ToInvariantString(value));
+
+        public static float? ToNullableFloat(JsonData value) => ToNullableFloat(ToInvariantString(value));
+
+        public static double? ToNullableDouble(JsonData value) => ToNullableDouble(ToInvariantString(value));
+
+        // Array elements have nowhere to put "absent", so these throw on an unreadable value.
+        public static int ToInt(JsonData value)
+        {
+            var text = ToInvariantString(value);
+            return text.Contains(".")
+                ? (int)double.Parse(text, CultureInfo.InvariantCulture)
+                : int.Parse(text, CultureInfo.InvariantCulture);
+        }
+
+        public static long ToLong(JsonData value)
+        {
+            var text = ToInvariantString(value);
+            return text.Contains(".")
+                ? (long)double.Parse(text, CultureInfo.InvariantCulture)
+                : long.Parse(text, CultureInfo.InvariantCulture);
+        }
+
+        public static float ToFloat(JsonData value) => float.Parse(ToInvariantString(value), CultureInfo.InvariantCulture);
+
+        public static double ToDouble(JsonData value) => double.Parse(ToInvariantString(value), CultureInfo.InvariantCulture);
+
         public static int? ToNullableInt(string value)
         {
             if (string.IsNullOrEmpty(value)) return null;

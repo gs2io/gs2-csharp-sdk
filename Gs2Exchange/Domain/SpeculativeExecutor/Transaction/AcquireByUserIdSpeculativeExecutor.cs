@@ -127,7 +127,7 @@ namespace Gs2.Gs2Exchange.Domain.Transaction.SpeculativeExecutor
                 if (!item.AcquirableAt.HasValue) return null;
                 acquirableAt = item.AcquirableAt.Value;
             }
-            var now = UnixTime.ToUnixTime(DateTime.Now) +
+            var now = UnixTime.ToUnixTime(DateTime.UtcNow) +
                       (long)(token.TimeOffset ?? 0) * 1000L;
             if (acquirableAt > now) return null;
 

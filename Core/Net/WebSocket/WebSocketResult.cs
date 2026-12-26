@@ -1,5 +1,6 @@
 ﻿using Gs2.Core.Exception;
 using Gs2.Core.Model;
+using Gs2.Core.Util;
 using Gs2.Util.LitJson;
 #if UNITY_2017_1_OR_NEWER
 using UnityEngine.Scripting;
@@ -50,7 +51,7 @@ namespace Gs2.Core.Net
 
         public WebSocketResult(string body)
         {
-            var gs2Message = Gs2Message.FromJson(JsonMapper.ToObject(body));
+            var gs2Message = Gs2Message.FromJson(JsonResponseParser.Parse(body));
             Body = gs2Message.Body;
 
             if (gs2Message.Status != 200)

@@ -197,7 +197,7 @@ namespace Gs2.Gs2Inbox.Domain.SpeculativeExecutor
                     prepared,
                     item,
                     namespaceModel.CreatedAt.Value,
-                    UnixTime.ToUnixTime(DateTime.Now),
+                    UnixTime.ToUnixTime(DateTime.UtcNow),
                     region,
                     ownerId
                 )) {

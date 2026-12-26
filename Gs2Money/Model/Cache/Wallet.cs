@@ -241,7 +241,7 @@ namespace Gs2.Gs2Money.Model.Cache
                     slot
                 ),
                 self,
-                UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
+                UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
             );
         }
 
@@ -271,7 +271,7 @@ namespace Gs2.Gs2Money.Model.Cache
                     self.Slot
                 ),
                 self,
-                UnixTime.ToUnixTime(DateTime.Now) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
+                UnixTime.ToUnixTime(DateTime.UtcNow) + 1000 * 60 * Gs2.Core.Domain.Gs2.DefaultCacheMinutes
 /* diff +++ end */
             );
             return self.CacheParentKey(
