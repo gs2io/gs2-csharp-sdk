@@ -552,6 +552,7 @@ namespace Gs2.Gs2JobQueue.Domain
                         var notification = NotificationPayload.Parse(payload, RunNotification.FromJson, RunNotification.IntegerFields);
                         Telemetry.EndJob(notification.JobName);
                         _completedJobs.Add(notification);
+                        _gs2.CompletionSignals.Notify(CompletionSignals.JobKey(notification.NamespaceName, notification.JobName));
     #if UNITY_2017_1_OR_NEWER
                         onRunNotification.Invoke(notification);
     #endif

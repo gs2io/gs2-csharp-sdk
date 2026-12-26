@@ -288,6 +288,7 @@ namespace Gs2.Gs2Distributor.Domain
                             )
                         );
                         _completedStampSheets.Add(notification);
+                        _gs2.CompletionSignals.Notify(CompletionSignals.TransactionKey(notification.TransactionId)); /* diff +++ */
     #if UNITY_2017_1_OR_NEWER
                         onAutoRunStampSheetNotification.Invoke(notification);
     #endif
@@ -309,6 +310,7 @@ namespace Gs2.Gs2Distributor.Domain
                             )
                         );
                         _completedTransactions.Add(notification);
+                        _gs2.CompletionSignals.Notify(CompletionSignals.TransactionKey(notification.TransactionId)); /* diff +++ */
     #if UNITY_2017_1_OR_NEWER
                         onAutoRunTransactionNotification.Invoke(notification);
     #endif

@@ -164,12 +164,15 @@ namespace Gs2.Core.Domain
                 this._jobName
             ).JobResult();
             try {
-                var result = await domain.ModelAsync();
-                if (result == null) {
-                    domain.Invalidate();
-                    await TaskUtilities.DelayAsync(Gs2Constant.RetryWait);
-                    await Gs2.JobQueue.DispatchAsync(AccessToken);
-                    goto RETRY;
+                Gs2JobQueue.Model.JobResult result;
+                using (var completion = Gs2.CompletionSignals.Register(CompletionSignals.JobKey(this._namespaceName, this._jobName))) {
+                    result = await domain.ModelAsync();
+                    if (result == null) {
+                        domain.Invalidate();
+                        await completion.WaitAsync(Gs2Constant.RetryWait);
+                        await Gs2.JobQueue.DispatchAsync(AccessToken);
+                        goto RETRY;
+                    }
                 }
 
                 var transaction = HandleResult(

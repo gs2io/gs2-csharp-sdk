@@ -47,6 +47,7 @@ namespace Gs2.Core.Domain
         private readonly Gs2WebSocketSession _webSocketSession;
 
         internal CacheDatabase Cache => this._cache;
+        internal readonly CompletionSignals CompletionSignals = new CompletionSignals();
         internal JobQueueDomain JobQueueDomain => this._jobQueueDomain;
         internal TransactionConfiguration TransactionConfiguration => this._sheetConfiguration;
 

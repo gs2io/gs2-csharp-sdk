@@ -207,12 +207,15 @@ namespace Gs2.Core.Domain
                 this._transactionId
             );
             try {
-                var result = await domain.ModelAsync();
-                if (result == null) {
-                    domain.Invalidate();
-                    await TaskUtilities.DelayAsync(Gs2Constant.RetryWait);
-                    await Gs2.Distributor.DispatchAsync(AccessToken);
-                    goto RETRY;
+                Gs2Distributor.Model.StampSheetResult result;
+                using (var completion = Gs2.CompletionSignals.Register(CompletionSignals.TransactionKey(this._transactionId))) {
+                    result = await domain.ModelAsync();
+                    if (result == null) {
+                        domain.Invalidate();
+                        await completion.WaitAsync(Gs2Constant.RetryWait);
+                        await Gs2.Distributor.DispatchAsync(AccessToken);
+                        goto RETRY;
+                    }
                 }
 
                 var transaction = HandleResult(result);
