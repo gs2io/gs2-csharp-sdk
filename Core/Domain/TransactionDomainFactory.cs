@@ -28,6 +28,31 @@ namespace Gs2.Core.Domain
             bool? atomicCommit,
             TransactionResult transactionResult,
             ResultMetadata metadata
+        ) => ToTransaction(
+            gs2,
+            accessToken,
+            autoRun,
+            transactionId,
+            stampSheet,
+            stampSheetEncryptionKeyId,
+            atomicCommit,
+            transactionResult,
+            metadata,
+            false
+        );
+
+        // skipCallback: the result that contains this transaction was already applied to the cache.
+        internal static TransactionAccessTokenDomain ToTransaction(
+            Gs2 gs2,
+            AccessToken accessToken,
+            bool autoRun,
+            string transactionId,
+            string stampSheet,
+            string stampSheetEncryptionKeyId,
+            bool? atomicCommit,
+            TransactionResult transactionResult,
+            ResultMetadata metadata,
+            bool skipCallback
         ) {
             if (autoRun) {
                 if (atomicCommit ?? false) {
@@ -37,7 +62,8 @@ namespace Gs2.Core.Domain
                             transactionId,
                             accessToken,
                             transactionResult,
-                            metadata
+                            metadata,
+                            skipCallback
                         );
                     }
                     return new AutoTransactionAccessTokenDomain(
@@ -73,6 +99,31 @@ namespace Gs2.Core.Domain
             bool? atomicCommit,
             TransactionResult transactionResult,
             ResultMetadata metadata
+        ) => ToTransaction(
+            gs2,
+            userId,
+            autoRun,
+            transactionId,
+            stampSheet,
+            stampSheetEncryptionKeyId,
+            atomicCommit,
+            transactionResult,
+            metadata,
+            false
+        );
+
+        // skipCallback: the result that contains this transaction was already applied to the cache.
+        internal static TransactionDomain ToTransaction(
+            Gs2 gs2,
+            string userId,
+            bool autoRun,
+            string transactionId,
+            string stampSheet,
+            string stampSheetEncryptionKeyId,
+            bool? atomicCommit,
+            TransactionResult transactionResult,
+            ResultMetadata metadata,
+            bool skipCallback
         ) {
             if (autoRun) {
                 if (atomicCommit ?? false) {
@@ -82,7 +133,8 @@ namespace Gs2.Core.Domain
                             transactionId,
                             userId,
                             transactionResult,
-                            metadata
+                            metadata,
+                            skipCallback
                         );
                     }
                     return new AutoTransactionDomain(

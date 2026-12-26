@@ -74,6 +74,7 @@ namespace Gs2.Core.Domain
     public partial class RanTransactionDomain : TransactionDomain
     {
         private readonly string _transactionId;
+        private readonly bool _skipCallback;
         private readonly List<TransactionDomain> _nextTransactions = new();
 
         public RanTransactionDomain(
@@ -82,12 +83,30 @@ namespace Gs2.Core.Domain
             string userId,
             TransactionResult result,
             ResultMetadata metadata
+        ): this(
+            gs2,
+            transactionId,
+            userId,
+            result,
+            metadata,
+            false
+        ) {
+        }
+
+        internal RanTransactionDomain(
+            Gs2 gs2,
+            string transactionId,
+            string userId,
+            TransactionResult result,
+            ResultMetadata metadata,
+            bool skipCallback
         ): base(
             gs2,
             userId,
             null
         ) {
             this._transactionId = transactionId;
+            this._skipCallback = skipCallback;
             HandleResult(result);
             HandleResult(metadata);
         }
@@ -107,7 +126,7 @@ namespace Gs2.Core.Domain
                 for (var i = 0; i < result.VerifyResults.Length; i++) {
                     var consumeActionResult = result.VerifyResults[i];
                     if (consumeActionResult.StatusCode / 100 != 2) {
-                        throw TransactionConfiguration.ExtractVerifyError(Gs2.TransactionConfiguration, Gs2.Cache, this._transactionId + "[" + i + "]", null, consumeActionResult.Action, consumeActionResult.VerifyRequest, consumeActionResult.VerifyResult, consumeActionResult.StatusCode ?? 999);
+                        throw TransactionConfiguration.ExtractVerifyError(this._skipCallback ? null : Gs2.TransactionConfiguration, Gs2.Cache, this._transactionId + "[" + i + "]", null, consumeActionResult.Action, consumeActionResult.VerifyRequest, consumeActionResult.VerifyResult, consumeActionResult.StatusCode ?? 999);
                     }
                 }
             }
@@ -145,42 +164,48 @@ namespace Gs2.Core.Domain
             if (result.VerifyResults != null) {
                 for (var i = 0; i < result.VerifyResults.Length; i++) {
                     var consumeActionResult = result.VerifyResults[i];
-                    Gs2.TransactionConfiguration.VerifyActionEventHandler.Invoke(
-                        Gs2.Cache,
-                        this._transactionId + "[" + i + "]",
-                        null,
-                        consumeActionResult.Action,
-                        consumeActionResult.VerifyRequest,
-                        consumeActionResult.VerifyResult
-                    );
+                    if (!this._skipCallback) {
+                        Gs2.TransactionConfiguration.VerifyActionEventHandler.Invoke(
+                            Gs2.Cache,
+                            this._transactionId + "[" + i + "]",
+                            null,
+                            consumeActionResult.Action,
+                            consumeActionResult.VerifyRequest,
+                            consumeActionResult.VerifyResult
+                        );
+                    }
                 }
             }
 
             if (result.ConsumeResults != null) {
                 for (var i = 0; i < result.ConsumeResults.Length; i++) {
                     var consumeActionResult = result.ConsumeResults[i];
-                    Gs2.TransactionConfiguration.ConsumeActionEventHandler.Invoke(
-                        Gs2.Cache,
-                        this._transactionId + "[" + i + "]",
-                        null,
-                        consumeActionResult.Action,
-                        consumeActionResult.ConsumeRequest,
-                        consumeActionResult.ConsumeResult
-                    );
+                    if (!this._skipCallback) {
+                        Gs2.TransactionConfiguration.ConsumeActionEventHandler.Invoke(
+                            Gs2.Cache,
+                            this._transactionId + "[" + i + "]",
+                            null,
+                            consumeActionResult.Action,
+                            consumeActionResult.ConsumeRequest,
+                            consumeActionResult.ConsumeResult
+                        );
+                    }
                 }
             }
 
             if (result.AcquireResults != null) {
                 for (var i = 0; i < result.AcquireResults.Length; i++) {
                     var acquireResult = result.AcquireResults[i];
-                    Gs2.TransactionConfiguration.AcquireActionEventHandler.Invoke(
-                        Gs2.Cache,
-                        this._transactionId,
-                        null,
-                        acquireResult.Action,
-                        acquireResult.AcquireRequest,
-                        acquireResult.AcquireResult
-                    );
+                    if (!this._skipCallback) {
+                        Gs2.TransactionConfiguration.AcquireActionEventHandler.Invoke(
+                            Gs2.Cache,
+                            this._transactionId,
+                            null,
+                            acquireResult.Action,
+                            acquireResult.AcquireRequest,
+                            acquireResult.AcquireResult
+                        );
+                    }
 
                     if (acquireResult.Action == "Gs2JobQueue:PushByUserId") {
                         this._nextTransactions.Add(JobQueueJobDomainFactory.ToTransaction(
@@ -201,7 +226,8 @@ namespace Gs2.Core.Domain
                             resultJson.ContainsKey("stampSheetEncryptionKeyId") ? resultJson["stampSheetEncryptionKeyId"]?.ToString() : null,
                             resultJson.ContainsKey("atomicCommit") && bool.Parse(resultJson["atomicCommit"]?.ToString() ?? "false"),
                             resultJson.ContainsKey("transactionResult") && resultJson["transactionResult"] != null ? TransactionResult.FromJson(JsonMapper.ToObject(resultJson["transactionResult"].ToJson())) : null,
-                            resultJson.ContainsKey("metadata") && resultJson["metadata"] != null ? ResultMetadata.FromJson(JsonMapper.ToObject(resultJson["metadata"].ToJson())) : null
+                            resultJson.ContainsKey("metadata") && resultJson["metadata"] != null ? ResultMetadata.FromJson(JsonMapper.ToObject(resultJson["metadata"].ToJson())) : null,
+                            this._skipCallback
                         ));
                     }
                 }
@@ -217,16 +243,18 @@ namespace Gs2.Core.Domain
                         for (var i = 0; i < result.TransactionResult.VerifyResults.Length; i++) {
                             var consumeActionResult = result.TransactionResult.VerifyResults[i];
                             if (consumeActionResult.StatusCode / 100 != 2) {
-                                throw TransactionConfiguration.ExtractVerifyError(Gs2.TransactionConfiguration, Gs2.Cache, this._transactionId + "[" + i + "]", null, consumeActionResult.Action, consumeActionResult.VerifyRequest, consumeActionResult.VerifyResult, consumeActionResult.StatusCode ?? 999);
+                                throw TransactionConfiguration.ExtractVerifyError(this._skipCallback ? null : Gs2.TransactionConfiguration, Gs2.Cache, this._transactionId + "[" + i + "]", null, consumeActionResult.Action, consumeActionResult.VerifyRequest, consumeActionResult.VerifyResult, consumeActionResult.StatusCode ?? 999);
                             }
-                            Gs2.TransactionConfiguration.VerifyActionEventHandler.Invoke(
-                                Gs2.Cache,
-                                this._transactionId + "[" + i + "]",
-                                null,
-                                consumeActionResult.Action,
-                                consumeActionResult.VerifyRequest,
-                                consumeActionResult.VerifyResult
-                            );
+                            if (!this._skipCallback) {
+                                Gs2.TransactionConfiguration.VerifyActionEventHandler.Invoke(
+                                    Gs2.Cache,
+                                    this._transactionId + "[" + i + "]",
+                                    null,
+                                    consumeActionResult.Action,
+                                    consumeActionResult.VerifyRequest,
+                                    consumeActionResult.VerifyResult
+                                );
+                            }
                         }
                     }
 
@@ -236,14 +264,16 @@ namespace Gs2.Core.Domain
                             if (consumeActionResult.StatusCode / 100 != 2) {
                                 throw Gs2Exception.ExtractError(consumeActionResult.Action, consumeActionResult.ConsumeResult, consumeActionResult.StatusCode ?? 999);
                             }
-                            Gs2.TransactionConfiguration.ConsumeActionEventHandler.Invoke(
-                                Gs2.Cache,
-                                this._transactionId + "[" + i + "]",
-                                null,
-                                consumeActionResult.Action,
-                                consumeActionResult.ConsumeRequest,
-                                consumeActionResult.ConsumeResult
-                            );
+                            if (!this._skipCallback) {
+                                Gs2.TransactionConfiguration.ConsumeActionEventHandler.Invoke(
+                                    Gs2.Cache,
+                                    this._transactionId + "[" + i + "]",
+                                    null,
+                                    consumeActionResult.Action,
+                                    consumeActionResult.ConsumeRequest,
+                                    consumeActionResult.ConsumeResult
+                                );
+                            }
                         }
                     }
 
@@ -254,14 +284,16 @@ namespace Gs2.Core.Domain
                                 throw Gs2Exception.ExtractError(acquireResult.Action, acquireResult.AcquireResult, acquireResult.StatusCode ?? 999);
                             }
 
-                            Gs2.TransactionConfiguration.AcquireActionEventHandler.Invoke(
-                                Gs2.Cache,
-                                this._transactionId,
-                                null,
-                                acquireResult.Action,
-                                acquireResult.AcquireRequest,
-                                acquireResult.AcquireResult
-                            );
+                            if (!this._skipCallback) {
+                                Gs2.TransactionConfiguration.AcquireActionEventHandler.Invoke(
+                                    Gs2.Cache,
+                                    this._transactionId,
+                                    null,
+                                    acquireResult.Action,
+                                    acquireResult.AcquireRequest,
+                                    acquireResult.AcquireResult
+                                );
+                            }
 
                             if (acquireResult.Action == "Gs2JobQueue:PushByUserId") {
                                 this._nextTransactions.Add(JobQueueJobDomainFactory.ToTransaction(
@@ -282,7 +314,8 @@ namespace Gs2.Core.Domain
                                     resultJson.ContainsKey("stampSheetEncryptionKeyId") ? resultJson["stampSheetEncryptionKeyId"]?.ToString() : null,
                                     resultJson.ContainsKey("atomicCommit") && bool.Parse(resultJson["atomicCommit"]?.ToString() ?? "false"),
                                     resultJson.ContainsKey("transactionResult") && resultJson["transactionResult"] != null ? TransactionResult.FromJson(JsonMapper.ToObject(resultJson["transactionResult"].ToJson())) : null,
-                                    resultJson.ContainsKey("metadata") && resultJson["metadata"] != null ? ResultMetadata.FromJson(JsonMapper.ToObject(resultJson["metadata"].ToJson())) : null
+                                    resultJson.ContainsKey("metadata") && resultJson["metadata"] != null ? ResultMetadata.FromJson(JsonMapper.ToObject(resultJson["metadata"].ToJson())) : null,
+                                    this._skipCallback
                                 ));
                             }
                         }
