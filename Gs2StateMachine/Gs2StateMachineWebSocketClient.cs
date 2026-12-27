@@ -109,7 +109,7 @@ namespace Gs2.Gs2StateMachine
                 if (request.LowestStateMachineVersion != null)
                 {
                     jsonWriter.WritePropertyName("lowestStateMachineVersion");
-                    jsonWriter.Write(request.LowestStateMachineVersion.ToString());
+                    jsonWriter.Write(request.LowestStateMachineVersion.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AllowDeleteStatus != null)
                 {
@@ -432,7 +432,7 @@ namespace Gs2.Gs2StateMachine
                 if (request.LowestStateMachineVersion != null)
                 {
                     jsonWriter.WritePropertyName("lowestStateMachineVersion");
-                    jsonWriter.Write(request.LowestStateMachineVersion.ToString());
+                    jsonWriter.Write(request.LowestStateMachineVersion.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AllowDeleteStatus != null)
                 {

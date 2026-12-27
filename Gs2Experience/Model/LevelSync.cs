@@ -166,11 +166,11 @@ namespace Gs2.Gs2Experience.Model
                 .WithPropertyIds(!data.Keys.Contains("propertyIds") || data["propertyIds"] == null || !data["propertyIds"].IsArray ? null : data["propertyIds"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
-                .WithCapacity(!data.Keys.Contains("capacity") || data["capacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["capacity"].ToString()))
-                .WithSyncRankValue(!data.Keys.Contains("syncRankValue") || data["syncRankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["syncRankValue"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithCapacity(!data.Keys.Contains("capacity") || data["capacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["capacity"]))
+                .WithSyncRankValue(!data.Keys.Contains("syncRankValue") || data["syncRankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["syncRankValue"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

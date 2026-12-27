@@ -98,7 +98,7 @@ namespace Gs2.Gs2Enchant.Request
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
                 .WithParameterValueName(!data.Keys.Contains("parameterValueName") || data["parameterValueName"] == null ? null : data["parameterValueName"].ToString())
                 .WithVerifyType(!data.Keys.Contains("verifyType") || data["verifyType"] == null ? null : data["verifyType"].ToString())
-                .WithParameterValue(!data.Keys.Contains("parameterValue") || data["parameterValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["parameterValue"].ToString()))
+                .WithParameterValue(!data.Keys.Contains("parameterValue") || data["parameterValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["parameterValue"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

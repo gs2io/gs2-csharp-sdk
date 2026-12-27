@@ -62,9 +62,9 @@ namespace Gs2.Gs2Money2.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new WalletSummary()
-                .WithPaid(!data.Keys.Contains("paid") || data["paid"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["paid"].ToString()))
-                .WithFree(!data.Keys.Contains("free") || data["free"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["free"].ToString()))
-                .WithTotal(!data.Keys.Contains("total") || data["total"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["total"].ToString()));
+                .WithPaid(!data.Keys.Contains("paid") || data["paid"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["paid"]))
+                .WithFree(!data.Keys.Contains("free") || data["free"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["free"]))
+                .WithTotal(!data.Keys.Contains("total") || data["total"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["total"]));
         }
 
         public JsonData ToJson()

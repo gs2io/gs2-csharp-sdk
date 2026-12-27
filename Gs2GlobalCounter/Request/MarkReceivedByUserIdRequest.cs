@@ -91,8 +91,8 @@ namespace Gs2.Gs2GlobalCounter.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithCounterName(!data.Keys.Contains("counterName") || data["counterName"] == null ? null : data["counterName"].ToString())
                 .WithTargetId(!data.Keys.Contains("targetId") || data["targetId"] == null ? null : data["targetId"].ToString())
-                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"].ToString()))
-                .WithThreshold(!data.Keys.Contains("threshold") || data["threshold"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["threshold"].ToString()))
+                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"]))
+                .WithThreshold(!data.Keys.Contains("threshold") || data["threshold"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["threshold"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

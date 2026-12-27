@@ -68,7 +68,7 @@ namespace Gs2.Gs2News.Request
             return new UpdateNamespaceRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
-                .WithMaxPatternCount(!data.Keys.Contains("maxPatternCount") || data["maxPatternCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxPatternCount"].ToString()))
+                .WithMaxPatternCount(!data.Keys.Contains("maxPatternCount") || data["maxPatternCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxPatternCount"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2News.Model.LogSetting.FromJson(data["logSetting"]));
         }
 

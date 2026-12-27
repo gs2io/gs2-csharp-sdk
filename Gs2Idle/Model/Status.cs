@@ -168,13 +168,13 @@ namespace Gs2.Gs2Idle.Model
                 .WithStatusId(!data.Keys.Contains("statusId") || data["statusId"] == null ? null : data["statusId"].ToString())
                 .WithCategoryName(!data.Keys.Contains("categoryName") || data["categoryName"] == null ? null : data["categoryName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
-                .WithRandomSeed(!data.Keys.Contains("randomSeed") || data["randomSeed"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["randomSeed"].ToString()))
-                .WithIdleMinutes(!data.Keys.Contains("idleMinutes") || data["idleMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["idleMinutes"].ToString()))
-                .WithNextRewardsAt(!data.Keys.Contains("nextRewardsAt") || data["nextRewardsAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextRewardsAt"].ToString()))
-                .WithMaximumIdleMinutes(!data.Keys.Contains("maximumIdleMinutes") || data["maximumIdleMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumIdleMinutes"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithRandomSeed(!data.Keys.Contains("randomSeed") || data["randomSeed"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["randomSeed"]))
+                .WithIdleMinutes(!data.Keys.Contains("idleMinutes") || data["idleMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["idleMinutes"]))
+                .WithNextRewardsAt(!data.Keys.Contains("nextRewardsAt") || data["nextRewardsAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextRewardsAt"]))
+                .WithMaximumIdleMinutes(!data.Keys.Contains("maximumIdleMinutes") || data["maximumIdleMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumIdleMinutes"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

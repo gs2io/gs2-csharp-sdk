@@ -173,10 +173,10 @@ namespace Gs2.Gs2Inbox.Model
                 .WithReadAcquireActions(!data.Keys.Contains("readAcquireActions") || data["readAcquireActions"] == null || !data["readAcquireActions"].IsArray ? null : data["readAcquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
-                .WithReceivedAt(!data.Keys.Contains("receivedAt") || data["receivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["receivedAt"].ToString()))
-                .WithReadAt(!data.Keys.Contains("readAt") || data["readAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["readAt"].ToString()))
-                .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithReceivedAt(!data.Keys.Contains("receivedAt") || data["receivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["receivedAt"]))
+                .WithReadAt(!data.Keys.Contains("readAt") || data["readAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["readAt"]))
+                .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

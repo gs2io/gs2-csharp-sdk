@@ -79,7 +79,7 @@ namespace Gs2.Gs2News
                 if (request.MaxPatternCount != null)
                 {
                     jsonWriter.WritePropertyName("maxPatternCount");
-                    jsonWriter.Write(request.MaxPatternCount.ToString());
+                    jsonWriter.Write(request.MaxPatternCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.LogSetting != null)
                 {
@@ -367,7 +367,7 @@ namespace Gs2.Gs2News
                 if (request.MaxPatternCount != null)
                 {
                     jsonWriter.WritePropertyName("maxPatternCount");
-                    jsonWriter.Write(request.MaxPatternCount.ToString());
+                    jsonWriter.Write(request.MaxPatternCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.LogSetting != null)
                 {

@@ -1029,7 +1029,7 @@ namespace Gs2.Gs2Account
                 if (request.TimeOffset != null)
                 {
                     jsonWriter.WritePropertyName("timeOffset");
-                    jsonWriter.Write(request.TimeOffset.ToString());
+                    jsonWriter.Write(request.TimeOffset.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2331,7 +2331,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -2457,7 +2457,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -2583,7 +2583,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2689,7 +2689,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2795,7 +2795,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IdToken != null)
                 {
@@ -2921,7 +2921,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IdToken != null)
                 {
@@ -3047,7 +3047,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3153,7 +3153,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3259,7 +3259,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.OldPassword != null)
                 {
@@ -3385,7 +3385,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.OldPassword != null)
                 {
@@ -3511,7 +3511,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IdToken != null)
                 {
@@ -3632,7 +3632,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IdToken != null)
                 {
@@ -3753,7 +3753,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3859,7 +3859,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -3970,7 +3970,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4076,7 +4076,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -4187,7 +4187,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IdToken != null)
                 {
@@ -4288,7 +4288,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4389,7 +4389,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -4505,7 +4505,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -4621,7 +4621,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4727,7 +4727,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4833,7 +4833,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -4944,7 +4944,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -5060,7 +5060,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -5171,7 +5171,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserIdentifier != null)
                 {
@@ -5282,7 +5282,7 @@ namespace Gs2.Gs2Account
                 if (request.Type != null)
                 {
                     jsonWriter.WritePropertyName("type");
-                    jsonWriter.Write(request.Type.ToString());
+                    jsonWriter.Write(request.Type.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

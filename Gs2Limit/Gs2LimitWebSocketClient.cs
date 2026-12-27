@@ -1584,7 +1584,7 @@ namespace Gs2.Gs2Limit
                 if (request.CountDownValue != null)
                 {
                     jsonWriter.WritePropertyName("countDownValue");
-                    jsonWriter.Write(request.CountDownValue.ToString());
+                    jsonWriter.Write(request.CountDownValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1826,7 +1826,7 @@ namespace Gs2.Gs2Limit
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -1957,7 +1957,7 @@ namespace Gs2.Gs2Limit
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -2280,7 +2280,7 @@ namespace Gs2.Gs2Limit
                 if (request.ResetDayOfMonth != null)
                 {
                     jsonWriter.WritePropertyName("resetDayOfMonth");
-                    jsonWriter.Write(request.ResetDayOfMonth.ToString());
+                    jsonWriter.Write(request.ResetDayOfMonth.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ResetDayOfWeek != null)
                 {
@@ -2290,17 +2290,17 @@ namespace Gs2.Gs2Limit
                 if (request.ResetHour != null)
                 {
                     jsonWriter.WritePropertyName("resetHour");
-                    jsonWriter.Write(request.ResetHour.ToString());
+                    jsonWriter.Write(request.ResetHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AnchorTimestamp != null)
                 {
                     jsonWriter.WritePropertyName("anchorTimestamp");
-                    jsonWriter.Write(request.AnchorTimestamp.ToString());
+                    jsonWriter.Write(request.AnchorTimestamp.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Days != null)
                 {
                     jsonWriter.WritePropertyName("days");
-                    jsonWriter.Write(request.Days.ToString());
+                    jsonWriter.Write(request.Days.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2512,7 +2512,7 @@ namespace Gs2.Gs2Limit
                 if (request.ResetDayOfMonth != null)
                 {
                     jsonWriter.WritePropertyName("resetDayOfMonth");
-                    jsonWriter.Write(request.ResetDayOfMonth.ToString());
+                    jsonWriter.Write(request.ResetDayOfMonth.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ResetDayOfWeek != null)
                 {
@@ -2522,17 +2522,17 @@ namespace Gs2.Gs2Limit
                 if (request.ResetHour != null)
                 {
                     jsonWriter.WritePropertyName("resetHour");
-                    jsonWriter.Write(request.ResetHour.ToString());
+                    jsonWriter.Write(request.ResetHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AnchorTimestamp != null)
                 {
                     jsonWriter.WritePropertyName("anchorTimestamp");
-                    jsonWriter.Write(request.AnchorTimestamp.ToString());
+                    jsonWriter.Write(request.AnchorTimestamp.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Days != null)
                 {
                     jsonWriter.WritePropertyName("days");
-                    jsonWriter.Write(request.Days.ToString());
+                    jsonWriter.Write(request.Days.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

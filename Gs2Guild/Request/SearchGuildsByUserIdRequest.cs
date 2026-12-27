@@ -132,19 +132,19 @@ namespace Gs2.Gs2Guild.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithDisplayName(!data.Keys.Contains("displayName") || data["displayName"] == null ? null : data["displayName"].ToString())
                 .WithAttributes1(!data.Keys.Contains("attributes1") || data["attributes1"] == null || !data["attributes1"].IsArray ? null : data["attributes1"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithAttributes2(!data.Keys.Contains("attributes2") || data["attributes2"] == null || !data["attributes2"].IsArray ? null : data["attributes2"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithAttributes3(!data.Keys.Contains("attributes3") || data["attributes3"] == null || !data["attributes3"].IsArray ? null : data["attributes3"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithAttributes4(!data.Keys.Contains("attributes4") || data["attributes4"] == null || !data["attributes4"].IsArray ? null : data["attributes4"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithAttributes5(!data.Keys.Contains("attributes5") || data["attributes5"] == null || !data["attributes5"].IsArray ? null : data["attributes5"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithJoinPolicies(!data.Keys.Contains("joinPolicies") || data["joinPolicies"] == null || !data["joinPolicies"].IsArray ? null : data["joinPolicies"].Cast<JsonData>().Select(v => {
                     return v.ToString();
@@ -152,7 +152,7 @@ namespace Gs2.Gs2Guild.Request
                 .WithIncludeFullMembersGuild(!data.Keys.Contains("includeFullMembersGuild") || data["includeFullMembersGuild"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["includeFullMembersGuild"].ToString()))
                 .WithOrderBy(!data.Keys.Contains("orderBy") || data["orderBy"] == null ? null : data["orderBy"].ToString())
                 .WithPageToken(!data.Keys.Contains("pageToken") || data["pageToken"] == null ? null : data["pageToken"].ToString())
-                .WithLimit(!data.Keys.Contains("limit") || data["limit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["limit"].ToString()))
+                .WithLimit(!data.Keys.Contains("limit") || data["limit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["limit"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

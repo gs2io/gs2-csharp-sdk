@@ -85,13 +85,13 @@ namespace Gs2.Gs2Grade
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1475,13 +1475,13 @@ namespace Gs2.Gs2Grade
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -2228,13 +2228,13 @@ namespace Gs2.Gs2Grade
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.GradeName != null) {
-                    sessionRequest.AddQueryString("gradeName", $"{request.GradeName}");
+                    sessionRequest.AddQueryString("gradeName", request.GradeName.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -2329,13 +2329,13 @@ namespace Gs2.Gs2Grade
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.GradeName != null) {
-                    sessionRequest.AddQueryString("gradeName", $"{request.GradeName}");
+                    sessionRequest.AddQueryString("gradeName", request.GradeName.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2621,7 +2621,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2736,7 +2736,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2852,7 +2852,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2968,7 +2968,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3407,7 +3407,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -3533,7 +3533,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

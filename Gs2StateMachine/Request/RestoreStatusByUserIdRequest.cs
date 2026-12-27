@@ -80,7 +80,7 @@ namespace Gs2.Gs2StateMachine.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithStatus(!data.Keys.Contains("status") || data["status"] == null ? null : Gs2.Gs2StateMachine.Model.Status.FromJson(data["status"]))
-                .WithTtlAt(!data.Keys.Contains("ttlAt") || data["ttlAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["ttlAt"].ToString()))
+                .WithTtlAt(!data.Keys.Contains("ttlAt") || data["ttlAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["ttlAt"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

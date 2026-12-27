@@ -1680,7 +1680,7 @@ namespace Gs2.Gs2MegaField
                 if (request.R != null)
                 {
                     jsonWriter.WritePropertyName("r");
-                    jsonWriter.Write(request.R.ToString());
+                    jsonWriter.Write(request.R.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1811,7 +1811,7 @@ namespace Gs2.Gs2MegaField
                 if (request.R != null)
                 {
                     jsonWriter.WritePropertyName("r");
-                    jsonWriter.Write(request.R.ToString());
+                    jsonWriter.Write(request.R.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1937,12 +1937,12 @@ namespace Gs2.Gs2MegaField
                 if (request.R != null)
                 {
                     jsonWriter.WritePropertyName("r");
-                    jsonWriter.Write(request.R.ToString());
+                    jsonWriter.Write(request.R.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Limit != null)
                 {
                     jsonWriter.WritePropertyName("limit");
-                    jsonWriter.Write(request.Limit.ToString());
+                    jsonWriter.Write(request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2063,12 +2063,12 @@ namespace Gs2.Gs2MegaField
                 if (request.R != null)
                 {
                     jsonWriter.WritePropertyName("r");
-                    jsonWriter.Write(request.R.ToString());
+                    jsonWriter.Write(request.R.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Limit != null)
                 {
                     jsonWriter.WritePropertyName("limit");
-                    jsonWriter.Write(request.Limit.ToString());
+                    jsonWriter.Write(request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

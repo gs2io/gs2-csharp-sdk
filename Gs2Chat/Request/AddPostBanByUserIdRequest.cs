@@ -86,7 +86,7 @@ namespace Gs2.Gs2Chat.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithRoomName(!data.Keys.Contains("roomName") || data["roomName"] == null ? null : data["roomName"].ToString())
                 .WithReason(!data.Keys.Contains("reason") || data["reason"] == null ? null : data["reason"].ToString())
-                .WithReleaseAt(!data.Keys.Contains("releaseAt") || data["releaseAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["releaseAt"].ToString()))
+                .WithReleaseAt(!data.Keys.Contains("releaseAt") || data["releaseAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["releaseAt"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

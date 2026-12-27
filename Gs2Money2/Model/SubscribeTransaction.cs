@@ -181,12 +181,12 @@ namespace Gs2.Gs2Money2.Model
                 .WithStore(!data.Keys.Contains("store") || data["store"] == null ? null : data["store"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithStatusDetail(!data.Keys.Contains("statusDetail") || data["statusDetail"] == null ? null : data["statusDetail"].ToString())
-                .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"].ToString()))
-                .WithLastAllocatedAt(!data.Keys.Contains("lastAllocatedAt") || data["lastAllocatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastAllocatedAt"].ToString()))
-                .WithLastTakeOverAt(!data.Keys.Contains("lastTakeOverAt") || data["lastTakeOverAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastTakeOverAt"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithExpiresAt(!data.Keys.Contains("expiresAt") || data["expiresAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expiresAt"]))
+                .WithLastAllocatedAt(!data.Keys.Contains("lastAllocatedAt") || data["lastAllocatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastAllocatedAt"]))
+                .WithLastTakeOverAt(!data.Keys.Contains("lastTakeOverAt") || data["lastTakeOverAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastTakeOverAt"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

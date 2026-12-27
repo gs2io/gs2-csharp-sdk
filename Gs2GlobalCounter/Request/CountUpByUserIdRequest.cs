@@ -86,7 +86,7 @@ namespace Gs2.Gs2GlobalCounter.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithCounterName(!data.Keys.Contains("counterName") || data["counterName"] == null ? null : data["counterName"].ToString())
                 .WithTargetId(!data.Keys.Contains("targetId") || data["targetId"] == null ? null : data["targetId"].ToString())
-                .WithCountUpValue(!data.Keys.Contains("countUpValue") || data["countUpValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["countUpValue"].ToString()))
+                .WithCountUpValue(!data.Keys.Contains("countUpValue") || data["countUpValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["countUpValue"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

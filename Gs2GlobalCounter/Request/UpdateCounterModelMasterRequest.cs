@@ -90,9 +90,9 @@ namespace Gs2.Gs2GlobalCounter.Request
                 .WithCounterName(!data.Keys.Contains("counterName") || data["counterName"] == null ? null : data["counterName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithPerUserLimit(!data.Keys.Contains("perUserLimit") || data["perUserLimit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["perUserLimit"].ToString()))
+                .WithPerUserLimit(!data.Keys.Contains("perUserLimit") || data["perUserLimit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["perUserLimit"]))
                 .WithScheduleEventId(!data.Keys.Contains("scheduleEventId") || data["scheduleEventId"] == null ? null : data["scheduleEventId"].ToString())
-                .WithMinimumShardCount(!data.Keys.Contains("minimumShardCount") || data["minimumShardCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minimumShardCount"].ToString()))
+                .WithMinimumShardCount(!data.Keys.Contains("minimumShardCount") || data["minimumShardCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minimumShardCount"]))
                 .WithRewards(!data.Keys.Contains("rewards") || data["rewards"] == null || !data["rewards"].IsArray ? null : data["rewards"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2GlobalCounter.Model.CounterReward.FromJson(v);
                 }).ToArray());

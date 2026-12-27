@@ -140,11 +140,11 @@ namespace Gs2.Gs2News.Model
             return new Progress()
                 .WithProgressId(!data.Keys.Contains("progressId") || data["progressId"] == null ? null : data["progressId"].ToString())
                 .WithUploadToken(!data.Keys.Contains("uploadToken") || data["uploadToken"] == null ? null : data["uploadToken"].ToString())
-                .WithGenerated(!data.Keys.Contains("generated") || data["generated"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["generated"].ToString()))
-                .WithPatternCount(!data.Keys.Contains("patternCount") || data["patternCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["patternCount"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithGenerated(!data.Keys.Contains("generated") || data["generated"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["generated"]))
+                .WithPatternCount(!data.Keys.Contains("patternCount") || data["patternCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["patternCount"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

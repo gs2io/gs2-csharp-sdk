@@ -72,11 +72,11 @@ namespace Gs2.Gs2Log.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new ResourceFlowLink()
-                .WithSource(!data.Keys.Contains("source") || data["source"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["source"].ToString()))
-                .WithTarget(!data.Keys.Contains("target") || data["target"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["target"].ToString()))
-                .WithValue(!data.Keys.Contains("value") || data["value"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["value"].ToString()))
-                .WithUnits(!data.Keys.Contains("units") || data["units"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["units"].ToString()))
-                .WithAmount(!data.Keys.Contains("amount") || data["amount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["amount"].ToString()));
+                .WithSource(!data.Keys.Contains("source") || data["source"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["source"]))
+                .WithTarget(!data.Keys.Contains("target") || data["target"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["target"]))
+                .WithValue(!data.Keys.Contains("value") || data["value"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["value"]))
+                .WithUnits(!data.Keys.Contains("units") || data["units"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["units"]))
+                .WithAmount(!data.Keys.Contains("amount") || data["amount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["amount"]));
         }
 
         public JsonData ToJson()

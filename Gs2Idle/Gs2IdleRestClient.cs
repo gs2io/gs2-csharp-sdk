@@ -85,13 +85,13 @@ namespace Gs2.Gs2Idle
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1485,13 +1485,13 @@ namespace Gs2.Gs2Idle
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1598,12 +1598,12 @@ namespace Gs2.Gs2Idle
                 if (request.RewardIntervalMinutes != null)
                 {
                     jsonWriter.WritePropertyName("rewardIntervalMinutes");
-                    jsonWriter.Write(request.RewardIntervalMinutes.ToString());
+                    jsonWriter.Write(request.RewardIntervalMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DefaultMaximumIdleMinutes != null)
                 {
                     jsonWriter.WritePropertyName("defaultMaximumIdleMinutes");
-                    jsonWriter.Write(request.DefaultMaximumIdleMinutes.ToString());
+                    jsonWriter.Write(request.DefaultMaximumIdleMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RewardResetMode != null)
                 {
@@ -1836,12 +1836,12 @@ namespace Gs2.Gs2Idle
                 if (request.RewardIntervalMinutes != null)
                 {
                     jsonWriter.WritePropertyName("rewardIntervalMinutes");
-                    jsonWriter.Write(request.RewardIntervalMinutes.ToString());
+                    jsonWriter.Write(request.RewardIntervalMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DefaultMaximumIdleMinutes != null)
                 {
                     jsonWriter.WritePropertyName("defaultMaximumIdleMinutes");
-                    jsonWriter.Write(request.DefaultMaximumIdleMinutes.ToString());
+                    jsonWriter.Write(request.DefaultMaximumIdleMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RewardResetMode != null)
                 {
@@ -2236,10 +2236,10 @@ namespace Gs2.Gs2Idle
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -2334,10 +2334,10 @@ namespace Gs2.Gs2Idle
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3078,7 +3078,7 @@ namespace Gs2.Gs2Idle
                 if (request.IncreaseMinutes != null)
                 {
                     jsonWriter.WritePropertyName("increaseMinutes");
-                    jsonWriter.Write(request.IncreaseMinutes.ToString());
+                    jsonWriter.Write(request.IncreaseMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3192,7 +3192,7 @@ namespace Gs2.Gs2Idle
                 if (request.DecreaseMinutes != null)
                 {
                     jsonWriter.WritePropertyName("decreaseMinutes");
-                    jsonWriter.Write(request.DecreaseMinutes.ToString());
+                    jsonWriter.Write(request.DecreaseMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3307,7 +3307,7 @@ namespace Gs2.Gs2Idle
                 if (request.DecreaseMinutes != null)
                 {
                     jsonWriter.WritePropertyName("decreaseMinutes");
-                    jsonWriter.Write(request.DecreaseMinutes.ToString());
+                    jsonWriter.Write(request.DecreaseMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3422,7 +3422,7 @@ namespace Gs2.Gs2Idle
                 if (request.MaximumIdleMinutes != null)
                 {
                     jsonWriter.WritePropertyName("maximumIdleMinutes");
-                    jsonWriter.Write(request.MaximumIdleMinutes.ToString());
+                    jsonWriter.Write(request.MaximumIdleMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

@@ -85,13 +85,13 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -206,7 +206,7 @@ namespace Gs2.Gs2Chat
                 if (request.MessageLifeTimeDays != null)
                 {
                     jsonWriter.WritePropertyName("messageLifeTimeDays");
-                    jsonWriter.Write(request.MessageLifeTimeDays.ToString());
+                    jsonWriter.Write(request.MessageLifeTimeDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.EnableBackendPostBan != null)
                 {
@@ -545,7 +545,7 @@ namespace Gs2.Gs2Chat
                 if (request.MessageLifeTimeDays != null)
                 {
                     jsonWriter.WritePropertyName("messageLifeTimeDays");
-                    jsonWriter.Write(request.MessageLifeTimeDays.ToString());
+                    jsonWriter.Write(request.MessageLifeTimeDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.EnableBackendPostBan != null)
                 {
@@ -1555,13 +1555,13 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -2405,7 +2405,7 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.UserId != null) {
-                    sessionRequest.AddQueryString("userId", $"{request.UserId}");
+                    sessionRequest.AddQueryString("userId", request.UserId.ToString());
                 }
                 if (request.DuplicationAvoider != null)
                 {
@@ -2504,16 +2504,16 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Password != null) {
-                    sessionRequest.AddQueryString("password", $"{request.Password}");
+                    sessionRequest.AddQueryString("password", request.Password.ToString());
                 }
                 if (request.Category != null) {
-                    sessionRequest.AddQueryString("category", $"{request.Category}");
+                    sessionRequest.AddQueryString("category", request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.StartAt != null) {
-                    sessionRequest.AddQueryString("startAt", $"{request.StartAt}");
+                    sessionRequest.AddQueryString("startAt", request.StartAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -2613,19 +2613,19 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Password != null) {
-                    sessionRequest.AddQueryString("password", $"{request.Password}");
+                    sessionRequest.AddQueryString("password", request.Password.ToString());
                 }
                 if (request.Category != null) {
-                    sessionRequest.AddQueryString("category", $"{request.Category}");
+                    sessionRequest.AddQueryString("category", request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserId != null) {
-                    sessionRequest.AddQueryString("userId", $"{request.UserId}");
+                    sessionRequest.AddQueryString("userId", request.UserId.ToString());
                 }
                 if (request.StartAt != null) {
-                    sessionRequest.AddQueryString("startAt", $"{request.StartAt}");
+                    sessionRequest.AddQueryString("startAt", request.StartAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2725,16 +2725,16 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Password != null) {
-                    sessionRequest.AddQueryString("password", $"{request.Password}");
+                    sessionRequest.AddQueryString("password", request.Password.ToString());
                 }
                 if (request.Category != null) {
-                    sessionRequest.AddQueryString("category", $"{request.Category}");
+                    sessionRequest.AddQueryString("category", request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -2834,19 +2834,19 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Password != null) {
-                    sessionRequest.AddQueryString("password", $"{request.Password}");
+                    sessionRequest.AddQueryString("password", request.Password.ToString());
                 }
                 if (request.Category != null) {
-                    sessionRequest.AddQueryString("category", $"{request.Category}");
+                    sessionRequest.AddQueryString("category", request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.UserId != null) {
-                    sessionRequest.AddQueryString("userId", $"{request.UserId}");
+                    sessionRequest.AddQueryString("userId", request.UserId.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2948,7 +2948,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -3078,7 +3078,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -3206,7 +3206,7 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Password != null) {
-                    sessionRequest.AddQueryString("password", $"{request.Password}");
+                    sessionRequest.AddQueryString("password", request.Password.ToString());
                 }
                 if (request.AccessToken != null)
                 {
@@ -3307,10 +3307,10 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Password != null) {
-                    sessionRequest.AddQueryString("password", $"{request.Password}");
+                    sessionRequest.AddQueryString("password", request.Password.ToString());
                 }
                 if (request.UserId != null) {
-                    sessionRequest.AddQueryString("userId", $"{request.UserId}");
+                    sessionRequest.AddQueryString("userId", request.UserId.ToString());
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3411,7 +3411,7 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.UserId != null) {
-                    sessionRequest.AddQueryString("userId", $"{request.UserId}");
+                    sessionRequest.AddQueryString("userId", request.UserId.ToString());
                 }
                 if (request.DuplicationAvoider != null)
                 {
@@ -3509,13 +3509,13 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.RoomNamePrefix != null) {
-                    sessionRequest.AddQueryString("roomNamePrefix", $"{request.RoomNamePrefix}");
+                    sessionRequest.AddQueryString("roomNamePrefix", request.RoomNamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -3610,13 +3610,13 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.RoomNamePrefix != null) {
-                    sessionRequest.AddQueryString("roomNamePrefix", $"{request.RoomNamePrefix}");
+                    sessionRequest.AddQueryString("roomNamePrefix", request.RoomNamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3711,10 +3711,10 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -4690,10 +4690,10 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -4788,10 +4788,10 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4898,7 +4898,7 @@ namespace Gs2.Gs2Chat
                 if (request.ReleaseAt != null)
                 {
                     jsonWriter.WritePropertyName("releaseAt");
-                    jsonWriter.Write(request.ReleaseAt.ToString());
+                    jsonWriter.Write(request.ReleaseAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -5186,7 +5186,7 @@ namespace Gs2.Gs2Chat
                     + "/{namespaceName}/model/{category}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{category}",request.Category != null ? request.Category.ToString() : "null");
+                url = url.Replace("{category}",request.Category != null ? request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5281,10 +5281,10 @@ namespace Gs2.Gs2Chat
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -5376,7 +5376,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Description != null)
                 {
@@ -5482,7 +5482,7 @@ namespace Gs2.Gs2Chat
                     + "/{namespaceName}/master/model/{category}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{category}",request.Category != null ? request.Category.ToString() : "null");
+                url = url.Replace("{category}",request.Category != null ? request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5570,7 +5570,7 @@ namespace Gs2.Gs2Chat
                     + "/{namespaceName}/master/model/{category}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{category}",request.Category != null ? request.Category.ToString() : "null");
+                url = url.Replace("{category}",request.Category != null ? request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Put(url);
 
@@ -5681,7 +5681,7 @@ namespace Gs2.Gs2Chat
                     + "/{namespaceName}/master/model/{category}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{category}",request.Category != null ? request.Category.ToString() : "null");
+                url = url.Replace("{category}",request.Category != null ? request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Delete(url);
                 if (request.ContextStack != null)

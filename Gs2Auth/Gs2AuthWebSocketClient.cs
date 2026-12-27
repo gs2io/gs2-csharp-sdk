@@ -74,7 +74,7 @@ namespace Gs2.Gs2Auth
                 if (request.TimeOffset != null)
                 {
                     jsonWriter.WritePropertyName("timeOffset");
-                    jsonWriter.Write(request.TimeOffset.ToString());
+                    jsonWriter.Write(request.TimeOffset.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -286,7 +286,7 @@ namespace Gs2.Gs2Auth
                 if (request.TimeOffset != null)
                 {
                     jsonWriter.WritePropertyName("timeOffset");
-                    jsonWriter.Write(request.TimeOffset.ToString());
+                    jsonWriter.Write(request.TimeOffset.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -387,7 +387,7 @@ namespace Gs2.Gs2Auth
                 if (request.TimeOffset != null)
                 {
                     jsonWriter.WritePropertyName("timeOffset");
-                    jsonWriter.Write(request.TimeOffset.ToString());
+                    jsonWriter.Write(request.TimeOffset.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

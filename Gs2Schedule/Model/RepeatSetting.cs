@@ -98,15 +98,15 @@ namespace Gs2.Gs2Schedule.Model
             }
             return new RepeatSetting()
                 .WithRepeatType(!data.Keys.Contains("repeatType") || data["repeatType"] == null ? null : data["repeatType"].ToString())
-                .WithBeginDayOfMonth(!data.Keys.Contains("beginDayOfMonth") || data["beginDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["beginDayOfMonth"].ToString()))
-                .WithEndDayOfMonth(!data.Keys.Contains("endDayOfMonth") || data["endDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["endDayOfMonth"].ToString()))
+                .WithBeginDayOfMonth(!data.Keys.Contains("beginDayOfMonth") || data["beginDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["beginDayOfMonth"]))
+                .WithEndDayOfMonth(!data.Keys.Contains("endDayOfMonth") || data["endDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["endDayOfMonth"]))
                 .WithBeginDayOfWeek(!data.Keys.Contains("beginDayOfWeek") || data["beginDayOfWeek"] == null ? null : data["beginDayOfWeek"].ToString())
                 .WithEndDayOfWeek(!data.Keys.Contains("endDayOfWeek") || data["endDayOfWeek"] == null ? null : data["endDayOfWeek"].ToString())
-                .WithBeginHour(!data.Keys.Contains("beginHour") || data["beginHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["beginHour"].ToString()))
-                .WithEndHour(!data.Keys.Contains("endHour") || data["endHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["endHour"].ToString()))
-                .WithAnchorTimestamp(!data.Keys.Contains("anchorTimestamp") || data["anchorTimestamp"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["anchorTimestamp"].ToString()))
-                .WithActiveDays(!data.Keys.Contains("activeDays") || data["activeDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["activeDays"].ToString()))
-                .WithInactiveDays(!data.Keys.Contains("inactiveDays") || data["inactiveDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["inactiveDays"].ToString()));
+                .WithBeginHour(!data.Keys.Contains("beginHour") || data["beginHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["beginHour"]))
+                .WithEndHour(!data.Keys.Contains("endHour") || data["endHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["endHour"]))
+                .WithAnchorTimestamp(!data.Keys.Contains("anchorTimestamp") || data["anchorTimestamp"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["anchorTimestamp"]))
+                .WithActiveDays(!data.Keys.Contains("activeDays") || data["activeDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["activeDays"]))
+                .WithInactiveDays(!data.Keys.Contains("inactiveDays") || data["inactiveDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["inactiveDays"]));
         }
 
         public JsonData ToJson()

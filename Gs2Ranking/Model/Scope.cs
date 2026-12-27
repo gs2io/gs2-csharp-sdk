@@ -58,7 +58,7 @@ namespace Gs2.Gs2Ranking.Model
             }
             return new Scope()
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
-                .WithTargetDays(!data.Keys.Contains("targetDays") || data["targetDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["targetDays"].ToString()));
+                .WithTargetDays(!data.Keys.Contains("targetDays") || data["targetDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["targetDays"]));
         }
 
         public JsonData ToJson()

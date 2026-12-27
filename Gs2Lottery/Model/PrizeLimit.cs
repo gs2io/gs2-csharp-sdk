@@ -147,10 +147,10 @@ namespace Gs2.Gs2Lottery.Model
             return new PrizeLimit()
                 .WithPrizeLimitId(!data.Keys.Contains("prizeLimitId") || data["prizeLimitId"] == null ? null : data["prizeLimitId"].ToString())
                 .WithPrizeId(!data.Keys.Contains("prizeId") || data["prizeId"] == null ? null : data["prizeId"].ToString())
-                .WithDrawnCount(!data.Keys.Contains("drawnCount") || data["drawnCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["drawnCount"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithDrawnCount(!data.Keys.Contains("drawnCount") || data["drawnCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["drawnCount"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

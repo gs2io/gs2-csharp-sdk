@@ -160,9 +160,9 @@ namespace Gs2.Gs2Chat.Model
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithRoomName(!data.Keys.Contains("roomName") || data["roomName"] == null ? null : data["roomName"].ToString())
                 .WithReason(!data.Keys.Contains("reason") || data["reason"] == null ? null : data["reason"].ToString())
-                .WithReleaseAt(!data.Keys.Contains("releaseAt") || data["releaseAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["releaseAt"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithReleaseAt(!data.Keys.Contains("releaseAt") || data["releaseAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["releaseAt"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

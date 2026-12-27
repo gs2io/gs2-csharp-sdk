@@ -63,8 +63,8 @@ namespace Gs2.Gs2Matchmaking.Model
             }
             return new AttributeRange()
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
-                .WithMin(!data.Keys.Contains("min") || data["min"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["min"].ToString()))
-                .WithMax(!data.Keys.Contains("max") || data["max"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["max"].ToString()));
+                .WithMin(!data.Keys.Contains("min") || data["min"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["min"]))
+                .WithMax(!data.Keys.Contains("max") || data["max"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["max"]));
         }
 
         public JsonData ToJson()

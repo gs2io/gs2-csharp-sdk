@@ -102,7 +102,7 @@ namespace Gs2.Gs2Experience.Request
                 .WithExperienceName(!data.Keys.Contains("experienceName") || data["experienceName"] == null ? null : data["experienceName"].ToString())
                 .WithVerifyType(!data.Keys.Contains("verifyType") || data["verifyType"] == null ? null : data["verifyType"].ToString())
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
-                .WithRankValue(!data.Keys.Contains("rankValue") || data["rankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["rankValue"].ToString()))
+                .WithRankValue(!data.Keys.Contains("rankValue") || data["rankValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["rankValue"]))
                 .WithMultiplyValueSpecifyingQuantity(!data.Keys.Contains("multiplyValueSpecifyingQuantity") || data["multiplyValueSpecifyingQuantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["multiplyValueSpecifyingQuantity"].ToString()))
                 .WithUseEffectiveRank(!data.Keys.Contains("useEffectiveRank") || data["useEffectiveRank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["useEffectiveRank"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());

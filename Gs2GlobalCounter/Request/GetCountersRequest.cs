@@ -71,7 +71,7 @@ namespace Gs2.Gs2GlobalCounter.Request
                 .WithTargetIds(!data.Keys.Contains("targetIds") || data["targetIds"] == null || !data["targetIds"].IsArray ? null : data["targetIds"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
-                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"].ToString()));
+                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"]));
         }
 
         public override JsonData ToJson()

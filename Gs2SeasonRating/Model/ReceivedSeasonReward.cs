@@ -143,8 +143,8 @@ namespace Gs2.Gs2SeasonRating.Model
                 .WithReceivedSeasonRewardId(!data.Keys.Contains("receivedSeasonRewardId") || data["receivedSeasonRewardId"] == null ? null : data["receivedSeasonRewardId"].ToString())
                 .WithSeasonName(!data.Keys.Contains("seasonName") || data["seasonName"] == null ? null : data["seasonName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
-                .WithReceivedAt(!data.Keys.Contains("receivedAt") || data["receivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["receivedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithReceivedAt(!data.Keys.Contains("receivedAt") || data["receivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["receivedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

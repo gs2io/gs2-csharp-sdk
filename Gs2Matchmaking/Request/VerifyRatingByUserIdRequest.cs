@@ -86,7 +86,7 @@ namespace Gs2.Gs2Matchmaking.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithRatingName(!data.Keys.Contains("ratingName") || data["ratingName"] == null ? null : data["ratingName"].ToString())
                 .WithVerifyType(!data.Keys.Contains("verifyType") || data["verifyType"] == null ? null : data["verifyType"].ToString())
-                .WithRateValue(!data.Keys.Contains("rateValue") || data["rateValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["rateValue"].ToString()))
+                .WithRateValue(!data.Keys.Contains("rateValue") || data["rateValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["rateValue"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

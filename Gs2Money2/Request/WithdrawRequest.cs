@@ -79,8 +79,8 @@ namespace Gs2.Gs2Money2.Request
             return new WithdrawRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
-                .WithSlot(!data.Keys.Contains("slot") || data["slot"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["slot"].ToString()))
-                .WithWithdrawCount(!data.Keys.Contains("withdrawCount") || data["withdrawCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["withdrawCount"].ToString()))
+                .WithSlot(!data.Keys.Contains("slot") || data["slot"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["slot"]))
+                .WithWithdrawCount(!data.Keys.Contains("withdrawCount") || data["withdrawCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["withdrawCount"]))
                 .WithPaidOnly(!data.Keys.Contains("paidOnly") || data["paidOnly"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["paidOnly"].ToString()));
         }
 

@@ -75,8 +75,8 @@ namespace Gs2.Gs2Auth.Model
                 .WithToken(!data.Keys.Contains("token") || data["token"] == null ? null : data["token"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithFederationFromUserId(!data.Keys.Contains("federationFromUserId") || data["federationFromUserId"] == null ? null : data["federationFromUserId"].ToString())
-                .WithExpire(!data.Keys.Contains("expire") || data["expire"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expire"].ToString()))
-                .WithTimeOffset(!data.Keys.Contains("timeOffset") || data["timeOffset"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["timeOffset"].ToString()));
+                .WithExpire(!data.Keys.Contains("expire") || data["expire"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expire"]))
+                .WithTimeOffset(!data.Keys.Contains("timeOffset") || data["timeOffset"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["timeOffset"]));
         }
 
         public JsonData ToJson()

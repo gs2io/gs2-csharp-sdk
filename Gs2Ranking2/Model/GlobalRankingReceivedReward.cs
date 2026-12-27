@@ -160,9 +160,9 @@ namespace Gs2.Gs2Ranking2.Model
                 .WithGlobalRankingReceivedRewardId(!data.Keys.Contains("globalRankingReceivedRewardId") || data["globalRankingReceivedRewardId"] == null ? null : data["globalRankingReceivedRewardId"].ToString())
                 .WithRankingName(!data.Keys.Contains("rankingName") || data["rankingName"] == null ? null : data["rankingName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
-                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"].ToString()))
-                .WithReceivedAt(!data.Keys.Contains("receivedAt") || data["receivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["receivedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"]))
+                .WithReceivedAt(!data.Keys.Contains("receivedAt") || data["receivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["receivedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

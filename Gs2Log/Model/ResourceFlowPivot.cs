@@ -64,7 +64,7 @@ namespace Gs2.Gs2Log.Model
             return new ResourceFlowPivot()
                 .WithPivotType(!data.Keys.Contains("pivotType") || data["pivotType"] == null ? null : data["pivotType"].ToString())
                 .WithKey(!data.Keys.Contains("key") || data["key"] == null ? null : data["key"].ToString())
-                .WithUnits(!data.Keys.Contains("units") || data["units"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["units"].ToString()));
+                .WithUnits(!data.Keys.Contains("units") || data["units"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["units"]));
         }
 
         public JsonData ToJson()

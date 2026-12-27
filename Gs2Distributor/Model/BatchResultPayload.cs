@@ -63,7 +63,7 @@ namespace Gs2.Gs2Distributor.Model
             }
             return new BatchResultPayload()
                 .WithRequestId(!data.Keys.Contains("requestId") || data["requestId"] == null ? null : data["requestId"].ToString())
-                .WithStatusCode(!data.Keys.Contains("statusCode") || data["statusCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["statusCode"].ToString()))
+                .WithStatusCode(!data.Keys.Contains("statusCode") || data["statusCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["statusCode"]))
                 .WithResultPayload(!data.Keys.Contains("resultPayload") || data["resultPayload"] == null ? null : data["resultPayload"].ToString());
         }
 

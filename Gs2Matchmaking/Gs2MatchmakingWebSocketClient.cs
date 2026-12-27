@@ -948,12 +948,12 @@ namespace Gs2.Gs2Matchmaking
                 if (request.InitialValue != null)
                 {
                     jsonWriter.WritePropertyName("initialValue");
-                    jsonWriter.Write(request.InitialValue.ToString());
+                    jsonWriter.Write(request.InitialValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Volatility != null)
                 {
                     jsonWriter.WritePropertyName("volatility");
-                    jsonWriter.Write(request.Volatility.ToString());
+                    jsonWriter.Write(request.Volatility.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1160,12 +1160,12 @@ namespace Gs2.Gs2Matchmaking
                 if (request.InitialValue != null)
                 {
                     jsonWriter.WritePropertyName("initialValue");
-                    jsonWriter.Write(request.InitialValue.ToString());
+                    jsonWriter.Write(request.InitialValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Volatility != null)
                 {
                     jsonWriter.WritePropertyName("volatility");
-                    jsonWriter.Write(request.Volatility.ToString());
+                    jsonWriter.Write(request.Volatility.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1655,7 +1655,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.MaximumParticipants != null)
                 {
                     jsonWriter.WritePropertyName("maximumParticipants");
-                    jsonWriter.Write(request.MaximumParticipants.ToString());
+                    jsonWriter.Write(request.MaximumParticipants.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExperienceModelId != null)
                 {
@@ -1872,7 +1872,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.MaximumParticipants != null)
                 {
                     jsonWriter.WritePropertyName("maximumParticipants");
-                    jsonWriter.Write(request.MaximumParticipants.ToString());
+                    jsonWriter.Write(request.MaximumParticipants.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExperienceModelId != null)
                 {
@@ -2084,7 +2084,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2195,7 +2195,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2523,7 +2523,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.RateValue != null)
                 {
                     jsonWriter.WritePropertyName("rateValue");
-                    jsonWriter.Write(request.RateValue.ToString());
+                    jsonWriter.Write(request.RateValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2644,7 +2644,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.RateValue != null)
                 {
                     jsonWriter.WritePropertyName("rateValue");
-                    jsonWriter.Write(request.RateValue.ToString());
+                    jsonWriter.Write(request.RateValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

@@ -117,8 +117,8 @@ namespace Gs2.Gs2Enhance.Result
                 .WithAtomicCommit(!data.Keys.Contains("atomicCommit") || data["atomicCommit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["atomicCommit"].ToString()))
                 .WithTransaction(!data.Keys.Contains("transaction") || data["transaction"] == null ? null : data["transaction"].ToString())
                 .WithTransactionResult(!data.Keys.Contains("transactionResult") || data["transactionResult"] == null ? null : Gs2.Core.Model.TransactionResult.FromJson(data["transactionResult"]))
-                .WithAcquireExperience(!data.Keys.Contains("acquireExperience") || data["acquireExperience"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["acquireExperience"].ToString()))
-                .WithBonusRate(!data.Keys.Contains("bonusRate") || data["bonusRate"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["bonusRate"].ToString()))
+                .WithAcquireExperience(!data.Keys.Contains("acquireExperience") || data["acquireExperience"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["acquireExperience"]))
+                .WithBonusRate(!data.Keys.Contains("bonusRate") || data["bonusRate"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["bonusRate"]))
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 

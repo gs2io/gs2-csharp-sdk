@@ -148,9 +148,9 @@ namespace Gs2.Gs2Inventory.Model
                 .WithItemModelId(!data.Keys.Contains("itemModelId") || data["itemModelId"] == null ? null : data["itemModelId"].ToString())
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithStackingLimit(!data.Keys.Contains("stackingLimit") || data["stackingLimit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["stackingLimit"].ToString()))
+                .WithStackingLimit(!data.Keys.Contains("stackingLimit") || data["stackingLimit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["stackingLimit"]))
                 .WithAllowMultipleStacks(!data.Keys.Contains("allowMultipleStacks") || data["allowMultipleStacks"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowMultipleStacks"].ToString()))
-                .WithSortValue(!data.Keys.Contains("sortValue") || data["sortValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sortValue"].ToString()));
+                .WithSortValue(!data.Keys.Contains("sortValue") || data["sortValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sortValue"]));
         }
 
         public JsonData ToJson()

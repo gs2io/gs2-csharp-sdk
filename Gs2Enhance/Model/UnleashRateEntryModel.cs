@@ -67,9 +67,9 @@ namespace Gs2.Gs2Enhance.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new UnleashRateEntryModel()
-                .WithGradeValue(!data.Keys.Contains("gradeValue") || data["gradeValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["gradeValue"].ToString()))
+                .WithGradeValue(!data.Keys.Contains("gradeValue") || data["gradeValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["gradeValue"]))
                 .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : data["type"].ToString())
-                .WithNeedCount(!data.Keys.Contains("needCount") || data["needCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["needCount"].ToString()))
+                .WithNeedCount(!data.Keys.Contains("needCount") || data["needCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["needCount"]))
                 .WithRecipes(!data.Keys.Contains("recipes") || data["recipes"] == null || !data["recipes"].IsArray ? null : data["recipes"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Enhance.Model.UnleashRecipe.FromJson(v);
                 }).ToArray());

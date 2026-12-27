@@ -80,7 +80,7 @@ namespace Gs2.Gs2Formation.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithMoldModelName(!data.Keys.Contains("moldModelName") || data["moldModelName"] == null ? null : data["moldModelName"].ToString())
-                .WithCapacity(!data.Keys.Contains("capacity") || data["capacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["capacity"].ToString()))
+                .WithCapacity(!data.Keys.Contains("capacity") || data["capacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["capacity"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

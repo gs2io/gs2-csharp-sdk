@@ -57,9 +57,9 @@ namespace Gs2.Gs2Exchange.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new LogRate()
-                .WithBase(!data.Keys.Contains("base") || data["base"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["base"].ToString()))
+                .WithBase(!data.Keys.Contains("base") || data["base"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["base"]))
                 .WithLogs(!data.Keys.Contains("logs") || data["logs"] == null || !data["logs"].IsArray ? null : data["logs"].Cast<JsonData>().Select(v => {
-                    return double.Parse(v.ToString());
+                    return Gs2.Core.Util.JsonValue.ToDouble(v);
                 }).ToArray());
         }
 

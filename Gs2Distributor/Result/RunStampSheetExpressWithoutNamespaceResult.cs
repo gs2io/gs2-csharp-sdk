@@ -86,18 +86,18 @@ namespace Gs2.Gs2Distributor.Result
             }
             return new RunStampSheetExpressWithoutNamespaceResult()
                 .WithVerifyTaskResultCodes(!data.Keys.Contains("verifyTaskResultCodes") || data["verifyTaskResultCodes"] == null || !data["verifyTaskResultCodes"].IsArray ? null : data["verifyTaskResultCodes"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithVerifyTaskResults(!data.Keys.Contains("verifyTaskResults") || data["verifyTaskResults"] == null || !data["verifyTaskResults"].IsArray ? null : data["verifyTaskResults"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
                 .WithTaskResultCodes(!data.Keys.Contains("taskResultCodes") || data["taskResultCodes"] == null || !data["taskResultCodes"].IsArray ? null : data["taskResultCodes"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (int)double.Parse(v.ToString()) : int.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToInt(v);
                 }).ToArray())
                 .WithTaskResults(!data.Keys.Contains("taskResults") || data["taskResults"] == null || !data["taskResults"].IsArray ? null : data["taskResults"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
-                .WithSheetResultCode(!data.Keys.Contains("sheetResultCode") || data["sheetResultCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sheetResultCode"].ToString()))
+                .WithSheetResultCode(!data.Keys.Contains("sheetResultCode") || data["sheetResultCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sheetResultCode"]))
                 .WithSheetResult(!data.Keys.Contains("sheetResult") || data["sheetResult"] == null ? null : data["sheetResult"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }

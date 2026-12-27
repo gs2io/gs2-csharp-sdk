@@ -64,7 +64,7 @@ namespace Gs2.Gs2Enchant.Model
             return new RarityParameterValue()
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithResourceName(!data.Keys.Contains("resourceName") || data["resourceName"] == null ? null : data["resourceName"].ToString())
-                .WithResourceValue(!data.Keys.Contains("resourceValue") || data["resourceValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["resourceValue"].ToString()));
+                .WithResourceValue(!data.Keys.Contains("resourceValue") || data["resourceValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["resourceValue"]));
         }
 
         public JsonData ToJson()

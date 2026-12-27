@@ -94,9 +94,9 @@ namespace Gs2.Gs2Log.Result
                 .WithTriggers(!data.Keys.Contains("triggers") || data["triggers"] == null || !data["triggers"].IsArray ? null : data["triggers"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Log.Model.ResourceFlowTrigger.FromJson(v);
                 }).ToArray())
-                .WithAcquired(!data.Keys.Contains("acquired") || data["acquired"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["acquired"].ToString()))
-                .WithConsumed(!data.Keys.Contains("consumed") || data["consumed"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["consumed"].ToString()))
-                .WithUnits(!data.Keys.Contains("units") || data["units"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["units"].ToString()))
+                .WithAcquired(!data.Keys.Contains("acquired") || data["acquired"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["acquired"]))
+                .WithConsumed(!data.Keys.Contains("consumed") || data["consumed"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["consumed"]))
+                .WithUnits(!data.Keys.Contains("units") || data["units"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["units"]))
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 

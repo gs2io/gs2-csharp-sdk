@@ -95,10 +95,10 @@ namespace Gs2.Gs2Stamina.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithStaminaName(!data.Keys.Contains("staminaName") || data["staminaName"] == null ? null : data["staminaName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
-                .WithValue(!data.Keys.Contains("value") || data["value"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["value"].ToString()))
-                .WithMaxValue(!data.Keys.Contains("maxValue") || data["maxValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxValue"].ToString()))
-                .WithRecoverIntervalMinutes(!data.Keys.Contains("recoverIntervalMinutes") || data["recoverIntervalMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverIntervalMinutes"].ToString()))
-                .WithRecoverValue(!data.Keys.Contains("recoverValue") || data["recoverValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverValue"].ToString()))
+                .WithValue(!data.Keys.Contains("value") || data["value"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["value"]))
+                .WithMaxValue(!data.Keys.Contains("maxValue") || data["maxValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxValue"]))
+                .WithRecoverIntervalMinutes(!data.Keys.Contains("recoverIntervalMinutes") || data["recoverIntervalMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverIntervalMinutes"]))
+                .WithRecoverValue(!data.Keys.Contains("recoverValue") || data["recoverValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverValue"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

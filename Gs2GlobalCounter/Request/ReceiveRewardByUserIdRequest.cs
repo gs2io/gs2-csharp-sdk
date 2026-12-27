@@ -91,7 +91,7 @@ namespace Gs2.Gs2GlobalCounter.Request
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithCounterName(!data.Keys.Contains("counterName") || data["counterName"] == null ? null : data["counterName"].ToString())
                 .WithTargetId(!data.Keys.Contains("targetId") || data["targetId"] == null ? null : data["targetId"].ToString())
-                .WithThreshold(!data.Keys.Contains("threshold") || data["threshold"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["threshold"].ToString()))
+                .WithThreshold(!data.Keys.Contains("threshold") || data["threshold"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["threshold"]))
                 .WithConfig(!data.Keys.Contains("config") || data["config"] == null || !data["config"].IsArray ? null : data["config"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2GlobalCounter.Model.Config.FromJson(v);
                 }).ToArray())

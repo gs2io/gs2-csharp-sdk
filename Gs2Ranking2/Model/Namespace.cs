@@ -162,9 +162,9 @@ namespace Gs2.Gs2Ranking2.Model
                 .WithPutClusterRankingScoreScript(!data.Keys.Contains("putClusterRankingScoreScript") || data["putClusterRankingScoreScript"] == null ? null : Gs2.Gs2Ranking2.Model.ScriptSetting.FromJson(data["putClusterRankingScoreScript"]))
                 .WithPutSubscribeRankingScoreScript(!data.Keys.Contains("putSubscribeRankingScoreScript") || data["putSubscribeRankingScoreScript"] == null ? null : Gs2.Gs2Ranking2.Model.ScriptSetting.FromJson(data["putSubscribeRankingScoreScript"]))
                 .WithLogSetting(!data.Keys.Contains("logSetting") || data["logSetting"] == null ? null : Gs2.Gs2Ranking2.Model.LogSetting.FromJson(data["logSetting"]))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

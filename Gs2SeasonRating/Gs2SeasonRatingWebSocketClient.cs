@@ -938,7 +938,7 @@ namespace Gs2.Gs2SeasonRating
                 if (request.TtlSeconds != null)
                 {
                     jsonWriter.WritePropertyName("ttlSeconds");
-                    jsonWriter.Write(request.TtlSeconds.ToString());
+                    jsonWriter.Write(request.TtlSeconds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

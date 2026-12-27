@@ -85,13 +85,13 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -211,7 +211,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.DisconnectDetectionTimeoutSeconds != null)
                 {
                     jsonWriter.WritePropertyName("disconnectDetectionTimeoutSeconds");
-                    jsonWriter.Write(request.DisconnectDetectionTimeoutSeconds.ToString());
+                    jsonWriter.Write(request.DisconnectDetectionTimeoutSeconds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.CreateGatheringTriggerType != null)
                 {
@@ -256,7 +256,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.CollaborateSeasonRatingTtl != null)
                 {
                     jsonWriter.WritePropertyName("collaborateSeasonRatingTtl");
-                    jsonWriter.Write(request.CollaborateSeasonRatingTtl.ToString());
+                    jsonWriter.Write(request.CollaborateSeasonRatingTtl.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.EnableCollaborateChat != null)
                 {
@@ -600,7 +600,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.DisconnectDetectionTimeoutSeconds != null)
                 {
                     jsonWriter.WritePropertyName("disconnectDetectionTimeoutSeconds");
-                    jsonWriter.Write(request.DisconnectDetectionTimeoutSeconds.ToString());
+                    jsonWriter.Write(request.DisconnectDetectionTimeoutSeconds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.CreateGatheringTriggerType != null)
                 {
@@ -645,7 +645,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.CollaborateSeasonRatingTtl != null)
                 {
                     jsonWriter.WritePropertyName("collaborateSeasonRatingTtl");
-                    jsonWriter.Write(request.CollaborateSeasonRatingTtl.ToString());
+                    jsonWriter.Write(request.CollaborateSeasonRatingTtl.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.EnableCollaborateChat != null)
                 {
@@ -1655,10 +1655,10 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1785,7 +1785,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.ExpiresAt != null)
                 {
                     jsonWriter.WritePropertyName("expiresAt");
-                    jsonWriter.Write(request.ExpiresAt.ToString());
+                    jsonWriter.Write(request.ExpiresAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExpiresAtTimeSpan != null)
                 {
@@ -1939,7 +1939,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.ExpiresAt != null)
                 {
                     jsonWriter.WritePropertyName("expiresAt");
-                    jsonWriter.Write(request.ExpiresAt.ToString());
+                    jsonWriter.Write(request.ExpiresAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExpiresAtTimeSpan != null)
                 {
@@ -3422,13 +3422,13 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -3535,12 +3535,12 @@ namespace Gs2.Gs2Matchmaking
                 if (request.InitialValue != null)
                 {
                     jsonWriter.WritePropertyName("initialValue");
-                    jsonWriter.Write(request.InitialValue.ToString());
+                    jsonWriter.Write(request.InitialValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Volatility != null)
                 {
                     jsonWriter.WritePropertyName("volatility");
-                    jsonWriter.Write(request.Volatility.ToString());
+                    jsonWriter.Write(request.Volatility.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3744,12 +3744,12 @@ namespace Gs2.Gs2Matchmaking
                 if (request.InitialValue != null)
                 {
                     jsonWriter.WritePropertyName("initialValue");
-                    jsonWriter.Write(request.InitialValue.ToString());
+                    jsonWriter.Write(request.InitialValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Volatility != null)
                 {
                     jsonWriter.WritePropertyName("volatility");
-                    jsonWriter.Write(request.Volatility.ToString());
+                    jsonWriter.Write(request.Volatility.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4874,13 +4874,13 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -4987,7 +4987,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.MaximumParticipants != null)
                 {
                     jsonWriter.WritePropertyName("maximumParticipants");
-                    jsonWriter.Write(request.MaximumParticipants.ToString());
+                    jsonWriter.Write(request.MaximumParticipants.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExperienceModelId != null)
                 {
@@ -5201,7 +5201,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.MaximumParticipants != null)
                 {
                     jsonWriter.WritePropertyName("maximumParticipants");
-                    jsonWriter.Write(request.MaximumParticipants.ToString());
+                    jsonWriter.Write(request.MaximumParticipants.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExperienceModelId != null)
                 {
@@ -5396,7 +5396,7 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5404,13 +5404,13 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Tier != null) {
-                    sessionRequest.AddQueryString("tier", $"{request.Tier}");
+                    sessionRequest.AddQueryString("tier", request.Tier.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -5494,7 +5494,7 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5502,13 +5502,13 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.Tier != null) {
-                    sessionRequest.AddQueryString("tier", $"{request.Tier}");
+                    sessionRequest.AddQueryString("tier", request.Tier.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -5821,8 +5821,8 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
-                url = url.Replace("{tier}",request.Tier != null ? request.Tier.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
+                url = url.Replace("{tier}",request.Tier != null ? request.Tier.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
                 url = url.Replace("{seasonGatheringName}", !string.IsNullOrEmpty(request.SeasonGatheringName) ? request.SeasonGatheringName.ToString() : "null");
 
                 var sessionRequest = Factory.Get(url);
@@ -5912,8 +5912,8 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
-                url = url.Replace("{tier}",request.Tier != null ? request.Tier.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
+                url = url.Replace("{tier}",request.Tier != null ? request.Tier.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
                 url = url.Replace("{seasonGatheringName}", !string.IsNullOrEmpty(request.SeasonGatheringName) ? request.SeasonGatheringName.ToString() : "null");
 
                 var sessionRequest = Factory.Post(url);
@@ -6029,8 +6029,8 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
-                url = url.Replace("{tier}",request.Tier != null ? request.Tier.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
+                url = url.Replace("{tier}",request.Tier != null ? request.Tier.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
                 url = url.Replace("{seasonGatheringName}", !string.IsNullOrEmpty(request.SeasonGatheringName) ? request.SeasonGatheringName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
 
@@ -6147,8 +6147,8 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
-                url = url.Replace("{tier}",request.Tier != null ? request.Tier.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
+                url = url.Replace("{tier}",request.Tier != null ? request.Tier.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
                 url = url.Replace("{seasonGatheringName}", !string.IsNullOrEmpty(request.SeasonGatheringName) ? request.SeasonGatheringName.ToString() : "null");
 
                 var sessionRequest = Factory.Delete(url);
@@ -6353,10 +6353,10 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -6452,10 +6452,10 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -6543,7 +6543,7 @@ namespace Gs2.Gs2Matchmaking
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -6637,7 +6637,7 @@ namespace Gs2.Gs2Matchmaking
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{seasonName}", !string.IsNullOrEmpty(request.SeasonName) ? request.SeasonName.ToString() : "null");
-                url = url.Replace("{season}",request.Season != null ? request.Season.ToString() : "null");
+                url = url.Replace("{season}",request.Season != null ? request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -6736,10 +6736,10 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -6834,10 +6834,10 @@ namespace Gs2.Gs2Matchmaking
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -7120,7 +7120,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.RateValue != null)
                 {
                     jsonWriter.WritePropertyName("rateValue");
-                    jsonWriter.Write(request.RateValue.ToString());
+                    jsonWriter.Write(request.RateValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -7236,7 +7236,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.RateValue != null)
                 {
                     jsonWriter.WritePropertyName("rateValue");
-                    jsonWriter.Write(request.RateValue.ToString());
+                    jsonWriter.Write(request.RateValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -7667,7 +7667,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.NumberOfPlayer != null)
                 {
                     jsonWriter.WritePropertyName("numberOfPlayer");
-                    jsonWriter.Write(request.NumberOfPlayer.ToString());
+                    jsonWriter.Write(request.NumberOfPlayer.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.KeyId != null)
                 {
@@ -7784,7 +7784,7 @@ namespace Gs2.Gs2Matchmaking
                 if (request.NumberOfPlayer != null)
                 {
                     jsonWriter.WritePropertyName("numberOfPlayer");
-                    jsonWriter.Write(request.NumberOfPlayer.ToString());
+                    jsonWriter.Write(request.NumberOfPlayer.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.KeyId != null)
                 {

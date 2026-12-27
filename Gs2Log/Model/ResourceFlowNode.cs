@@ -62,7 +62,7 @@ namespace Gs2.Gs2Log.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new ResourceFlowNode()
-                .WithColumn(!data.Keys.Contains("column") || data["column"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["column"].ToString()))
+                .WithColumn(!data.Keys.Contains("column") || data["column"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["column"]))
                 .WithKind(!data.Keys.Contains("kind") || data["kind"] == null ? null : data["kind"].ToString())
                 .WithKey(!data.Keys.Contains("key") || data["key"] == null ? null : data["key"].ToString());
         }

@@ -76,7 +76,7 @@ namespace Gs2.Gs2Guild.Model
                 .WithTargetGuildModelName(!data.Keys.Contains("targetGuildModelName") || data["targetGuildModelName"] == null ? null : data["targetGuildModelName"].ToString())
                 .WithTargetGuildName(!data.Keys.Contains("targetGuildName") || data["targetGuildName"] == null ? null : data["targetGuildName"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()));
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]));
         }
 
         public JsonData ToJson()

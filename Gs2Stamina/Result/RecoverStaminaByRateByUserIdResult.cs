@@ -75,8 +75,8 @@ namespace Gs2.Gs2Stamina.Result
             return new RecoverStaminaByRateByUserIdResult()
                 .WithItem(!data.Keys.Contains("item") || data["item"] == null ? null : Gs2.Gs2Stamina.Model.Stamina.FromJson(data["item"]))
                 .WithStaminaModel(!data.Keys.Contains("staminaModel") || data["staminaModel"] == null ? null : Gs2.Gs2Stamina.Model.StaminaModel.FromJson(data["staminaModel"]))
-                .WithRecoverValue(!data.Keys.Contains("recoverValue") || data["recoverValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverValue"].ToString()))
-                .WithOverflowValue(!data.Keys.Contains("overflowValue") || data["overflowValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["overflowValue"].ToString()))
+                .WithRecoverValue(!data.Keys.Contains("recoverValue") || data["recoverValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["recoverValue"]))
+                .WithOverflowValue(!data.Keys.Contains("overflowValue") || data["overflowValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["overflowValue"]))
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 

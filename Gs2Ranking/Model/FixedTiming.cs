@@ -57,8 +57,8 @@ namespace Gs2.Gs2Ranking.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new FixedTiming()
-                .WithHour(!data.Keys.Contains("hour") || data["hour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["hour"].ToString()))
-                .WithMinute(!data.Keys.Contains("minute") || data["minute"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minute"].ToString()));
+                .WithHour(!data.Keys.Contains("hour") || data["hour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["hour"]))
+                .WithMinute(!data.Keys.Contains("minute") || data["minute"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minute"]));
         }
 
         public JsonData ToJson()

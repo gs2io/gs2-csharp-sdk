@@ -103,14 +103,14 @@ namespace Gs2.Gs2Script.Result
                 return null;
             }
             return new DebugInvokeResult()
-                .WithCode(!data.Keys.Contains("code") || data["code"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["code"].ToString()))
+                .WithCode(!data.Keys.Contains("code") || data["code"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["code"]))
                 .WithResult(!data.Keys.Contains("result") || data["result"] == null ? null : data["result"].ToString())
                 .WithTransaction(!data.Keys.Contains("transaction") || data["transaction"] == null ? null : Gs2.Gs2Script.Model.Transaction_.FromJson(data["transaction"]))
                 .WithRandomStatus(!data.Keys.Contains("randomStatus") || data["randomStatus"] == null ? null : Gs2.Gs2Script.Model.RandomStatus.FromJson(data["randomStatus"]))
                 .WithAtomicCommit(!data.Keys.Contains("atomicCommit") || data["atomicCommit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["atomicCommit"].ToString()))
                 .WithTransactionResult(!data.Keys.Contains("transactionResult") || data["transactionResult"] == null ? null : Gs2.Core.Model.TransactionResult.FromJson(data["transactionResult"]))
-                .WithExecuteTime(!data.Keys.Contains("executeTime") || data["executeTime"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["executeTime"].ToString()))
-                .WithCharged(!data.Keys.Contains("charged") || data["charged"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["charged"].ToString()))
+                .WithExecuteTime(!data.Keys.Contains("executeTime") || data["executeTime"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["executeTime"]))
+                .WithCharged(!data.Keys.Contains("charged") || data["charged"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["charged"]))
                 .WithOutput(!data.Keys.Contains("output") || data["output"] == null || !data["output"].IsArray ? null : data["output"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())

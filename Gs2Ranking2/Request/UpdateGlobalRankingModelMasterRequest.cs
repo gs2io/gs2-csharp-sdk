@@ -110,8 +110,8 @@ namespace Gs2.Gs2Ranking2.Request
                 .WithRankingName(!data.Keys.Contains("rankingName") || data["rankingName"] == null ? null : data["rankingName"].ToString())
                 .WithDescription(!data.Keys.Contains("description") || data["description"] == null ? null : data["description"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithMinimumValue(!data.Keys.Contains("minimumValue") || data["minimumValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["minimumValue"].ToString()))
-                .WithMaximumValue(!data.Keys.Contains("maximumValue") || data["maximumValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["maximumValue"].ToString()))
+                .WithMinimumValue(!data.Keys.Contains("minimumValue") || data["minimumValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["minimumValue"]))
+                .WithMaximumValue(!data.Keys.Contains("maximumValue") || data["maximumValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["maximumValue"]))
                 .WithSum(!data.Keys.Contains("sum") || data["sum"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["sum"].ToString()))
                 .WithOrderDirection(!data.Keys.Contains("orderDirection") || data["orderDirection"] == null ? null : data["orderDirection"].ToString())
                 .WithRankingRewards(!data.Keys.Contains("rankingRewards") || data["rankingRewards"] == null || !data["rankingRewards"].IsArray ? null : data["rankingRewards"].Cast<JsonData>().Select(v => {

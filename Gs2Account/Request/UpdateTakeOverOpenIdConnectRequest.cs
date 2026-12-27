@@ -79,7 +79,7 @@ namespace Gs2.Gs2Account.Request
             return new UpdateTakeOverOpenIdConnectRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
-                .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"].ToString()))
+                .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"]))
                 .WithIdToken(!data.Keys.Contains("idToken") || data["idToken"] == null ? null : data["idToken"].ToString())
                 .WithAuthorizationCode(!data.Keys.Contains("authorizationCode") || data["authorizationCode"] == null ? null : data["authorizationCode"].ToString());
         }

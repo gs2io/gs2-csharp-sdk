@@ -69,7 +69,7 @@ namespace Gs2.Gs2JobQueue.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
                 .WithJobName(!data.Keys.Contains("jobName") || data["jobName"] == null ? null : data["jobName"].ToString())
-                .WithTryNumber(!data.Keys.Contains("tryNumber") || data["tryNumber"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["tryNumber"].ToString()));
+                .WithTryNumber(!data.Keys.Contains("tryNumber") || data["tryNumber"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["tryNumber"]));
         }
 
         public override JsonData ToJson()

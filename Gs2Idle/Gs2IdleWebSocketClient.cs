@@ -1579,7 +1579,7 @@ namespace Gs2.Gs2Idle
                 if (request.IncreaseMinutes != null)
                 {
                     jsonWriter.WritePropertyName("increaseMinutes");
-                    jsonWriter.Write(request.IncreaseMinutes.ToString());
+                    jsonWriter.Write(request.IncreaseMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1695,7 +1695,7 @@ namespace Gs2.Gs2Idle
                 if (request.MaximumIdleMinutes != null)
                 {
                     jsonWriter.WritePropertyName("maximumIdleMinutes");
-                    jsonWriter.Write(request.MaximumIdleMinutes.ToString());
+                    jsonWriter.Write(request.MaximumIdleMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

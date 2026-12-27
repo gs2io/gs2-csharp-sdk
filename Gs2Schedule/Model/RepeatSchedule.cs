@@ -72,11 +72,11 @@ namespace Gs2.Gs2Schedule.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new RepeatSchedule()
-                .WithRepeatCount(!data.Keys.Contains("repeatCount") || data["repeatCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatCount"].ToString()))
-                .WithCurrentRepeatStartAt(!data.Keys.Contains("currentRepeatStartAt") || data["currentRepeatStartAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["currentRepeatStartAt"].ToString()))
-                .WithCurrentRepeatEndAt(!data.Keys.Contains("currentRepeatEndAt") || data["currentRepeatEndAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["currentRepeatEndAt"].ToString()))
-                .WithLastRepeatEndAt(!data.Keys.Contains("lastRepeatEndAt") || data["lastRepeatEndAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastRepeatEndAt"].ToString()))
-                .WithNextRepeatStartAt(!data.Keys.Contains("nextRepeatStartAt") || data["nextRepeatStartAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextRepeatStartAt"].ToString()));
+                .WithRepeatCount(!data.Keys.Contains("repeatCount") || data["repeatCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatCount"]))
+                .WithCurrentRepeatStartAt(!data.Keys.Contains("currentRepeatStartAt") || data["currentRepeatStartAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["currentRepeatStartAt"]))
+                .WithCurrentRepeatEndAt(!data.Keys.Contains("currentRepeatEndAt") || data["currentRepeatEndAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["currentRepeatEndAt"]))
+                .WithLastRepeatEndAt(!data.Keys.Contains("lastRepeatEndAt") || data["lastRepeatEndAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastRepeatEndAt"]))
+                .WithNextRepeatStartAt(!data.Keys.Contains("nextRepeatStartAt") || data["nextRepeatStartAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextRepeatStartAt"]));
         }
 
         public JsonData ToJson()

@@ -99,8 +99,8 @@ namespace Gs2.Gs2Showcase.Model
                 .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
-                .WithCurrentPurchaseCount(!data.Keys.Contains("currentPurchaseCount") || data["currentPurchaseCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["currentPurchaseCount"].ToString()))
-                .WithMaximumPurchaseCount(!data.Keys.Contains("maximumPurchaseCount") || data["maximumPurchaseCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumPurchaseCount"].ToString()));
+                .WithCurrentPurchaseCount(!data.Keys.Contains("currentPurchaseCount") || data["currentPurchaseCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["currentPurchaseCount"]))
+                .WithMaximumPurchaseCount(!data.Keys.Contains("maximumPurchaseCount") || data["maximumPurchaseCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumPurchaseCount"]));
         }
 
         public JsonData ToJson()

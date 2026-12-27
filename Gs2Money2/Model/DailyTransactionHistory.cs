@@ -195,16 +195,16 @@ namespace Gs2.Gs2Money2.Model
             }
             return new DailyTransactionHistory()
                 .WithDailyTransactionHistoryId(!data.Keys.Contains("dailyTransactionHistoryId") || data["dailyTransactionHistoryId"] == null ? null : data["dailyTransactionHistoryId"].ToString())
-                .WithYear(!data.Keys.Contains("year") || data["year"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["year"].ToString()))
-                .WithMonth(!data.Keys.Contains("month") || data["month"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["month"].ToString()))
-                .WithDay(!data.Keys.Contains("day") || data["day"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["day"].ToString()))
+                .WithYear(!data.Keys.Contains("year") || data["year"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["year"]))
+                .WithMonth(!data.Keys.Contains("month") || data["month"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["month"]))
+                .WithDay(!data.Keys.Contains("day") || data["day"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["day"]))
                 .WithCurrency(!data.Keys.Contains("currency") || data["currency"] == null ? null : data["currency"].ToString())
-                .WithDepositAmount(!data.Keys.Contains("depositAmount") || data["depositAmount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["depositAmount"].ToString()))
-                .WithWithdrawAmount(!data.Keys.Contains("withdrawAmount") || data["withdrawAmount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["withdrawAmount"].ToString()))
-                .WithIssueCount(!data.Keys.Contains("issueCount") || data["issueCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["issueCount"].ToString()))
-                .WithConsumeCount(!data.Keys.Contains("consumeCount") || data["consumeCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["consumeCount"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithDepositAmount(!data.Keys.Contains("depositAmount") || data["depositAmount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["depositAmount"]))
+                .WithWithdrawAmount(!data.Keys.Contains("withdrawAmount") || data["withdrawAmount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["withdrawAmount"]))
+                .WithIssueCount(!data.Keys.Contains("issueCount") || data["issueCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["issueCount"]))
+                .WithConsumeCount(!data.Keys.Contains("consumeCount") || data["consumeCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["consumeCount"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

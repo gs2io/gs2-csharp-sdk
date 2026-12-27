@@ -2023,12 +2023,12 @@ namespace Gs2.Gs2Formation
                 if (request.InitialMaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialMaxCapacity");
-                    jsonWriter.Write(request.InitialMaxCapacity.ToString());
+                    jsonWriter.Write(request.InitialMaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2240,12 +2240,12 @@ namespace Gs2.Gs2Formation
                 if (request.InitialMaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialMaxCapacity");
-                    jsonWriter.Write(request.InitialMaxCapacity.ToString());
+                    jsonWriter.Write(request.InitialMaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3290,7 +3290,7 @@ namespace Gs2.Gs2Formation
                 if (request.Capacity != null)
                 {
                     jsonWriter.WritePropertyName("capacity");
-                    jsonWriter.Write(request.Capacity.ToString());
+                    jsonWriter.Write(request.Capacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3406,7 +3406,7 @@ namespace Gs2.Gs2Formation
                 if (request.Capacity != null)
                 {
                     jsonWriter.WritePropertyName("capacity");
-                    jsonWriter.Write(request.Capacity.ToString());
+                    jsonWriter.Write(request.Capacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3936,7 +3936,7 @@ namespace Gs2.Gs2Formation
                 if (request.Index != null)
                 {
                     jsonWriter.WritePropertyName("index");
-                    jsonWriter.Write(request.Index.ToString());
+                    jsonWriter.Write(request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.SlotName != null)
                 {
@@ -3961,7 +3961,7 @@ namespace Gs2.Gs2Formation
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4077,7 +4077,7 @@ namespace Gs2.Gs2Formation
                 if (request.Index != null)
                 {
                     jsonWriter.WritePropertyName("index");
-                    jsonWriter.Write(request.Index.ToString());
+                    jsonWriter.Write(request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.SlotName != null)
                 {
@@ -4102,7 +4102,7 @@ namespace Gs2.Gs2Formation
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

@@ -1362,17 +1362,17 @@ namespace Gs2.Gs2Stamina
                 if (request.RecoverIntervalMinutes != null)
                 {
                     jsonWriter.WritePropertyName("recoverIntervalMinutes");
-                    jsonWriter.Write(request.RecoverIntervalMinutes.ToString());
+                    jsonWriter.Write(request.RecoverIntervalMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RecoverValue != null)
                 {
                     jsonWriter.WritePropertyName("recoverValue");
-                    jsonWriter.Write(request.RecoverValue.ToString());
+                    jsonWriter.Write(request.RecoverValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.InitialCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialCapacity");
-                    jsonWriter.Write(request.InitialCapacity.ToString());
+                    jsonWriter.Write(request.InitialCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IsOverflow != null)
                 {
@@ -1382,7 +1382,7 @@ namespace Gs2.Gs2Stamina
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxStaminaTableName != null)
                 {
@@ -1604,17 +1604,17 @@ namespace Gs2.Gs2Stamina
                 if (request.RecoverIntervalMinutes != null)
                 {
                     jsonWriter.WritePropertyName("recoverIntervalMinutes");
-                    jsonWriter.Write(request.RecoverIntervalMinutes.ToString());
+                    jsonWriter.Write(request.RecoverIntervalMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RecoverValue != null)
                 {
                     jsonWriter.WritePropertyName("recoverValue");
-                    jsonWriter.Write(request.RecoverValue.ToString());
+                    jsonWriter.Write(request.RecoverValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.InitialCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialCapacity");
-                    jsonWriter.Write(request.InitialCapacity.ToString());
+                    jsonWriter.Write(request.InitialCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IsOverflow != null)
                 {
@@ -1624,7 +1624,7 @@ namespace Gs2.Gs2Stamina
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxStaminaTableName != null)
                 {
@@ -3542,22 +3542,22 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxValue != null)
                 {
                     jsonWriter.WritePropertyName("maxValue");
-                    jsonWriter.Write(request.MaxValue.ToString());
+                    jsonWriter.Write(request.MaxValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RecoverIntervalMinutes != null)
                 {
                     jsonWriter.WritePropertyName("recoverIntervalMinutes");
-                    jsonWriter.Write(request.RecoverIntervalMinutes.ToString());
+                    jsonWriter.Write(request.RecoverIntervalMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RecoverValue != null)
                 {
                     jsonWriter.WritePropertyName("recoverValue");
-                    jsonWriter.Write(request.RecoverValue.ToString());
+                    jsonWriter.Write(request.RecoverValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3895,7 +3895,7 @@ namespace Gs2.Gs2Stamina
                 if (request.RecoverValue != null)
                 {
                     jsonWriter.WritePropertyName("recoverValue");
-                    jsonWriter.Write(request.RecoverValue.ToString());
+                    jsonWriter.Write(request.RecoverValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IgnoreBuff != null)
                 {
@@ -4016,7 +4016,7 @@ namespace Gs2.Gs2Stamina
                 if (request.RecoverRate != null)
                 {
                     jsonWriter.WritePropertyName("recoverRate");
-                    jsonWriter.Write(request.RecoverRate.ToString());
+                    jsonWriter.Write(request.RecoverRate.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4132,7 +4132,7 @@ namespace Gs2.Gs2Stamina
                 if (request.RaiseValue != null)
                 {
                     jsonWriter.WritePropertyName("raiseValue");
-                    jsonWriter.Write(request.RaiseValue.ToString());
+                    jsonWriter.Write(request.RaiseValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4248,7 +4248,7 @@ namespace Gs2.Gs2Stamina
                 if (request.MaxValue != null)
                 {
                     jsonWriter.WritePropertyName("maxValue");
-                    jsonWriter.Write(request.MaxValue.ToString());
+                    jsonWriter.Write(request.MaxValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4364,7 +4364,7 @@ namespace Gs2.Gs2Stamina
                 if (request.RecoverIntervalMinutes != null)
                 {
                     jsonWriter.WritePropertyName("recoverIntervalMinutes");
-                    jsonWriter.Write(request.RecoverIntervalMinutes.ToString());
+                    jsonWriter.Write(request.RecoverIntervalMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4480,7 +4480,7 @@ namespace Gs2.Gs2Stamina
                 if (request.RecoverValue != null)
                 {
                     jsonWriter.WritePropertyName("recoverValue");
-                    jsonWriter.Write(request.RecoverValue.ToString());
+                    jsonWriter.Write(request.RecoverValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -5090,7 +5090,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5216,7 +5216,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5342,7 +5342,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5468,7 +5468,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5594,7 +5594,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5720,7 +5720,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5846,7 +5846,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5972,7 +5972,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -6098,7 +6098,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -6224,7 +6224,7 @@ namespace Gs2.Gs2Stamina
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

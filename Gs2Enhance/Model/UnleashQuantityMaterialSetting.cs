@@ -70,7 +70,7 @@ namespace Gs2.Gs2Enhance.Model
                 .WithMatchType(!data.Keys.Contains("matchType") || data["matchType"] == null ? null : data["matchType"].ToString())
                 .WithMaterialInventoryModelId(!data.Keys.Contains("materialInventoryModelId") || data["materialInventoryModelId"] == null ? null : data["materialInventoryModelId"].ToString())
                 .WithItemModelId(!data.Keys.Contains("itemModelId") || data["itemModelId"] == null ? null : data["itemModelId"].ToString())
-                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"].ToString()));
+                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"]));
         }
 
         public JsonData ToJson()

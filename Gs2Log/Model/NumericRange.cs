@@ -57,8 +57,8 @@ namespace Gs2.Gs2Log.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new NumericRange()
-                .WithMin(!data.Keys.Contains("min") || data["min"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["min"].ToString()))
-                .WithMax(!data.Keys.Contains("max") || data["max"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["max"].ToString()));
+                .WithMin(!data.Keys.Contains("min") || data["min"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["min"]))
+                .WithMax(!data.Keys.Contains("max") || data["max"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["max"]));
         }
 
         public JsonData ToJson()

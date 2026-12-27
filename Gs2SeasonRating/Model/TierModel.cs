@@ -78,10 +78,10 @@ namespace Gs2.Gs2SeasonRating.Model
             }
             return new TierModel()
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
-                .WithRaiseRankBonus(!data.Keys.Contains("raiseRankBonus") || data["raiseRankBonus"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["raiseRankBonus"].ToString()))
-                .WithEntryFee(!data.Keys.Contains("entryFee") || data["entryFee"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["entryFee"].ToString()))
-                .WithMinimumChangePoint(!data.Keys.Contains("minimumChangePoint") || data["minimumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minimumChangePoint"].ToString()))
-                .WithMaximumChangePoint(!data.Keys.Contains("maximumChangePoint") || data["maximumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumChangePoint"].ToString()))
+                .WithRaiseRankBonus(!data.Keys.Contains("raiseRankBonus") || data["raiseRankBonus"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["raiseRankBonus"]))
+                .WithEntryFee(!data.Keys.Contains("entryFee") || data["entryFee"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["entryFee"]))
+                .WithMinimumChangePoint(!data.Keys.Contains("minimumChangePoint") || data["minimumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minimumChangePoint"]))
+                .WithMaximumChangePoint(!data.Keys.Contains("maximumChangePoint") || data["maximumChangePoint"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maximumChangePoint"]))
                 .WithRewardAcquireActions(!data.Keys.Contains("rewardAcquireActions") || data["rewardAcquireActions"] == null || !data["rewardAcquireActions"].IsArray ? null : data["rewardAcquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray());

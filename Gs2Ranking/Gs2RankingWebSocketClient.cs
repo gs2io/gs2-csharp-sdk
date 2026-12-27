@@ -1649,7 +1649,7 @@ namespace Gs2.Gs2Ranking
                 if (request.Score != null)
                 {
                     jsonWriter.WritePropertyName("score");
-                    jsonWriter.Write(request.Score.ToString());
+                    jsonWriter.Write(request.Score.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -1770,7 +1770,7 @@ namespace Gs2.Gs2Ranking
                 if (request.Score != null)
                 {
                     jsonWriter.WritePropertyName("score");
-                    jsonWriter.Write(request.Score.ToString());
+                    jsonWriter.Write(request.Score.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {

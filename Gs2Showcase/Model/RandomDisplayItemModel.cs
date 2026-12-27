@@ -93,8 +93,8 @@ namespace Gs2.Gs2Showcase.Model
                 .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
-                .WithStock(!data.Keys.Contains("stock") || data["stock"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["stock"].ToString()))
-                .WithWeight(!data.Keys.Contains("weight") || data["weight"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["weight"].ToString()));
+                .WithStock(!data.Keys.Contains("stock") || data["stock"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["stock"]))
+                .WithWeight(!data.Keys.Contains("weight") || data["weight"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["weight"]));
         }
 
         public JsonData ToJson()

@@ -650,7 +650,7 @@ namespace Gs2.Gs2Lock
                 if (request.Ttl != null)
                 {
                     jsonWriter.WritePropertyName("ttl");
-                    jsonWriter.Write(request.Ttl.ToString());
+                    jsonWriter.Write(request.Ttl.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -771,7 +771,7 @@ namespace Gs2.Gs2Lock
                 if (request.Ttl != null)
                 {
                     jsonWriter.WritePropertyName("ttl");
-                    jsonWriter.Write(request.Ttl.ToString());
+                    jsonWriter.Write(request.Ttl.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

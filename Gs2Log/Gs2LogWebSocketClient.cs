@@ -94,7 +94,7 @@ namespace Gs2.Gs2Log
                 if (request.LogExpireDays != null)
                 {
                     jsonWriter.WritePropertyName("logExpireDays");
-                    jsonWriter.Write(request.LogExpireDays.ToString());
+                    jsonWriter.Write(request.LogExpireDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AwsRegion != null)
                 {
@@ -417,7 +417,7 @@ namespace Gs2.Gs2Log
                 if (request.LogExpireDays != null)
                 {
                     jsonWriter.WritePropertyName("logExpireDays");
-                    jsonWriter.Write(request.LogExpireDays.ToString());
+                    jsonWriter.Write(request.LogExpireDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AwsRegion != null)
                 {
@@ -1013,7 +1013,7 @@ namespace Gs2.Gs2Log
                 if (request.Order != null)
                 {
                     jsonWriter.WritePropertyName("order");
-                    jsonWriter.Write(request.Order.ToString());
+                    jsonWriter.Write(request.Order.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1220,7 +1220,7 @@ namespace Gs2.Gs2Log
                 if (request.Order != null)
                 {
                     jsonWriter.WritePropertyName("order");
-                    jsonWriter.Write(request.Order.ToString());
+                    jsonWriter.Write(request.Order.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

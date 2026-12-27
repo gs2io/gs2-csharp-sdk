@@ -62,7 +62,7 @@ namespace Gs2.Gs2Ranking2.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new RankingReward()
-                .WithThresholdRank(!data.Keys.Contains("thresholdRank") || data["thresholdRank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["thresholdRank"].ToString()))
+                .WithThresholdRank(!data.Keys.Contains("thresholdRank") || data["thresholdRank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["thresholdRank"]))
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);

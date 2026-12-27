@@ -62,11 +62,11 @@ namespace Gs2.Gs2GlobalCounter.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new CounterReward()
-                .WithThreshold(!data.Keys.Contains("threshold") || data["threshold"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["threshold"].ToString()))
+                .WithThreshold(!data.Keys.Contains("threshold") || data["threshold"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["threshold"]))
                 .WithAcquireActions(!data.Keys.Contains("acquireActions") || data["acquireActions"] == null || !data["acquireActions"].IsArray ? null : data["acquireActions"].Cast<JsonData>().Select(v => {
                     return Gs2.Core.Model.AcquireAction.FromJson(v);
                 }).ToArray())
-                .WithMinimumContribution(!data.Keys.Contains("minimumContribution") || data["minimumContribution"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["minimumContribution"].ToString()));
+                .WithMinimumContribution(!data.Keys.Contains("minimumContribution") || data["minimumContribution"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["minimumContribution"]));
         }
 
         public JsonData ToJson()

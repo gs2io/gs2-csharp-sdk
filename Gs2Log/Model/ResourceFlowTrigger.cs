@@ -58,7 +58,7 @@ namespace Gs2.Gs2Log.Model
             }
             return new ResourceFlowTrigger()
                 .WithKey(!data.Keys.Contains("key") || data["key"] == null ? null : data["key"].ToString())
-                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["count"].ToString()));
+                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["count"]));
         }
 
         public JsonData ToJson()

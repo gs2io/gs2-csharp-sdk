@@ -57,8 +57,8 @@ namespace Gs2.Gs2StateMachine.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new RandomUsed()
-                .WithCategory(!data.Keys.Contains("category") || data["category"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["category"].ToString()))
-                .WithUsed(!data.Keys.Contains("used") || data["used"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["used"].ToString()));
+                .WithCategory(!data.Keys.Contains("category") || data["category"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["category"]))
+                .WithUsed(!data.Keys.Contains("used") || data["used"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["used"]));
         }
 
         public JsonData ToJson()

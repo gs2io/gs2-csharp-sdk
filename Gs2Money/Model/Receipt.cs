@@ -185,14 +185,14 @@ namespace Gs2.Gs2Money.Model
                 .WithPurchaseToken(!data.Keys.Contains("purchaseToken") || data["purchaseToken"] == null ? null : data["purchaseToken"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : data["type"].ToString())
-                .WithSlot(!data.Keys.Contains("slot") || data["slot"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["slot"].ToString()))
-                .WithPrice(!data.Keys.Contains("price") || data["price"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["price"].ToString()))
-                .WithPaid(!data.Keys.Contains("paid") || data["paid"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["paid"].ToString()))
-                .WithFree(!data.Keys.Contains("free") || data["free"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["free"].ToString()))
-                .WithTotal(!data.Keys.Contains("total") || data["total"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["total"].ToString()))
+                .WithSlot(!data.Keys.Contains("slot") || data["slot"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["slot"]))
+                .WithPrice(!data.Keys.Contains("price") || data["price"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["price"]))
+                .WithPaid(!data.Keys.Contains("paid") || data["paid"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["paid"]))
+                .WithFree(!data.Keys.Contains("free") || data["free"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["free"]))
+                .WithTotal(!data.Keys.Contains("total") || data["total"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["total"]))
                 .WithContentsId(!data.Keys.Contains("contentsId") || data["contentsId"] == null ? null : data["contentsId"].ToString())
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

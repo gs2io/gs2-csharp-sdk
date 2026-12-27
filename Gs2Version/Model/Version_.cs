@@ -62,9 +62,9 @@ namespace Gs2.Gs2Version.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new Version_()
-                .WithMajor(!data.Keys.Contains("major") || data["major"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["major"].ToString()))
-                .WithMinor(!data.Keys.Contains("minor") || data["minor"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minor"].ToString()))
-                .WithMicro(!data.Keys.Contains("micro") || data["micro"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["micro"].ToString()));
+                .WithMajor(!data.Keys.Contains("major") || data["major"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["major"]))
+                .WithMinor(!data.Keys.Contains("minor") || data["minor"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minor"]))
+                .WithMicro(!data.Keys.Contains("micro") || data["micro"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["micro"]));
         }
 
         public JsonData ToJson()

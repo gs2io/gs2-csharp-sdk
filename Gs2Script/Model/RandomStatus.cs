@@ -57,7 +57,7 @@ namespace Gs2.Gs2Script.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new RandomStatus()
-                .WithSeed(!data.Keys.Contains("seed") || data["seed"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["seed"].ToString()))
+                .WithSeed(!data.Keys.Contains("seed") || data["seed"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["seed"]))
                 .WithUsed(!data.Keys.Contains("used") || data["used"] == null || !data["used"].IsArray ? null : data["used"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Script.Model.RandomUsed.FromJson(v);
                 }).ToArray());

@@ -1357,12 +1357,12 @@ namespace Gs2.Gs2Schedule
                 if (request.AbsoluteBegin != null)
                 {
                     jsonWriter.WritePropertyName("absoluteBegin");
-                    jsonWriter.Write(request.AbsoluteBegin.ToString());
+                    jsonWriter.Write(request.AbsoluteBegin.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AbsoluteEnd != null)
                 {
                     jsonWriter.WritePropertyName("absoluteEnd");
-                    jsonWriter.Write(request.AbsoluteEnd.ToString());
+                    jsonWriter.Write(request.AbsoluteEnd.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatType != null)
                 {
@@ -1372,12 +1372,12 @@ namespace Gs2.Gs2Schedule
                 if (request.RepeatBeginDayOfMonth != null)
                 {
                     jsonWriter.WritePropertyName("repeatBeginDayOfMonth");
-                    jsonWriter.Write(request.RepeatBeginDayOfMonth.ToString());
+                    jsonWriter.Write(request.RepeatBeginDayOfMonth.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatEndDayOfMonth != null)
                 {
                     jsonWriter.WritePropertyName("repeatEndDayOfMonth");
-                    jsonWriter.Write(request.RepeatEndDayOfMonth.ToString());
+                    jsonWriter.Write(request.RepeatEndDayOfMonth.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatBeginDayOfWeek != null)
                 {
@@ -1392,12 +1392,12 @@ namespace Gs2.Gs2Schedule
                 if (request.RepeatBeginHour != null)
                 {
                     jsonWriter.WritePropertyName("repeatBeginHour");
-                    jsonWriter.Write(request.RepeatBeginHour.ToString());
+                    jsonWriter.Write(request.RepeatBeginHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatEndHour != null)
                 {
                     jsonWriter.WritePropertyName("repeatEndHour");
-                    jsonWriter.Write(request.RepeatEndHour.ToString());
+                    jsonWriter.Write(request.RepeatEndHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RelativeTriggerName != null)
                 {
@@ -1619,12 +1619,12 @@ namespace Gs2.Gs2Schedule
                 if (request.AbsoluteBegin != null)
                 {
                     jsonWriter.WritePropertyName("absoluteBegin");
-                    jsonWriter.Write(request.AbsoluteBegin.ToString());
+                    jsonWriter.Write(request.AbsoluteBegin.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AbsoluteEnd != null)
                 {
                     jsonWriter.WritePropertyName("absoluteEnd");
-                    jsonWriter.Write(request.AbsoluteEnd.ToString());
+                    jsonWriter.Write(request.AbsoluteEnd.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatType != null)
                 {
@@ -1634,12 +1634,12 @@ namespace Gs2.Gs2Schedule
                 if (request.RepeatBeginDayOfMonth != null)
                 {
                     jsonWriter.WritePropertyName("repeatBeginDayOfMonth");
-                    jsonWriter.Write(request.RepeatBeginDayOfMonth.ToString());
+                    jsonWriter.Write(request.RepeatBeginDayOfMonth.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatEndDayOfMonth != null)
                 {
                     jsonWriter.WritePropertyName("repeatEndDayOfMonth");
-                    jsonWriter.Write(request.RepeatEndDayOfMonth.ToString());
+                    jsonWriter.Write(request.RepeatEndDayOfMonth.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatBeginDayOfWeek != null)
                 {
@@ -1654,12 +1654,12 @@ namespace Gs2.Gs2Schedule
                 if (request.RepeatBeginHour != null)
                 {
                     jsonWriter.WritePropertyName("repeatBeginHour");
-                    jsonWriter.Write(request.RepeatBeginHour.ToString());
+                    jsonWriter.Write(request.RepeatBeginHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RepeatEndHour != null)
                 {
                     jsonWriter.WritePropertyName("repeatEndHour");
-                    jsonWriter.Write(request.RepeatEndHour.ToString());
+                    jsonWriter.Write(request.RepeatEndHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.RelativeTriggerName != null)
                 {
@@ -2088,7 +2088,7 @@ namespace Gs2.Gs2Schedule
                 if (request.Ttl != null)
                 {
                     jsonWriter.WritePropertyName("ttl");
-                    jsonWriter.Write(request.Ttl.ToString());
+                    jsonWriter.Write(request.Ttl.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.EventId != null)
                 {
@@ -2098,12 +2098,12 @@ namespace Gs2.Gs2Schedule
                 if (request.TriggeredAt != null)
                 {
                     jsonWriter.WritePropertyName("triggeredAt");
-                    jsonWriter.Write(request.TriggeredAt.ToString());
+                    jsonWriter.Write(request.TriggeredAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ExpiresAt != null)
                 {
                     jsonWriter.WritePropertyName("expiresAt");
-                    jsonWriter.Write(request.ExpiresAt.ToString());
+                    jsonWriter.Write(request.ExpiresAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2219,7 +2219,7 @@ namespace Gs2.Gs2Schedule
                 if (request.ExtendSeconds != null)
                 {
                     jsonWriter.WritePropertyName("extendSeconds");
-                    jsonWriter.Write(request.ExtendSeconds.ToString());
+                    jsonWriter.Write(request.ExtendSeconds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2532,7 +2532,7 @@ namespace Gs2.Gs2Schedule
                 if (request.ElapsedMinutes != null)
                 {
                     jsonWriter.WritePropertyName("elapsedMinutes");
-                    jsonWriter.Write(request.ElapsedMinutes.ToString());
+                    jsonWriter.Write(request.ElapsedMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2653,7 +2653,7 @@ namespace Gs2.Gs2Schedule
                 if (request.ElapsedMinutes != null)
                 {
                     jsonWriter.WritePropertyName("elapsedMinutes");
-                    jsonWriter.Write(request.ElapsedMinutes.ToString());
+                    jsonWriter.Write(request.ElapsedMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

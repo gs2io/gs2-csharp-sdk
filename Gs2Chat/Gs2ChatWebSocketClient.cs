@@ -943,7 +943,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -1074,7 +1074,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -2516,7 +2516,7 @@ namespace Gs2.Gs2Chat
                 if (request.ReleaseAt != null)
                 {
                     jsonWriter.WritePropertyName("releaseAt");
-                    jsonWriter.Write(request.ReleaseAt.ToString());
+                    jsonWriter.Write(request.ReleaseAt.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2733,7 +2733,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2829,7 +2829,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Description != null)
                 {
@@ -2935,7 +2935,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -3031,7 +3031,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Description != null)
                 {
@@ -3137,7 +3137,7 @@ namespace Gs2.Gs2Chat
                 if (request.Category != null)
                 {
                     jsonWriter.WritePropertyName("category");
-                    jsonWriter.Write(request.Category.ToString());
+                    jsonWriter.Write(request.Category.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

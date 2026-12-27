@@ -1448,7 +1448,7 @@ namespace Gs2.Gs2Enchant
                 if (request.TotalValue != null)
                 {
                     jsonWriter.WritePropertyName("totalValue");
-                    jsonWriter.Write(request.TotalValue.ToString());
+                    jsonWriter.Write(request.TotalValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.InitialValueStrategy != null)
                 {
@@ -1670,7 +1670,7 @@ namespace Gs2.Gs2Enchant
                 if (request.TotalValue != null)
                 {
                     jsonWriter.WritePropertyName("totalValue");
-                    jsonWriter.Write(request.TotalValue.ToString());
+                    jsonWriter.Write(request.TotalValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.InitialValueStrategy != null)
                 {
@@ -2215,7 +2215,7 @@ namespace Gs2.Gs2Enchant
                 if (request.ParameterValue != null)
                 {
                     jsonWriter.WritePropertyName("parameterValue");
-                    jsonWriter.Write(request.ParameterValue.ToString());
+                    jsonWriter.Write(request.ParameterValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2346,7 +2346,7 @@ namespace Gs2.Gs2Enchant
                 if (request.ParameterValue != null)
                 {
                     jsonWriter.WritePropertyName("parameterValue");
-                    jsonWriter.Write(request.ParameterValue.ToString());
+                    jsonWriter.Write(request.ParameterValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3587,7 +3587,7 @@ namespace Gs2.Gs2Enchant
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -3814,7 +3814,7 @@ namespace Gs2.Gs2Enchant
                 if (request.ParameterCount != null)
                 {
                     jsonWriter.WritePropertyName("parameterCount");
-                    jsonWriter.Write(request.ParameterCount.ToString());
+                    jsonWriter.Write(request.ParameterCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -3950,7 +3950,7 @@ namespace Gs2.Gs2Enchant
                 if (request.ParameterCount != null)
                 {
                     jsonWriter.WritePropertyName("parameterCount");
-                    jsonWriter.Write(request.ParameterCount.ToString());
+                    jsonWriter.Write(request.ParameterCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

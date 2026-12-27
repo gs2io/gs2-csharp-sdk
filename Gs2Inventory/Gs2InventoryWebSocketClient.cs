@@ -1422,12 +1422,12 @@ namespace Gs2.Gs2Inventory
                 if (request.InitialCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialCapacity");
-                    jsonWriter.Write(request.InitialCapacity.ToString());
+                    jsonWriter.Write(request.InitialCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ProtectReferencedItem != null)
                 {
@@ -1639,12 +1639,12 @@ namespace Gs2.Gs2Inventory
                 if (request.InitialCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialCapacity");
-                    jsonWriter.Write(request.InitialCapacity.ToString());
+                    jsonWriter.Write(request.InitialCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ProtectReferencedItem != null)
                 {
@@ -1861,7 +1861,7 @@ namespace Gs2.Gs2Inventory
                 if (request.StackingLimit != null)
                 {
                     jsonWriter.WritePropertyName("stackingLimit");
-                    jsonWriter.Write(request.StackingLimit.ToString());
+                    jsonWriter.Write(request.StackingLimit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AllowMultipleStacks != null)
                 {
@@ -1871,7 +1871,7 @@ namespace Gs2.Gs2Inventory
                 if (request.SortValue != null)
                 {
                     jsonWriter.WritePropertyName("sortValue");
-                    jsonWriter.Write(request.SortValue.ToString());
+                    jsonWriter.Write(request.SortValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2088,7 +2088,7 @@ namespace Gs2.Gs2Inventory
                 if (request.StackingLimit != null)
                 {
                     jsonWriter.WritePropertyName("stackingLimit");
-                    jsonWriter.Write(request.StackingLimit.ToString());
+                    jsonWriter.Write(request.StackingLimit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AllowMultipleStacks != null)
                 {
@@ -2098,7 +2098,7 @@ namespace Gs2.Gs2Inventory
                 if (request.SortValue != null)
                 {
                     jsonWriter.WritePropertyName("sortValue");
-                    jsonWriter.Write(request.SortValue.ToString());
+                    jsonWriter.Write(request.SortValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4567,7 +4567,7 @@ namespace Gs2.Gs2Inventory
                 if (request.AddCapacityValue != null)
                 {
                     jsonWriter.WritePropertyName("addCapacityValue");
-                    jsonWriter.Write(request.AddCapacityValue.ToString());
+                    jsonWriter.Write(request.AddCapacityValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4683,7 +4683,7 @@ namespace Gs2.Gs2Inventory
                 if (request.NewCapacityValue != null)
                 {
                     jsonWriter.WritePropertyName("newCapacityValue");
-                    jsonWriter.Write(request.NewCapacityValue.ToString());
+                    jsonWriter.Write(request.NewCapacityValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4915,7 +4915,7 @@ namespace Gs2.Gs2Inventory
                 if (request.CurrentInventoryMaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("currentInventoryMaxCapacity");
-                    jsonWriter.Write(request.CurrentInventoryMaxCapacity.ToString());
+                    jsonWriter.Write(request.CurrentInventoryMaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5041,7 +5041,7 @@ namespace Gs2.Gs2Inventory
                 if (request.CurrentInventoryMaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("currentInventoryMaxCapacity");
-                    jsonWriter.Write(request.CurrentInventoryMaxCapacity.ToString());
+                    jsonWriter.Write(request.CurrentInventoryMaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -6897,7 +6897,7 @@ namespace Gs2.Gs2Inventory
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -7028,7 +7028,7 @@ namespace Gs2.Gs2Inventory
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

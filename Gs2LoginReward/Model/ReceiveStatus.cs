@@ -176,13 +176,13 @@ namespace Gs2.Gs2LoginReward.Model
                 .WithReceivedSteps(!data.Keys.Contains("receivedSteps") || data["receivedSteps"] == null || !data["receivedSteps"].IsArray ? null : data["receivedSteps"].Cast<JsonData>().Select(v => {
                     return bool.Parse(v.ToString());
                 }).ToArray())
-                .WithLastReceivedAt(!data.Keys.Contains("lastReceivedAt") || data["lastReceivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastReceivedAt"].ToString()))
+                .WithLastReceivedAt(!data.Keys.Contains("lastReceivedAt") || data["lastReceivedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastReceivedAt"]))
                 .WithReceivable(!data.Keys.Contains("receivable") || data["receivable"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["receivable"].ToString()))
-                .WithNextReceivableAt(!data.Keys.Contains("nextReceivableAt") || data["nextReceivableAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextReceivableAt"].ToString()))
+                .WithNextReceivableAt(!data.Keys.Contains("nextReceivableAt") || data["nextReceivableAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["nextReceivableAt"]))
                 .WithStreakBroken(!data.Keys.Contains("streakBroken") || data["streakBroken"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["streakBroken"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

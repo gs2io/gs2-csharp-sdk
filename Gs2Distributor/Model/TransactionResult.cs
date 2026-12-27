@@ -173,8 +173,8 @@ namespace Gs2.Gs2Distributor.Model
                     return Gs2.Gs2Distributor.Model.AcquireActionResult.FromJson(v);
                 }).ToArray())
                 .WithHasError(!data.Keys.Contains("hasError") || data["hasError"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["hasError"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

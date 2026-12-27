@@ -69,8 +69,8 @@ namespace Gs2.Gs2Ranking2.Model
             return new RankingReset()
                 .WithRankingType(!data.Keys.Contains("rankingType") || data["rankingType"] == null ? null : data["rankingType"].ToString())
                 .WithRankingName(!data.Keys.Contains("rankingName") || data["rankingName"] == null ? null : data["rankingName"].ToString())
-                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"].ToString()))
-                .WithResetAt(!data.Keys.Contains("resetAt") || data["resetAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["resetAt"].ToString()));
+                .WithSeason(!data.Keys.Contains("season") || data["season"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["season"]))
+                .WithResetAt(!data.Keys.Contains("resetAt") || data["resetAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["resetAt"]));
         }
 
         public JsonData ToJson()

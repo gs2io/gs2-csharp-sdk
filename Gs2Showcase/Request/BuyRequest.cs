@@ -86,7 +86,7 @@ namespace Gs2.Gs2Showcase.Request
                 .WithShowcaseName(!data.Keys.Contains("showcaseName") || data["showcaseName"] == null ? null : data["showcaseName"].ToString())
                 .WithDisplayItemId(!data.Keys.Contains("displayItemId") || data["displayItemId"] == null ? null : data["displayItemId"].ToString())
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
-                .WithQuantity(!data.Keys.Contains("quantity") || data["quantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["quantity"].ToString()))
+                .WithQuantity(!data.Keys.Contains("quantity") || data["quantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["quantity"]))
                 .WithConfig(!data.Keys.Contains("config") || data["config"] == null || !data["config"].IsArray ? null : data["config"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Showcase.Model.Config.FromJson(v);
                 }).ToArray());

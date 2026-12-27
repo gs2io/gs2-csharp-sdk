@@ -81,7 +81,7 @@ namespace Gs2.Gs2Matchmaking.Request
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
                 .WithRatingName(!data.Keys.Contains("ratingName") || data["ratingName"] == null ? null : data["ratingName"].ToString())
                 .WithVerifyType(!data.Keys.Contains("verifyType") || data["verifyType"] == null ? null : data["verifyType"].ToString())
-                .WithRateValue(!data.Keys.Contains("rateValue") || data["rateValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["rateValue"].ToString()));
+                .WithRateValue(!data.Keys.Contains("rateValue") || data["rateValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["rateValue"]));
         }
 
         public override JsonData ToJson()

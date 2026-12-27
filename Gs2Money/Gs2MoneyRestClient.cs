@@ -85,13 +85,13 @@ namespace Gs2.Gs2Money
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1545,10 +1545,10 @@ namespace Gs2.Gs2Money
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -1643,10 +1643,10 @@ namespace Gs2.Gs2Money
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1733,7 +1733,7 @@ namespace Gs2.Gs2Money
                     + "/{namespaceName}/user/me/wallet/{slot}";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{slot}",request.Slot != null ? request.Slot.ToString() : "null");
+                url = url.Replace("{slot}",request.Slot != null ? request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -1826,7 +1826,7 @@ namespace Gs2.Gs2Money
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
-                url = url.Replace("{slot}",request.Slot != null ? request.Slot.ToString() : "null");
+                url = url.Replace("{slot}",request.Slot != null ? request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -1919,7 +1919,7 @@ namespace Gs2.Gs2Money
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
-                url = url.Replace("{slot}",request.Slot != null ? request.Slot.ToString() : "null");
+                url = url.Replace("{slot}",request.Slot != null ? request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Post(url);
 
@@ -1929,12 +1929,12 @@ namespace Gs2.Gs2Money
                 if (request.Price != null)
                 {
                     jsonWriter.WritePropertyName("price");
-                    jsonWriter.Write(request.Price.ToString());
+                    jsonWriter.Write(request.Price.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IgnoreBuff != null)
                 {
@@ -2048,7 +2048,7 @@ namespace Gs2.Gs2Money
                     + "/{namespaceName}/user/me/wallet/{slot}/withdraw";
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
-                url = url.Replace("{slot}",request.Slot != null ? request.Slot.ToString() : "null");
+                url = url.Replace("{slot}",request.Slot != null ? request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Post(url);
 
@@ -2058,7 +2058,7 @@ namespace Gs2.Gs2Money
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.PaidOnly != null)
                 {
@@ -2173,7 +2173,7 @@ namespace Gs2.Gs2Money
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
-                url = url.Replace("{slot}",request.Slot != null ? request.Slot.ToString() : "null");
+                url = url.Replace("{slot}",request.Slot != null ? request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Post(url);
 
@@ -2183,7 +2183,7 @@ namespace Gs2.Gs2Money
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.PaidOnly != null)
                 {
@@ -2525,22 +2525,22 @@ namespace Gs2.Gs2Money
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.UserId != null) {
-                    sessionRequest.AddQueryString("userId", $"{request.UserId}");
+                    sessionRequest.AddQueryString("userId", request.UserId.ToString());
                 }
                 if (request.Slot != null) {
-                    sessionRequest.AddQueryString("slot", $"{request.Slot}");
+                    sessionRequest.AddQueryString("slot", request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Begin != null) {
-                    sessionRequest.AddQueryString("begin", $"{request.Begin}");
+                    sessionRequest.AddQueryString("begin", request.Begin.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.End != null) {
-                    sessionRequest.AddQueryString("end", $"{request.End}");
+                    sessionRequest.AddQueryString("end", request.End.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

@@ -62,8 +62,8 @@ namespace Gs2.Gs2Account.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new IssuedCodeSetting()
-                .WithExpiresDays(!data.Keys.Contains("expiresDays") || data["expiresDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["expiresDays"].ToString()))
-                .WithMaxFailedAttempts(!data.Keys.Contains("maxFailedAttempts") || data["maxFailedAttempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxFailedAttempts"].ToString()))
+                .WithExpiresDays(!data.Keys.Contains("expiresDays") || data["expiresDays"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["expiresDays"]))
+                .WithMaxFailedAttempts(!data.Keys.Contains("maxFailedAttempts") || data["maxFailedAttempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxFailedAttempts"]))
                 .WithDeleteOnUse(!data.Keys.Contains("deleteOnUse") || data["deleteOnUse"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["deleteOnUse"].ToString()));
         }
 

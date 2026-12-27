@@ -67,7 +67,7 @@ namespace Gs2.Gs2Account.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new AccountDeletionSetting()
-                .WithGracePeriodMinutes(!data.Keys.Contains("gracePeriodMinutes") || data["gracePeriodMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["gracePeriodMinutes"].ToString()))
+                .WithGracePeriodMinutes(!data.Keys.Contains("gracePeriodMinutes") || data["gracePeriodMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["gracePeriodMinutes"]))
                 .WithLoginDuringGracePeriod(!data.Keys.Contains("loginDuringGracePeriod") || data["loginDuringGracePeriod"] == null ? null : data["loginDuringGracePeriod"].ToString())
                 .WithCleanUserDataScope(!data.Keys.Contains("cleanUserDataScope") || data["cleanUserDataScope"] == null ? null : data["cleanUserDataScope"].ToString())
                 .WithAllowImmediateDeletion(!data.Keys.Contains("allowImmediateDeletion") || data["allowImmediateDeletion"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["allowImmediateDeletion"].ToString()));

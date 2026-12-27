@@ -196,17 +196,17 @@ namespace Gs2.Gs2Schedule.Model
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithScheduleType(!data.Keys.Contains("scheduleType") || data["scheduleType"] == null ? null : data["scheduleType"].ToString())
-                .WithAbsoluteBegin(!data.Keys.Contains("absoluteBegin") || data["absoluteBegin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["absoluteBegin"].ToString()))
-                .WithAbsoluteEnd(!data.Keys.Contains("absoluteEnd") || data["absoluteEnd"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["absoluteEnd"].ToString()))
+                .WithAbsoluteBegin(!data.Keys.Contains("absoluteBegin") || data["absoluteBegin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["absoluteBegin"]))
+                .WithAbsoluteEnd(!data.Keys.Contains("absoluteEnd") || data["absoluteEnd"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["absoluteEnd"]))
                 .WithRelativeTriggerName(!data.Keys.Contains("relativeTriggerName") || data["relativeTriggerName"] == null ? null : data["relativeTriggerName"].ToString())
                 .WithRepeatSetting(!data.Keys.Contains("repeatSetting") || data["repeatSetting"] == null ? null : Gs2.Gs2Schedule.Model.RepeatSetting.FromJson(data["repeatSetting"]))
                 .WithRepeatType(!data.Keys.Contains("repeatType") || data["repeatType"] == null ? null : data["repeatType"].ToString())
-                .WithRepeatBeginDayOfMonth(!data.Keys.Contains("repeatBeginDayOfMonth") || data["repeatBeginDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatBeginDayOfMonth"].ToString()))
-                .WithRepeatEndDayOfMonth(!data.Keys.Contains("repeatEndDayOfMonth") || data["repeatEndDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatEndDayOfMonth"].ToString()))
+                .WithRepeatBeginDayOfMonth(!data.Keys.Contains("repeatBeginDayOfMonth") || data["repeatBeginDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatBeginDayOfMonth"]))
+                .WithRepeatEndDayOfMonth(!data.Keys.Contains("repeatEndDayOfMonth") || data["repeatEndDayOfMonth"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatEndDayOfMonth"]))
                 .WithRepeatBeginDayOfWeek(!data.Keys.Contains("repeatBeginDayOfWeek") || data["repeatBeginDayOfWeek"] == null ? null : data["repeatBeginDayOfWeek"].ToString())
                 .WithRepeatEndDayOfWeek(!data.Keys.Contains("repeatEndDayOfWeek") || data["repeatEndDayOfWeek"] == null ? null : data["repeatEndDayOfWeek"].ToString())
-                .WithRepeatBeginHour(!data.Keys.Contains("repeatBeginHour") || data["repeatBeginHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatBeginHour"].ToString()))
-                .WithRepeatEndHour(!data.Keys.Contains("repeatEndHour") || data["repeatEndHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatEndHour"].ToString()));
+                .WithRepeatBeginHour(!data.Keys.Contains("repeatBeginHour") || data["repeatBeginHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatBeginHour"]))
+                .WithRepeatEndHour(!data.Keys.Contains("repeatEndHour") || data["repeatEndHour"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["repeatEndHour"]));
         }
 
         public JsonData ToJson()

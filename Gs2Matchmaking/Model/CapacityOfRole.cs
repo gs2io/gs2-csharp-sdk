@@ -71,7 +71,7 @@ namespace Gs2.Gs2Matchmaking.Model
                 .WithRoleAliases(!data.Keys.Contains("roleAliases") || data["roleAliases"] == null || !data["roleAliases"].IsArray ? null : data["roleAliases"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
-                .WithCapacity(!data.Keys.Contains("capacity") || data["capacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["capacity"].ToString()))
+                .WithCapacity(!data.Keys.Contains("capacity") || data["capacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["capacity"]))
                 .WithParticipants(!data.Keys.Contains("participants") || data["participants"] == null || !data["participants"].IsArray ? null : data["participants"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Matchmaking.Model.Player.FromJson(v);
                 }).ToArray());

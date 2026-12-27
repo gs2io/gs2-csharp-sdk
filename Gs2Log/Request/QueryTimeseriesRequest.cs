@@ -97,17 +97,17 @@ namespace Gs2.Gs2Log.Request
             }
             return new QueryTimeseriesRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
-                .WithBegin(!data.Keys.Contains("begin") || data["begin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["begin"].ToString()))
-                .WithEnd(!data.Keys.Contains("end") || data["end"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["end"].ToString()))
+                .WithBegin(!data.Keys.Contains("begin") || data["begin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["begin"]))
+                .WithEnd(!data.Keys.Contains("end") || data["end"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["end"]))
                 .WithQuery(!data.Keys.Contains("query") || data["query"] == null ? null : data["query"].ToString())
                 .WithGroupBy(!data.Keys.Contains("groupBy") || data["groupBy"] == null || !data["groupBy"].IsArray ? null : data["groupBy"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
                 .WithAggregation(!data.Keys.Contains("aggregation") || data["aggregation"] == null ? null : Gs2.Gs2Log.Model.AggregationConfig.FromJson(data["aggregation"]))
-                .WithInterval(!data.Keys.Contains("interval") || data["interval"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["interval"].ToString()))
-                .WithSeriesLimit(!data.Keys.Contains("seriesLimit") || data["seriesLimit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["seriesLimit"].ToString()))
+                .WithInterval(!data.Keys.Contains("interval") || data["interval"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["interval"]))
+                .WithSeriesLimit(!data.Keys.Contains("seriesLimit") || data["seriesLimit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["seriesLimit"]))
                 .WithPageToken(!data.Keys.Contains("pageToken") || data["pageToken"] == null ? null : data["pageToken"].ToString())
-                .WithLimit(!data.Keys.Contains("limit") || data["limit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["limit"].ToString()));
+                .WithLimit(!data.Keys.Contains("limit") || data["limit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["limit"]));
         }
 
         public override JsonData ToJson()

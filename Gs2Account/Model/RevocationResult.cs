@@ -161,14 +161,14 @@ namespace Gs2.Gs2Account.Model
                 .WithRevocationResultId(!data.Keys.Contains("revocationResultId") || data["revocationResultId"] == null ? null : data["revocationResultId"].ToString())
                 .WithScheduleKey(!data.Keys.Contains("scheduleKey") || data["scheduleKey"] == null ? null : data["scheduleKey"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
-                .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"].ToString()))
+                .WithType(!data.Keys.Contains("type") || data["type"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["type"]))
                 .WithTrigger(!data.Keys.Contains("trigger") || data["trigger"] == null ? null : data["trigger"].ToString())
                 .WithStatus(!data.Keys.Contains("status") || data["status"] == null ? null : data["status"].ToString())
                 .WithReason(!data.Keys.Contains("reason") || data["reason"] == null ? null : data["reason"].ToString())
-                .WithAttempts(!data.Keys.Contains("attempts") || data["attempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["attempts"].ToString()))
-                .WithRequestedAt(!data.Keys.Contains("requestedAt") || data["requestedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["requestedAt"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithAttempts(!data.Keys.Contains("attempts") || data["attempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["attempts"]))
+                .WithRequestedAt(!data.Keys.Contains("requestedAt") || data["requestedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["requestedAt"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

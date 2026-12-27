@@ -67,10 +67,10 @@ namespace Gs2.Gs2Money2.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new DepositTransaction()
-                .WithPrice(!data.Keys.Contains("price") || data["price"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["price"].ToString()))
+                .WithPrice(!data.Keys.Contains("price") || data["price"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["price"]))
                 .WithCurrency(!data.Keys.Contains("currency") || data["currency"] == null ? null : data["currency"].ToString())
-                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"].ToString()))
-                .WithDepositedAt(!data.Keys.Contains("depositedAt") || data["depositedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["depositedAt"].ToString()));
+                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"]))
+                .WithDepositedAt(!data.Keys.Contains("depositedAt") || data["depositedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["depositedAt"]));
         }
 
         public JsonData ToJson()

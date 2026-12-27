@@ -59,7 +59,7 @@ namespace Gs2.Gs2Experience.Model
             return new Threshold()
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithValues(!data.Keys.Contains("values") || data["values"] == null || !data["values"].IsArray ? null : data["values"].Cast<JsonData>().Select(v => {
-                    return (v.ToString().Contains(".") ? (long)double.Parse(v.ToString()) : long.Parse(v.ToString()));
+                    return Gs2.Core.Util.JsonValue.ToLong(v);
                 }).ToArray());
         }
 

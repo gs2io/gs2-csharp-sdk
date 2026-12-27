@@ -85,13 +85,13 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1625,13 +1625,13 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1738,17 +1738,17 @@ namespace Gs2.Gs2Guild
                 if (request.DefaultMaximumMemberCount != null)
                 {
                     jsonWriter.WritePropertyName("defaultMaximumMemberCount");
-                    jsonWriter.Write(request.DefaultMaximumMemberCount.ToString());
+                    jsonWriter.Write(request.DefaultMaximumMemberCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaximumMemberCount != null)
                 {
                     jsonWriter.WritePropertyName("maximumMemberCount");
-                    jsonWriter.Write(request.MaximumMemberCount.ToString());
+                    jsonWriter.Write(request.MaximumMemberCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.InactivityPeriodDays != null)
                 {
                     jsonWriter.WritePropertyName("inactivityPeriodDays");
-                    jsonWriter.Write(request.InactivityPeriodDays.ToString());
+                    jsonWriter.Write(request.InactivityPeriodDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Roles != null)
                 {
@@ -1773,17 +1773,17 @@ namespace Gs2.Gs2Guild
                 if (request.RejoinCoolTimeMinutes != null)
                 {
                     jsonWriter.WritePropertyName("rejoinCoolTimeMinutes");
-                    jsonWriter.Write(request.RejoinCoolTimeMinutes.ToString());
+                    jsonWriter.Write(request.RejoinCoolTimeMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxConcurrentJoinGuilds != null)
                 {
                     jsonWriter.WritePropertyName("maxConcurrentJoinGuilds");
-                    jsonWriter.Write(request.MaxConcurrentJoinGuilds.ToString());
+                    jsonWriter.Write(request.MaxConcurrentJoinGuilds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxConcurrentGuildMasterCount != null)
                 {
                     jsonWriter.WritePropertyName("maxConcurrentGuildMasterCount");
-                    jsonWriter.Write(request.MaxConcurrentGuildMasterCount.ToString());
+                    jsonWriter.Write(request.MaxConcurrentGuildMasterCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1987,17 +1987,17 @@ namespace Gs2.Gs2Guild
                 if (request.DefaultMaximumMemberCount != null)
                 {
                     jsonWriter.WritePropertyName("defaultMaximumMemberCount");
-                    jsonWriter.Write(request.DefaultMaximumMemberCount.ToString());
+                    jsonWriter.Write(request.DefaultMaximumMemberCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaximumMemberCount != null)
                 {
                     jsonWriter.WritePropertyName("maximumMemberCount");
-                    jsonWriter.Write(request.MaximumMemberCount.ToString());
+                    jsonWriter.Write(request.MaximumMemberCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.InactivityPeriodDays != null)
                 {
                     jsonWriter.WritePropertyName("inactivityPeriodDays");
-                    jsonWriter.Write(request.InactivityPeriodDays.ToString());
+                    jsonWriter.Write(request.InactivityPeriodDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Roles != null)
                 {
@@ -2022,17 +2022,17 @@ namespace Gs2.Gs2Guild
                 if (request.RejoinCoolTimeMinutes != null)
                 {
                     jsonWriter.WritePropertyName("rejoinCoolTimeMinutes");
-                    jsonWriter.Write(request.RejoinCoolTimeMinutes.ToString());
+                    jsonWriter.Write(request.RejoinCoolTimeMinutes.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxConcurrentJoinGuilds != null)
                 {
                     jsonWriter.WritePropertyName("maxConcurrentJoinGuilds");
-                    jsonWriter.Write(request.MaxConcurrentJoinGuilds.ToString());
+                    jsonWriter.Write(request.MaxConcurrentJoinGuilds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxConcurrentGuildMasterCount != null)
                 {
                     jsonWriter.WritePropertyName("maxConcurrentGuildMasterCount");
-                    jsonWriter.Write(request.MaxConcurrentGuildMasterCount.ToString());
+                    jsonWriter.Write(request.MaxConcurrentGuildMasterCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2481,7 +2481,7 @@ namespace Gs2.Gs2Guild
                 if (request.Limit != null)
                 {
                     jsonWriter.WritePropertyName("limit");
-                    jsonWriter.Write(request.Limit.ToString());
+                    jsonWriter.Write(request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2676,7 +2676,7 @@ namespace Gs2.Gs2Guild
                 if (request.Limit != null)
                 {
                     jsonWriter.WritePropertyName("limit");
-                    jsonWriter.Write(request.Limit.ToString());
+                    jsonWriter.Write(request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2795,27 +2795,27 @@ namespace Gs2.Gs2Guild
                 if (request.Attribute1 != null)
                 {
                     jsonWriter.WritePropertyName("attribute1");
-                    jsonWriter.Write(request.Attribute1.ToString());
+                    jsonWriter.Write(request.Attribute1.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute2 != null)
                 {
                     jsonWriter.WritePropertyName("attribute2");
-                    jsonWriter.Write(request.Attribute2.ToString());
+                    jsonWriter.Write(request.Attribute2.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute3 != null)
                 {
                     jsonWriter.WritePropertyName("attribute3");
-                    jsonWriter.Write(request.Attribute3.ToString());
+                    jsonWriter.Write(request.Attribute3.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute4 != null)
                 {
                     jsonWriter.WritePropertyName("attribute4");
-                    jsonWriter.Write(request.Attribute4.ToString());
+                    jsonWriter.Write(request.Attribute4.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute5 != null)
                 {
                     jsonWriter.WritePropertyName("attribute5");
-                    jsonWriter.Write(request.Attribute5.ToString());
+                    jsonWriter.Write(request.Attribute5.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -2970,27 +2970,27 @@ namespace Gs2.Gs2Guild
                 if (request.Attribute1 != null)
                 {
                     jsonWriter.WritePropertyName("attribute1");
-                    jsonWriter.Write(request.Attribute1.ToString());
+                    jsonWriter.Write(request.Attribute1.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute2 != null)
                 {
                     jsonWriter.WritePropertyName("attribute2");
-                    jsonWriter.Write(request.Attribute2.ToString());
+                    jsonWriter.Write(request.Attribute2.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute3 != null)
                 {
                     jsonWriter.WritePropertyName("attribute3");
-                    jsonWriter.Write(request.Attribute3.ToString());
+                    jsonWriter.Write(request.Attribute3.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute4 != null)
                 {
                     jsonWriter.WritePropertyName("attribute4");
-                    jsonWriter.Write(request.Attribute4.ToString());
+                    jsonWriter.Write(request.Attribute4.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute5 != null)
                 {
                     jsonWriter.WritePropertyName("attribute5");
-                    jsonWriter.Write(request.Attribute5.ToString());
+                    jsonWriter.Write(request.Attribute5.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -3331,27 +3331,27 @@ namespace Gs2.Gs2Guild
                 if (request.Attribute1 != null)
                 {
                     jsonWriter.WritePropertyName("attribute1");
-                    jsonWriter.Write(request.Attribute1.ToString());
+                    jsonWriter.Write(request.Attribute1.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute2 != null)
                 {
                     jsonWriter.WritePropertyName("attribute2");
-                    jsonWriter.Write(request.Attribute2.ToString());
+                    jsonWriter.Write(request.Attribute2.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute3 != null)
                 {
                     jsonWriter.WritePropertyName("attribute3");
-                    jsonWriter.Write(request.Attribute3.ToString());
+                    jsonWriter.Write(request.Attribute3.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute4 != null)
                 {
                     jsonWriter.WritePropertyName("attribute4");
-                    jsonWriter.Write(request.Attribute4.ToString());
+                    jsonWriter.Write(request.Attribute4.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute5 != null)
                 {
                     jsonWriter.WritePropertyName("attribute5");
-                    jsonWriter.Write(request.Attribute5.ToString());
+                    jsonWriter.Write(request.Attribute5.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -3496,27 +3496,27 @@ namespace Gs2.Gs2Guild
                 if (request.Attribute1 != null)
                 {
                     jsonWriter.WritePropertyName("attribute1");
-                    jsonWriter.Write(request.Attribute1.ToString());
+                    jsonWriter.Write(request.Attribute1.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute2 != null)
                 {
                     jsonWriter.WritePropertyName("attribute2");
-                    jsonWriter.Write(request.Attribute2.ToString());
+                    jsonWriter.Write(request.Attribute2.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute3 != null)
                 {
                     jsonWriter.WritePropertyName("attribute3");
-                    jsonWriter.Write(request.Attribute3.ToString());
+                    jsonWriter.Write(request.Attribute3.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute4 != null)
                 {
                     jsonWriter.WritePropertyName("attribute4");
-                    jsonWriter.Write(request.Attribute4.ToString());
+                    jsonWriter.Write(request.Attribute4.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Attribute5 != null)
                 {
                     jsonWriter.WritePropertyName("attribute5");
-                    jsonWriter.Write(request.Attribute5.ToString());
+                    jsonWriter.Write(request.Attribute5.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Metadata != null)
                 {
@@ -4517,7 +4517,7 @@ namespace Gs2.Gs2Guild
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4627,7 +4627,7 @@ namespace Gs2.Gs2Guild
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4742,7 +4742,7 @@ namespace Gs2.Gs2Guild
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4857,7 +4857,7 @@ namespace Gs2.Gs2Guild
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -4982,7 +4982,7 @@ namespace Gs2.Gs2Guild
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -5329,7 +5329,7 @@ namespace Gs2.Gs2Guild
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -6207,13 +6207,13 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.GuildModelName != null) {
-                    sessionRequest.AddQueryString("guildModelName", $"{request.GuildModelName}");
+                    sessionRequest.AddQueryString("guildModelName", request.GuildModelName.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -6308,13 +6308,13 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.GuildModelName != null) {
-                    sessionRequest.AddQueryString("guildModelName", $"{request.GuildModelName}");
+                    sessionRequest.AddQueryString("guildModelName", request.GuildModelName.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -8012,10 +8012,10 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -8111,10 +8111,10 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -8806,10 +8806,10 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -8905,10 +8905,10 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -9626,10 +9626,10 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -9725,10 +9725,10 @@ namespace Gs2.Gs2Guild
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {

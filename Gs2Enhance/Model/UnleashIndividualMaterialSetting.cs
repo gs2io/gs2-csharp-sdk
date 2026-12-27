@@ -69,8 +69,8 @@ namespace Gs2.Gs2Enhance.Model
             return new UnleashIndividualMaterialSetting()
                 .WithMatchType(!data.Keys.Contains("matchType") || data["matchType"] == null ? null : data["matchType"].ToString())
                 .WithGradeCondition(!data.Keys.Contains("gradeCondition") || data["gradeCondition"] == null ? null : data["gradeCondition"].ToString())
-                .WithGradeValue(!data.Keys.Contains("gradeValue") || data["gradeValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["gradeValue"].ToString()))
-                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"].ToString()));
+                .WithGradeValue(!data.Keys.Contains("gradeValue") || data["gradeValue"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["gradeValue"]))
+                .WithCount(!data.Keys.Contains("count") || data["count"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["count"]));
         }
 
         public JsonData ToJson()

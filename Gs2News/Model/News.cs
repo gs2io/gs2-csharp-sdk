@@ -81,7 +81,7 @@ namespace Gs2.Gs2News.Model
                 .WithContent(!data.Keys.Contains("content") || data["content"] == null ? null : data["content"].ToString())
                 .WithTitle(!data.Keys.Contains("title") || data["title"] == null ? null : data["title"].ToString())
                 .WithScheduleEventId(!data.Keys.Contains("scheduleEventId") || data["scheduleEventId"] == null ? null : data["scheduleEventId"].ToString())
-                .WithTimestamp(!data.Keys.Contains("timestamp") || data["timestamp"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["timestamp"].ToString()))
+                .WithTimestamp(!data.Keys.Contains("timestamp") || data["timestamp"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["timestamp"]))
                 .WithFrontMatter(!data.Keys.Contains("frontMatter") || data["frontMatter"] == null ? null : data["frontMatter"].ToString());
         }
 

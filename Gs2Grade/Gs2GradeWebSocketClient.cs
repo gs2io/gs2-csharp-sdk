@@ -1584,7 +1584,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1705,7 +1705,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2179,7 +2179,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -2310,7 +2310,7 @@ namespace Gs2.Gs2Grade
                 if (request.GradeValue != null)
                 {
                     jsonWriter.WritePropertyName("gradeValue");
-                    jsonWriter.Write(request.GradeValue.ToString());
+                    jsonWriter.Write(request.GradeValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

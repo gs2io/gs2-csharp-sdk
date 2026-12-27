@@ -67,9 +67,9 @@ namespace Gs2.Gs2Experience.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new LevelSyncSetting()
-                .WithSourceCount(!data.Keys.Contains("sourceCount") || data["sourceCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sourceCount"].ToString()))
-                .WithInitialCapacity(!data.Keys.Contains("initialCapacity") || data["initialCapacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["initialCapacity"].ToString()))
-                .WithMaxCapacity(!data.Keys.Contains("maxCapacity") || data["maxCapacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxCapacity"].ToString()))
+                .WithSourceCount(!data.Keys.Contains("sourceCount") || data["sourceCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sourceCount"]))
+                .WithInitialCapacity(!data.Keys.Contains("initialCapacity") || data["initialCapacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["initialCapacity"]))
+                .WithMaxCapacity(!data.Keys.Contains("maxCapacity") || data["maxCapacity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxCapacity"]))
                 .WithExceedRankCap(!data.Keys.Contains("exceedRankCap") || data["exceedRankCap"] == null ? null : data["exceedRankCap"].ToString());
         }
 

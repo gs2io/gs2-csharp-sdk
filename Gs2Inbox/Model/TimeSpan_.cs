@@ -62,9 +62,9 @@ namespace Gs2.Gs2Inbox.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new TimeSpan_()
-                .WithDays(!data.Keys.Contains("days") || data["days"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["days"].ToString()))
-                .WithHours(!data.Keys.Contains("hours") || data["hours"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["hours"].ToString()))
-                .WithMinutes(!data.Keys.Contains("minutes") || data["minutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minutes"].ToString()));
+                .WithDays(!data.Keys.Contains("days") || data["days"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["days"]))
+                .WithHours(!data.Keys.Contains("hours") || data["hours"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["hours"]))
+                .WithMinutes(!data.Keys.Contains("minutes") || data["minutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["minutes"]));
         }
 
         public JsonData ToJson()

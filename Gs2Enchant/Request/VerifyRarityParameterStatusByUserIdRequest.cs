@@ -103,7 +103,7 @@ namespace Gs2.Gs2Enchant.Request
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
                 .WithVerifyType(!data.Keys.Contains("verifyType") || data["verifyType"] == null ? null : data["verifyType"].ToString())
                 .WithParameterValueName(!data.Keys.Contains("parameterValueName") || data["parameterValueName"] == null ? null : data["parameterValueName"].ToString())
-                .WithParameterCount(!data.Keys.Contains("parameterCount") || data["parameterCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["parameterCount"].ToString()))
+                .WithParameterCount(!data.Keys.Contains("parameterCount") || data["parameterCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["parameterCount"]))
                 .WithMultiplyValueSpecifyingQuantity(!data.Keys.Contains("multiplyValueSpecifyingQuantity") || data["multiplyValueSpecifyingQuantity"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["multiplyValueSpecifyingQuantity"].ToString()))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }

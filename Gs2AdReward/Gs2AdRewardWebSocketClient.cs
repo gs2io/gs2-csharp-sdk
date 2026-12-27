@@ -1140,7 +1140,7 @@ namespace Gs2.Gs2AdReward
                 if (request.Point != null)
                 {
                     jsonWriter.WritePropertyName("point");
-                    jsonWriter.Write(request.Point.ToString());
+                    jsonWriter.Write(request.Point.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1256,7 +1256,7 @@ namespace Gs2.Gs2AdReward
                 if (request.Point != null)
                 {
                     jsonWriter.WritePropertyName("point");
-                    jsonWriter.Write(request.Point.ToString());
+                    jsonWriter.Write(request.Point.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -1377,7 +1377,7 @@ namespace Gs2.Gs2AdReward
                 if (request.Point != null)
                 {
                     jsonWriter.WritePropertyName("point");
-                    jsonWriter.Write(request.Point.ToString());
+                    jsonWriter.Write(request.Point.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

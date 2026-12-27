@@ -57,7 +57,7 @@ namespace Gs2.Gs2Matchmaking.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new GameResult()
-                .WithRank(!data.Keys.Contains("rank") || data["rank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["rank"].ToString()))
+                .WithRank(!data.Keys.Contains("rank") || data["rank"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["rank"]))
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString());
         }
 

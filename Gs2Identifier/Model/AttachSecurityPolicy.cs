@@ -103,8 +103,8 @@ namespace Gs2.Gs2Identifier.Model
                 .WithSecurityPolicyIds(!data.Keys.Contains("securityPolicyIds") || data["securityPolicyIds"] == null || !data["securityPolicyIds"].IsArray ? null : data["securityPolicyIds"].Cast<JsonData>().Select(v => {
                     return v.ToString();
                 }).ToArray())
-                .WithAttachedAt(!data.Keys.Contains("attachedAt") || data["attachedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["attachedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithAttachedAt(!data.Keys.Contains("attachedAt") || data["attachedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["attachedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

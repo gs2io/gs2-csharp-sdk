@@ -78,7 +78,7 @@ namespace Gs2.Gs2Account.Result
                     return Gs2.Gs2Account.Model.BanStatus.FromJson(v);
                 }).ToArray())
                 .WithToken(!data.Keys.Contains("token") || data["token"] == null ? null : data["token"].ToString())
-                .WithExpire(!data.Keys.Contains("expire") || data["expire"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expire"].ToString()))
+                .WithExpire(!data.Keys.Contains("expire") || data["expire"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expire"]))
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : ResultMetadata.FromJson(data["metadata"]));
         }
 

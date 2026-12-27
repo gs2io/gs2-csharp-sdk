@@ -62,9 +62,9 @@ namespace Gs2.Gs2SerialKey.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new LockoutSetting()
-                .WithMaxFailedAttempts(!data.Keys.Contains("maxFailedAttempts") || data["maxFailedAttempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxFailedAttempts"].ToString()))
-                .WithCountingPeriodMinutes(!data.Keys.Contains("countingPeriodMinutes") || data["countingPeriodMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["countingPeriodMinutes"].ToString()))
-                .WithLockoutMinutes(!data.Keys.Contains("lockoutMinutes") || data["lockoutMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["lockoutMinutes"].ToString()));
+                .WithMaxFailedAttempts(!data.Keys.Contains("maxFailedAttempts") || data["maxFailedAttempts"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxFailedAttempts"]))
+                .WithCountingPeriodMinutes(!data.Keys.Contains("countingPeriodMinutes") || data["countingPeriodMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["countingPeriodMinutes"]))
+                .WithLockoutMinutes(!data.Keys.Contains("lockoutMinutes") || data["lockoutMinutes"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["lockoutMinutes"]));
         }
 
         public JsonData ToJson()

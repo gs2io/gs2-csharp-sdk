@@ -106,11 +106,11 @@ namespace Gs2.Gs2Log.Request
                 .WithMethod(!data.Keys.Contains("method") || data["method"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["method"].ToString()))
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["userId"].ToString()))
                 .WithAction(!data.Keys.Contains("action") || data["action"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["action"].ToString()))
-                .WithBegin(!data.Keys.Contains("begin") || data["begin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["begin"].ToString()))
-                .WithEnd(!data.Keys.Contains("end") || data["end"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["end"].ToString()))
+                .WithBegin(!data.Keys.Contains("begin") || data["begin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["begin"]))
+                .WithEnd(!data.Keys.Contains("end") || data["end"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["end"]))
                 .WithLongTerm(!data.Keys.Contains("longTerm") || data["longTerm"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["longTerm"].ToString()))
                 .WithPageToken(!data.Keys.Contains("pageToken") || data["pageToken"] == null ? null : data["pageToken"].ToString())
-                .WithLimit(!data.Keys.Contains("limit") || data["limit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["limit"].ToString()))
+                .WithLimit(!data.Keys.Contains("limit") || data["limit"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["limit"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

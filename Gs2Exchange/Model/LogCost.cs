@@ -62,12 +62,12 @@ namespace Gs2.Gs2Exchange.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new LogCost()
-                .WithBase(!data.Keys.Contains("base") || data["base"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["base"].ToString()))
+                .WithBase(!data.Keys.Contains("base") || data["base"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableDouble(data["base"]))
                 .WithAdds(!data.Keys.Contains("adds") || data["adds"] == null || !data["adds"].IsArray ? null : data["adds"].Cast<JsonData>().Select(v => {
-                    return double.Parse(v.ToString());
+                    return Gs2.Core.Util.JsonValue.ToDouble(v);
                 }).ToArray())
                 .WithSubs(!data.Keys.Contains("subs") || data["subs"] == null || !data["subs"].IsArray ? null : data["subs"].Cast<JsonData>().Select(v => {
-                    return double.Parse(v.ToString());
+                    return Gs2.Core.Util.JsonValue.ToDouble(v);
                 }).ToArray());
         }
 

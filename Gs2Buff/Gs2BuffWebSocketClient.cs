@@ -1478,7 +1478,7 @@ namespace Gs2.Gs2Buff
                 if (request.Priority != null)
                 {
                     jsonWriter.WritePropertyName("priority");
-                    jsonWriter.Write(request.Priority.ToString());
+                    jsonWriter.Write(request.Priority.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ApplyPeriodScheduleEventId != null)
                 {
@@ -1710,7 +1710,7 @@ namespace Gs2.Gs2Buff
                 if (request.Priority != null)
                 {
                     jsonWriter.WritePropertyName("priority");
-                    jsonWriter.Write(request.Priority.ToString());
+                    jsonWriter.Write(request.Priority.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ApplyPeriodScheduleEventId != null)
                 {

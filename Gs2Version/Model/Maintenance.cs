@@ -70,7 +70,7 @@ namespace Gs2.Gs2Version.Model
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithMetadata(!data.Keys.Contains("metadata") || data["metadata"] == null ? null : data["metadata"].ToString())
                 .WithStopsAllApis(!data.Keys.Contains("stopsAllApis") || data["stopsAllApis"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["stopsAllApis"].ToString()))
-                .WithEndAt(!data.Keys.Contains("endAt") || data["endAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["endAt"].ToString()));
+                .WithEndAt(!data.Keys.Contains("endAt") || data["endAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["endAt"]));
         }
 
         public JsonData ToJson()

@@ -938,7 +938,7 @@ namespace Gs2.Gs2Money2
                 if (request.Slot != null)
                 {
                     jsonWriter.WritePropertyName("slot");
-                    jsonWriter.Write(request.Slot.ToString());
+                    jsonWriter.Write(request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1044,7 +1044,7 @@ namespace Gs2.Gs2Money2
                 if (request.Slot != null)
                 {
                     jsonWriter.WritePropertyName("slot");
-                    jsonWriter.Write(request.Slot.ToString());
+                    jsonWriter.Write(request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1150,7 +1150,7 @@ namespace Gs2.Gs2Money2
                 if (request.Slot != null)
                 {
                     jsonWriter.WritePropertyName("slot");
-                    jsonWriter.Write(request.Slot.ToString());
+                    jsonWriter.Write(request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DepositTransactions != null)
                 {
@@ -2114,7 +2114,7 @@ namespace Gs2.Gs2Money2
                 if (request.RollupHour != null)
                 {
                     jsonWriter.WritePropertyName("rollupHour");
-                    jsonWriter.Write(request.RollupHour.ToString());
+                    jsonWriter.Write(request.RollupHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TriggerStartMode != null)
                 {
@@ -2124,7 +2124,7 @@ namespace Gs2.Gs2Money2
                 if (request.ReallocateSpanDays != null)
                 {
                     jsonWriter.WritePropertyName("reallocateSpanDays");
-                    jsonWriter.Write(request.ReallocateSpanDays.ToString());
+                    jsonWriter.Write(request.ReallocateSpanDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AppleAppStore != null)
                 {
@@ -2356,7 +2356,7 @@ namespace Gs2.Gs2Money2
                 if (request.RollupHour != null)
                 {
                     jsonWriter.WritePropertyName("rollupHour");
-                    jsonWriter.Write(request.RollupHour.ToString());
+                    jsonWriter.Write(request.RollupHour.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TriggerStartMode != null)
                 {
@@ -2366,7 +2366,7 @@ namespace Gs2.Gs2Money2
                 if (request.ReallocateSpanDays != null)
                 {
                     jsonWriter.WritePropertyName("reallocateSpanDays");
-                    jsonWriter.Write(request.ReallocateSpanDays.ToString());
+                    jsonWriter.Write(request.ReallocateSpanDays.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AppleAppStore != null)
                 {
@@ -2659,17 +2659,17 @@ namespace Gs2.Gs2Money2
                 if (request.Year != null)
                 {
                     jsonWriter.WritePropertyName("year");
-                    jsonWriter.Write(request.Year.ToString());
+                    jsonWriter.Write(request.Year.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Month != null)
                 {
                     jsonWriter.WritePropertyName("month");
-                    jsonWriter.Write(request.Month.ToString());
+                    jsonWriter.Write(request.Month.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Day != null)
                 {
                     jsonWriter.WritePropertyName("day");
-                    jsonWriter.Write(request.Day.ToString());
+                    jsonWriter.Write(request.Day.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Currency != null)
                 {

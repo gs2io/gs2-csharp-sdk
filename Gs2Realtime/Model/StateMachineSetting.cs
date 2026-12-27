@@ -58,7 +58,7 @@ namespace Gs2.Gs2Realtime.Model
             }
             return new StateMachineSetting()
                 .WithNamespaceId(!data.Keys.Contains("namespaceId") || data["namespaceId"] == null ? null : data["namespaceId"].ToString())
-                .WithVersion(!data.Keys.Contains("version") || data["version"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["version"].ToString()));
+                .WithVersion(!data.Keys.Contains("version") || data["version"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["version"]));
         }
 
         public JsonData ToJson()

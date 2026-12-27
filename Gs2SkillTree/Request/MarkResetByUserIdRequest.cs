@@ -80,7 +80,7 @@ namespace Gs2.Gs2SkillTree.Request
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithPropertyId(!data.Keys.Contains("propertyId") || data["propertyId"] == null ? null : data["propertyId"].ToString())
-                .WithExpectedRevision(!data.Keys.Contains("expectedRevision") || data["expectedRevision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expectedRevision"].ToString()))
+                .WithExpectedRevision(!data.Keys.Contains("expectedRevision") || data["expectedRevision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["expectedRevision"]))
                 .WithTimeOffsetToken(!data.Keys.Contains("timeOffsetToken") || data["timeOffsetToken"] == null ? null : data["timeOffsetToken"].ToString());
         }
 

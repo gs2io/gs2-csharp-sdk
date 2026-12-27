@@ -1715,7 +1715,7 @@ namespace Gs2.Gs2Experience
                 if (request.ExperienceValue != null)
                 {
                     jsonWriter.WritePropertyName("experienceValue");
-                    jsonWriter.Write(request.ExperienceValue.ToString());
+                    jsonWriter.Write(request.ExperienceValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TruncateExperienceWhenRankUp != null)
                 {
@@ -1846,7 +1846,7 @@ namespace Gs2.Gs2Experience
                 if (request.ExperienceValue != null)
                 {
                     jsonWriter.WritePropertyName("experienceValue");
-                    jsonWriter.Write(request.ExperienceValue.ToString());
+                    jsonWriter.Write(request.ExperienceValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1967,7 +1967,7 @@ namespace Gs2.Gs2Experience
                 if (request.RankCapValue != null)
                 {
                     jsonWriter.WritePropertyName("rankCapValue");
-                    jsonWriter.Write(request.RankCapValue.ToString());
+                    jsonWriter.Write(request.RankCapValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2088,7 +2088,7 @@ namespace Gs2.Gs2Experience
                 if (request.RankCapValue != null)
                 {
                     jsonWriter.WritePropertyName("rankCapValue");
-                    jsonWriter.Write(request.RankCapValue.ToString());
+                    jsonWriter.Write(request.RankCapValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2330,7 +2330,7 @@ namespace Gs2.Gs2Experience
                 if (request.RankValue != null)
                 {
                     jsonWriter.WritePropertyName("rankValue");
-                    jsonWriter.Write(request.RankValue.ToString());
+                    jsonWriter.Write(request.RankValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -2466,7 +2466,7 @@ namespace Gs2.Gs2Experience
                 if (request.RankValue != null)
                 {
                     jsonWriter.WritePropertyName("rankValue");
-                    jsonWriter.Write(request.RankValue.ToString());
+                    jsonWriter.Write(request.RankValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -2602,7 +2602,7 @@ namespace Gs2.Gs2Experience
                 if (request.RankCapValue != null)
                 {
                     jsonWriter.WritePropertyName("rankCapValue");
-                    jsonWriter.Write(request.RankCapValue.ToString());
+                    jsonWriter.Write(request.RankCapValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -2733,7 +2733,7 @@ namespace Gs2.Gs2Experience
                 if (request.RankCapValue != null)
                 {
                     jsonWriter.WritePropertyName("rankCapValue");
-                    jsonWriter.Write(request.RankCapValue.ToString());
+                    jsonWriter.Write(request.RankCapValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {

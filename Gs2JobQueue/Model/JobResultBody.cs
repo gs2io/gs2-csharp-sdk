@@ -67,10 +67,10 @@ namespace Gs2.Gs2JobQueue.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new JobResultBody()
-                .WithTryNumber(!data.Keys.Contains("tryNumber") || data["tryNumber"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["tryNumber"].ToString()))
-                .WithStatusCode(!data.Keys.Contains("statusCode") || data["statusCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["statusCode"].ToString()))
+                .WithTryNumber(!data.Keys.Contains("tryNumber") || data["tryNumber"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["tryNumber"]))
+                .WithStatusCode(!data.Keys.Contains("statusCode") || data["statusCode"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["statusCode"]))
                 .WithResult(!data.Keys.Contains("result") || data["result"] == null ? null : data["result"].ToString())
-                .WithTryAt(!data.Keys.Contains("tryAt") || data["tryAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["tryAt"].ToString()));
+                .WithTryAt(!data.Keys.Contains("tryAt") || data["tryAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["tryAt"]));
         }
 
         public JsonData ToJson()

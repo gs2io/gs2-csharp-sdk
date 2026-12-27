@@ -134,11 +134,11 @@ namespace Gs2.Gs2Freeze.Model
                 .WithStageId(!data.Keys.Contains("stageId") || data["stageId"] == null ? null : data["stageId"].ToString())
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithSourceStageName(!data.Keys.Contains("sourceStageName") || data["sourceStageName"] == null ? null : data["sourceStageName"].ToString())
-                .WithSortNumber(!data.Keys.Contains("sortNumber") || data["sortNumber"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sortNumber"].ToString()))
+                .WithSortNumber(!data.Keys.Contains("sortNumber") || data["sortNumber"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["sortNumber"]))
                 .WithStatus(!data.Keys.Contains("status") || data["status"] == null ? null : data["status"].ToString())
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithUpdatedAt(!data.Keys.Contains("updatedAt") || data["updatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["updatedAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

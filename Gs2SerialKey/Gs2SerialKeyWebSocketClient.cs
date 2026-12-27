@@ -1458,7 +1458,7 @@ namespace Gs2.Gs2SerialKey
                 if (request.IssueRequestCount != null)
                 {
                     jsonWriter.WritePropertyName("issueRequestCount");
-                    jsonWriter.Write(request.IssueRequestCount.ToString());
+                    jsonWriter.Write(request.IssueRequestCount.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {

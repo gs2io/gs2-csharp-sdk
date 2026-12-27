@@ -86,7 +86,7 @@ namespace Gs2.Gs2Inventory.Request
                 .WithInventoryName(!data.Keys.Contains("inventoryName") || data["inventoryName"] == null ? null : data["inventoryName"].ToString())
                 .WithAccessToken(!data.Keys.Contains("accessToken") || data["accessToken"] == null ? null : data["accessToken"].ToString())
                 .WithItemName(!data.Keys.Contains("itemName") || data["itemName"] == null ? null : data["itemName"].ToString())
-                .WithConsumeCount(!data.Keys.Contains("consumeCount") || data["consumeCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["consumeCount"].ToString()))
+                .WithConsumeCount(!data.Keys.Contains("consumeCount") || data["consumeCount"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["consumeCount"]))
                 .WithItemSetName(!data.Keys.Contains("itemSetName") || data["itemSetName"] == null ? null : data["itemSetName"].ToString());
         }
 

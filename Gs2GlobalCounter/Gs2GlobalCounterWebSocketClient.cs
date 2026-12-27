@@ -1347,7 +1347,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1463,7 +1463,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -1589,7 +1589,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1705,7 +1705,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1821,7 +1821,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1947,7 +1947,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.CountUpValue != null)
                 {
                     jsonWriter.WritePropertyName("countUpValue");
-                    jsonWriter.Write(request.CountUpValue.ToString());
+                    jsonWriter.Write(request.CountUpValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2073,7 +2073,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2204,7 +2204,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Value != null)
                 {
                     jsonWriter.WritePropertyName("value");
-                    jsonWriter.Write(request.Value.ToString());
+                    jsonWriter.Write(request.Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MultiplyValueSpecifyingQuantity != null)
                 {
@@ -2426,7 +2426,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2542,7 +2542,7 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -2658,12 +2658,12 @@ namespace Gs2.Gs2GlobalCounter
                 if (request.Season != null)
                 {
                     jsonWriter.WritePropertyName("season");
-                    jsonWriter.Write(request.Season.ToString());
+                    jsonWriter.Write(request.Season.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Threshold != null)
                 {
                     jsonWriter.WritePropertyName("threshold");
-                    jsonWriter.Write(request.Threshold.ToString());
+                    jsonWriter.Write(request.Threshold.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {

@@ -85,13 +85,13 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -1583,13 +1583,13 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -2296,13 +2296,13 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -2414,12 +2414,12 @@ namespace Gs2.Gs2Formation
                 if (request.InitialMaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialMaxCapacity");
-                    jsonWriter.Write(request.InitialMaxCapacity.ToString());
+                    jsonWriter.Write(request.InitialMaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2628,12 +2628,12 @@ namespace Gs2.Gs2Formation
                 if (request.InitialMaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("initialMaxCapacity");
-                    jsonWriter.Write(request.InitialMaxCapacity.ToString());
+                    jsonWriter.Write(request.InitialMaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.MaxCapacity != null)
                 {
                     jsonWriter.WritePropertyName("maxCapacity");
-                    jsonWriter.Write(request.MaxCapacity.ToString());
+                    jsonWriter.Write(request.MaxCapacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -2999,13 +2999,13 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.NamePrefix != null) {
-                    sessionRequest.AddQueryString("namePrefix", $"{request.NamePrefix}");
+                    sessionRequest.AddQueryString("namePrefix", request.NamePrefix.ToString());
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.DryRun)
                 {
@@ -4121,10 +4121,10 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -4219,10 +4219,10 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -4505,7 +4505,7 @@ namespace Gs2.Gs2Formation
                 if (request.Capacity != null)
                 {
                     jsonWriter.WritePropertyName("capacity");
-                    jsonWriter.Write(request.Capacity.ToString());
+                    jsonWriter.Write(request.Capacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4620,7 +4620,7 @@ namespace Gs2.Gs2Formation
                 if (request.Capacity != null)
                 {
                     jsonWriter.WritePropertyName("capacity");
-                    jsonWriter.Write(request.Capacity.ToString());
+                    jsonWriter.Write(request.Capacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4734,7 +4734,7 @@ namespace Gs2.Gs2Formation
                 if (request.Capacity != null)
                 {
                     jsonWriter.WritePropertyName("capacity");
-                    jsonWriter.Write(request.Capacity.ToString());
+                    jsonWriter.Write(request.Capacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -4849,7 +4849,7 @@ namespace Gs2.Gs2Formation
                 if (request.Capacity != null)
                 {
                     jsonWriter.WritePropertyName("capacity");
-                    jsonWriter.Write(request.Capacity.ToString());
+                    jsonWriter.Write(request.Capacity.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -5478,10 +5478,10 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -5577,10 +5577,10 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -5668,7 +5668,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5762,7 +5762,7 @@ namespace Gs2.Gs2Formation
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5855,7 +5855,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5863,7 +5863,7 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.KeyId != null) {
-                    sessionRequest.AddQueryString("keyId", $"{request.KeyId}");
+                    sessionRequest.AddQueryString("keyId", request.KeyId.ToString());
                 }
                 if (request.AccessToken != null)
                 {
@@ -5952,7 +5952,7 @@ namespace Gs2.Gs2Formation
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Get(url);
                 if (request.ContextStack != null)
@@ -5960,7 +5960,7 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.KeyId != null) {
-                    sessionRequest.AddQueryString("keyId", $"{request.KeyId}");
+                    sessionRequest.AddQueryString("keyId", request.KeyId.ToString());
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -6048,7 +6048,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Put(url);
 
@@ -6174,7 +6174,7 @@ namespace Gs2.Gs2Formation
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Put(url);
 
@@ -6299,7 +6299,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Put(url);
 
@@ -6429,7 +6429,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Put(url);
 
@@ -6555,7 +6555,7 @@ namespace Gs2.Gs2Formation
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Post(url);
 
@@ -6680,7 +6680,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Delete(url);
                 if (request.ContextStack != null)
@@ -6778,7 +6778,7 @@ namespace Gs2.Gs2Formation
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
 
                 var sessionRequest = Factory.Delete(url);
                 if (request.ContextStack != null)
@@ -7091,7 +7091,7 @@ namespace Gs2.Gs2Formation
 
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
                 url = url.Replace("{verifyType}", !string.IsNullOrEmpty(request.VerifyType) ? request.VerifyType.ToString() : "null");
 
                 var sessionRequest = Factory.Post(url);
@@ -7117,7 +7117,7 @@ namespace Gs2.Gs2Formation
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -7223,7 +7223,7 @@ namespace Gs2.Gs2Formation
                 url = url.Replace("{namespaceName}", !string.IsNullOrEmpty(request.NamespaceName) ? request.NamespaceName.ToString() : "null");
                 url = url.Replace("{userId}", !string.IsNullOrEmpty(request.UserId) ? request.UserId.ToString() : "null");
                 url = url.Replace("{moldModelName}", !string.IsNullOrEmpty(request.MoldModelName) ? request.MoldModelName.ToString() : "null");
-                url = url.Replace("{index}",request.Index != null ? request.Index.ToString() : "null");
+                url = url.Replace("{index}",request.Index != null ? request.Index.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
                 url = url.Replace("{verifyType}", !string.IsNullOrEmpty(request.VerifyType) ? request.VerifyType.ToString() : "null");
 
                 var sessionRequest = Factory.Post(url);
@@ -7249,7 +7249,7 @@ namespace Gs2.Gs2Formation
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -7469,10 +7469,10 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.AccessToken != null)
                 {
@@ -7568,10 +7568,10 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.PageToken != null) {
-                    sessionRequest.AddQueryString("pageToken", $"{request.PageToken}");
+                    sessionRequest.AddQueryString("pageToken", request.PageToken.ToString());
                 }
                 if (request.Limit != null) {
-                    sessionRequest.AddQueryString("limit", $"{request.Limit}");
+                    sessionRequest.AddQueryString("limit", request.Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -7854,7 +7854,7 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.KeyId != null) {
-                    sessionRequest.AddQueryString("keyId", $"{request.KeyId}");
+                    sessionRequest.AddQueryString("keyId", request.KeyId.ToString());
                 }
                 if (request.AccessToken != null)
                 {
@@ -7951,7 +7951,7 @@ namespace Gs2.Gs2Formation
                     sessionRequest.AddQueryString("contextStack", request.ContextStack);
                 }
                 if (request.KeyId != null) {
-                    sessionRequest.AddQueryString("keyId", $"{request.KeyId}");
+                    sessionRequest.AddQueryString("keyId", request.KeyId.ToString());
                 }
                 if (request.TimeOffsetToken != null)
                 {

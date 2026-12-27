@@ -62,9 +62,9 @@ namespace Gs2.Gs2MegaField.Model
                 data = JsonMapper.ToObject(data.ToString());
             }
             return new Vector()
-                .WithX(!data.Keys.Contains("x") || data["x"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["x"].ToString()))
-                .WithY(!data.Keys.Contains("y") || data["y"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["y"].ToString()))
-                .WithZ(!data.Keys.Contains("z") || data["z"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["z"].ToString()));
+                .WithX(!data.Keys.Contains("x") || data["x"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["x"]))
+                .WithY(!data.Keys.Contains("y") || data["y"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["y"]))
+                .WithZ(!data.Keys.Contains("z") || data["z"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableFloat(data["z"]));
         }
 
         public JsonData ToJson()

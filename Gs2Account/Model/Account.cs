@@ -161,16 +161,16 @@ namespace Gs2.Gs2Account.Model
                 .WithAccountId(!data.Keys.Contains("accountId") || data["accountId"] == null ? null : data["accountId"].ToString())
                 .WithUserId(!data.Keys.Contains("userId") || data["userId"] == null ? null : data["userId"].ToString())
                 .WithPassword(!data.Keys.Contains("password") || data["password"] == null ? null : data["password"].ToString())
-                .WithTimeOffset(!data.Keys.Contains("timeOffset") || data["timeOffset"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["timeOffset"].ToString()))
+                .WithTimeOffset(!data.Keys.Contains("timeOffset") || data["timeOffset"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["timeOffset"]))
                 .WithBanStatuses(!data.Keys.Contains("banStatuses") || data["banStatuses"] == null || !data["banStatuses"].IsArray ? null : data["banStatuses"].Cast<JsonData>().Select(v => {
                     return Gs2.Gs2Account.Model.BanStatus.FromJson(v);
                 }).ToArray())
                 .WithBanned(!data.Keys.Contains("banned") || data["banned"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableBool(data["banned"].ToString()))
-                .WithLastAuthenticatedAt(!data.Keys.Contains("lastAuthenticatedAt") || data["lastAuthenticatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastAuthenticatedAt"].ToString()))
-                .WithDeletionRequestedAt(!data.Keys.Contains("deletionRequestedAt") || data["deletionRequestedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["deletionRequestedAt"].ToString()))
-                .WithDeletionScheduledAt(!data.Keys.Contains("deletionScheduledAt") || data["deletionScheduledAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["deletionScheduledAt"].ToString()))
-                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"].ToString()))
-                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"].ToString()));
+                .WithLastAuthenticatedAt(!data.Keys.Contains("lastAuthenticatedAt") || data["lastAuthenticatedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["lastAuthenticatedAt"]))
+                .WithDeletionRequestedAt(!data.Keys.Contains("deletionRequestedAt") || data["deletionRequestedAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["deletionRequestedAt"]))
+                .WithDeletionScheduledAt(!data.Keys.Contains("deletionScheduledAt") || data["deletionScheduledAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["deletionScheduledAt"]))
+                .WithCreatedAt(!data.Keys.Contains("createdAt") || data["createdAt"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["createdAt"]))
+                .WithRevision(!data.Keys.Contains("revision") || data["revision"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["revision"]));
         }
 
         public JsonData ToJson()

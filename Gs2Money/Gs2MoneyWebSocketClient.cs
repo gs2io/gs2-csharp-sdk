@@ -1422,7 +1422,7 @@ namespace Gs2.Gs2Money
                 if (request.Slot != null)
                 {
                     jsonWriter.WritePropertyName("slot");
-                    jsonWriter.Write(request.Slot.ToString());
+                    jsonWriter.Write(request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.ContextStack != null)
                 {
@@ -1528,7 +1528,7 @@ namespace Gs2.Gs2Money
                 if (request.Slot != null)
                 {
                     jsonWriter.WritePropertyName("slot");
-                    jsonWriter.Write(request.Slot.ToString());
+                    jsonWriter.Write(request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.TimeOffsetToken != null)
                 {
@@ -1634,17 +1634,17 @@ namespace Gs2.Gs2Money
                 if (request.Slot != null)
                 {
                     jsonWriter.WritePropertyName("slot");
-                    jsonWriter.Write(request.Slot.ToString());
+                    jsonWriter.Write(request.Slot.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Price != null)
                 {
                     jsonWriter.WritePropertyName("price");
-                    jsonWriter.Write(request.Price.ToString());
+                    jsonWriter.Write(request.Price.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.Count != null)
                 {
                     jsonWriter.WritePropertyName("count");
-                    jsonWriter.Write(request.Count.ToString());
+                    jsonWriter.Write(request.Count.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
                 if (request.IgnoreBuff != null)
                 {

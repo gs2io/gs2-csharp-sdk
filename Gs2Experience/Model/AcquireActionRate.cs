@@ -70,7 +70,7 @@ namespace Gs2.Gs2Experience.Model
                 .WithName(!data.Keys.Contains("name") || data["name"] == null ? null : data["name"].ToString())
                 .WithMode(!data.Keys.Contains("mode") || data["mode"] == null ? null : data["mode"].ToString())
                 .WithRates(!data.Keys.Contains("rates") || data["rates"] == null || !data["rates"].IsArray ? null : data["rates"].Cast<JsonData>().Select(v => {
-                    return double.Parse(v.ToString());
+                    return Gs2.Core.Util.JsonValue.ToDouble(v);
                 }).ToArray())
                 .WithBigRates(!data.Keys.Contains("bigRates") || data["bigRates"] == null || !data["bigRates"].IsArray ? null : data["bigRates"].Cast<JsonData>().Select(v => {
                     return v.ToString();

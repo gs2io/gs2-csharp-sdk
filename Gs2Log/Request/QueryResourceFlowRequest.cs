@@ -77,11 +77,11 @@ namespace Gs2.Gs2Log.Request
             }
             return new QueryResourceFlowRequest()
                 .WithNamespaceName(!data.Keys.Contains("namespaceName") || data["namespaceName"] == null ? null : data["namespaceName"].ToString())
-                .WithBegin(!data.Keys.Contains("begin") || data["begin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["begin"].ToString()))
-                .WithEnd(!data.Keys.Contains("end") || data["end"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["end"].ToString()))
+                .WithBegin(!data.Keys.Contains("begin") || data["begin"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["begin"]))
+                .WithEnd(!data.Keys.Contains("end") || data["end"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableLong(data["end"]))
                 .WithPivotType(!data.Keys.Contains("pivotType") || data["pivotType"] == null ? null : data["pivotType"].ToString())
                 .WithPivotKey(!data.Keys.Contains("pivotKey") || data["pivotKey"] == null ? null : data["pivotKey"].ToString())
-                .WithMaxNodesPerColumn(!data.Keys.Contains("maxNodesPerColumn") || data["maxNodesPerColumn"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxNodesPerColumn"].ToString()));
+                .WithMaxNodesPerColumn(!data.Keys.Contains("maxNodesPerColumn") || data["maxNodesPerColumn"] == null ? null : Gs2.Core.Util.JsonValue.ToNullableInt(data["maxNodesPerColumn"]));
         }
 
         public override JsonData ToJson()
