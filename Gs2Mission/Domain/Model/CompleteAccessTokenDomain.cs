@@ -326,6 +326,16 @@ namespace Gs2.Gs2Mission.Domain.Model
                 if (find) {
                     return value;
                 }
+                var knownZero = (null as Gs2.Gs2Mission.Model.Complete).PutKnownZero(
+                    this._gs2,
+                    this.NamespaceName,
+                    this.UserId,
+                    this.MissionGroupName,
+                    this.AccessToken?.TimeOffset
+                );
+                if (knownZero != null) {
+                    return knownZero;
+                }
                 return await (null as Gs2.Gs2Mission.Model.Complete).FetchAsync(
                     this._gs2.Cache,
                     this.NamespaceName,

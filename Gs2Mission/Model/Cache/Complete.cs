@@ -22,6 +22,7 @@
 
 using System;
 using Gs2.Core.Domain;
+using Gs2.Core.Model; /* diff +++ */
 using Gs2.Core.Net;
 using Gs2.Core.Util;
 #if UNITY_2017_1_OR_NEWER
@@ -255,6 +256,43 @@ namespace Gs2.Gs2Mission.Model.Cache
                 timeOffset
             );
         }
+
+/* diff +++ start */
+        // 一覧に無いと分かっていて、ミッショングループモデルもキャッシュにあれば、GetComplete と同じ未達成の値をキャッシュに入れて返す。分からなければ null
+        internal static Complete PutKnownZero(
+            this Complete self,
+            Gs2.Core.Domain.Gs2 gs2,
+            string namespaceName,
+            string userId,
+            string missionGroupName,
+            int? timeOffset
+        ) {
+            if (userId == null || string.IsNullOrEmpty(missionGroupName) || string.IsNullOrEmpty(gs2.RestSession?.OwnerId)) {
+                return null;
+            }
+            var model = (null as MissionGroupModel).GetCache(gs2.Cache, namespaceName, missionGroupName, null).Item1;
+            if (model == null) {
+                return null;
+            }
+            var nextResetAt = ResetTiming.Next(ResetTiming.Now(timeOffset), model.ResetType, model.ResetDayOfMonth, model.ResetDayOfWeek, model.ResetHour, model.AnchorTimestamp, model.Days);
+            if (nextResetAt == null) {
+                return null;
+            }
+            var item = new Complete()
+                .WithCompleteId($"grn:gs2:{gs2.RestSession.Region.DisplayName()}:{gs2.RestSession.OwnerId}:mission:{namespaceName}:user:{userId}:group:{missionGroupName}:complete")
+                .WithUserId(userId)
+                .WithMissionGroupName(missionGroupName)
+                .WithCompletedMissionTaskNames(Array.Empty<string>())
+                .WithReceivedMissionTaskNames(Array.Empty<string>())
+                .WithNextResetAt(nextResetAt)
+                .WithRevision(0);
+            return gs2.Cache.PutIfKnownAbsent(
+                self.CacheParentKey(namespaceName, userId, timeOffset),
+                self.CacheKey(missionGroupName),
+                item
+            ) ? item : null;
+        }
+/* diff +++ end */
 
         public static void DeleteCache(
             this Complete self,

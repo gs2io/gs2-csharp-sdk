@@ -22,6 +22,7 @@
 
 using System;
 using Gs2.Core.Domain;
+using Gs2.Core.Model; /* diff +++ */
 using Gs2.Core.Net;
 using Gs2.Core.Util;
 #if UNITY_2017_1_OR_NEWER
@@ -257,6 +258,56 @@ namespace Gs2.Gs2Mission.Model.Cache
                 timeOffset
             );
         }
+
+/* diff +++ start */
+        // 一覧に無いと分かっていて、カウンターモデルもキャッシュにあれば、GetCounter と同じ 0 の値をキャッシュに入れて返す。分からなければ null
+        internal static Counter PutKnownZero(
+            this Counter self,
+            Gs2.Core.Domain.Gs2 gs2,
+            string namespaceName,
+            string userId,
+            string counterName,
+            int? timeOffset
+        ) {
+            if (userId == null || string.IsNullOrEmpty(counterName) || string.IsNullOrEmpty(gs2.RestSession?.OwnerId)) {
+                return null;
+            }
+            var model = (null as CounterModel).GetCache(gs2.Cache, namespaceName, counterName, null).Item1;
+            if (model?.Scopes == null) {
+                return null;
+            }
+            var now = ResetTiming.Now(timeOffset);
+            var values = new ScopedValue[model.Scopes.Length];
+            for (var i = 0; i < values.Length; i++) {
+                var scope = model.Scopes[i];
+                long? nextResetAt = null;
+                if (!string.IsNullOrEmpty(scope.ResetType)) {
+                    nextResetAt = ResetTiming.Next(now, scope.ResetType, scope.ResetDayOfMonth, scope.ResetDayOfWeek, scope.ResetHour, scope.AnchorTimestamp, scope.Days);
+                    if (nextResetAt == null) {
+                        return null;
+                    }
+                }
+                values[i] = new ScopedValue()
+                    .WithScopeType(string.IsNullOrEmpty(scope.ScopeType) ? "resetTiming" : scope.ScopeType)
+                    .WithResetType(scope.ResetType)
+                    .WithConditionName(scope.ConditionName)
+                    .WithValue(0)
+                    .WithNextResetAt(nextResetAt)
+                    .WithUpdatedAt(now);
+            }
+            var item = new Counter()
+                .WithCounterId($"grn:gs2:{gs2.RestSession.Region.DisplayName()}:{gs2.RestSession.OwnerId}:mission:{namespaceName}:user:{userId}:counter:{counterName}")
+                .WithUserId(userId)
+                .WithName(counterName)
+                .WithValues(values)
+                .WithRevision(0);
+            return gs2.Cache.PutIfKnownAbsent(
+                self.CacheParentKey(namespaceName, userId, timeOffset),
+                self.CacheKey(counterName),
+                item
+            ) ? item : null;
+        }
+/* diff +++ end */
 
         public static void DeleteCache(
             this Counter self,
