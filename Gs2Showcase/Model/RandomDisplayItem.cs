@@ -307,7 +307,7 @@ namespace Gs2.Gs2Showcase.Model
                 }
             }
             {
-                if (CurrentPurchaseCount < 1) {
+                if (CurrentPurchaseCount < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("randomDisplayItem", "showcase.randomDisplayItem.currentPurchaseCount.error.invalid"),
                     });

@@ -117,7 +117,7 @@ namespace Gs2.Gs2Showcase.Model
                 }
             }
             {
-                if (Count < 1) {
+                if (Count < 0) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("purchaseCount", "showcase.purchaseCount.count.error.invalid"),
                     });

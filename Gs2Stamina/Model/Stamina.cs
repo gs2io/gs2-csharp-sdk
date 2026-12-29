@@ -399,7 +399,7 @@ namespace Gs2.Gs2Stamina.Model
                 }
             }
             {
-                if (RecoverIntervalMinutes < 0) {
+                if (RecoverIntervalMinutes < 1) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("stamina", "stamina.stamina.recoverIntervalMinutes.error.invalid"),
                     });
@@ -411,7 +411,7 @@ namespace Gs2.Gs2Stamina.Model
                 }
             }
             {
-                if (RecoverValue < 0) {
+                if (RecoverValue < 1) {
                     throw new Gs2.Core.Exception.BadRequestException(new [] {
                         new RequestError("stamina", "stamina.stamina.recoverValue.error.invalid"),
                     });
